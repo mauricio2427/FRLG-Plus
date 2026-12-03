@@ -1292,3 +1292,12 @@ $(MID_SUBDIR)/mus_lavender_peace_intro.s: %.s: %.mid
 
 $(MID_SUBDIR)/mus_route3_remix.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V090
+
+$(MID_SUBDIR)/mus_vs_ho_oh.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V090
+
+$(MID_SUBDIR)/mus_vs_lugia.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V090
+
+$(MID_SUBDIR)/mus_hg_route1.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V079

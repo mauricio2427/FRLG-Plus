@@ -622,6 +622,9 @@ gSongTable::
 	song mus_lavender_peace, 0, 0
 	song mus_lavender_peace_intro, 0, 0
 	song mus_route3_remix, 0, 0
+	song mus_vs_ho_oh, 0, 0
+	song mus_vs_lugia, 0, 0
+	song mus_hg_route1, 0, 0
 
 	.align 2
 dummy_song_header:
