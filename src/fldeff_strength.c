@@ -33,7 +33,9 @@ static void FieldCB_UseStrength(void)
 
 bool8 FldEff_UseStrength(void)
 {
-    u8 taskId = CreateFieldEffectShowMon();
+    // If the follower knows Strength, it gets ready to push boulders itself (no swap, so it
+    // doesn't end up between the player and the boulder)
+    u8 taskId = CreateFieldEffectShowMonOrFollower(gFieldEffectArguments[0], FALSE);
     FLDEFF_SET_FUNC_TO_DATA(ShowMonCB_UseStrength);
     GetMonNickname(&gPlayerParty[gFieldEffectArguments[0]], gStringVar1);
     return FALSE;

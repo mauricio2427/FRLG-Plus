@@ -9783,6 +9783,11 @@ static bool8 GetFollowerInfo(u16 *species, u8 *form, bool8 *shiny)
 // Set when a script or field effect puts the follower into its Poke Ball; cleared when it comes
 // back out. A battle that starts in between sends the Pokemon out of its Poke Ball as usual.
 static bool8 sFollowerPutAway;
+// The follower came out of the water after the player stopped surfing, and is still standing on it
+static bool8 sFollowerLeavingWater;
+// The follower jumped into the water to become the surf blob: which Pokemon it was
+static bool8 sFollowerIsSurfBlob;
+static u32 sSurfBlobFollowerPersonality;
 
 // Whether this Pokemon is the follower and is currently walking outside of its Poke Ball.
 // Used at the start of a battle, so that it walks in instead of being sent out.
@@ -9793,6 +9798,18 @@ bool32 IsFollowerOutForBattle(struct Pokemon *mon)
     return obj != NULL && !obj->invisible && !sFollowerPutAway
         && ObjectEventGetHeldMovementActionId(obj) != MOVEMENT_ACTION_ENTER_POKEBALL
         && mon == GetFirstLiveMon();
+}
+
+// Whether the follower is this party member and is out next to the player,
+// so it can use a field move itself (HGSS style) instead of being called out of its Poke Ball
+bool32 CanFollowerUseFieldMove(u32 partyIndex)
+{
+    struct ObjectEvent *obj = GetFollowerObject();
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    if (partyIndex >= PARTY_SIZE || !IsFollowerOutForBattle(&gPlayerParty[partyIndex]))
+        return FALSE;
+    return abs(obj->currentCoords.x - player->currentCoords.x) + abs(obj->currentCoords.y - player->currentCoords.y) == 1;
 }
 
 // Whether a follower may exist at all in the current context
@@ -9919,14 +9936,73 @@ static bool8 IsFollowerVisible(void)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     return !(TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
-          || MetatileBehavior_IsSurfable(player->previousMetatileBehavior)
+          || (!sFollowerLeavingWater && MetatileBehavior_IsSurfable(player->previousMetatileBehavior))
           || MetatileBehavior_IsForcedMovementTile(player->currentMetatileBehavior));
+}
+
+// After the player jumps off the surf blob, the follower comes out of the water where the blob was
+// (HGSS style) instead of coming out of its Poke Ball later. It hops onto the shore when the player moves.
+void FollowerEmergeFromWater(u8 dismountDirection)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *obj = GetFollowerObject();
+    struct Pokemon *mon = GetFirstLiveMon();
+    struct Sprite *sprite;
+    s16 x, y;
+    bool32 wasSurfBlob = sFollowerIsSurfBlob;
+
+    sFollowerIsSurfBlob = FALSE;
+    // Only the Pokemon that became the surf blob comes out of the water. If the follower changed
+    // while surfing (or the blob wasn't the follower), it comes out of its Poke Ball as usual.
+    if (!wasSurfBlob || mon == NULL || GetMonData(mon, MON_DATA_PERSONALITY) != sSurfBlobFollowerPersonality)
+        return;
+    if (obj == NULL || !obj->invisible)
+        return;
+    // Where the surf blob was: one tile behind the player.
+    // (The player's previous coords can't be used: they're reset to the landing tile when the jump ends.)
+    x = player->currentCoords.x;
+    y = player->currentCoords.y;
+    MoveCoords(GetOppositeDirection(dismountDirection), &x, &y);
+    sFollowerLeavingWater = TRUE;
+    if (!IsFollowerVisible() || !MetatileBehavior_IsSurfable(MapGridGetMetatileBehaviorAt(x, y)))
+    {
+        sFollowerLeavingWater = FALSE;
+        return;
+    }
+    sprite = &gSprites[obj->spriteId];
+    ClearObjectEventMovement(obj, sprite);
+    MoveObjectEventToMapCoords(obj, x, y);
+    obj->triggerGroundEffectsOnMove = FALSE;
+    obj->invisible = FALSE;
+    sFollowerPutAway = FALSE;
+    sprite->y2 = 0;
+    ObjectEventTurn(obj, player->facingDirection);
+    // Jump out of the water with a splash
+    ObjectEventSetSingleMovement(obj, sprite, GetJumpInPlaceMovementAction(player->facingDirection));
+    obj->singleMovementActive = TRUE;
+    sprite->data[1] = 2; // sTypeFuncId: moving, then back to the active state
+    gFieldEffectArguments[0] = obj->currentCoords.x;
+    gFieldEffectArguments[1] = obj->currentCoords.y;
+    gFieldEffectArguments[2] = obj->currentElevation;
+    gFieldEffectArguments[3] = sprite->oam.priority;
+    FieldEffectStart(FLDEFF_JUMP_BIG_SPLASH);
+}
+
+// The follower jumped into the water and became the surf blob (or not, if isBlob is FALSE)
+void SetFollowerIsSurfBlob(bool32 isBlob)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    sFollowerIsSurfBlob = (isBlob && mon != NULL);
+    if (sFollowerIsSurfBlob)
+        sSurfBlobFollowerPersonality = GetMonData(mon, MON_DATA_PERSONALITY);
 }
 
 // Puts the follower into its Poke Ball (e.g. before warping or surfing)
 void HideFollowerForFieldEffect(void)
 {
     struct ObjectEvent *followerObj = GetFollowerObject();
+    sFollowerLeavingWater = FALSE;
     if (followerObj == NULL || followerObj->invisible)
         return;
     sFollowerPutAway = TRUE;
@@ -9970,6 +10046,8 @@ static bool8 MovementType_FollowPlayer_Shadow(struct ObjectEvent *objectEvent, s
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     ClearObjectEventMovement(objectEvent, sprite);
+    if (objectEvent->invisible)
+        sFollowerLeavingWater = FALSE; // It didn't come out of the water after all
     if (!IsFollowerVisible())
     {
         // Shadow the player's position
@@ -10105,7 +10183,13 @@ static bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, stru
     }
 
     MoveCoords(direction, &x, &y);
-    if (GetLedgeJumpDirection(x, y, direction) != DIR_NONE)
+    if (sFollowerLeavingWater)
+    {
+        // Hop out of the water onto the shore
+        sFollowerLeavingWater = FALSE;
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetJumpMovementAction(direction));
+    }
+    else if (GetLedgeJumpDirection(x, y, direction) != DIR_NONE)
     {
         // Halfway through a ledge jump the player's previous coords become the ledge tile itself,
         // so wait at the top of the ledge until the player has left the landing tile.

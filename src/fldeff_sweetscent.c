@@ -8,6 +8,7 @@
 #include "event_scripts.h"
 #include "field_weather.h"
 #include "wild_encounter.h"
+#include "event_object_movement.h"
 #include "constants/songs.h"
 
 static EWRAM_DATA u8 *sPlttBufferBak = NULL;
@@ -16,6 +17,7 @@ static void FieldCallback_SweetScent(void);
 static void StartSweetScentFieldEffect(void);
 static void TrySweetScentEncounter(u8 taskId);
 static void FailSweetScentEncounter(u8 taskId);
+static u32 GetSweetScentFadeMask(void);
 
 static void Unused_StartSweetscentFldeff(void)
 {
@@ -41,7 +43,9 @@ bool8 FldEff_SweetScent(void)
     u8 taskId;
 
     SetWeatherScreenFadeOut();
-    taskId = CreateFieldEffectShowMon();
+    // If the follower knows Sweet Scent, it uses it itself (cry and hop) instead of the Poke Ball animation.
+    // gFieldEffectArguments[0] isn't set yet here, so use the party menu's selection.
+    taskId = CreateFieldEffectShowMonOrFollower(GetCursorSelectionMonId(), FALSE);
     FLDEFF_SET_FUNC_TO_DATA(StartSweetScentFieldEffect);
     return FALSE;
 }
@@ -54,10 +58,21 @@ static void StartSweetScentFieldEffect(void)
     sPlttBufferBak = (u8 *)Alloc(PLTT_SIZE);
     CpuFastCopy(gPlttBufferUnfaded, sPlttBufferBak, PLTT_SIZE);
     CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
-    BeginNormalPaletteFade(~(1 << (gSprites[GetPlayerAvatarObjectId()].oam.paletteNum + 16)), 4, 0, 8, RGB(31, 0, 0));
+    BeginNormalPaletteFade(GetSweetScentFadeMask(), 4, 0, 8, RGB(31, 0, 0));
     taskId = CreateTask(TrySweetScentEncounter, 0);
     gTasks[taskId].data[0] = 0;
     FieldEffectActiveListRemove(FLDEFF_SWEET_SCENT);
+}
+
+// Everything turns red except the player and the follower
+static u32 GetSweetScentFadeMask(void)
+{
+    u32 keep = 1 << (gSprites[GetPlayerAvatarObjectId()].oam.paletteNum + 16);
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    if (follower != NULL && !follower->invisible)
+        keep |= 1 << (gSprites[follower->spriteId].oam.paletteNum + 16);
+    return ~keep;
 }
 
 static void TrySweetScentEncounter(u8 taskId)
@@ -77,7 +92,7 @@ static void TrySweetScentEncounter(u8 taskId)
             else
             {
                 gTasks[taskId].func = FailSweetScentEncounter;
-                BeginNormalPaletteFade(~(1 << (gSprites[GetPlayerAvatarObjectId()].oam.paletteNum + 16)), 4, 8, 0, RGB(31, 0, 0));
+                BeginNormalPaletteFade(GetSweetScentFadeMask(), 4, 8, 0, RGB(31, 0, 0));
             }
         }
         else

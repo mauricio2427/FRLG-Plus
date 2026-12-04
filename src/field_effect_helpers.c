@@ -19,6 +19,7 @@
 
 static void UpdateObjectReflectionSprite(struct Sprite *sprite);
 static void LoadObjectReflectionPalette(struct ObjectEvent * objectEvent, struct Sprite *sprite);
+static u8 GetReflectionPaletteNum(u8 paletteNum);
 static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent * objectEvent, u8 paletteNum);
 static void LoadObjectRegularReflectionPalette(struct ObjectEvent * objectEvent, u8 paletteNum);
 static void UpdateGrassFieldEffectSubpriority(struct Sprite *sprite, u8 z, u8 offset);
@@ -41,7 +42,7 @@ void SetUpReflection(struct ObjectEvent * objectEvent, struct Sprite *sprite, bo
     reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 0x98)];
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
-    reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
+    reflectionSprite->oam.paletteNum = GetReflectionPaletteNum(reflectionSprite->oam.paletteNum);
     reflectionSprite->usingSheet = TRUE;
     reflectionSprite->anims = gDummySpriteAnimTable;
     StartSpriteAnim(reflectionSprite, 0);
@@ -55,6 +56,17 @@ void SetUpReflection(struct ObjectEvent * objectEvent, struct Sprite *sprite, bo
 
     if (!stillReflection)
         reflectionSprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+}
+
+// Reflections use the reflection palette slot paired with the object's fixed palette slot.
+// Objects with a dynamically allocated palette (the follower) aren't in that map, so their
+// reflection uses their own palette instead of falling back to the player's.
+static u8 GetReflectionPaletteNum(u8 paletteNum)
+{
+    if (paletteNum < 16
+     && (paletteNum == PALSLOT_PLAYER || gReflectionEffectPaletteMap[paletteNum] != PALSLOT_PLAYER))
+        return gReflectionEffectPaletteMap[paletteNum];
+    return paletteNum;
 }
 
 static s16 GetReflectionVerticalOffset(struct ObjectEvent * objectEvent)
@@ -122,7 +134,7 @@ static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite)
     }
     else
     {
-        reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[mainSprite->oam.paletteNum];
+        reflectionSprite->oam.paletteNum = GetReflectionPaletteNum(mainSprite->oam.paletteNum);
         reflectionSprite->oam.shape = mainSprite->oam.shape;
         reflectionSprite->oam.size = mainSprite->oam.size;
         reflectionSprite->oam.matrixNum = mainSprite->oam.matrixNum | ST_OAM_VFLIP;

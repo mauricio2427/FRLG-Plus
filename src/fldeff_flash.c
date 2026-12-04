@@ -177,7 +177,8 @@ bool8 SetUpFieldMove_Flash(void)
 
 static void FieldCallback_Flash(void)
 {
-    u8 taskId = CreateFieldEffectShowMon();
+    // If the follower knows Flash, it uses it itself (cry and hop) instead of the Poke Ball animation
+    u8 taskId = CreateFieldEffectShowMonOrFollower(GetCursorSelectionMonId(), FALSE);
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
     gTasks[taskId].data[8] = ((uintptr_t)FldEff_UseFlash) >> 16;
     gTasks[taskId].data[9] = ((uintptr_t)FldEff_UseFlash);

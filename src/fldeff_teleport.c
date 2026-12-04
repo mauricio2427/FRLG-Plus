@@ -4,6 +4,7 @@
 #include "fldeff.h"
 #include "party_menu.h"
 #include "overworld.h"
+#include "event_object_movement.h"
 
 static void FieldCallback_Teleport(void);
 static void StartTeleportFieldEffect(void);
@@ -28,7 +29,9 @@ static void FieldCallback_Teleport(void)
 
 bool8 FldEff_UseTeleport(void)
 {
-    u8 taskId = CreateFieldEffectShowMon();
+    // If the follower knows Teleport, it uses it itself (cry and hop) instead of the Poke Ball animation.
+    // gFieldEffectArguments[0] isn't set yet here, so use the party menu's selection.
+    u8 taskId = CreateFieldEffectShowMonOrFollower(GetCursorSelectionMonId(), FALSE);
     FLDEFF_SET_FUNC_TO_DATA(StartTeleportFieldEffect);
     SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
     return FALSE;
@@ -37,5 +40,8 @@ bool8 FldEff_UseTeleport(void)
 static void StartTeleportFieldEffect(void)
 {
     FieldEffectActiveListRemove(FLDEFF_USE_TELEPORT);
-    CreateTeleportFieldEffectTask();
+    if (CanFollowerUseFieldMove(GetCursorSelectionMonId()))
+        CreateTeleportFieldEffectTaskWithFollower(); // The follower teleports away with the player
+    else
+        CreateTeleportFieldEffectTask();
 }

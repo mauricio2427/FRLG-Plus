@@ -1129,7 +1129,9 @@ void ReturnToFieldFromFlyMapSelect(void)
 
 static void FieldCallback_UseFly(void)
 {
-    RemoveFollowingPokemon();
+    // If the follower is the one using Fly, it stays out to take off by itself
+    if (!CanFollowerUseFieldMove(GetCursorSelectionMonId()))
+        RemoveFollowingPokemon();
     FadeInFromBlack();
     CreateTask(Task_UseFly, 0);
     LockPlayerFieldControls();
@@ -2414,9 +2416,32 @@ static void (*const sTeleportEffectFuncs[])(struct Task *) = {
     TeleportFieldEffectTask4
 };
 
+// Task data for Task_DoTeleportFieldEffect
+#define tWithFollower data[5]
+
 void CreateTeleportFieldEffectTask(void)
 {
     CreateTask(Task_DoTeleportFieldEffect, 0);
+}
+
+// The follower used Teleport itself: it spins and rises together with the player instead of
+// going into its Poke Ball
+void CreateTeleportFieldEffectTaskWithFollower(void)
+{
+    u8 taskId = CreateTask(Task_DoTeleportFieldEffect, 0);
+    gTasks[taskId].tWithFollower = (GetFollowerObject() != NULL);
+}
+
+static struct ObjectEvent *GetTeleportingFollower(struct Task *task)
+{
+    struct ObjectEvent *follower;
+
+    if (!task->tWithFollower)
+        return NULL;
+    follower = GetFollowerObject();
+    if (follower == NULL || follower->invisible)
+        return NULL;
+    return follower;
 }
 
 static void Task_DoTeleportFieldEffect(u8 taskId)
@@ -2426,8 +2451,13 @@ static void Task_DoTeleportFieldEffect(u8 taskId)
 
 static void TeleportFieldEffectTask1(struct Task *task)
 {
+    struct ObjectEvent *follower = GetTeleportingFollower(task);
+
     LockPlayerFieldControls();
-    HideFollowerForFieldEffect();
+    if (follower == NULL)
+        HideFollowerForFieldEffect();
+    else
+        follower->noShadow = TRUE; // Its shadow would rise with the sprite
     FreezeObjectEvents();
     CameraObjectReset2();
     task->data[15] = GetPlayerFacingDirection();
@@ -2444,9 +2474,12 @@ static void TeleportFieldEffectTask2(struct Task *task)
         [DIR_EAST]  = DIR_SOUTH
     };
     struct ObjectEvent * objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *follower = GetTeleportingFollower(task);
     if (task->data[1] == 0 || (--task->data[1]) == 0)
     {
         ObjectEventTurn(objectEvent, spinDirections[objectEvent->facingDirection]);
+        if (follower != NULL)
+            ObjectEventTurn(follower, spinDirections[follower->facingDirection]);
         task->data[1] = 8;
         task->data[2]++;
     }
@@ -2465,10 +2498,24 @@ static void TeleportFieldEffectTask3(struct Task *task)
     u8 spinDirections[5] = {DIR_SOUTH, DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
     struct ObjectEvent * objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
+    struct ObjectEvent *follower = GetTeleportingFollower(task);
     if ((--task->data[1]) <= 0)
     {
         task->data[1] = 4;
         ObjectEventTurn(objectEvent, spinDirections[objectEvent->facingDirection]);
+        if (follower != NULL)
+            ObjectEventTurn(follower, spinDirections[follower->facingDirection]);
+    }
+    if (follower != NULL)
+    {
+        struct Sprite *followerSprite = &gSprites[follower->spriteId];
+        followerSprite->y -= task->data[3];
+        if (task->data[4] > 8)
+        {
+            followerSprite->oam.priority = 1;
+            if (followerSprite->subspriteMode != SUBSPRITES_OFF)
+                followerSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+        }
     }
     sprite->y -= task->data[3];
     task->data[4] += task->data[3];
@@ -2502,6 +2549,8 @@ static void TeleportFieldEffectTask4(struct Task *task)
         }
     }
 }
+
+#undef tWithFollower
 
 static void (*const sTeleportInEffectFuncs[])(struct Task *) = {
     TeleportInFieldEffectTask1,
@@ -3059,6 +3108,18 @@ static void UseSurfEffect_2(struct Task *task);
 static void UseSurfEffect_3(struct Task *task);
 static void UseSurfEffect_4(struct Task *task);
 static void UseSurfEffect_5(struct Task *task);
+static void UseSurfEffect_FollowerCry(struct Task *task);
+static void UseSurfEffect_FollowerJump(struct Task *task);
+static void UseSurfEffect_FollowerLand(struct Task *task);
+
+// The follower uses Surf itself (HGSS style): it cries, jumps into the water and becomes the surf blob
+#define tUseSurfFollower    data[3]
+#define tSurfJumpDx         data[4]
+#define tSurfJumpDy         data[5]
+#define tSurfJumpTimer      data[6]
+
+#define SURF_FOLLOWER_JUMP_FRAMES   24
+#define SURF_FOLLOWER_JUMP_HEIGHT   16
 
 static void (*const sUseSurfEffectFuncs[])(struct Task *) = {
     UseSurfEffect_1,
@@ -3066,6 +3127,9 @@ static void (*const sUseSurfEffectFuncs[])(struct Task *) = {
     UseSurfEffect_3,
     UseSurfEffect_4,
     UseSurfEffect_5,
+    UseSurfEffect_FollowerCry,
+    UseSurfEffect_FollowerJump,
+    UseSurfEffect_FollowerLand,
 };
 
 u8 FldEff_UseSurf(void)
@@ -3086,7 +3150,10 @@ static void Task_FldEffUseSurf(u8 taskId)
 static void UseSurfEffect_1(struct Task *task)
 {
     LockPlayerFieldControls();
-    HideFollowerForFieldEffect(); // Put the follower into its Poke Ball before surfing (before freezing, so it can animate)
+    task->tUseSurfFollower = CanFollowerUseFieldMove(task->data[15]);
+    SetFollowerIsSurfBlob(FALSE);
+    if (!task->tUseSurfFollower)
+        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball before surfing (before freezing, so it can animate)
     FreezeObjectEvents();
     gPlayerAvatar.preventStep = TRUE;
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
@@ -3101,6 +3168,12 @@ static void UseSurfEffect_2(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        if (task->tUseSurfFollower)
+        {
+            // No Poke Ball animation: the follower jumps into the water instead
+            task->data[0] = 5;
+            return;
+        }
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->data[0]++;
@@ -3155,6 +3228,94 @@ static void UseSurfEffect_5(struct Task *task)
         SetHelpContext(HELPCONTEXT_SURFING);
     }
 }
+
+static void UseSurfEffect_FollowerCry(struct Task *task)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    if (follower == NULL)
+    {
+        task->data[0] = 3; // Just jump onto the surf blob
+        return;
+    }
+    // The follower turns to the water and cries
+    UnfreezeObjectEvent(follower);
+    ClearObjectEventMovement(follower, &gSprites[follower->spriteId]);
+    ObjectEventSetHeldMovement(follower, GetFaceDirectionMovementAction(player->movementDirection));
+    PlayCry_Normal(OBJ_EVENT_MON_SPECIES(follower), 0);
+    task->data[0]++;
+}
+
+static void UseSurfEffect_FollowerJump(struct Task *task)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    struct Sprite *sprite;
+
+    if (follower == NULL)
+    {
+        task->data[0] = 3;
+        return;
+    }
+    if (!ObjectEventCheckHeldMovementStatus(follower) || !IsCryFinished())
+        return;
+
+    ObjectEventClearHeldMovement(follower);
+    FreezeObjectEvent(follower);
+    sprite = &gSprites[follower->spriteId];
+    // Put the follower on the water tile, and make its sprite start from where it was
+    task->tSurfJumpDx = (follower->currentCoords.x - task->data[1]) * 16;
+    task->tSurfJumpDy = (follower->currentCoords.y - task->data[2]) * 16;
+    task->tSurfJumpTimer = 0;
+    follower->noShadow = TRUE; // The shadow can't follow the sprite through the air
+    MoveObjectEventToMapCoords(follower, task->data[1], task->data[2]);
+    follower->triggerGroundEffectsOnMove = FALSE;
+    sprite->x2 = task->tSurfJumpDx;
+    sprite->y2 = task->tSurfJumpDy;
+    PlaySE(SE_LEDGE);
+    task->data[0]++;
+}
+
+static void UseSurfEffect_FollowerLand(struct Task *task)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    struct Sprite *sprite;
+    s32 t, remaining;
+
+    if (follower == NULL)
+    {
+        task->data[0] = 3;
+        return;
+    }
+    sprite = &gSprites[follower->spriteId];
+    t = ++task->tSurfJumpTimer;
+    remaining = SURF_FOLLOWER_JUMP_FRAMES - t;
+    // Move along a parabola to the water tile
+    sprite->x2 = task->tSurfJumpDx * remaining / SURF_FOLLOWER_JUMP_FRAMES;
+    sprite->y2 = task->tSurfJumpDy * remaining / SURF_FOLLOWER_JUMP_FRAMES
+               - (4 * SURF_FOLLOWER_JUMP_HEIGHT * t * remaining) / (SURF_FOLLOWER_JUMP_FRAMES * SURF_FOLLOWER_JUMP_FRAMES);
+    if (remaining > 0)
+        return;
+
+    // Splash! The follower becomes the surf blob the player rides on
+    sprite->x2 = 0;
+    sprite->y2 = 0;
+    follower->invisible = TRUE;
+    follower->noShadow = FALSE;
+    gFieldEffectArguments[0] = follower->currentCoords.x;
+    gFieldEffectArguments[1] = follower->currentCoords.y;
+    gFieldEffectArguments[2] = follower->currentElevation;
+    gFieldEffectArguments[3] = sprite->oam.priority;
+    FieldEffectStart(FLDEFF_JUMP_BIG_SPLASH);
+    PlaySE(SE_PUDDLE);
+    SetFollowerIsSurfBlob(TRUE); // Only this Pokemon will come out of the water when the player gets off
+    task->data[0] = 3; // UseSurfEffect_4: the player jumps onto the surf blob
+}
+
+#undef tUseSurfFollower
+#undef tSurfJumpDx
+#undef tSurfJumpDy
+#undef tSurfJumpTimer
 
 static void Task_FldEffUseVsSeeker(u8 taskId);
 static void UseVsSeekerEffect_1(struct Task *task);
@@ -3270,6 +3431,7 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
 #define tMonPartyId   data[1]
 #define tBirdSpriteId data[1] // re-used
 #define tTimer        data[2]
+#define tFollowerFlies data[3]
 #define tAvatarFlags  data[15]
 
 static void Task_FlyOut(u8 taskId);
@@ -3282,6 +3444,9 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task);
 static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task);
 static void FlyOutFieldEffect_WaitFlyOff(struct Task *task);
 static void FlyOutFieldEffect_End(struct Task *task);
+static void FlyOutFieldEffect_FollowerCry(struct Task *task);
+static void FlyOutFieldEffect_FollowerTakeOff(struct Task *task);
+static void FlyOutFieldEffect_FollowerRise(struct Task *task);
 static u8 CreateFlyBirdSprite(void);
 static bool8 GetFlyBirdAnimCompleted(u8 flyBlobSpriteId);
 static void StartFlyBirdSwoopDown(u8 flyBlobSpriteId);
@@ -3301,13 +3466,22 @@ static void (*const sFlyOutFieldEffectFuncs[])(struct Task *) =
     FlyOutFieldEffect_JumpOnBird,
     FlyOutFieldEffect_FlyOffWithBird,
     FlyOutFieldEffect_WaitFlyOff,
-    FlyOutFieldEffect_End
+    FlyOutFieldEffect_End,
+    // The follower uses Fly itself (HGSS style): it cries and rises into the sky
+    FlyOutFieldEffect_FollowerCry,
+    FlyOutFieldEffect_FollowerTakeOff,
+    FlyOutFieldEffect_FollowerRise,
 };
+
+#define FLY_OUT_STATE_BIRD_LEAVE_BALL   2
+#define FLY_OUT_STATE_BIRD_SWOOP_DOWN   4
+#define FLY_OUT_STATE_FOLLOWER_CRY      9
 
 u8 FldEff_FlyOut(void)
 {
     u8 taskId = CreateTask(Task_FlyOut, 0xFE);
     gTasks[taskId].tMonPartyId = gFieldEffectArguments[0];
+    gTasks[taskId].tFollowerFlies = CanFollowerUseFieldMove(gFieldEffectArguments[0]);
     return 0;
 }
 
@@ -3324,10 +3498,81 @@ static void FlyOutFieldEffect_FieldMovePose(struct Task *task)
         task->tAvatarFlags = gPlayerAvatar.flags;
         gPlayerAvatar.preventStep = TRUE;
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
+        if (task->tFollowerFlies)
+        {
+            // No Poke Ball animation: the follower takes off instead
+            task->tState = FLY_OUT_STATE_FOLLOWER_CRY;
+            return;
+        }
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->tState++;
     }
+}
+
+static void FlyOutFieldEffect_FollowerCry(struct Task *task)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    if (follower == NULL)
+    {
+        task->tState = FLY_OUT_STATE_BIRD_LEAVE_BALL;
+        return;
+    }
+    UnfreezeObjectEvent(follower);
+    ClearObjectEventMovement(follower, &gSprites[follower->spriteId]);
+    ObjectEventSetHeldMovement(follower, GetJumpInPlaceMovementAction(follower->facingDirection));
+    PlayCry_Normal(OBJ_EVENT_MON_SPECIES(follower), 0);
+    task->tState++;
+}
+
+static void FlyOutFieldEffect_FollowerTakeOff(struct Task *task)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+
+    if (follower == NULL)
+    {
+        task->tState = FLY_OUT_STATE_BIRD_LEAVE_BALL;
+        return;
+    }
+    if (!ObjectEventCheckHeldMovementStatus(follower) || !IsCryFinished())
+        return;
+    ObjectEventClearHeldMovement(follower);
+    FreezeObjectEvent(follower);
+    PlaySE(SE_M_FLY);
+    task->tTimer = 0;
+    task->tState++;
+}
+
+static void FlyOutFieldEffect_FollowerRise(struct Task *task)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    struct Sprite *sprite;
+
+    if (follower == NULL)
+    {
+        task->tState = FLY_OUT_STATE_BIRD_LEAVE_BALL;
+        return;
+    }
+    // Rise faster and faster until it's out of the screen (its shadow stays on the ground)
+    sprite = &gSprites[follower->spriteId];
+    task->tTimer++;
+    sprite->y2 -= 1 + task->tTimer / 4;
+    if (sprite->y2 > -176)
+        return;
+    sprite->y2 = 0;
+    follower->invisible = TRUE;
+    // The follower is already in the sky, so it doesn't come out of the player: it just swoops
+    // down to pick them up (the bird sprite waits off screen until then)
+    task->tBirdSpriteId = CreateFlyBirdSprite();
+    sprite = &gSprites[task->tBirdSpriteId];
+    sprite->callback = SpriteCallbackDummy;
+    sprite->x = -64;
+    sprite->y = -64;
+    task->tTimer = 16;
+    SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
+    ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], MOVEMENT_ACTION_FACE_LEFT);
+    task->tState = FLY_OUT_STATE_BIRD_SWOOP_DOWN;
 }
 
 static void FlyOutFieldEffect_ShowMon(struct Task *task)
@@ -3741,6 +3986,7 @@ static void FlyInFieldEffect_End(struct Task *task)
 #undef tBirdSpriteId
 #undef tTimer
 #undef tAvatarFlags
+#undef tFollowerFlies
 
 static const union AffineAnimCmd sAffineAnim_FlyBirdOutOfMap[] =
 {

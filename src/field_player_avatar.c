@@ -1515,6 +1515,23 @@ static void Task_BumpBoulder(u8 taskId)
         ;
 }
 
+// Task data for Task_BumpBoulder
+#define tFollowerHelps data[3]
+
+// The follower helps push the boulder if it's the one that knows Strength
+static struct ObjectEvent *GetFollowerToHelpPushBoulder(void)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    if (follower == NULL || mon == NULL || !IsFollowerOutForBattle(mon) || !MonKnowsMove(mon, MOVE_STRENGTH))
+        return NULL;
+    // Still catching up with the player
+    if (follower->singleMovementActive || (ObjectEventIsMovementOverridden(follower) && !ObjectEventCheckHeldMovementStatus(follower)))
+        return NULL;
+    return follower;
+}
+
 static bool8 DoBoulderInit(struct Task *task, struct ObjectEvent *playerObject, struct ObjectEvent *strengthObject)
 {
     LockPlayerFieldControls();
@@ -1525,6 +1542,8 @@ static bool8 DoBoulderInit(struct Task *task, struct ObjectEvent *playerObject, 
 
 static bool8 DoBoulderDust(struct Task *task, struct ObjectEvent *playerObject, struct ObjectEvent *strengthObject)
 {
+    struct ObjectEvent *follower;
+
     if (!ObjectEventIsMovementOverridden(playerObject)
         && !ObjectEventIsMovementOverridden(strengthObject))
     {
@@ -1538,6 +1557,14 @@ static bool8 DoBoulderDust(struct Task *task, struct ObjectEvent *playerObject, 
         gFieldEffectArguments[3] = gSprites[strengthObject->spriteId].oam.priority;
         FieldEffectStart(FLDEFF_DUST);
         PlaySE(SE_M_STRENGTH);
+        follower = GetFollowerToHelpPushBoulder();
+        task->tFollowerHelps = (follower != NULL);
+        if (follower != NULL)
+        {
+            // The follower faces the boulder and hops with the effort
+            ObjectEventClearHeldMovementIfFinished(follower);
+            ObjectEventSetHeldMovement(follower, GetJumpInPlaceMovementAction((u8)task->data[2]));
+        }
         task->data[0]++;
     }
     return FALSE;
@@ -1545,11 +1572,16 @@ static bool8 DoBoulderDust(struct Task *task, struct ObjectEvent *playerObject, 
 
 static bool8 DoBoulderFinish(struct Task *task, struct ObjectEvent *playerObject, struct ObjectEvent *strengthObject)
 {
+    struct ObjectEvent *follower = task->tFollowerHelps ? GetFollowerObject() : NULL;
+
     if (ObjectEventCheckHeldMovementStatus(playerObject)
-        && ObjectEventCheckHeldMovementStatus(strengthObject))
+        && ObjectEventCheckHeldMovementStatus(strengthObject)
+        && (follower == NULL || ObjectEventCheckHeldMovementStatus(follower)))
     {
         ObjectEventClearHeldMovementIfFinished(playerObject);
         ObjectEventClearHeldMovementIfFinished(strengthObject);
+        if (follower != NULL)
+            ObjectEventClearHeldMovementIfFinished(follower);
         HandleBoulderFallThroughHole(strengthObject);
         HandleBoulderActivateVictoryRoadSwitch(strengthObject->currentCoords.x, strengthObject->currentCoords.y);
         gPlayerAvatar.preventStep = FALSE;
@@ -1558,6 +1590,8 @@ static bool8 DoBoulderFinish(struct Task *task, struct ObjectEvent *playerObject
     }
     return FALSE;
 }
+
+#undef tFollowerHelps
 
 static bool8 (*const sPlayerAvatarSecretBaseMatJump[])(struct Task *, struct ObjectEvent *) = {
     PlayerAvatar_DoSecretBaseMatJump
@@ -1736,6 +1770,7 @@ static void Task_WaitStopSurfing(u8 taskId)
         UnlockPlayerFieldControls();
         UnfreezeObjectEvents();
         DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
+        FollowerEmergeFromWater(gTasks[taskId].data[0]); // The surf blob becomes the follower again
         DestroyTask(taskId);
         SetHelpContextForMap();
     }

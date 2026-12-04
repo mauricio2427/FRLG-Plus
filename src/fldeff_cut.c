@@ -281,7 +281,8 @@ static void FieldCallback_CutGrass(void)
 
 bool8 FldEff_UseCutOnGrass(void)
 {
-    u8 taskId = CreateFieldEffectShowMon();
+    // If the follower knows Cut, it cuts the grass itself
+    u8 taskId = CreateFieldEffectShowMonOrFollower(GetCursorSelectionMonId(), FALSE);
     FLDEFF_SET_FUNC_TO_DATA(FieldMoveCallback_CutGrass);
     IncrementGameStat(GAME_STAT_USED_CUT);
     return FALSE;
@@ -295,7 +296,8 @@ static void FieldCallback_CutTree(void)
 
 bool8 FldEff_UseCutOnTree(void)
 {
-    u8 taskId = CreateFieldEffectShowMon();
+    // If the follower knows Cut, it swaps places with the player and cuts the tree itself
+    u8 taskId = CreateFieldEffectShowMonOrFollower(gFieldEffectArguments[0], TRUE);
     FLDEFF_SET_FUNC_TO_DATA(FieldMoveCallback_CutTree);
     IncrementGameStat(GAME_STAT_USED_CUT);
     return FALSE;
