@@ -295,6 +295,30 @@ static void Task_RunTrainerSeeFuncList(u8 taskId)
     }
 }
 
+// Whether the follower stands on the tiles a trainer walks over to reach the player
+static bool32 IsFollowerInTrainerPath(struct ObjectEvent *trainerObj)
+{
+    struct ObjectEvent *followerObj = GetFollowerObject();
+    struct ObjectEvent *playerObj = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x, y;
+
+    if (followerObj == NULL || followerObj->invisible)
+        return FALSE;
+
+    x = trainerObj->currentCoords.x;
+    y = trainerObj->currentCoords.y;
+    MoveCoords(trainerObj->facingDirection, &x, &y);
+    // Walk from the trainer towards the player; the range is bounded by the trainer's sight
+    while (!(x == playerObj->currentCoords.x && y == playerObj->currentCoords.y)
+        && abs(x - trainerObj->currentCoords.x) + abs(y - trainerObj->currentCoords.y) <= 16)
+    {
+        if (x == followerObj->currentCoords.x && y == followerObj->currentCoords.y)
+            return TRUE;
+        MoveCoords(trainerObj->facingDirection, &x, &y);
+    }
+    return FALSE;
+}
+
 // TrainerSeeFuncs
 
 static bool8 TrainerSeeFunc_Dummy(u8 taskId, struct Task *task, struct ObjectEvent * trainerObj)
@@ -305,8 +329,10 @@ static bool8 TrainerSeeFunc_Dummy(u8 taskId, struct Task *task, struct ObjectEve
 static bool8 TrainerSeeFunc_StartExclMark(u8 taskId, struct Task *task, struct ObjectEvent * trainerObj)
 {
     u8 action;
-    // Put the follower into its Poke Ball so the trainer doesn't walk over it
-    HideFollowerForFieldEffect();
+    // If the follower is between the trainer and the player (the trainer is coming from behind),
+    // put it into its Poke Ball so the trainer doesn't walk over it. Otherwise it stays out.
+    if (IsFollowerInTrainerPath(trainerObj))
+        HideFollowerForFieldEffect();
     // FRLG introduces trainers who can see the player from offscreen above.
     // Handle this case here.
     if (trainerObj->facingDirection == DIR_SOUTH && task->tTrainerRange > 2)

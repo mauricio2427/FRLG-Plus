@@ -492,7 +492,11 @@ static void Task_RunMapPreviewScreenForest(u8 taskId)
     case 1:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            FadeInFromBlack();
+            // The warp exit usually starts fading the screen in a couple of frames before the
+            // preview graphics finish loading. Restarting the fade here would snap the screen
+            // back to black for a frame (a visible flicker), so only fade in if none is running.
+            if (IsWeatherNotFadingIn())
+                FadeInFromBlack();
             data[0]++;
         }
         break;
