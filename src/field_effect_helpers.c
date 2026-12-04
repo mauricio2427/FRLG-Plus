@@ -5,6 +5,7 @@
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_weather.h"
+#include "map_preview_screen.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -304,6 +305,10 @@ u32 FldEff_Shadow(void)
         gSprites[spriteId].data[1] = gFieldEffectArguments[1];
         gSprites[spriteId].data[2] = gFieldEffectArguments[2];
         gSprites[spriteId].data[3] = (graphicsInfo->height >> 1) - gShadowVerticalOffsets[graphicsInfo->shadowSize];
+        // Don't show the shadow for a frame before UpdateShadowFieldEffect runs: during the forest map
+        // preview it would be drawn as a solid black blob
+        gSprites[spriteId].invisible = gSprites[gObjectEvents[objectEventId].spriteId].invisible
+                                    || (!OW_OBJECT_VANILLA_SHADOWS && IsForestMapPreviewActive());
     }
     return 0;
 }
@@ -325,7 +330,8 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
         sprite->oam.priority = linkedSprite->oam.priority;
         sprite->x = linkedSprite->x;
         sprite->y = linkedSprite->y + sprite->data[3];
-        sprite->invisible = linkedSprite->invisible;
+        // Shadows are semi-transparent; hide them while the forest map preview uses the blend registers
+        sprite->invisible = linkedSprite->invisible || (!OW_OBJECT_VANILLA_SHADOWS && IsForestMapPreviewActive());
         if (!objectEvent->active
          || (OW_OBJECT_VANILLA_SHADOWS ? !objectEvent->hasShadow : !ObjectEventCanHaveShadow(objectEvent))
          || MetatileBehavior_IsPokeGrass(objectEvent->currentMetatileBehavior)

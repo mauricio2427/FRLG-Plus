@@ -13,6 +13,7 @@ EventScript_PkmnCenterNurse::
 	end
 
 EventScript_PkmnCenterNurse_HealPkmn::
+	callfunc ScrFunc_HideFollower
 	incrementgamestat GAME_STAT_USED_POKECENTER
 	message Text_TakeYourPkmnForFewSeconds
 	waitmessage
@@ -22,6 +23,7 @@ EventScript_PkmnCenterNurse_HealPkmn::
 	end
 
 EventScript_PkmnCenterNurse_TakeAndHealPkmn::
+	callfunc ScrFunc_HideFollower
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	dofieldeffect FLDEFF_POKECENTER_HEAL
@@ -92,6 +94,7 @@ EventScript_PkmnCenterNurseTrainerCardFirst::
 	end
 
 EventScript_PkmnCenterNurse_HealPkmnTrainerCard::
+	callfunc ScrFunc_HideFollower
 	incrementgamestat GAME_STAT_USED_POKECENTER
 	message Text_TakeYourPkmnForFewSecondsTrainerCard
 	waitmessage

@@ -1397,8 +1397,8 @@ static void Task_EscalatorWarpFieldEffect(u8 taskId)
 
 static bool8 EscalatorWarpEffect_1(struct Task *task)
 {
-    FreezeObjectEvents();
     HideFollowerForFieldEffect();
+    FreezeObjectEvents();
     CameraObjectReset2();
     StartEscalator(task->data[1]);
     QuestLog_OnEscalatorWarp(QL_ESCALATOR_OUT);
@@ -2150,8 +2150,8 @@ static void (*const sEscapeRopeWarpOutEffectFuncs[])(struct Task *task) =
 void StartEscapeRopeFieldEffect(void)
 {
     LockPlayerFieldControls();
-    FreezeObjectEvents();
     HideFollowerForFieldEffect();
+    FreezeObjectEvents();
     CreateTask(Task_EscapeRopeWarpOut, 80);
 }
 
@@ -2427,8 +2427,8 @@ static void Task_DoTeleportFieldEffect(u8 taskId)
 static void TeleportFieldEffectTask1(struct Task *task)
 {
     LockPlayerFieldControls();
-    FreezeObjectEvents();
     HideFollowerForFieldEffect();
+    FreezeObjectEvents();
     CameraObjectReset2();
     task->data[15] = GetPlayerFacingDirection();
     task->data[0]++;
@@ -3086,8 +3086,8 @@ static void Task_FldEffUseSurf(u8 taskId)
 static void UseSurfEffect_1(struct Task *task)
 {
     LockPlayerFieldControls();
+    HideFollowerForFieldEffect(); // Put the follower into its Poke Ball before surfing (before freezing, so it can animate)
     FreezeObjectEvents();
-    HideFollowerForFieldEffect(); // Put the follower into its Poke Ball before surfing
     gPlayerAvatar.preventStep = TRUE;
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
     PlayerGetDestCoords(&task->data[1], &task->data[2]);

@@ -713,6 +713,7 @@ static void Task_TeleportWarp(u8 taskId)
     switch (task->data[0])
     {
     case 0:
+        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball (before freezing, so it can animate)
         FreezeObjectEvents();
         LockPlayerFieldControls();
         PlaySE(SE_WARP_IN);
@@ -746,8 +747,8 @@ static void Task_DoorWarp(u8 taskId)
     switch (task->data[0])
     {
     case 0:
+        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball (before freezing, so it can animate)
         FreezeObjectEvents();
-        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball
         PlayerGetDestCoords(xp, yp);
         PlaySE(GetDoorSoundEffect(*xp, *yp - 1));
         task->data[1] = FieldAnimateDoorOpen(*xp, *yp - 1);
@@ -799,6 +800,7 @@ static void Task_StairWarp(u8 taskId)
     {
     case 0:
         LockPlayerFieldControls();
+        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball (before freezing, so it can animate)
         FreezeObjectEvents();
         CameraObjectReset2();
         data[0]++;

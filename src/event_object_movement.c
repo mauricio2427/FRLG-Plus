@@ -9789,9 +9789,56 @@ static bool8 AreFollowersAllowed(void)
     if (FlagGet(OW_FOLLOWERS_DISABLE_FLAG))
         return FALSE;
 #endif
-    if (QL_IS_PLAYBACK_STATE || InUnionRoom())
+    // No followers during Quest Log playback or in the link rooms (Union Room, Cable Club rooms)
+    if (QL_IS_PLAYBACK_STATE || gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(UNION_ROOM))
         return FALSE;
     return TRUE;
+}
+
+// Like UpdateFollowingPokemon, but does nothing if the follower already matches the party.
+// Called when a script ends, to catch party changes made by scripts (healing, gifts, the starter...).
+void UpdateFollowingPokemonIfChanged(void)
+{
+    struct ObjectEvent *objEvent = GetFollowerObject();
+    u16 species;
+    u8 form;
+    bool8 shiny;
+    bool32 shouldExist = AreFollowersAllowed() && GetFollowerInfo(&species, &form, &shiny);
+
+    if (objEvent == NULL && !shouldExist)
+        return;
+    if (objEvent != NULL && shouldExist
+     && species == OBJ_EVENT_MON_SPECIES(objEvent)
+     && shiny == OBJ_EVENT_MON_SHINY(objEvent)
+     && form == OBJ_EVENT_MON_FORM(objEvent))
+        return;
+    UpdateFollowingPokemon();
+}
+
+// Whether a movement script makes its object change tiles (walking, running, jumping, sliding...).
+// Script movements that keep the object in place (turning, emotes, delays, jumping in place) don't
+// need to put the follower into its Poke Ball.
+bool32 MovementScriptDisplacesObject(const u8 *script)
+{
+    u32 i;
+
+    for (i = 0; i < 256 && script[i] != MOVEMENT_ACTION_STEP_END; i++)
+    {
+        u8 action = script[i];
+
+        if ((action >= MOVEMENT_ACTION_WALK_SLOWER_DOWN && action <= MOVEMENT_ACTION_JUMP_2_RIGHT)
+         || (action >= MOVEMENT_ACTION_WALK_FAST_DOWN && action <= MOVEMENT_ACTION_WALK_FAST_RIGHT)
+         || (action >= MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN && action <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT_SLOW)
+         || (action >= MOVEMENT_ACTION_JUMP_SPECIAL_DOWN && action <= MOVEMENT_ACTION_JUMP_SPECIAL_RIGHT)
+         || (action >= MOVEMENT_ACTION_JUMP_DOWN && action <= MOVEMENT_ACTION_JUMP_RIGHT)
+         || (action >= MOVEMENT_ACTION_WALK_DOWN_START_AFFINE && action <= MOVEMENT_ACTION_WALK_DOWN_AFFINE)
+         || (action >= MOVEMENT_ACTION_ACRO_WHEELIE_HOP_DOWN && action <= MOVEMENT_ACTION_ACRO_WHEELIE_JUMP_RIGHT)
+         || (action >= MOVEMENT_ACTION_ACRO_POP_WHEELIE_MOVE_DOWN && action <= MOVEMENT_ACTION_SPIN_RIGHT)
+         || (action >= MOVEMENT_ACTION_WALK_SLOWEST_DOWN && action <= MOVEMENT_ACTION_WALK_SLOWEST_RIGHT)
+         || (action >= MOVEMENT_ACTION_GLIDE_DOWN && action <= MOVEMENT_ACTION_JUMP_SPECIAL_WITH_EFFECT_RIGHT))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 // Spawns, updates or removes the following Pokemon to match the party
@@ -10043,13 +10090,20 @@ static bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, stru
         // InitJumpRegular will set the proper speed
         ObjectEventSetSingleMovement(objectEvent, sprite, GetJump2MovementAction(direction));
     }
-    else if (playerAction >= MOVEMENT_ACTION_WALK_SLOW_DOWN && playerAction <= MOVEMENT_ACTION_WALK_SLOW_RIGHT)
-    {
-        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
-    }
     else if (sFollowerCatchingUp)
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkFasterMovementAction(direction));
+    }
+    else if (playerAction >= MOVEMENT_ACTION_WALK_SLOW_DOWN && playerAction <= MOVEMENT_ACTION_WALK_SLOW_RIGHT)
+    {
+        // Walking on rock stairs: same speed as the player
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
+    }
+    else if (playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN_SLOW && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT_SLOW)
+    {
+        // Running on rock stairs takes ~11 frames, faster than a normal step. Followers have no
+        // running animation, so walk fast and wait for the player instead of falling behind.
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkFastMovementAction(direction));
     }
     else if (PlayerGetCopyableMovement() == COPY_MOVE_JUMP2)
     {

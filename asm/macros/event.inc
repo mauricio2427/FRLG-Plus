@@ -1649,6 +1649,13 @@
 	.2byte \localId
 	.endm
 
+	@ Calls a native function that receives the script context: bool8 func(struct ScriptContext *ctx).
+	@ The function may read extra arguments from the script and returns TRUE to pause the script.
+	.macro callfunc func:req
+	.byte 0xd8
+	.4byte \func
+	.endm
+
 @ Supplementary
 
 	.macro goto_if_unset flag:req, dest:req

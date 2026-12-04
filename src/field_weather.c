@@ -5,6 +5,7 @@
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_weather.h"
+#include "map_preview_screen.h"
 #include "field_weather_util.h"
 #include "field_weather_effects.h"
 #include "task.h"
@@ -1016,13 +1017,24 @@ void DroughtStateRun(void)
     }
 }
 
+// Value of REG_BLDALPHA needed by object event shadows, or `fallback` if the current weather doesn't show them
+u16 GetWeatherBldAlpha(u16 fallback)
+{
+    if (OW_OBJECT_VANILLA_SHADOWS || gWeatherPtr->noShadows)
+        return fallback;
+    return BLDALPHA_BLEND(gWeatherPtr->currBlendEVA, gWeatherPtr->currBlendEVB);
+}
+
 void Weather_SetBlendCoeffs(u8 eva, u8 evb)
 {
     gWeatherPtr->currBlendEVA = eva;
     gWeatherPtr->currBlendEVB = evb;
     gWeatherPtr->targetBlendEVA = eva;
     gWeatherPtr->targetBlendEVB = evb;
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(eva, evb));
+    // The forest map preview (Viridian Forest, Berry Forest, Pattern Bush) uses the blend registers to fade
+    // out its map name banner. The coefficients are applied when it finishes (see GetWeatherBldAlpha).
+    if (!IsForestMapPreviewActive())
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(eva, evb));
 }
 
 void Weather_SetTargetBlendCoeffs(u8 eva, u8 evb, int delay)
@@ -1062,7 +1074,8 @@ bool8 Weather_UpdateBlend(void)
         }
     }
 
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gWeatherPtr->currBlendEVA, gWeatherPtr->currBlendEVB));
+    if (!IsForestMapPreviewActive())
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gWeatherPtr->currBlendEVA, gWeatherPtr->currBlendEVB));
 
     if (gWeatherPtr->currBlendEVA == gWeatherPtr->targetBlendEVA
         && gWeatherPtr->currBlendEVB == gWeatherPtr->targetBlendEVB)

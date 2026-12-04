@@ -997,8 +997,8 @@ bool8 ScrCmd_applymovement(struct ScriptContext * ctx)
     }
     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
     sMovingNpcId = localId;
-    // Moving anything else during a script puts the follower into its Poke Ball
-    if (localId != OBJ_EVENT_ID_FOLLOWER)
+    // Moving anything else to another tile during a script puts the follower into its Poke Ball
+    if (localId != OBJ_EVENT_ID_FOLLOWER && MovementScriptDisplacesObject(movementScript))
         ScriptHideFollower();
     return FALSE;
 }
@@ -1012,6 +1012,8 @@ bool8 ScrCmd_applymovementat(struct ScriptContext * ctx)
 
     ScriptMovement_StartObjectMovementScript(localId, mapNum, mapGroup, movementScript);
     sMovingNpcId = localId;
+    if (localId != OBJ_EVENT_ID_FOLLOWER && MovementScriptDisplacesObject(movementScript))
+        ScriptHideFollower();
     return FALSE;
 }
 
@@ -1261,8 +1263,11 @@ bool8 ScrCmd_lock(struct ScriptContext * ctx)
 bool8 ScrCmd_releaseall(struct ScriptContext * ctx)
 {
     u8 playerObjectId;
-    struct ObjectEvent *followerObj = GetFollowerObject();
+    struct ObjectEvent *followerObj;
 
+    // The script may have changed the party (healing, gifts, the starter...)
+    UpdateFollowingPokemonIfChanged();
+    followerObj = GetFollowerObject();
     // Release the follower from its movement if it is in the shadowing state
     if (followerObj != NULL && gSprites[followerObj->spriteId].data[1] == 0)
         ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
@@ -1277,8 +1282,11 @@ bool8 ScrCmd_releaseall(struct ScriptContext * ctx)
 bool8 ScrCmd_release(struct ScriptContext * ctx)
 {
     u8 playerObjectId;
-    struct ObjectEvent *followerObj = GetFollowerObject();
+    struct ObjectEvent *followerObj;
 
+    // The script may have changed the party (healing, gifts, the starter...)
+    UpdateFollowingPokemonIfChanged();
+    followerObj = GetFollowerObject();
     // Release the follower from its movement if it is in the shadowing state
     if (followerObj != NULL && gSprites[followerObj->spriteId].data[1] == 0)
         ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
@@ -2327,4 +2335,10 @@ bool8 ScrCmd_resetobjectmovementtype(struct ScriptContext * ctx)
 
     ResetObjEventTemplateMovementType(localId);
     return FALSE;
+}
+
+bool8 ScrCmd_callfunc(struct ScriptContext * ctx)
+{
+    bool8 (*func)(struct ScriptContext *) = (bool8 (*)(struct ScriptContext *))ScriptReadWord(ctx);
+    return func(ctx);
 }

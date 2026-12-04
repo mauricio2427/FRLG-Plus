@@ -457,6 +457,12 @@ u16 MapPreview_CreateMapNameWindow(u8 mapsec)
     return windowId;
 }
 
+// TRUE while the forest map name banner is being shown
+bool32 IsForestMapPreviewActive(void)
+{
+    return FuncIsActiveTask(Task_RunMapPreviewScreenForest);
+}
+
 bool32 ForestMapPreviewScreenIsRunning(void)
 {
     if (FuncIsActiveTask(Task_RunMapPreviewScreenForest) == TRUE)
@@ -539,7 +545,8 @@ static void Task_RunMapPreviewScreenForest(u8 taskId)
             SetBgAttribute(0, BG_ATTR_PRIORITY, data[2]);
             SetGpuReg(REG_OFFSET_DISPCNT, data[3]);
             SetGpuReg(REG_OFFSET_BLDCNT, data[4]);
-            SetGpuReg(REG_OFFSET_BLDALPHA, data[5]);
+            // The weather may have set up object event shadows while the preview was running
+            SetGpuReg(REG_OFFSET_BLDALPHA, GetWeatherBldAlpha(data[5]));
             SetGpuReg(REG_OFFSET_WININ, data[6]);
             SetGpuReg(REG_OFFSET_WINOUT, data[7]);
             DestroyTask(taskId);

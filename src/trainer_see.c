@@ -44,6 +44,8 @@ static void SpriteCB_TrainerIcons(struct Sprite *sprite);
 static void SetIconSpriteData(struct Sprite *sprite, u16 fldEffId, u8 spriteAnimNum);
 
 static const u16 sGfx_Emoticons[] = INCBIN_U16("graphics/misc/emoticons.4bpp");
+static const u8 sGfx_FollowerEmotes[] = INCBIN_U8("graphics/field_effects/pics/follower_emotes.4bpp");
+static const u16 sPal_FollowerEmotes[] = INCBIN_U16("graphics/field_effects/palettes/follower_emotes.gbapal");
 
 // u8 func(struct ObjectEvent * trainerObj, s16 range, s16 x, s16 y)
 // range is the maximum distance the trainer can see
@@ -708,6 +710,155 @@ u8 FldEff_SmileyFaceIcon(void)
     if (spriteId != MAX_SPRITES)
         SetIconSpriteData(&gSprites[spriteId], FLDEFF_SMILEY_FACE_ICON, 3);
 
+    return 0;
+}
+
+// Follower Pokemon emotion bubbles (FOLLOWER_EMOTION_*), two frames each
+static const struct SpriteFrameImage sSpriteImages_FollowerEmotes[] = {
+    {sGfx_FollowerEmotes + 0 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 1 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 2 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 3 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 4 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 5 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 6 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 7 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 8 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 9 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 10 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 11 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 12 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 13 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 14 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 15 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 16 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 17 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 18 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 19 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 20 * 0x80, 0x80},
+    {sGfx_FollowerEmotes + 21 * 0x80, 0x80},
+};
+
+static const union AnimCmd sAnim_FollowerEmote0[] = {
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_FRAME(1, 25),
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote1[] = {
+    ANIMCMD_FRAME(2, 30),
+    ANIMCMD_FRAME(3, 25),
+    ANIMCMD_FRAME(2, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote2[] = {
+    ANIMCMD_FRAME(4, 30),
+    ANIMCMD_FRAME(5, 25),
+    ANIMCMD_FRAME(4, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote3[] = {
+    ANIMCMD_FRAME(6, 30),
+    ANIMCMD_FRAME(7, 25),
+    ANIMCMD_FRAME(6, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote4[] = {
+    ANIMCMD_FRAME(8, 30),
+    ANIMCMD_FRAME(9, 25),
+    ANIMCMD_FRAME(8, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote5[] = {
+    ANIMCMD_FRAME(10, 30),
+    ANIMCMD_FRAME(11, 25),
+    ANIMCMD_FRAME(10, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote6[] = {
+    ANIMCMD_FRAME(12, 30),
+    ANIMCMD_FRAME(13, 25),
+    ANIMCMD_FRAME(12, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote7[] = {
+    ANIMCMD_FRAME(14, 30),
+    ANIMCMD_FRAME(15, 25),
+    ANIMCMD_FRAME(14, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote8[] = {
+    ANIMCMD_FRAME(16, 30),
+    ANIMCMD_FRAME(17, 25),
+    ANIMCMD_FRAME(16, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote9[] = {
+    ANIMCMD_FRAME(18, 30),
+    ANIMCMD_FRAME(19, 25),
+    ANIMCMD_FRAME(18, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd sAnim_FollowerEmote10[] = {
+    ANIMCMD_FRAME(20, 30),
+    ANIMCMD_FRAME(21, 25),
+    ANIMCMD_FRAME(20, 30),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sSpriteAnimTable_FollowerEmotes[] = {
+    sAnim_FollowerEmote0,
+    sAnim_FollowerEmote1,
+    sAnim_FollowerEmote2,
+    sAnim_FollowerEmote3,
+    sAnim_FollowerEmote4,
+    sAnim_FollowerEmote5,
+    sAnim_FollowerEmote6,
+    sAnim_FollowerEmote7,
+    sAnim_FollowerEmote8,
+    sAnim_FollowerEmote9,
+    sAnim_FollowerEmote10,
+};
+
+#define PAL_TAG_FOLLOWER_EMOTES 0x1184
+
+static const struct SpritePalette sSpritePalette_FollowerEmotes = {sPal_FollowerEmotes, PAL_TAG_FOLLOWER_EMOTES};
+
+static const struct SpriteTemplate sSpriteTemplate_FollowerEmote = {
+    .tileTag = 0xFFFF,
+    .paletteTag = PAL_TAG_FOLLOWER_EMOTES,
+    .oam = &sOamData_Emoticons,
+    .anims = sSpriteAnimTable_FollowerEmotes,
+    .images = sSpriteImages_FollowerEmotes,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TrainerIcons
+};
+
+// Arguments: 0-2 = local id and map of the object event, 7 = emotion (FOLLOWER_EMOTION_*)
+u8 FldEff_Emote(void)
+{
+    u8 spriteId;
+
+    LoadSpritePalette(&sSpritePalette_FollowerEmotes);
+    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_FollowerEmote, 0, 0, 0x52);
+    if (spriteId != MAX_SPRITES)
+    {
+        SetIconSpriteData(&gSprites[spriteId], FLDEFF_EMOTE, gFieldEffectArguments[7] % NELEMS(sSpriteAnimTable_FollowerEmotes));
+    }
+    else
+    {
+        FieldEffectActiveListRemove(FLDEFF_EMOTE);
+    }
     return 0;
 }
 

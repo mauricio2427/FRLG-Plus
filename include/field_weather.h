@@ -137,6 +137,7 @@ bool8 IsWeatherNotFadingIn(void);
 void SetWeatherScreenFadeOut(void);
 void WeatherProcessingIdle(void);
 u8 GetCurrentWeather(void);
+u16 GetWeatherBldAlpha(u16 fallback);
 void delay(u8, u8, u32);
 void UpdateSpritePaletteWithWeather(u8 palIdx);
 void ResetPreservedPalettesInWeather(void);
