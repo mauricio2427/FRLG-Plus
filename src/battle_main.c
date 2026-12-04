@@ -613,6 +613,9 @@ const u8 *const gStatusConditionStringsTable[][2] =
 
 void CB2_InitBattle(void)
 {
+    // Remember which Pokemon was following the player, before the battle changes anything.
+    // Done here so it is also reset for battles with other controllers (e.g. Oak's tutorial battle).
+    InitBattleFollower();
     MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();
     AllocateBattleSpritesData();

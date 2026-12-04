@@ -2100,6 +2100,16 @@ Help_Text_DefineExpMod::
 	.string "1× is the standard modifier.\l"
 	.string "2× doubles given Experience Points.$"
 
+Help_Text_Followers::
+	.string "FOLLOWERS$"
+
+Help_Text_DefineFollowers::
+	.string "When this option is ON, the first\n"
+	.string "POKéMON in your party will follow\l"
+	.string "you around in the overworld.\l"
+	.string "Talk to it to see how it is feeling.\l"
+	.string "Set it to OFF to travel alone.$"
+
 Help_Text_FRExclusives::
 	.string "  POKéMON exclusive to FIRERED$"
 

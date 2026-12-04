@@ -1605,6 +1605,7 @@ extern const u8 gChooseVersionNewGame[];
 extern const u8 gFRLG_Multichoice[];
 extern const u8 gText_NoPMC[];
 extern const u8 gText_ExpMod[];
+extern const u8 gText_Followers[];
 extern const u8 gText_BlueFlute_Ash[];
 extern const u8 gText_YellowFlute_Ash[];
 extern const u8 gText_RedFlute_Ash[];

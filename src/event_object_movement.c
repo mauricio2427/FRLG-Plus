@@ -9780,10 +9780,28 @@ static bool8 GetFollowerInfo(u16 *species, u8 *form, bool8 *shiny)
     return TRUE;
 }
 
+// Set when a script or field effect puts the follower into its Poke Ball; cleared when it comes
+// back out. A battle that starts in between sends the Pokemon out of its Poke Ball as usual.
+static bool8 sFollowerPutAway;
+
+// Whether this Pokemon is the follower and is currently walking outside of its Poke Ball.
+// Used at the start of a battle, so that it walks in instead of being sent out.
+bool32 IsFollowerOutForBattle(struct Pokemon *mon)
+{
+    struct ObjectEvent *obj = GetFollowerObject();
+
+    return obj != NULL && !obj->invisible && !sFollowerPutAway
+        && ObjectEventGetHeldMovementActionId(obj) != MOVEMENT_ACTION_ENTER_POKEBALL
+        && mon == GetFirstLiveMon();
+}
+
 // Whether a follower may exist at all in the current context
 static bool8 AreFollowersAllowed(void)
 {
     if (!OW_FOLLOWERS_ENABLED)
+        return FALSE;
+    // Turned off by the player in the Key System settings
+    if (gSaveBlock1Ptr->keyFlags.noFollowers)
         return FALSE;
 #if OW_FOLLOWERS_DISABLE_FLAG != 0
     if (FlagGet(OW_FOLLOWERS_DISABLE_FLAG))
@@ -9911,6 +9929,7 @@ void HideFollowerForFieldEffect(void)
     struct ObjectEvent *followerObj = GetFollowerObject();
     if (followerObj == NULL || followerObj->invisible)
         return;
+    sFollowerPutAway = TRUE;
     ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
     ObjectEventSetHeldMovement(followerObj, MOVEMENT_ACTION_ENTER_POKEBALL);
 }
@@ -9921,6 +9940,14 @@ struct ObjectEvent *ScriptHideFollower(void)
     struct ObjectEvent *obj = GetFollowerObject();
 
     if (obj == NULL || obj->invisible)
+        return NULL;
+    sFollowerPutAway = TRUE;
+    // Already going into its Poke Ball (e.g. two objects were moved one after the other).
+    // Restarting the animation would cut it in half and leave the Poke Ball on screen.
+    if (ObjectEventGetHeldMovementActionId(obj) == MOVEMENT_ACTION_ENTER_POKEBALL)
+        return obj;
+    // The follower is busy with another movement script, which can't be replaced
+    if (!ScriptMovement_IsObjectMovementFinished(obj->localId, obj->mapNum, obj->mapGroup))
         return NULL;
 
     ClearObjectEventMovement(obj, &gSprites[obj->spriteId]);
@@ -10220,6 +10247,7 @@ static bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, 
     u32 direction = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
 
     objectEvent->invisible = FALSE;
+    sFollowerPutAway = FALSE;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
     {
         // If the player is running, the Pokemon comes out faster

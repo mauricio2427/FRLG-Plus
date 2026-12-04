@@ -142,6 +142,7 @@ u8 ObjectEventCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
 // Follower Pokemon
 struct Pokemon *GetFirstLiveMon(void);
 struct ObjectEvent *GetFollowerObject(void);
+bool32 IsFollowerOutForBattle(struct Pokemon *mon);
 void UpdateFollowingPokemon(void);
 void UpdateFollowingPokemonIfChanged(void);
 bool32 MovementScriptDisplacesObject(const u8 *script);

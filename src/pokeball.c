@@ -11,6 +11,7 @@
 #include "util.h"
 #include "link.h"
 #include "battle_gfx_sfx_util.h"
+#include "event_object_movement.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 
@@ -30,6 +31,8 @@ static void SpriteCB_BallThrow_StartCaptureMon(struct Sprite *sprite);
 static void SpriteCB_BallThrow_CaptureMon(struct Sprite *sprite);
 static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite);
 static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite);
+static void SpriteCB_FollowerMonSlideIn(struct Sprite *sprite);
+static void StartReleasedMonCry(u8 battlerId);
 static void HandleBallAnimEnd(struct Sprite *sprite);
 static void SpriteCB_PokeballReleaseMon(struct Sprite *sprite);
 static void SpriteCB_ReleasedMonFlyOut(struct Sprite *sprite);
@@ -401,7 +404,17 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
         gBattlerTarget = battlerId;
         gSprites[ballSpriteId].x = x;
         gSprites[ballSpriteId].y = y;
-        gSprites[ballSpriteId].callback = SpriteCB_PlayerMonSendOut_1;
+        if (IsBattlerFollower(battlerId))
+        {
+            // The follower is already out of its Poke Ball, so it walks into battle instead
+            gSprites[ballSpriteId].invisible = TRUE;
+            gSprites[ballSpriteId].data[0] = 0;
+            gSprites[ballSpriteId].callback = SpriteCB_FollowerMonSlideIn;
+        }
+        else
+        {
+            gSprites[ballSpriteId].callback = SpriteCB_PlayerMonSendOut_1;
+        }
         break;
     case POKEBALL_OPPONENT_SENDOUT:
         gSprites[ballSpriteId].x = GetBattlerSpriteCoord(battlerId, BATTLER_COORD_X);
@@ -770,7 +783,16 @@ static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
     AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
     sprite->data[0] = LaunchBallFadeMonTask(TRUE, sprite->sBattler, 14, ballId);
     sprite->callback = HandleBallAnimEnd;
+    StartReleasedMonCry(battlerId);
 
+    StartSpriteAffineAnim(&gSprites[gBattlerSpriteIds[sprite->sBattler]], BATTLER_AFFINE_EMERGE);
+    AnimateSprite(&gSprites[gBattlerSpriteIds[sprite->sBattler]]);
+    gSprites[gBattlerSpriteIds[sprite->sBattler]].data[1] = 0x1000;
+}
+
+// Plays the cry of a Pokemon that was just sent out
+static void StartReleasedMonCry(u8 battlerId)
+{
     if (gMain.inBattle)
     {
         struct Pokemon *mon;
@@ -820,10 +842,6 @@ static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
         gTasks[taskId].tCryTaskMonPtr2 = (u32)(mon);
         gTasks[taskId].tCryTaskState = 0;
     }
-
-    StartSpriteAffineAnim(&gSprites[gBattlerSpriteIds[sprite->sBattler]], BATTLER_AFFINE_EMERGE);
-    AnimateSprite(&gSprites[gBattlerSpriteIds[sprite->sBattler]]);
-    gSprites[gBattlerSpriteIds[sprite->sBattler]].data[1] = 0x1000;
 }
 
 #undef tCryTaskSpecies
@@ -984,6 +1002,111 @@ static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite)
     {
         sprite->data[0] = 0;
         sprite->callback = SpriteCB_ReleaseMonFromBall;
+    }
+}
+
+// The party slot of the Pokemon that was following the player when the battle started
+// (PARTY_SIZE if none). It walks in and out of battle instead of using its Poke Ball.
+static EWRAM_DATA u8 sBattleFollowerPartyIndex = PARTY_SIZE;
+
+// Pixels per frame the follower moves when walking in or out of battle (similar to HGSS)
+#define FOLLOWER_SLIDE_SPEED 2
+
+static bool32 AreBattleFollowersAllowed(void)
+{
+    return !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI | BATTLE_TYPE_SAFARI | BATTLE_TYPE_OLD_MAN_TUTORIAL | BATTLE_TYPE_POKEDUDE));
+}
+
+// Called when a battle starts, while the overworld objects are still as the player left them
+void InitBattleFollower(void)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    sBattleFollowerPartyIndex = PARTY_SIZE;
+    if (AreBattleFollowersAllowed() && mon != NULL && IsFollowerOutForBattle(mon))
+        sBattleFollowerPartyIndex = mon - gPlayerParty;
+}
+
+// Whether this battler is the Pokemon that was following the player
+bool32 IsBattlerFollower(u8 battlerId)
+{
+    if (!gMain.inBattle || GetBattlerSide(battlerId) != B_SIDE_PLAYER || !AreBattleFollowersAllowed())
+        return FALSE;
+    return sBattleFollowerPartyIndex < PARTY_SIZE && gBattlerPartyIndexes[battlerId] == sBattleFollowerPartyIndex;
+}
+
+#define tSlideBattler data[0]
+
+static void Task_FollowerMonSlideOut(u8 taskId)
+{
+    u8 battlerId = gTasks[taskId].tSlideBattler;
+    struct Sprite *monSprite = &gSprites[gBattlerSpriteIds[battlerId]];
+
+    monSprite->x2 -= FOLLOWER_SLIDE_SPEED;
+    if (monSprite->x + monSprite->x2 < -32)
+    {
+        monSprite->invisible = TRUE;
+        gBattleSpritesDataPtr->healthBoxesData[battlerId].specialAnimActive = FALSE;
+        DestroyTask(taskId);
+    }
+}
+
+// Instead of being recalled into its Poke Ball, the follower walks off to the left.
+// Ends by clearing specialAnimActive, like the regular switch out animation.
+void StartFollowerSlideOutAnim(u8 battlerId)
+{
+    u8 taskId;
+
+    gBattleSpritesDataPtr->healthBoxesData[battlerId].specialAnimActive = TRUE;
+    gSprites[gBattlerSpriteIds[battlerId]].y2 = 0;
+    taskId = CreateTask(Task_FollowerMonSlideOut, 10);
+    gTasks[taskId].tSlideBattler = battlerId;
+}
+
+#undef tSlideBattler
+
+// Instead of being released from a Poke Ball, the follower slides in from the left
+// while the player does the throwing motion. The (invisible) ball sprite drives it.
+static void SpriteCB_FollowerMonSlideIn(struct Sprite *sprite)
+{
+    u8 battlerId = sprite->sBattler;
+    struct Sprite *monSprite = &gSprites[gBattlerSpriteIds[battlerId]];
+    s32 i, doneBattlers;
+
+    if (sprite->data[0] == 0)
+    {
+        // Start just off the left edge of the screen
+        monSprite->x2 = -(monSprite->x + 32);
+        monSprite->y2 = 0;
+        monSprite->invisible = FALSE;
+        StartSpriteAffineAnim(monSprite, BATTLER_AFFINE_NORMAL);
+        sprite->data[0] = 1;
+        return;
+    }
+
+    if (monSprite->x2 < 0)
+    {
+        monSprite->x2 += FOLLOWER_SLIDE_SPEED;
+        if (monSprite->x2 > 0)
+            monSprite->x2 = 0;
+        return;
+    }
+
+    StartReleasedMonCry(battlerId);
+    gDoingBattleAnim = FALSE;
+    gBattleSpritesDataPtr->healthBoxesData[battlerId].ballAnimActive = FALSE;
+    FreeSpriteOamMatrix(sprite);
+    DestroySprite(sprite);
+
+    for (doneBattlers = 0, i = 0; i < MAX_BATTLERS_COUNT; i++)
+    {
+        if (gBattleSpritesDataPtr->healthBoxesData[i].ballAnimActive == FALSE)
+            doneBattlers++;
+    }
+    if (doneBattlers == MAX_BATTLERS_COUNT)
+    {
+        for (i = 0; i < POKEBALL_COUNT; i++)
+            FreeBallGfx(i);
     }
 }
 

@@ -1263,6 +1263,7 @@ const u8 gText_EVCalcZero[] = _("ALL ZERO");
 const u8 gText_EVCalcStandard[] = _("STANDARD");
 const u8 gText_NoPMC[] = _("NO FREE HEALS");
 const u8 gText_ExpMod[] = _("EXP. MODIFIER");
+const u8 gText_Followers[] = _("FOLLOWERS");
 const u8 gText_ExpModZero[] = _("0×");
 const u8 gText_ExpModHalf[] = _("1/2×");
 const u8 gText_ExpModNormal[] = _("1×");
