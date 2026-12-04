@@ -1302,3 +1302,139 @@ static const struct StepAnimTable sStepAnimTables[] = {
     },
     {}
 };
+
+// Follower Pokemon animations (2 frames per direction; east is h-flipped west)
+// Frames 0-4 are also used by the Poke Ball sprite when entering/exiting it
+static const union AnimCmd sAnim_Follower_FaceSouth[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Follower_FaceNorth[] =
+{
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Follower_FaceWest[] =
+{
+    ANIMCMD_FRAME(4, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_Follower_FaceEast[] =
+{
+    ANIMCMD_FRAME(4, 16, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+#define FOLLOWER_WALK_ANIM(name, frame, speed, flip) \
+static const union AnimCmd name[] =                 \
+{                                                   \
+    ANIMCMD_FRAME(frame, speed, .hFlip = flip),     \
+    ANIMCMD_FRAME(frame + 1, speed, .hFlip = flip), \
+    ANIMCMD_FRAME(frame + 1, speed, .hFlip = flip), \
+    ANIMCMD_FRAME(frame, speed, .hFlip = flip),     \
+    ANIMCMD_JUMP(0),                                \
+};
+
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoSouth, 0, 6, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoNorth, 2, 6, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoWest, 4, 6, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoEast, 4, 6, TRUE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoFastSouth, 0, 4, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoFastNorth, 2, 4, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoFastWest, 4, 4, FALSE)
+FOLLOWER_WALK_ANIM(sAnim_Follower_GoFastEast, 4, 4, TRUE)
+
+#undef FOLLOWER_WALK_ANIM
+
+#define FOLLOWER_ENTER_ANIM(name, frame, flip)  \
+static const union AnimCmd name[] =            \
+{                                              \
+    ANIMCMD_FRAME(frame, 8, .hFlip = flip),    \
+    ANIMCMD_FRAME(4, 1),                       \
+    ANIMCMD_FRAME(3, 1),                       \
+    ANIMCMD_FRAME(2, 1),                       \
+    ANIMCMD_FRAME(1, 1),                       \
+    ANIMCMD_FRAME(0, 1),                       \
+    ANIMCMD_FRAME(0, 3),                       \
+    ANIMCMD_JUMP(0),                           \
+};
+
+FOLLOWER_ENTER_ANIM(sAnim_Follower_EnterSouth, 0, FALSE)
+FOLLOWER_ENTER_ANIM(sAnim_Follower_EnterNorth, 2, FALSE)
+FOLLOWER_ENTER_ANIM(sAnim_Follower_EnterWest, 4, FALSE)
+FOLLOWER_ENTER_ANIM(sAnim_Follower_EnterEast, 4, TRUE)
+
+#undef FOLLOWER_ENTER_ANIM
+
+#define FOLLOWER_EXIT_ANIM(name, frame, flip)       \
+static const union AnimCmd name[] =                \
+{                                                  \
+    ANIMCMD_FRAME(0, 1, .hFlip = flip),            \
+    ANIMCMD_FRAME(0, 3),                           \
+    ANIMCMD_FRAME(0, 1),                           \
+    ANIMCMD_FRAME(1, 1),                           \
+    ANIMCMD_FRAME(2, 1),                           \
+    ANIMCMD_FRAME(3, 1),                           \
+    ANIMCMD_FRAME(4, 1),                           \
+    ANIMCMD_FRAME(frame, 8, .hFlip = flip),        \
+    ANIMCMD_JUMP(0),                               \
+};
+
+FOLLOWER_EXIT_ANIM(sAnim_Follower_ExitSouth, 0, FALSE)
+FOLLOWER_EXIT_ANIM(sAnim_Follower_ExitNorth, 2, FALSE)
+FOLLOWER_EXIT_ANIM(sAnim_Follower_ExitWest, 4, FALSE)
+FOLLOWER_EXIT_ANIM(sAnim_Follower_ExitEast, 4, TRUE)
+
+#undef FOLLOWER_EXIT_ANIM
+
+#define FOLLOWER_EXIT_FAST_ANIM(name, frame, flip)  \
+static const union AnimCmd name[] =                \
+{                                                  \
+    ANIMCMD_FRAME(0, 1, .hFlip = flip),            \
+    ANIMCMD_FRAME(1, 1),                           \
+    ANIMCMD_FRAME(2, 1),                           \
+    ANIMCMD_FRAME(3, 1),                           \
+    ANIMCMD_FRAME(4, 1),                           \
+    ANIMCMD_FRAME(frame, 2, .hFlip = flip),        \
+    ANIMCMD_FRAME(frame, 1, .hFlip = flip),        \
+    ANIMCMD_JUMP(0),                               \
+};
+
+FOLLOWER_EXIT_FAST_ANIM(sAnim_Follower_ExitFastSouth, 0, FALSE)
+FOLLOWER_EXIT_FAST_ANIM(sAnim_Follower_ExitFastNorth, 2, FALSE)
+FOLLOWER_EXIT_FAST_ANIM(sAnim_Follower_ExitFastWest, 4, FALSE)
+FOLLOWER_EXIT_FAST_ANIM(sAnim_Follower_ExitFastEast, 4, TRUE)
+
+#undef FOLLOWER_EXIT_FAST_ANIM
+
+static const union AnimCmd *const sAnimTable_Following[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_Follower_FaceSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_Follower_FaceNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_Follower_FaceWest,
+    [ANIM_STD_FACE_EAST] = sAnim_Follower_FaceEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_Follower_GoSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_Follower_GoNorth,
+    [ANIM_STD_GO_WEST] = sAnim_Follower_GoWest,
+    [ANIM_STD_GO_EAST] = sAnim_Follower_GoEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_Follower_GoFastSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_Follower_GoFastNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_Follower_GoFastWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_Follower_GoFastEast,
+    // 'Faster' and above are used for entering/exiting the Poke Ball
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_Follower_EnterSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_Follower_EnterNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_Follower_EnterWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_Follower_EnterEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_Follower_ExitSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_Follower_ExitNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_Follower_ExitWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_Follower_ExitEast,
+    [ANIM_EXIT_POKEBALL_FAST_SOUTH] = sAnim_Follower_ExitFastSouth,
+    [ANIM_EXIT_POKEBALL_FAST_NORTH] = sAnim_Follower_ExitFastNorth,
+    [ANIM_EXIT_POKEBALL_FAST_WEST] = sAnim_Follower_ExitFastWest,
+    [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_Follower_ExitFastEast,
+};

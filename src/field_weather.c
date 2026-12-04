@@ -3,6 +3,7 @@
 #include "blend_palette.h"
 #include "field_camera.h"
 #include "field_effect.h"
+#include "field_effect_helpers.h"
 #include "field_weather.h"
 #include "field_weather_util.h"
 #include "field_weather_effects.h"
@@ -94,6 +95,7 @@ static const u8 sContrastColorMaps[19][32] =
 
 static void Task_WeatherMain(u8 taskId);
 static void Task_WeatherInit(u8 taskId);
+static void UpdateShadowsForWeather(u8 weather);
 static void None_Init(void);
 static void None_Main(void);
 static bool8 None_Finish(void);
@@ -218,6 +220,7 @@ void StartWeather(void)
         gWeatherPtr->bubblesSpritesCreated = FALSE;
         gWeatherPtr->lightenedFogSpritePalsCount = 0;
         Weather_SetBlendCoeffs(16, 0);
+        gWeatherPtr->noShadows = TRUE; // Shadows are enabled once the weather initializes
         gWeatherPtr->currWeather = WEATHER_NONE;
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
         gWeatherPtr->readyForInit = FALSE;
@@ -236,6 +239,7 @@ void SetNextWeather(u8 weather)
     if (gWeatherPtr->nextWeather != weather && gWeatherPtr->currWeather == weather)
     {
         sWeatherFuncs[weather].initVars();
+        UpdateShadowsForWeather(weather);
     }
 
     gWeatherPtr->weatherChangeComplete = FALSE;
@@ -260,6 +264,42 @@ void SetCurrentAndNextWeatherNoDelay(u8 weather)
     gWeatherPtr->readyForInit = TRUE;
 }
 
+// Weathers that don't use hardware blending for their own effects can show object event shadows.
+static bool8 WeatherAllowsShadows(u8 weather)
+{
+    switch (weather)
+    {
+    case WEATHER_NONE:
+    case WEATHER_SUNNY:
+    case WEATHER_RAIN:
+    case WEATHER_SNOW:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_SHADE:
+    case WEATHER_DROUGHT:
+    case WEATHER_DOWNPOUR:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static void UpdateShadowsForWeather(u8 weather)
+{
+    if (OW_OBJECT_VANILLA_SHADOWS)
+        return;
+
+    if (WeatherAllowsShadows(weather))
+    {
+        gWeatherPtr->noShadows = FALSE;
+        Weather_SetBlendCoeffs(OW_SHADOW_BLEND_EVA, OW_SHADOW_BLEND_EVB);
+        SetUpShadowsForAllObjectEvents();
+    }
+    else
+    {
+        gWeatherPtr->noShadows = TRUE;
+    }
+}
+
 static void Task_WeatherInit(u8 taskId)
 {
     // Waits until it's ok to initialize weather.
@@ -268,6 +308,7 @@ static void Task_WeatherInit(u8 taskId)
     {
         UpdateCameraPanning();
         sWeatherFuncs[gWeatherPtr->currWeather].initAll();
+        UpdateShadowsForWeather(gWeatherPtr->currWeather);
         gTasks[taskId].func = Task_WeatherMain;
     }
 }
@@ -281,6 +322,7 @@ static void Task_WeatherMain(u8 taskId)
         {
             // Finished cleaning up previous weather. Now transition to next weather.
             sWeatherFuncs[gWeatherPtr->nextWeather].initVars();
+            UpdateShadowsForWeather(gWeatherPtr->nextWeather);
             gWeatherPtr->gammaStepFrameCounter = 0;
             gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_CHANGING_WEATHER;
             gWeatherPtr->currWeather = gWeatherPtr->nextWeather;

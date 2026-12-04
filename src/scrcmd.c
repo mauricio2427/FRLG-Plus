@@ -37,6 +37,7 @@
 #include "fieldmap.h"
 #include "field_door.h"
 #include "constants/event_objects.h"
+#include "constants/event_object_movement.h"
 #include "constants/maps.h"
 #include "constants/sound.h"
 
@@ -986,8 +987,19 @@ bool8 ScrCmd_applymovement(struct ScriptContext * ctx)
     u16 localId = VarGet(ScriptReadHalfword(ctx));
     const void *movementScript = (const void *)ScriptReadWord(ctx);
 
+    struct ObjectEvent *followerObj;
+
+    // When applying script movements to the follower, its frozen animation must be cleared
+    if (localId == OBJ_EVENT_ID_FOLLOWER && (followerObj = GetFollowerObject()) != NULL && followerObj->frozen)
+    {
+        ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
+        gSprites[followerObj->spriteId].animCmdIndex = 0;
+    }
     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
     sMovingNpcId = localId;
+    // Moving anything else during a script puts the follower into its Poke Ball
+    if (localId != OBJ_EVENT_ID_FOLLOWER)
+        ScriptHideFollower();
     return FALSE;
 }
 
@@ -1005,7 +1017,17 @@ bool8 ScrCmd_applymovementat(struct ScriptContext * ctx)
 
 static bool8 WaitForMovementFinish(void)
 {
-    return ScriptMovement_IsObjectMovementFinished(sMovingNpcId, sMovingNpcMapNum, sMovingNpcMapGroup);
+    if (ScriptMovement_IsObjectMovementFinished(sMovingNpcId, sMovingNpcMapNum, sMovingNpcMapGroup))
+    {
+        struct ObjectEvent *followerObj = GetFollowerObject();
+        // If the follower is still entering its Poke Ball, wait for it too, so that a `release`
+        // afterwards can't leave it stuck in an intermediate state
+        if (sMovingNpcId != OBJ_EVENT_ID_FOLLOWER && followerObj != NULL
+         && ObjectEventGetHeldMovementActionId(followerObj) == MOVEMENT_ACTION_ENTER_POKEBALL)
+            return ScriptMovement_IsObjectMovementFinished(followerObj->localId, followerObj->mapNum, followerObj->mapGroup);
+        return TRUE;
+    }
+    return FALSE;
 }
 
 bool8 ScrCmd_waitmovement(struct ScriptContext * ctx)
@@ -1215,16 +1237,23 @@ bool8 ScrCmd_lock(struct ScriptContext * ctx)
     }
     else
     {
+        struct ObjectEvent *followerObj = GetFollowerObject();
         if (gObjectEvents[gSelectedObjectEvent].active)
         {
             FreezeObjects_WaitForPlayerAndSelected();
             SetupNativeScript(ctx, IsFreezeSelectedObjectAndPlayerFinished);
+            // The follower is being talked to; keep it frozen
+            if (gObjectEvents[gSelectedObjectEvent].localId == OBJ_EVENT_ID_FOLLOWER)
+                followerObj = NULL;
         }
         else
         {
             FreezeObjects_WaitForPlayer();
             SetupNativeScript(ctx, IsFreezePlayerFinished);
         }
+        // Let the follower finish its step instead of freezing mid-tile
+        if (followerObj != NULL)
+            UnfreezeObjectEvent(followerObj);
         return TRUE;
     }
 }
@@ -1232,7 +1261,11 @@ bool8 ScrCmd_lock(struct ScriptContext * ctx)
 bool8 ScrCmd_releaseall(struct ScriptContext * ctx)
 {
     u8 playerObjectId;
+    struct ObjectEvent *followerObj = GetFollowerObject();
 
+    // Release the follower from its movement if it is in the shadowing state
+    if (followerObj != NULL && gSprites[followerObj->spriteId].data[1] == 0)
+        ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
     HideFieldMessageBox();
     playerObjectId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
     ObjectEventClearHeldMovementIfFinished(&gObjectEvents[playerObjectId]);
@@ -1244,7 +1277,11 @@ bool8 ScrCmd_releaseall(struct ScriptContext * ctx)
 bool8 ScrCmd_release(struct ScriptContext * ctx)
 {
     u8 playerObjectId;
+    struct ObjectEvent *followerObj = GetFollowerObject();
 
+    // Release the follower from its movement if it is in the shadowing state
+    if (followerObj != NULL && gSprites[followerObj->spriteId].data[1] == 0)
+        ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
     HideFieldMessageBox();
     if (gObjectEvents[gSelectedObjectEvent].active)
         ObjectEventClearHeldMovementIfFinished(&gObjectEvents[gSelectedObjectEvent]);

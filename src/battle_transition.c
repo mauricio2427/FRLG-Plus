@@ -624,6 +624,9 @@ void BattleTransition_StartOnField(u8 transitionId)
 {
     sTransitionData = AllocZeroed(sizeof(*sTransitionData));
     gMain.callback2 = CB2_OverworldBasic;
+    // Remove object event shadows: frees sprite slots for the transition
+    // and avoids odd-looking shadows while the transition changes blending
+    gWeatherPtr->noShadows = TRUE;
     LaunchBattleTransitionTask(transitionId);
 }
 

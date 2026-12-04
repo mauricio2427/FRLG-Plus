@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/event_objects.h"
 #include "quest_log.h"
 #include "fieldmap.h"
 #include "field_player_avatar.h"
@@ -10,7 +11,8 @@ void QL_RecordObjects(struct QuestLogScene * questLog)
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        questLog->objectEvents[i].active                         = gObjectEvents[i].active;
+        // The follower is not recorded in the Quest Log
+        questLog->objectEvents[i].active                         = gObjectEvents[i].active && gObjectEvents[i].localId != OBJ_EVENT_ID_FOLLOWER;
         questLog->objectEvents[i].triggerGroundEffectsOnStop     = gObjectEvents[i].triggerGroundEffectsOnStop;
         questLog->objectEvents[i].disableCoveringGroundEffects   = gObjectEvents[i].disableCoveringGroundEffects;
         questLog->objectEvents[i].landingJump                    = gObjectEvents[i].landingJump;

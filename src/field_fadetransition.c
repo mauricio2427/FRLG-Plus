@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "field_fadetransition.h"
+#include "field_effect_helpers.h"
 #include "overworld.h"
 #include "fldeff.h"
 #include "field_weather.h"
@@ -746,6 +747,7 @@ static void Task_DoorWarp(u8 taskId)
     {
     case 0:
         FreezeObjectEvents();
+        HideFollowerForFieldEffect(); // Put the follower into its Poke Ball
         PlayerGetDestCoords(xp, yp);
         PlaySE(GetDoorSoundEffect(*xp, *yp - 1));
         task->data[1] = FieldAnimateDoorOpen(*xp, *yp - 1);
@@ -858,6 +860,7 @@ static void ForceStairsMovement(u16 metatileBehavior, s16 *x, s16 *y)
 {
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
     GetStairsMovementDirection(metatileBehavior, x, y);
+    gObjectEvents[gPlayerAvatar.objectEventId].noShadow = TRUE; // The sprite slides off its tile on stairs
 }
 
 static void GetStairsMovementDirection(u8 metatileBehavior, s16 *x, s16 *y)
@@ -899,6 +902,7 @@ static void Task_ExitStairs(u8 taskId)
         {
             CameraObjectReset1();
             UnlockPlayerFieldControls();
+            RestoreObjectEventShadow(&gObjectEvents[gPlayerAvatar.objectEventId]);
             DestroyTask(taskId);
         }
         break;
@@ -906,6 +910,7 @@ static void Task_ExitStairs(u8 taskId)
         Overworld_PlaySpecialMapMusic();
         WarpFadeInScreen();
         LockPlayerFieldControls();
+        gObjectEvents[gPlayerAvatar.objectEventId].noShadow = TRUE; // The sprite slides onto its tile on stairs
         ExitStairsMovement(&data[1], &data[2], &data[3], &data[4], &data[5]);
         data[0]++;
         break;

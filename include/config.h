@@ -60,4 +60,6 @@
 #endif // UBFIX
 #endif // MODERN
 
+#include "config/overworld.h"
+
 #endif // GUARD_CONFIG_H

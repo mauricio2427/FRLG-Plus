@@ -1,4 +1,6 @@
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedNormal;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Follower;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedBike;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedSurf;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedFieldMove;
@@ -406,4 +408,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_NOLAND]                   = &gObjectEventGraphicsInfo_Noland,
     [OBJ_EVENT_GFX_LUCY]                     = &gObjectEventGraphicsInfo_Lucy,
     [OBJ_EVENT_GFX_BRANDON]                  = &gObjectEventGraphicsInfo_Brandon,
+    [OBJ_EVENT_GFX_OW_MON]                   = &gObjectEventGraphicsInfo_Follower,
+    [OBJ_EVENT_GFX_POKE_BALL]                = &gObjectEventGraphicsInfo_PokeBall,
 };

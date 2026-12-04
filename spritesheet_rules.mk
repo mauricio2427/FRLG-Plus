@@ -549,3 +549,10 @@ $(OBJEVENTGFXDIR)/pokemon/wigglytuff.4bpp: %.4bpp: %.png
 
 $(OBJEVENTGFXDIR)/pokemon/mew.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+# Follower Pokemon (32x32 frames) and their Poke Ball (16x32 frames)
+$(OBJEVENTGFXDIR)/followers/poke_ball.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(OBJEVENTGFXDIR)/followers/%.4bpp: $(OBJEVENTGFXDIR)/followers/%.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4

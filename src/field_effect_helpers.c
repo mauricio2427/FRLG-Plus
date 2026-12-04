@@ -11,6 +11,7 @@
 #include "constants/field_effects.h"
 #include "constants/region_map_sections.h"
 #include "constants/event_objects.h"
+#include "constants/map_types.h"
 #include "constants/songs.h"
 
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF // duplicate of define in event_object_movement.c
@@ -212,17 +213,92 @@ const u16 gShadowVerticalOffsets[] = {
     [SHADOW_SIZE_XL] = 16
 };
 
+u32 FldEff_Shadow(void);
+
+// Whether the current map allows object event shadows.
+// Add conditions here for maps that shouldn't have shadows.
+static bool32 CurrentMapHasShadows(void)
+{
+    return gMapHeader.mapType != MAP_TYPE_UNDERGROUND
+        && gMapHeader.mapType != MAP_TYPE_UNDERWATER;
+}
+
+// Whether an object event should currently show a persistent shadow
+// (only used when OW_OBJECT_VANILLA_SHADOWS is FALSE).
+bool32 ObjectEventCanHaveShadow(struct ObjectEvent *objectEvent)
+{
+    if (OW_OBJECT_VANILLA_SHADOWS)
+        return FALSE;
+    if (gWeatherPtr->noShadows || !CurrentMapHasShadows())
+        return FALSE;
+    if (!objectEvent->active
+     || objectEvent->noShadow
+     || objectEvent->localId == OBJ_EVENT_ID_CAMERA
+     || objectEvent->inHotSprings
+     || objectEvent->inSandPile
+     || MetatileBehavior_IsPokeGrass(objectEvent->currentMetatileBehavior)
+     || MetatileBehavior_IsSurfable(objectEvent->currentMetatileBehavior)
+     || MetatileBehavior_IsReflective(objectEvent->currentMetatileBehavior)
+     || MetatileBehavior_IsPuddle(objectEvent->currentMetatileBehavior))
+        return FALSE;
+    return TRUE;
+}
+
+void SetUpShadow(struct ObjectEvent *objectEvent)
+{
+    gFieldEffectArguments[0] = objectEvent->localId;
+    gFieldEffectArguments[1] = objectEvent->mapNum;
+    gFieldEffectArguments[2] = objectEvent->mapGroup;
+    FldEff_Shadow();
+}
+
+void SetUpShadowsForAllObjectEvents(void)
+{
+    u32 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (ObjectEventCanHaveShadow(&gObjectEvents[i]))
+            SetUpShadow(&gObjectEvents[i]);
+    }
+}
+
+// Clears a temporary noShadow and recreates the shadow if allowed
+void RestoreObjectEventShadow(struct ObjectEvent *objectEvent)
+{
+    objectEvent->noShadow = FALSE;
+    if (ObjectEventCanHaveShadow(objectEvent))
+        SetUpShadow(objectEvent);
+}
+
 u32 FldEff_Shadow(void)
 {
     u8 objectEventId;
     const struct ObjectEventGraphicsInfo * graphicsInfo;
     u8 spriteId;
+    s32 i;
 
-    objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    // Return early if a shadow sprite already exists for this object event.
+    // Search backwards, because shadows are created with CreateSpriteAtEnd.
+    for (i = MAX_SPRITES - 1; i >= 0; i--)
+    {
+        if (gSprites[i].inUse
+         && gSprites[i].callback == UpdateShadowFieldEffect
+         && gSprites[i].data[0] == gFieldEffectArguments[0]
+         && gSprites[i].data[1] == gFieldEffectArguments[1]
+         && gSprites[i].data[2] == gFieldEffectArguments[2])
+            return 0;
+    }
+
+    if (TryGetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2], &objectEventId))
+        return 0;
     graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[gShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, 0x94);
+    // Persistent shadows are drawn behind every object event (max object subpriority is 0x94)
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[gShadowEffectTemplateIds[graphicsInfo->shadowSize]], 0, 0, OW_OBJECT_VANILLA_SHADOWS ? 0x94 : 0x95);
     if (spriteId != MAX_SPRITES)
     {
+        if (!OW_OBJECT_VANILLA_SHADOWS)
+            gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND; // semi-transparent, see OW_SHADOW_INTENSITY
         gSprites[spriteId].coordOffsetEnabled = TRUE;
         gSprites[spriteId].data[0] = gFieldEffectArguments[0];
         gSprites[spriteId].data[1] = gFieldEffectArguments[1];
@@ -249,7 +325,9 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
         sprite->oam.priority = linkedSprite->oam.priority;
         sprite->x = linkedSprite->x;
         sprite->y = linkedSprite->y + sprite->data[3];
-        if (!objectEvent->active || !objectEvent->hasShadow
+        sprite->invisible = linkedSprite->invisible;
+        if (!objectEvent->active
+         || (OW_OBJECT_VANILLA_SHADOWS ? !objectEvent->hasShadow : !ObjectEventCanHaveShadow(objectEvent))
          || MetatileBehavior_IsPokeGrass(objectEvent->currentMetatileBehavior)
          || MetatileBehavior_IsSurfable(objectEvent->currentMetatileBehavior)
          || MetatileBehavior_IsSurfable(objectEvent->previousMetatileBehavior)

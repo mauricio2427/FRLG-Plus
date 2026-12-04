@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/event_objects.h"
 #include "gflib.h"
 #include "gba/flash_internal.h"
 #include "load_save.h"
@@ -183,7 +184,12 @@ void SaveObjectEvents(void)
     int i;
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
         gSaveBlock1Ptr->objectEvents[i] = gObjectEvents[i];
+        // The follower is never saved; it is respawned when the game is loaded
+        if (gObjectEvents[i].localId == OBJ_EVENT_ID_FOLLOWER)
+            gSaveBlock1Ptr->objectEvents[i].active = FALSE;
+    }
 }
 
 void LoadObjectEvents(void)

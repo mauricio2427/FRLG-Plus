@@ -16,7 +16,15 @@
 #include "script.h"
 #include "trainer_see.h"
 #include "trig.h"
+#include "event_scripts.h"
+#include "field_weather.h"
+#include "link.h"
+#include "pokemon.h"
+#include "script_movement.h"
+#include "constants/battle.h"
 #include "constants/maps.h"
+#include "constants/species.h"
+#include "constants/weather.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/trainer_types.h"
@@ -86,7 +94,8 @@ static void CameraObject_0(struct Sprite *);
 static void CameraObject_1(struct Sprite *);
 static void CameraObject_2(struct Sprite *);
 static const struct ObjectEventTemplate *FindObjectEventTemplateByLocalId(u8 localId, const struct ObjectEventTemplate *templates, u8 count);
-static void ClearObjectEventMovement(struct ObjectEvent *, struct Sprite *);
+static void MovementType_FollowPlayer(struct Sprite *);
+static void FollowerSetGraphics(struct ObjectEvent *, u16, u8, bool8);
 static void ObjectEventSetSingleMovement(struct ObjectEvent *, struct Sprite *, u8);
 static bool8 ShouldInitObjectEventStateFromTemplate(const struct ObjectEventTemplate *, u8, s16, s16);
 static bool8 TemplateIsObstacleAndWithinView(const struct ObjectEventTemplate *, s16, s16);
@@ -310,6 +319,7 @@ static void (*const sMovementTypeCallbacks[MOVEMENT_TYPES_COUNT])(struct Sprite 
     [MOVEMENT_TYPE_RAISE_HAND_AND_JUMP]                   = MovementType_RaiseHandAndJump,
     [MOVEMENT_TYPE_RAISE_HAND_AND_SWIM]                   = MovementType_RaiseHandAndSwim,
     [MOVEMENT_TYPE_WANDER_AROUND_SLOWER]                  = MovementType_WanderAroundSlower,
+    [MOVEMENT_TYPE_FOLLOW_PLAYER]                         = MovementType_FollowPlayer,
 };
 
 static const bool8 gRangedMovementTypes[MOVEMENT_TYPES_COUNT] = {
@@ -439,6 +449,7 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
     [MOVEMENT_TYPE_RAISE_HAND_AND_JUMP] = DIR_SOUTH,
     [MOVEMENT_TYPE_RAISE_HAND_AND_SWIM] = DIR_SOUTH,
     [MOVEMENT_TYPE_WANDER_AROUND_SLOWER] = DIR_SOUTH,
+    [MOVEMENT_TYPE_FOLLOW_PLAYER] = DIR_SOUTH,
 };
 
 #define OBJ_EVENT_PAL_TAG_PLAYER_RED                  0x1100
@@ -479,6 +490,27 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #define OBJ_EVENT_PAL_TAG_34 0x1123
 #define OBJ_EVENT_PAL_TAG_LADY 0x1124
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF
+// Follower Pokemon palettes are loaded dynamically by tag (never through sObjectEventSpritePalettes)
+#define OBJ_EVENT_PAL_TAG_FOLLOWER_DYNAMIC    0x1180 // Marker: use the species' palette
+#define OBJ_EVENT_PAL_TAG_FOLLOWER_SUBSTITUTE 0x1181
+#define OBJ_EVENT_PAL_TAG_FOLLOWER_POKE_BALL  0x1182
+#define OBJ_EVENT_PAL_TAG_FOLLOWER_WHITE      0x1183
+#define FOLLOWER_PAL_TAG_BASE                 0x6000 // + palette index, + 0x800 if shiny
+
+// Values of the player's playerCopyableMovement
+enum {
+    COPY_MOVE_NONE,
+    COPY_MOVE_FACE,
+    COPY_MOVE_WALK,
+    COPY_MOVE_WALK_FAST,
+    COPY_MOVE_WALK_FASTER,
+    COPY_MOVE_SLIDE,
+    COPY_MOVE_JUMP_IN_PLACE,
+    COPY_MOVE_JUMP,
+    COPY_MOVE_JUMP2,
+    COPY_MOVE_EMPTY_1,
+    COPY_MOVE_EMPTY_2,
+};
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
 #include "data/field_effects/field_effect_object_template_pointers.h"
@@ -487,6 +519,7 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/object_event_graphics_info_followers.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcBlue,                 OBJ_EVENT_PAL_TAG_NPC_BLUE},
@@ -1288,7 +1321,7 @@ u8 GetFirstInactiveObjectEventId(void)
 
 u8 GetObjectEventIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroupId)
 {
-    if (localId < OBJ_EVENT_ID_PLAYER)
+    if (localId < OBJ_EVENT_ID_FOLLOWER)
     {
         return GetObjectEventIdByLocalIdAndMapInternal(localId, mapNum, mapGroupId);
     }
@@ -1549,6 +1582,12 @@ void RemoveObjectEvent(struct ObjectEvent *objectEvent)
 {
     objectEvent->active = FALSE;
     RemoveObjectEventInternal(objectEvent);
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
+    {
+        // Free the follower's dynamic palette if nothing else uses it
+        FieldEffectFreePaletteIfUnused(gSprites[objectEvent->spriteId].oam.paletteNum);
+        OBJ_EVENT_SET_MON_INFO(objectEvent, 0);
+    }
 }
 
 void RemoveObjectEventByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
@@ -1868,7 +1907,8 @@ void RemoveObjectEventsOutsideView(void)
         {
             struct ObjectEvent *objectEvent = &gObjectEvents[i];
 
-            if (objectEvent->active && !objectEvent->isPlayer)
+            // The follower must not be removed when off screen; it keeps following the player
+            if (objectEvent->active && !objectEvent->isPlayer && objectEvent->localId != OBJ_EVENT_ID_FOLLOWER)
                 RemoveObjectEventIfOutsideView(objectEvent);
         }
     }
@@ -1959,6 +1999,8 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
         sprite->coordOffsetEnabled = TRUE;
         sprite->data[0] = objectEventId;
         objectEvent->spriteId = spriteId;
+        if (objectEvent->graphicsId == OBJ_EVENT_GFX_OW_MON)
+            FollowerSetGraphics(objectEvent, OBJ_EVENT_MON_SPECIES(objectEvent), OBJ_EVENT_MON_FORM(objectEvent), OBJ_EVENT_MON_SHINY(objectEvent));
         if (!objectEvent->inanimate && objectEvent->movementType != MOVEMENT_TYPE_PLAYER)
             StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
@@ -1972,6 +2014,7 @@ static void ResetObjectEventFldEffData(struct ObjectEvent *objectEvent)
     objectEvent->singleMovementActive = FALSE;
     objectEvent->triggerGroundEffectsOnMove = TRUE;
     objectEvent->hasShadow = FALSE;
+    objectEvent->noShadow = FALSE;
     objectEvent->hasReflection = FALSE;
     objectEvent->inShortGrass = FALSE;
     objectEvent->inShallowFlowingWater = FALSE;
@@ -2539,6 +2582,8 @@ void SetObjectEventDirection(struct ObjectEvent *objectEvent, u8 direction)
 
 static const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
 {
+    if (localId == OBJ_EVENT_ID_FOLLOWER)
+        return EventScript_Follower;
     return GetObjectEventTemplateByLocalIdAndMap(localId, mapNum, mapGroup)->script;
 }
 
@@ -4692,7 +4737,7 @@ static bool8 MovementType_RaiseHandAndMove_Step1(struct ObjectEvent *objectEvent
     return FALSE;
 }
 
-static void ClearObjectEventMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+void ClearObjectEventMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     objectEvent->singleMovementActive = FALSE;
     objectEvent->heldMovementActive = FALSE;
@@ -4949,10 +4994,16 @@ static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *objectEvent, s16 
     u32 i;
     struct ObjectEvent *curObject;
 
+    // The follower never collides with other objects (but NPCs can collide with it)
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
+        return FALSE;
+
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         curObject = &gObjectEvents[i];
-        if (curObject->active && curObject != objectEvent)
+        // The player walks through their follower
+        if (curObject->active && curObject != objectEvent
+         && !(curObject->movementType == MOVEMENT_TYPE_FOLLOW_PLAYER && objectEvent->isPlayer))
         {
             if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
             {
@@ -5765,6 +5816,8 @@ enum {
     JUMP_TYPE_HIGH,
     JUMP_TYPE_LOW,
     JUMP_TYPE_NORMAL,
+    JUMP_TYPE_FAST,   // Follower only: ledge jump that lasts as long as a walking step
+    JUMP_TYPE_FASTER, // Follower only: ledge jump that lasts as long as a running step
 };
 
 void InitJump(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 distance, u8 type)
@@ -5786,8 +5839,21 @@ void InitJump(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 directi
     objectEvent->disableCoveringGroundEffects = 1;
 }
 
+// Set while the follower has fallen more than one tile behind the player (e.g. after a ledge jump)
+static bool8 sFollowerCatchingUp;
+
 void InitJumpRegular(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 distance, u8 type)
 {
+    // For the follower only, match the duration of the player's movement, whether running, walking or jumping
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER
+     && type == JUMP_TYPE_HIGH
+     && distance == JUMP_DISTANCE_FAR)
+    {
+        if (sFollowerCatchingUp || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
+            type = JUMP_TYPE_FASTER;
+        else
+            type = JUMP_TYPE_FAST;
+    }
     InitJump(objectEvent, sprite, direction, distance, type);
     SetStepAnimHandleAlternation(objectEvent, sprite, GetMoveDirectionAnimNum(objectEvent->facingDirection));
     DoShadowFieldEffect(objectEvent);
@@ -8429,6 +8495,9 @@ static void UpdateObjectEventElevationAndPriority(struct ObjectEvent *objEvent, 
         return;
 
     ObjectEventUpdateElevation(objEvent);
+    // While transitioning between elevations, the follower uses the player's elevation
+    if (objEvent->localId == OBJ_EVENT_ID_FOLLOWER && objEvent->currentElevation == 0)
+        objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     sprite->subspriteTableNum = sElevationToSubspriteTableNum[objEvent->previousElevation];
     sprite->oam.priority = sElevationToPriority[objEvent->previousElevation];
@@ -8473,6 +8542,10 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
 {
     if (objEvent->fixedPriority)
         return;
+
+    // While transitioning between elevations, the follower uses the player's elevation
+    if (objEvent->localId == OBJ_EVENT_ID_FOLLOWER && objEvent->currentElevation == 0)
+        objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 1);
 }
@@ -8561,16 +8634,25 @@ static void (*const sGroundEffectTracksFuncs[])(struct ObjectEvent *objEvent, st
     DoTracksGroundEffect_BikeTireTracks,
 };
 
+static const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u16 species, u8 form);
+
+static u8 GetObjectEventTracksType(struct ObjectEvent *objEvent)
+{
+    if (objEvent->invisible)
+        return TRACKS_NONE;
+    if (objEvent->graphicsId == OBJ_EVENT_GFX_OW_MON)
+        return SpeciesToGraphicsInfo(OBJ_EVENT_MON_SPECIES(objEvent), OBJ_EVENT_MON_FORM(objEvent))->tracks;
+    return GetObjectEventGraphicsInfo(objEvent->graphicsId)->tracks;
+}
+
 void GroundEffect_SandTracks(struct ObjectEvent *objEvent, struct Sprite *sprite)
 {
-    const struct ObjectEventGraphicsInfo *info = GetObjectEventGraphicsInfo(objEvent->graphicsId);
-    sGroundEffectTracksFuncs[info->tracks](objEvent, sprite, 0);
+    sGroundEffectTracksFuncs[GetObjectEventTracksType(objEvent)](objEvent, sprite, 0);
 }
 
 void GroundEffect_DeepSandTracks(struct ObjectEvent *objEvent, struct Sprite *sprite)
 {
-    const struct ObjectEventGraphicsInfo *info = GetObjectEventGraphicsInfo(objEvent->graphicsId);
-    sGroundEffectTracksFuncs[info->tracks](objEvent, sprite, 1);
+    sGroundEffectTracksFuncs[GetObjectEventTracksType(objEvent)](objEvent, sprite, 1);
 }
 
 static void DoTracksGroundEffect_None(struct ObjectEvent *objEvent, struct Sprite *sprite, u8 a)
@@ -8745,6 +8827,9 @@ static void DoFlaggedGroundEffects(struct ObjectEvent *objEvent, struct Sprite *
     for (i = 0; i < NELEMS(sGroundEffectFuncs); i++, flags >>= 1)
         if (flags & 1)
             sGroundEffectFuncs[i](objEvent, sprite);
+
+    if (!OW_OBJECT_VANILLA_SHADOWS && ObjectEventCanHaveShadow(objEvent))
+        SetUpShadow(objEvent);
 }
 
 void filters_out_some_ground_effects(struct ObjectEvent *objEvent, u32 *flags)
@@ -9154,7 +9239,22 @@ u8 DoJumpSpriteMovement(struct Sprite *sprite)
     if (sprite->sJumpDistance != JUMP_DISTANCE_IN_PLACE)
         Step1(sprite, sprite->tDirection);
 
-    sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sJumpDistance], sprite->sJumpType);
+    if (sprite->sJumpType == JUMP_TYPE_FASTER)
+    {
+        Step3(sprite, sprite->tDirection);
+        sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sJumpDistance], JUMP_TYPE_NORMAL);
+        sprite->sTimer += 3;
+    }
+    else if (sprite->sJumpType == JUMP_TYPE_FAST)
+    {
+        Step1(sprite, sprite->tDirection);
+        sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sJumpDistance], JUMP_TYPE_NORMAL);
+        sprite->sTimer++;
+    }
+    else
+    {
+        sprite->y2 = GetJumpY(sprite->sTimer >> distanceToShift[sprite->sJumpDistance], sprite->sJumpType);
+    }
 
     sprite->sTimer++;
 
@@ -9445,6 +9545,13 @@ u32 StartFieldEffectForObjectEvent(u8 fieldEffectId, struct ObjectEvent *objectE
 
 void DoShadowFieldEffect(struct ObjectEvent *objectEvent)
 {
+    if (!OW_OBJECT_VANILLA_SHADOWS)
+    {
+        // Persistent shadows: make sure the shadow exists (e.g. at the start of a jump)
+        if (ObjectEventCanHaveShadow(objectEvent))
+            SetUpShadow(objectEvent);
+        return;
+    }
     if (!objectEvent->hasShadow)
     {
         objectEvent->hasShadow = TRUE;
@@ -9471,4 +9578,719 @@ void SetObjectMovementType(u16 localId, u8 movementType)
     objectEvent->playerCopyableMovement = 0;
     gSprites[objectEvent->spriteId].callback = sMovementTypeCallbacks[movementType];
     gSprites[objectEvent->spriteId].data[1] = 0;
+}
+
+// ============================================================================
+// Follower Pokemon
+// Ported from aarant's pokeemerald followers branch and adapted to FRLG's
+// fixed object palette slots: the follower's palette is loaded dynamically
+// (by tag) into one of the free sprite palette slots.
+// ============================================================================
+
+#define FOLLOWER_INVISIBLE_FLAGS (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER      \
+                                | PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE    \
+                                | PLAYER_AVATAR_FLAG_FORCED)
+
+static const u8 sEnterPokeballMovement[] = {
+    MOVEMENT_ACTION_ENTER_POKEBALL,
+    MOVEMENT_ACTION_STEP_END,
+};
+
+static const struct SpritePalette sFollowerSubstitutePalette = {gFollowerPal_Substitute, OBJ_EVENT_PAL_TAG_FOLLOWER_SUBSTITUTE};
+static const struct SpritePalette sFollowerPokeBallPalette = {gFollowerPal_PokeBall, OBJ_EVENT_PAL_TAG_FOLLOWER_POKE_BALL};
+
+// Returns the first party Pokemon that isn't an egg and isn't fainted, or NULL
+struct Pokemon *GetFirstLiveMon(void)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+         && GetMonData(mon, MON_DATA_HP) != 0
+         && !GetMonData(mon, MON_DATA_IS_EGG))
+            return mon;
+    }
+    return NULL;
+}
+
+// Returns the follower's object event, or NULL
+struct ObjectEvent *GetFollowerObject(void)
+{
+    u32 i;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].localId == OBJ_EVENT_ID_FOLLOWER)
+            return &gObjectEvents[i];
+    }
+    return NULL;
+}
+
+// Returns the graphics info for a species & form
+static const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u16 species, u8 form)
+{
+    if (species == SPECIES_CASTFORM)
+        return &gFollowerCastformGraphicsInfo[form % NUM_CASTFORM_FORMS];
+    // Unown letters other than A are stored as pseudo-species after NUM_SPECIES
+    if (species == SPECIES_UNOWN && (form % NUM_UNOWN_FORMS) != 0)
+        species = SPECIES_UNOWN_B + (form % NUM_UNOWN_FORMS) - 1;
+    if (species >= ARRAY_COUNT(gFollowerGraphicsInfo) || gFollowerGraphicsInfo[species].images == NULL)
+        species = SPECIES_NONE;
+    return &gFollowerGraphicsInfo[species];
+}
+
+// Fills in the palette for a species & form; returns FALSE if the substitute palette must be used
+static bool8 GetFollowerPalette(u16 species, u8 form, bool8 shiny, struct SpritePalette *palette)
+{
+    u16 index = species;
+    const u16 *data = NULL;
+
+    shiny = shiny ? 1 : 0;
+    if (species == SPECIES_CASTFORM)
+    {
+        form %= NUM_CASTFORM_FORMS;
+        data = gFollowerCastformPalettes[form][shiny];
+        if (form != CASTFORM_NORMAL)
+            index = SPECIES_UNOWN_QMARK + form; // unique index for each Castform form
+    }
+    else if (species < ARRAY_COUNT(gFollowerPalettes))
+    {
+        data = gFollowerPalettes[species][shiny];
+    }
+
+    if (data == NULL)
+        return FALSE;
+    palette->data = data;
+    palette->tag = FOLLOWER_PAL_TAG_BASE + index + (shiny ? 0x800 : 0);
+    return TRUE;
+}
+
+// Changes a sprite's palette, freeing its previous palette if no other sprite uses it
+static void SetFollowerSpritePalette(struct Sprite *sprite, const struct SpritePalette *palette)
+{
+    u8 paletteNum;
+
+    // Free the current palette if otherwise unused
+    sprite->inUse = FALSE;
+    FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+    sprite->inUse = TRUE;
+
+    paletteNum = LoadSpritePalette(palette);
+    if (paletteNum == 0xFF) // No free palette slots
+        paletteNum = PALSLOT_NPC_1;
+    else
+        UpdateSpritePaletteWithWeather(paletteNum);
+    sprite->oam.paletteNum = paletteNum;
+}
+
+// Fills a sprite's palette with a single color (used for the Poke Ball flash)
+static void SetFollowerSpriteFillColorPalette(struct Sprite *sprite, u16 color)
+{
+    u16 paletteData[16];
+    struct SpritePalette palette = {paletteData, OBJ_EVENT_PAL_TAG_FOLLOWER_WHITE};
+
+    CpuFill16(color, paletteData, sizeof(paletteData));
+    // The fill palette must always be refreshed
+    FreeSpritePaletteByTag(OBJ_EVENT_PAL_TAG_FOLLOWER_WHITE);
+    SetFollowerSpritePalette(sprite, &palette);
+}
+
+// Like ObjectEventSetGraphicsId, but by graphics info, and without touching palettes or tiles.
+// Follower sprites always keep the tiles allocated for a 32x32 sprite.
+static void ObjectEventSetFollowerGraphicsInfo(struct ObjectEvent *objectEvent, const struct ObjectEventGraphicsInfo *graphicsInfo)
+{
+    struct Sprite *sprite = &gSprites[objectEvent->spriteId];
+
+    sprite->oam.shape = graphicsInfo->oam->shape;
+    sprite->oam.size = graphicsInfo->oam->size;
+    sprite->images = graphicsInfo->images;
+    sprite->anims = graphicsInfo->anims;
+    sprite->subspriteTables = graphicsInfo->subspriteTables;
+    objectEvent->inanimate = graphicsInfo->inanimate;
+    SetSpritePosToMapCoords(objectEvent->currentCoords.x, objectEvent->currentCoords.y, &sprite->x, &sprite->y);
+    sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+    sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+    sprite->x += 8;
+    sprite->y += 16 + sprite->centerToCornerVecY;
+    if (objectEvent->trackedByCamera)
+        CameraObjectReset1();
+}
+
+// Sets the graphics & palette of a follower object by species, form and shininess
+static void FollowerSetGraphics(struct ObjectEvent *objEvent, u16 species, u8 form, bool8 shiny)
+{
+    struct SpritePalette palette;
+    const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, form);
+
+    objEvent->graphicsId = OBJ_EVENT_GFX_OW_MON;
+    OBJ_EVENT_SET_MON_INFO(objEvent, OBJ_EVENT_MON_PACK(species, form, shiny));
+    ObjectEventSetFollowerGraphicsInfo(objEvent, graphicsInfo);
+    if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_FOLLOWER_DYNAMIC && GetFollowerPalette(species, form, shiny, &palette))
+        SetFollowerSpritePalette(&gSprites[objEvent->spriteId], &palette);
+    else
+        SetFollowerSpritePalette(&gSprites[objEvent->spriteId], &sFollowerSubstitutePalette);
+}
+
+static void ObjectEventSetPokeballGfx(struct ObjectEvent *objEvent)
+{
+    ObjectEventSetFollowerGraphicsInfo(objEvent, &gObjectEventGraphicsInfo_PokeBall);
+    SetFollowerSpritePalette(&gSprites[objEvent->spriteId], &sFollowerPokeBallPalette);
+}
+
+// Castform's form in the overworld depends on the weather
+static u8 GetOverworldCastformForm(void)
+{
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_SUNNY_CLOUDS:
+    case WEATHER_DROUGHT:
+        return CASTFORM_FIRE;
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+        return CASTFORM_WATER;
+    case WEATHER_SNOW:
+        return CASTFORM_ICE;
+    }
+    return CASTFORM_NORMAL;
+}
+
+// Retrieves graphics information about the following Pokemon, if any
+static bool8 GetFollowerInfo(u16 *species, u8 *form, bool8 *shiny)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    *species = SPECIES_NONE;
+    *form = 0;
+    *shiny = FALSE;
+    if (mon == NULL)
+        return FALSE;
+
+    *species = GetMonData(mon, MON_DATA_SPECIES);
+    *shiny = IsMonShiny(mon);
+    switch (*species)
+    {
+    case SPECIES_UNOWN:
+        *form = GET_UNOWN_LETTER(GetMonData(mon, MON_DATA_PERSONALITY));
+        break;
+    case SPECIES_CASTFORM:
+        *form = GetOverworldCastformForm();
+        break;
+    }
+    return TRUE;
+}
+
+// Whether a follower may exist at all in the current context
+static bool8 AreFollowersAllowed(void)
+{
+    if (!OW_FOLLOWERS_ENABLED)
+        return FALSE;
+#if OW_FOLLOWERS_DISABLE_FLAG != 0
+    if (FlagGet(OW_FOLLOWERS_DISABLE_FLAG))
+        return FALSE;
+#endif
+    if (QL_IS_PLAYBACK_STATE || InUnionRoom())
+        return FALSE;
+    return TRUE;
+}
+
+// Spawns, updates or removes the following Pokemon to match the party
+void UpdateFollowingPokemon(void)
+{
+    struct ObjectEvent *objEvent = GetFollowerObject();
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u16 species;
+    u8 form;
+    bool8 shiny;
+
+    if (!AreFollowersAllowed() || !GetFollowerInfo(&species, &form, &shiny))
+    {
+        RemoveFollowingPokemon();
+        return;
+    }
+
+    if (objEvent == NULL)
+    {
+        struct ObjectEventTemplate template;
+        u8 objId;
+
+        memset(&template, 0, sizeof(template));
+        template.localId = OBJ_EVENT_ID_FOLLOWER;
+        template.graphicsId = OBJ_EVENT_GFX_OW_MON;
+        template.kind = OBJ_KIND_NORMAL;
+        template.x = player->currentCoords.x - MAP_OFFSET;
+        template.y = player->currentCoords.y - MAP_OFFSET;
+        template.objUnion.normal.elevation = player->currentElevation;
+        template.objUnion.normal.movementType = MOVEMENT_TYPE_FOLLOW_PLAYER;
+        template.objUnion.normal.trainerType = TRAINER_TYPE_NONE;
+        objId = SpawnSpecialObjectEvent(&template);
+        if (objId >= OBJECT_EVENTS_COUNT)
+            return;
+        objEvent = &gObjectEvents[objId];
+        objEvent->invisible = TRUE;
+    }
+    else if (species != OBJ_EVENT_MON_SPECIES(objEvent)
+          || shiny != OBJ_EVENT_MON_SHINY(objEvent)
+          || form != OBJ_EVENT_MON_FORM(objEvent))
+    {
+        // Follower changed; move it to the player and hide it until the player moves
+        MoveObjectEventToMapCoords(objEvent, player->currentCoords.x, player->currentCoords.y);
+        objEvent->invisible = TRUE;
+    }
+    FollowerSetGraphics(objEvent, species, form, shiny);
+    gSprites[objEvent->spriteId].data[6] = 0;
+}
+
+// Removes the follower object. Idempotent.
+void RemoveFollowingPokemon(void)
+{
+    struct ObjectEvent *objEvent = GetFollowerObject();
+    if (objEvent != NULL)
+        RemoveObjectEvent(objEvent);
+}
+
+// Whether the follower *should* be visible
+static bool8 IsFollowerVisible(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    return !(TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
+          || MetatileBehavior_IsSurfable(player->previousMetatileBehavior)
+          || MetatileBehavior_IsForcedMovementTile(player->currentMetatileBehavior));
+}
+
+// Puts the follower into its Poke Ball (e.g. before warping or surfing)
+void HideFollowerForFieldEffect(void)
+{
+    struct ObjectEvent *followerObj = GetFollowerObject();
+    if (followerObj == NULL || followerObj->invisible)
+        return;
+    ClearObjectEventMovement(followerObj, &gSprites[followerObj->spriteId]);
+    ObjectEventSetHeldMovement(followerObj, MOVEMENT_ACTION_ENTER_POKEBALL);
+}
+
+// Puts the follower into its Poke Ball using a movement script; returns the follower if it was hidden
+struct ObjectEvent *ScriptHideFollower(void)
+{
+    struct ObjectEvent *obj = GetFollowerObject();
+
+    if (obj == NULL || obj->invisible)
+        return NULL;
+
+    ClearObjectEventMovement(obj, &gSprites[obj->spriteId]);
+    gSprites[obj->spriteId].animCmdIndex = 0; // Reset start frame of animation
+    // Note: ScriptMovement_StartObjectMovementScript returns TRUE on error
+    if (ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, sEnterPokeballMovement))
+        return NULL;
+    return obj;
+}
+
+#define sTypeFuncId     data[1]
+#define sActionFuncId   data[2]
+#define sDuration       data[3]
+#define sSpeedFlip      data[6]
+
+movement_type_def(MovementType_FollowPlayer, gMovementTypeFuncs_FollowPlayer)
+
+static bool8 MovementType_FollowPlayer_Shadow(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
+    ClearObjectEventMovement(objectEvent, sprite);
+    if (!IsFollowerVisible())
+    {
+        // Shadow the player's position
+        objectEvent->invisible = TRUE;
+        MoveObjectEventToMapCoords(objectEvent, player->currentCoords.x, player->currentCoords.y);
+        objectEvent->triggerGroundEffectsOnMove = FALSE; // Stop endless reflection spawning
+        return FALSE;
+    }
+    // Move follower to the player, in case it ends up in the shadowing state for only 1 frame.
+    // This way the player cannot talk to the invisible follower before it appears.
+    if (objectEvent->invisible)
+    {
+        MoveObjectEventToMapCoords(objectEvent, player->currentCoords.x, player->currentCoords.y);
+        objectEvent->triggerGroundEffectsOnMove = FALSE;
+    }
+    sprite->sTypeFuncId = 1; // Enter active state; if the player moves, the follower will appear
+    return TRUE;
+}
+
+static bool8 MovementType_FollowPlayer_Active(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (!IsFollowerVisible())
+    {
+        if (objectEvent->invisible)
+        {
+            // Return to shadowing state
+            sprite->sTypeFuncId = 0;
+            return FALSE;
+        }
+        // Animate entering the Poke Ball
+        ClearObjectEventMovement(objectEvent, sprite);
+        ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_ENTER_POKEBALL);
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2; // the movement action sets the state back to 0
+        return TRUE;
+    }
+    return gFollowPlayerMovementFuncs[PlayerGetCopyableMovement()](objectEvent, sprite, GetPlayerMovementDirection(), NULL);
+}
+
+static bool8 MovementType_FollowPlayer_Moving(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        objectEvent->singleMovementActive = FALSE;
+        objectEvent->facingDirectionLocked = FALSE;
+        if (sprite->sTypeFuncId) // restore nonzero state
+            sprite->sTypeFuncId = 1;
+    }
+    else if (objectEvent->movementActionId < MOVEMENT_ACTION_EXIT_POKEBALL)
+    {
+        if (OW_FOLLOWERS_BOBBING && (sprite->data[5] & 7) == 2)
+            sprite->y2 ^= -1;
+    }
+    return FALSE;
+}
+
+static bool8 FollowablePlayerMovement_Idle(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    if (!objectEvent->singleMovementActive)
+    {
+        // Walk in place
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkInPlaceNormalMovementAction(objectEvent->facingDirection));
+        sprite->sTypeFuncId = 1;
+        objectEvent->singleMovementActive = TRUE;
+        return TRUE;
+    }
+    else if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        // Finish movement action
+        objectEvent->singleMovementActive = FALSE;
+    }
+    else if (OW_FOLLOWERS_BOBBING && (sprite->data[3] & 7) == 2)
+    {
+        sprite->y2 ^= -1;
+    }
+    return FALSE;
+}
+
+static bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    u32 direction;
+    s16 x, y, targetX, targetY;
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 playerAction = player->movementActionId;
+
+    targetX = player->previousCoords.x;
+    targetY = player->previousCoords.y;
+    x = player->currentCoords.x;
+    y = player->currentCoords.y;
+
+    // Don't move if the player didn't move (e.g. walked into a wall), or if not visible
+    if ((x == targetX && y == targetY) || !IsFollowerVisible())
+        return FALSE;
+
+    x = objectEvent->currentCoords.x;
+    y = objectEvent->currentCoords.y;
+    ClearObjectEventMovement(objectEvent, sprite);
+
+    if (objectEvent->invisible)
+    {
+        // Animate exiting the Poke Ball.
+        // Don't come out if the player is jumping or moving via script
+        if (PlayerGetCopyableMovement() == COPY_MOVE_JUMP2 || ArePlayerFieldControlsLocked())
+        {
+            sprite->sTypeFuncId = 0; // return to shadowing state
+            return FALSE;
+        }
+        MoveObjectEventToMapCoords(objectEvent, targetX, targetY);
+        ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_EXIT_POKEBALL);
+        objectEvent->singleMovementActive = TRUE;
+        sprite->sTypeFuncId = 2;
+        if (OW_FOLLOWERS_BOBBING)
+            sprite->y2 = 0;
+        return TRUE;
+    }
+    else if (x == targetX && y == targetY)
+    {
+        // Don't move if already at the player's last position
+        return FALSE;
+    }
+
+    // If the follower fell behind (e.g. it was still busy when the player took a step, as happens
+    // after a ledge jump), it moves faster than the player until it is right behind them again
+    sFollowerCatchingUp = (abs(targetX - x) + abs(targetY - y)) > 1;
+
+    // Follow the player
+    direction = GetDirectionToFace(x, y, targetX, targetY);
+    // During a script, if the player sidesteps or backsteps, mirror the player's direction instead
+    if (ArePlayerFieldControlsLocked() && player->facingDirection != player->movementDirection)
+    {
+        direction = player->movementDirection;
+        objectEvent->facingDirectionLocked = TRUE;
+    }
+
+    MoveCoords(direction, &x, &y);
+    if (GetLedgeJumpDirection(x, y, direction) != DIR_NONE)
+    {
+        // Halfway through a ledge jump the player's previous coords become the ledge tile itself,
+        // so wait at the top of the ledge until the player has left the landing tile.
+        // Otherwise the follower would land on the player.
+        s16 landingX = x, landingY = y;
+        MoveCoords(direction, &landingX, &landingY);
+        if (landingX == player->currentCoords.x && landingY == player->currentCoords.y)
+            return FALSE;
+        // InitJumpRegular will set the proper speed
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetJump2MovementAction(direction));
+    }
+    else if (playerAction >= MOVEMENT_ACTION_WALK_SLOW_DOWN && playerAction <= MOVEMENT_ACTION_WALK_SLOW_RIGHT)
+    {
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
+    }
+    else if (sFollowerCatchingUp)
+    {
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkFasterMovementAction(direction));
+    }
+    else if (PlayerGetCopyableMovement() == COPY_MOVE_JUMP2)
+    {
+        // Walk to the tile the player jumped from, timed to the player's jump
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkNormalMovementAction(direction));
+    }
+    else if ((playerAction >= MOVEMENT_ACTION_PLAYER_RUN_DOWN && playerAction <= MOVEMENT_ACTION_PLAYER_RUN_RIGHT)
+          || (playerAction >= MOVEMENT_ACTION_WALK_FAST_DOWN && playerAction <= MOVEMENT_ACTION_WALK_FAST_RIGHT))
+    {
+        objectEvent->movementActionId = GetWalkFastMovementAction(direction);
+    }
+    else
+    {
+        objectEvent->movementActionId = GetWalkNormalMovementAction(direction);
+        if (OW_FOLLOWERS_BOBBING)
+            sprite->y2 = -1;
+    }
+    sprite->sActionFuncId = 0;
+    objectEvent->singleMovementActive = TRUE;
+    sprite->sTypeFuncId = 2;
+    return TRUE;
+}
+
+static bool8 FollowablePlayerMovement_GoSpeedCommon(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8), u8 (*getAction)(u32))
+{
+    u32 direction;
+    s16 x, y;
+
+    direction = GetCopyDirection(gInitialMovementTypeFacingDirections[objectEvent->movementType], objectEvent->directionSequenceIndex, playerDirection);
+    ObjectEventMoveDestCoords(objectEvent, direction, &x, &y);
+    ObjectEventSetSingleMovement(objectEvent, sprite, getAction(direction));
+    if (GetCollisionAtCoords(objectEvent, x, y, direction) || (tileCallback != NULL && !tileCallback(MapGridGetMetatileBehaviorAt(x, y))))
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetFaceDirectionMovementAction(direction));
+    objectEvent->singleMovementActive = TRUE;
+    sprite->sTypeFuncId = 2;
+    return TRUE;
+}
+
+static bool8 FollowablePlayerMovement_GoSpeed1(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    return FollowablePlayerMovement_GoSpeedCommon(objectEvent, sprite, playerDirection, tileCallback, GetWalkFastMovementAction);
+}
+
+static bool8 FollowablePlayerMovement_GoSpeed2(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    return FollowablePlayerMovement_GoSpeedCommon(objectEvent, sprite, playerDirection, tileCallback, GetWalkFasterMovementAction);
+}
+
+static bool8 FollowablePlayerMovement_Slide(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    return FollowablePlayerMovement_GoSpeedCommon(objectEvent, sprite, playerDirection, tileCallback, GetSlideMovementAction);
+}
+
+static bool8 FollowablePlayerMovement_GoSpeed4(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    return FollowablePlayerMovement_GoSpeedCommon(objectEvent, sprite, playerDirection, tileCallback, GetJumpMovementAction);
+}
+
+static bool8 FollowablePlayerMovement_JumpInPlace(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 playerDirection, bool8 tileCallback(u8))
+{
+    u32 direction = GetCopyDirection(gInitialMovementTypeFacingDirections[objectEvent->movementType], objectEvent->directionSequenceIndex, playerDirection);
+    ObjectEventSetSingleMovement(objectEvent, sprite, GetJumpInPlaceMovementAction(direction));
+    objectEvent->singleMovementActive = TRUE;
+    sprite->sTypeFuncId = 2;
+    return TRUE;
+}
+
+static const union AffineAnimCmd sAffineAnim_PokeballExit[] =
+{
+    AFFINEANIMCMD_FRAME(0x40, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x80, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_PokeballExitEast[] = // sprite is h-flipped when facing east
+{
+    AFFINEANIMCMD_FRAME(-0x40, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x80, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0xC0, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_PokeballEnter[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x80, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x40, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_PokeballEnterEast[] = // sprite is h-flipped when facing east
+{
+    AFFINEANIMCMD_FRAME(-0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0xC0, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x80, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x40, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_PokeballFollower[] =
+{
+    sAffineAnim_PokeballExit,
+    sAffineAnim_PokeballExitEast,
+    sAffineAnim_PokeballEnter,
+    sAffineAnim_PokeballEnterEast,
+};
+
+static bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    u32 direction = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
+
+    objectEvent->invisible = FALSE;
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
+    {
+        // If the player is running, the Pokemon comes out faster
+        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetJumpSpecialDirectionAnimNum(direction));
+        sprite->sDuration = 8;
+        sprite->sSpeedFlip = 0; // fast speed
+    }
+    else
+    {
+        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFastestAnimNum(direction));
+        sprite->sDuration = 16;
+        sprite->sSpeedFlip = 1; // normal speed
+    }
+    // If the mon's right-facing sprite is h-flipped, a different affine anim is needed
+    if (direction == DIR_EAST && sprite->anims[ANIM_STD_FACE_EAST]->frame.hFlip)
+        sprite->sSpeedFlip |= 1 << 4;
+    ObjectEventSetPokeballGfx(objectEvent);
+    objectEvent->inanimate = FALSE;
+    return MovementAction_ExitPokeball_Step1(objectEvent, sprite);
+}
+
+static bool8 MovementAction_ExitPokeball_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    // For different speeds, the anim steps happen on different frames
+    u32 animStepFrame = (sprite->sSpeedFlip & 1) ? 7 : 3;
+
+    if (--sprite->sDuration == 0)
+    {
+        sprite->sActionFuncId = 2;
+        sprite->animCmdIndex = 0;
+        sprite->animPaused = TRUE;
+        return TRUE;
+    }
+    else if (sprite->sDuration == animStepFrame)
+    {
+        // Set graphics, white palette and start the affine animation
+        FollowerSetGraphics(objectEvent, OBJ_EVENT_MON_SPECIES(objectEvent), OBJ_EVENT_MON_FORM(objectEvent), OBJ_EVENT_MON_SHINY(objectEvent));
+        SetFollowerSpriteFillColorPalette(sprite, RGB_WHITE);
+        sprite->affineAnims = sAffineAnims_PokeballFollower;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        InitSpriteAffineAnim(sprite);
+        StartSpriteAffineAnim(sprite, sprite->sSpeedFlip >> 4);
+    }
+    else if (sprite->sDuration == (animStepFrame >> 1))
+    {
+        // Restore the original palette & disable the affine animation
+        sprite->affineAnimEnded = TRUE;
+        FreeSpriteOamMatrix(sprite);
+        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        FollowerSetGraphics(objectEvent, OBJ_EVENT_MON_SPECIES(objectEvent), OBJ_EVENT_MON_FORM(objectEvent), OBJ_EVENT_MON_SHINY(objectEvent));
+    }
+    return FALSE;
+}
+
+static bool8 MovementAction_EnterPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    u32 direction = objectEvent->facingDirection;
+
+    StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFasterAnimNum(direction));
+    sprite->sDuration = 16;
+    // If the mon's right-facing sprite is h-flipped, a different affine anim is needed
+    if (direction == DIR_EAST && sprite->anims[ANIM_STD_FACE_EAST]->frame.hFlip)
+        sprite->sSpeedFlip = 3;
+    else
+        sprite->sSpeedFlip = 2;
+    if (OW_FOLLOWERS_BOBBING)
+        sprite->y2 = 0;
+    return MovementAction_EnterPokeball_Step1(objectEvent, sprite);
+}
+
+static bool8 MovementAction_EnterPokeball_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (--sprite->sDuration == 0)
+    {
+        sprite->sActionFuncId = 2;
+        return FALSE;
+    }
+    else if (sprite->sDuration == 11)
+    {
+        // Set the palette to white & start the affine animation
+        SetFollowerSpriteFillColorPalette(sprite, RGB_WHITE);
+        sprite->subspriteTableNum = 0;
+        sprite->affineAnims = sAffineAnims_PokeballFollower;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        InitSpriteAffineAnim(sprite);
+        StartSpriteAffineAnim(sprite, sprite->sSpeedFlip);
+    }
+    else if (sprite->sDuration == 7)
+    {
+        // Change to the Poke Ball and disable the affine animation
+        sprite->affineAnimEnded = TRUE;
+        FreeSpriteOamMatrix(sprite);
+        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        ObjectEventSetPokeballGfx(objectEvent);
+        objectEvent->inanimate = FALSE;
+    }
+    return FALSE;
+}
+
+static bool8 MovementAction_EnterPokeball_Step2(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    FollowerSetGraphics(objectEvent, OBJ_EVENT_MON_SPECIES(objectEvent), OBJ_EVENT_MON_FORM(objectEvent), OBJ_EVENT_MON_SHINY(objectEvent));
+    objectEvent->invisible = TRUE;
+    sprite->sTypeFuncId = 0;
+    sprite->sSpeedFlip = 0;
+    sprite->animPaused = TRUE;
+    return TRUE;
+}
+
+#undef sTypeFuncId
+#undef sActionFuncId
+#undef sDuration
+#undef sSpeedFlip
+
+// Special: buffers the follower's nickname into gStringVar1 and returns its species in VAR_RESULT
+void GetFollowerMonInfo(void)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    gSpecialVar_Result = SPECIES_NONE;
+    gStringVar1[0] = EOS;
+    if (mon != NULL)
+    {
+        GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+        StringGet_Nickname(gStringVar1);
+        gSpecialVar_Result = GetMonData(mon, MON_DATA_SPECIES);
+    }
 }

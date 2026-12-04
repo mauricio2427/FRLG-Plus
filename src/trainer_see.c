@@ -195,7 +195,23 @@ static u8 GetTrainerApproachDistanceEast(struct ObjectEvent *trainerObj, s16 ran
 
 #define COLLISION_MASK (~1)
 
+static u8 CheckPathBetweenTrainerAndPlayerInternal(struct ObjectEvent *trainerObj, u8 approachDistance, u8 direction);
+
+// The follower Pokemon never blocks a trainer's line of sight
 static u8 CheckPathBetweenTrainerAndPlayer(struct ObjectEvent *trainerObj, u8 approachDistance, u8 direction)
+{
+    u8 result;
+    struct ObjectEvent *followerObj = GetFollowerObject();
+
+    if (followerObj != NULL)
+        followerObj->active = FALSE;
+    result = CheckPathBetweenTrainerAndPlayerInternal(trainerObj, approachDistance, direction);
+    if (followerObj != NULL)
+        followerObj->active = TRUE;
+    return result;
+}
+
+static u8 CheckPathBetweenTrainerAndPlayerInternal(struct ObjectEvent *trainerObj, u8 approachDistance, u8 direction)
 {
     s16 x, y;
     u8 unk19_temp;
@@ -287,6 +303,8 @@ static bool8 TrainerSeeFunc_Dummy(u8 taskId, struct Task *task, struct ObjectEve
 static bool8 TrainerSeeFunc_StartExclMark(u8 taskId, struct Task *task, struct ObjectEvent * trainerObj)
 {
     u8 action;
+    // Put the follower into its Poke Ball so the trainer doesn't walk over it
+    HideFollowerForFieldEffect();
     // FRLG introduces trainers who can see the player from offscreen above.
     // Handle this case here.
     if (trainerObj->facingDirection == DIR_SOUTH && task->tTrainerRange > 2)

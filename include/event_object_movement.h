@@ -138,6 +138,16 @@ u8 CreateFameCheckerObject(u8 graphicsId, u8 localId, s16 x, s16 y);
 void InitObjectEventPalettes(u8 mode);
 bool8 ObjectEventIsMovementOverridden(struct ObjectEvent *objectEvent);
 u8 ObjectEventCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
+
+// Follower Pokemon
+struct Pokemon *GetFirstLiveMon(void);
+struct ObjectEvent *GetFollowerObject(void);
+void UpdateFollowingPokemon(void);
+void RemoveFollowingPokemon(void);
+void HideFollowerForFieldEffect(void);
+void GetFollowerMonInfo(void);
+struct ObjectEvent *ScriptHideFollower(void);
+void ClearObjectEventMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 GetWalkNormalMovementAction(u32);
 u8 GetWalkFastMovementAction(u32);
 u8 GetWalkFasterMovementAction(u32);

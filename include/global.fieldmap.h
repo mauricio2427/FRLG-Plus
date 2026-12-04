@@ -240,6 +240,7 @@ struct ObjectEvent
              /*25*/ u32 disableJumpLandingGroundEffect:1;
              /*26*/ u32 fixedPriority:1;
              /*27*/ u32 hideReflection:1;
+             /*28*/ u32 noShadow:1; // Temporarily hides this object's overworld shadow
     /*0x04*/        u8 spriteId;
     /*0x05*/        u8 graphicsId;
     /*0x06*/        u8 movementType;
@@ -264,9 +265,20 @@ struct ObjectEvent
     /*0x1F*/        u8 previousMetatileBehavior;
     /*0x20*/        u8 previousMovementDirection;
     /*0x21*/        u8 directionSequenceIndex;
-    /*0x22*/        u8 playerCopyableMovement;
+    /*0x22*/        u8 playerCopyableMovement; // COPY_MOVE_*; for the follower, the low byte of its packed Pokemon info
+    /*0x23*/        u8 followerMonInfoHi;      // Follower only: high byte of its packed Pokemon info
     /*size = 0x24*/
 };
+
+// Follower Pokemon info packed into bytes 0x22-0x23: species (bits 0-9), form (bits 10-14), shiny (bit 15).
+// Plain u8 fields are used because agbcc 4-byte-aligns every struct/union, which would grow ObjectEvent and break saves.
+#define OBJ_EVENT_MON_INFO(obj)    ((u16)((obj)->playerCopyableMovement | ((obj)->followerMonInfoHi << 8)))
+#define OBJ_EVENT_SET_MON_INFO(obj, val) do { u16 _v = (val); (obj)->playerCopyableMovement = _v & 0xFF; (obj)->followerMonInfoHi = _v >> 8; } while (0)
+#define OBJ_EVENT_MON_SPECIES(obj) (OBJ_EVENT_MON_INFO(obj) & 0x3FF)
+#define OBJ_EVENT_MON_FORM(obj)    ((OBJ_EVENT_MON_INFO(obj) >> 10) & 0x1F)
+#define OBJ_EVENT_MON_SHINY(obj)   ((OBJ_EVENT_MON_INFO(obj) >> 15) & 1)
+#define OBJ_EVENT_MON_PACK(species, form, shiny) ((u16)(((species) & 0x3FF) | (((form) & 0x1F) << 10) | (((shiny) & 1) << 15)))
+
 
 struct ObjectEventGraphicsInfo
 {

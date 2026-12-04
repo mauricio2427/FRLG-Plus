@@ -204,8 +204,10 @@
 #define OBJ_EVENT_GFX_NOLAND 200
 #define OBJ_EVENT_GFX_LUCY 201
 #define OBJ_EVENT_GFX_BRANDON 202
+#define OBJ_EVENT_GFX_OW_MON 203    // Follower Pokemon; graphics are set per species at runtime
+#define OBJ_EVENT_GFX_POKE_BALL 204 // Used by the follower Pokemon's Poke Ball animations
 
-#define NUM_OBJ_EVENT_GFX     203
+#define NUM_OBJ_EVENT_GFX     205
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
@@ -246,6 +248,7 @@
 // Special object event local ids
 #define OBJ_EVENT_ID_PLAYER  0xFF
 #define OBJ_EVENT_ID_CAMERA  0x7F
+#define OBJ_EVENT_ID_FOLLOWER 0xFE
 
 // Object event local ids referenced in C files
 #define LOCALID_UNION_ROOM_PLAYER_4 2

@@ -1144,6 +1144,7 @@ extern const u8 Help_Text_DefineNuzlockeLosing[];
 extern const u8 Help_Text_DefineNoFreeHeals[];
 
 extern const u8 EventScript_FldEffStrength[];
+extern const u8 EventScript_Follower[];
 extern const u8 EventScript_FailSweetScent[];
 extern const u8 EventScript_FldEffRockSmash[];
 

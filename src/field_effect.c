@@ -59,7 +59,6 @@ static void FieldEffectScript_LoadFadedPal(const u8 **script);
 static void FieldEffectScript_LoadPal(const u8 **script);
 static void FieldEffectScript_CallNative(const u8 **script, u32 *result);
 static void FieldEffectFreeTilesIfUnused(u16 tilesTag);
-static void FieldEffectFreePaletteIfUnused(u8 paletteNum);
 static void Task_PokecenterHeal(u8 taskId);
 static void SpriteCB_PokeballGlow(struct Sprite *sprite);
 static void SpriteCB_PokecenterMonitor(struct Sprite *sprite);
@@ -550,7 +549,7 @@ static void FieldEffectFreeTilesIfUnused(u16 tileStart)
     FreeSpriteTilesByTag(tileTag);
 }
 
-static void FieldEffectFreePaletteIfUnused(u8 paletteNum)
+void FieldEffectFreePaletteIfUnused(u8 paletteNum)
 {
     u32 i;
     u16 paletteTag = GetSpritePaletteTagByPaletteNum(paletteNum);
@@ -1130,6 +1129,7 @@ void ReturnToFieldFromFlyMapSelect(void)
 
 static void FieldCallback_UseFly(void)
 {
+    RemoveFollowingPokemon();
     FadeInFromBlack();
     CreateTask(Task_UseFly, 0);
     LockPlayerFieldControls();
@@ -1398,6 +1398,7 @@ static void Task_EscalatorWarpFieldEffect(u8 taskId)
 static bool8 EscalatorWarpEffect_1(struct Task *task)
 {
     FreezeObjectEvents();
+    HideFollowerForFieldEffect();
     CameraObjectReset2();
     StartEscalator(task->data[1]);
     QuestLog_OnEscalatorWarp(QL_ESCALATOR_OUT);
@@ -1412,6 +1413,7 @@ static bool8 EscalatorWarpEffect_2(struct Task *task)
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(GetPlayerFacingDirection()));
+        objectEvent->noShadow = TRUE; // Hide the shadow while riding the escalator
         task->data[0]++;
         task->data[2] = 0;
         task->data[3] = 0;
@@ -1541,6 +1543,7 @@ static bool8 EscalatorWarpInEffect_1(struct Task *task)
     u8 behavior;
     CameraObjectReset2();
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    objectEvent->noShadow = TRUE; // Hide the shadow while riding the escalator
     ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(DIR_EAST));
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
@@ -1639,6 +1642,7 @@ static bool8 EscalatorWarpInEffect_7(struct Task *task)
         CameraObjectReset1();
         UnlockPlayerFieldControls();
         UnfreezeObjectEvents();
+        RestoreObjectEventShadow(objectEvent);
         ObjectEventSetHeldMovement(objectEvent, GetWalkNormalMovementAction(DIR_EAST));
         DestroyTask(FindTaskIdByFunc(Task_EscalatorWarpInFieldEffect));
         QuestLog_OnEscalatorWarp(QL_ESCALATOR_IN);
@@ -2147,6 +2151,7 @@ void StartEscapeRopeFieldEffect(void)
 {
     LockPlayerFieldControls();
     FreezeObjectEvents();
+    HideFollowerForFieldEffect();
     CreateTask(Task_EscapeRopeWarpOut, 80);
 }
 
@@ -2423,6 +2428,7 @@ static void TeleportFieldEffectTask1(struct Task *task)
 {
     LockPlayerFieldControls();
     FreezeObjectEvents();
+    HideFollowerForFieldEffect();
     CameraObjectReset2();
     task->data[15] = GetPlayerFacingDirection();
     task->data[0]++;
@@ -3081,6 +3087,7 @@ static void UseSurfEffect_1(struct Task *task)
 {
     LockPlayerFieldControls();
     FreezeObjectEvents();
+    HideFollowerForFieldEffect(); // Put the follower into its Poke Ball before surfing
     gPlayerAvatar.preventStep = TRUE;
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
     PlayerGetDestCoords(&task->data[1], &task->data[2]);
@@ -3138,6 +3145,8 @@ static void UseSurfEffect_5(struct Task *task)
         gPlayerAvatar.preventStep = FALSE;
         gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_CONTROLLABLE;
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(objectEvent->movementDirection));
+        if (GetFollowerObject() != NULL)
+            ObjectEventClearHeldMovementIfFinished(GetFollowerObject());
         SetSurfBlob_BobState(objectEvent->fieldEffectSpriteId, BOB_PLAYER_AND_MON);
         UnfreezeObjectEvents();
         UnlockPlayerFieldControls();
@@ -3391,6 +3400,7 @@ static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task)
         ObjectEventClearHeldMovementIfActive(objectEvent);
         objectEvent->inanimate = FALSE;
         objectEvent->hasShadow = FALSE;
+        objectEvent->noShadow = TRUE; // The player is carried away by the bird
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, objectEvent->spriteId);
         StartSpriteAnim(&gSprites[task->tBirdSpriteId], gSaveBlock2Ptr->playerGender * 2 + 1);
         DoBirdSpriteWithPlayerAffineAnim(&gSprites[task->tBirdSpriteId], 0);
@@ -3627,6 +3637,7 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
         ObjectEventTurn(playerObj, DIR_WEST);
         StartSpriteAnim(&gSprites[playerObj->spriteId], ANIM_GET_ON_OFF_POKEMON_WEST);
         playerObj->invisible = FALSE;
+        playerObj->noShadow = TRUE; // Hide the shadow while the player is in the air
         task->tBirdSpriteId = CreateFlyBirdSprite();
         StartFlyBirdSwoopDown(task->tBirdSpriteId);
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, playerObj->spriteId);
@@ -3679,6 +3690,7 @@ static void FlyInFieldEffect_FieldMovePose(struct Task *task)
         playerSprite->coordOffsetEnabled = TRUE;
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(playerObj, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
+        RestoreObjectEventShadow(playerObj); // The player has landed
         task->tState++;
     }
 }

@@ -119,6 +119,7 @@ struct Weather
     u8 filler_744[0xD-4];
     s8 loadDroughtPalsIndex;
     u8 loadDroughtPalsOffset;
+    bool8 noShadows; // Some weathers use blend coefficients that do not work with object event shadows
 };
 
 extern struct Weather *const gWeatherPtr;
