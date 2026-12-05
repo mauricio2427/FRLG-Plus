@@ -557,7 +557,8 @@ void FieldEffectFreePaletteIfUnused(u8 paletteNum)
         return;
     for (i = 0; i < MAX_SPRITES; i++)
     {
-        if (gSprites[i].inUse && gSprites[i].oam.paletteNum == paletteNum)
+        if (gSprites[i].inUse && gSprites[i].oam.paletteNum == paletteNum
+         && !IsReflectionSpriteMirroringPalette(&gSprites[i], paletteNum))
             return;
     }
     FreeSpritePaletteByTag(paletteTag);

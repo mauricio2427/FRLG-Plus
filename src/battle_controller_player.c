@@ -18,6 +18,7 @@
 #include "battle_message.h"
 #include "battle_script_commands.h"
 #include "reshow_battle_screen.h"
+#include "menu.h"
 #include "constants/battle_anim.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -1375,6 +1376,177 @@ static void DoHitAnimBlinkSpriteEffect(void)
     }
 }
 
+// ============================================================================
+// HGSS style move buttons: one button per move, colored by the move's type, with
+// its name and PP. Each button is a window with its own palette, so moving the
+// cursor only changes colors. Purely visual: link battles are unaffected.
+// ============================================================================
+
+#define MOVE_BUTTON_TILES_SIZE  (15 * 3 * TILE_SIZE_4BPP)
+#define MOVE_BUTTONS_FIRST_PAL  12
+#define MOVE_BUTTON_WIDTH       115
+
+// Colors of move_buttons.pal
+#define MOVE_BUTTON_COLOR_OUTLINE   2
+#define MOVE_BUTTON_COLOR_TEXT      3
+#define MOVE_BUTTON_COLOR_RING      4
+#define MOVE_BUTTON_COLOR_RING2_TOP 5
+#define MOVE_BUTTON_COLOR_RING2_BOT 6
+#define MOVE_BUTTON_COLOR_FILL_TOP  7
+#define MOVE_BUTTON_COLOR_FILL_BOT  8
+#define MOVE_BUTTON_COLOR_PP        9
+
+enum {
+    MOVE_BUTTON_NORMAL,
+    MOVE_BUTTON_SELECTED,
+    MOVE_BUTTON_SWAP, // The move picked to be swapped with another one
+};
+
+// The four windows' tiles, one after the other (top left, top right, bottom left, bottom right)
+static const u32 sMoveButtonsGfx[] = INCBIN_U32("graphics/battle_interface/move_buttons.4bpp");
+static const u16 sMoveButtonsPal[] = INCBIN_U16("graphics/battle_interface/move_buttons.gbapal");
+
+// Where the button starts in each window
+static const u8 sMoveButtonPos[MAX_MON_MOVES][2] = {{3, 3}, {2, 3}, {3, 1}, {2, 1}};
+
+static const u16 sMoveButtonTypeColors[NUMBER_OF_MON_TYPES] = {
+    [TYPE_NORMAL]   = RGB(20, 20, 15),
+    [TYPE_FIGHTING] = RGB(24,  6,  5),
+    [TYPE_FLYING]   = RGB(20, 17, 29),
+    [TYPE_POISON]   = RGB(20,  8, 20),
+    [TYPE_GROUND]   = RGB(26, 22, 11),
+    [TYPE_ROCK]     = RGB(23, 20,  7),
+    [TYPE_BUG]      = RGB(20, 23,  4),
+    [TYPE_GHOST]    = RGB(14, 11, 19),
+    [TYPE_STEEL]    = RGB(21, 21, 25),
+    [TYPE_MYSTERY]  = RGB(13, 20, 18),
+    [TYPE_FIRE]     = RGB(30, 15,  6),
+    [TYPE_WATER]    = RGB(13, 18, 30),
+    [TYPE_GRASS]    = RGB(14, 24,  9),
+    [TYPE_ELECTRIC] = RGB(29, 24,  4),
+    [TYPE_PSYCHIC]  = RGB(30, 11, 17),
+    [TYPE_ICE]      = RGB(17, 26, 26),
+    [TYPE_DRAGON]   = RGB(14,  7, 30),
+    [TYPE_DARK]     = RGB(14, 11,  9),
+};
+
+#define MOVE_BUTTON_EMPTY_COLOR RGB(14, 14, 14)
+
+// By GetCurrentPpToMaxPpState: half, quarter, empty, normal
+static const u16 sMoveButtonPpColors[] = {RGB(31, 28, 8), RGB(31, 19, 6), RGB(31, 9, 9), RGB(31, 31, 31)};
+
+static u8 GetMoveButtonType(u16 move)
+{
+    switch (move)
+    {
+    case MOVE_HIDDEN_POWER:
+        return GetHiddenPowerType(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]]);
+    case MOVE_WEATHER_BALL:
+        return GetWeatherBallType();
+    case MOVE_NATURE_POWER:
+        return gBattleMoves[gNaturePowerMoves[gBattleTerrain]].type;
+    default:
+        return gBattleMoves[move].type;
+    }
+}
+
+static u16 LightenColor(u16 color)
+{
+    u32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
+    return RGB(r + (31 - r) / 3, g + (31 - g) / 3, b + (31 - b) / 3);
+}
+
+static u16 DarkenColor(u16 color)
+{
+    return RGB(GET_R(color) * 2 / 3, GET_G(color) * 2 / 3, GET_B(color) * 2 / 3);
+}
+
+static void LoadMoveButtonPalette(u8 slot, u8 state)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+    u16 pal[16];
+    u16 mid, light, dark;
+    u8 type;
+
+    if (slot >= MAX_MON_MOVES)
+        return;
+    CpuCopy16(sMoveButtonsPal, pal, sizeof(pal));
+    if (moveInfo->moves[slot] == MOVE_NONE)
+    {
+        mid = MOVE_BUTTON_EMPTY_COLOR;
+        state = MOVE_BUTTON_NORMAL;
+    }
+    else
+    {
+        type = GetMoveButtonType(moveInfo->moves[slot]);
+        mid = (type < NUMBER_OF_MON_TYPES) ? sMoveButtonTypeColors[type] : MOVE_BUTTON_EMPTY_COLOR;
+    }
+    light = LightenColor(mid);
+    dark = DarkenColor(mid);
+    switch (state)
+    {
+    case MOVE_BUTTON_NORMAL:
+        pal[MOVE_BUTTON_COLOR_RING] = light;
+        pal[MOVE_BUTTON_COLOR_RING2_TOP] = mid;
+        pal[MOVE_BUTTON_COLOR_RING2_BOT] = dark;
+        pal[MOVE_BUTTON_COLOR_FILL_TOP] = mid;
+        pal[MOVE_BUTTON_COLOR_FILL_BOT] = dark;
+        break;
+    case MOVE_BUTTON_SELECTED:
+        pal[MOVE_BUTTON_COLOR_RING] = dark;
+        pal[MOVE_BUTTON_COLOR_RING2_TOP] = RGB_WHITE;
+        pal[MOVE_BUTTON_COLOR_RING2_BOT] = RGB_WHITE;
+        pal[MOVE_BUTTON_COLOR_FILL_TOP] = light;
+        pal[MOVE_BUTTON_COLOR_FILL_BOT] = mid;
+        break;
+    case MOVE_BUTTON_SWAP:
+        pal[MOVE_BUTTON_COLOR_RING] = RGB(31, 26, 8);
+        pal[MOVE_BUTTON_COLOR_RING2_TOP] = RGB(31, 26, 8);
+        pal[MOVE_BUTTON_COLOR_RING2_BOT] = RGB(31, 26, 8);
+        pal[MOVE_BUTTON_COLOR_FILL_TOP] = mid;
+        pal[MOVE_BUTTON_COLOR_FILL_BOT] = dark;
+        break;
+    }
+    pal[MOVE_BUTTON_COLOR_PP] = sMoveButtonPpColors[GetCurrentPpToMaxPpState(moveInfo->currentPp[slot], moveInfo->maxPp[slot])];
+    LoadPalette(pal, BG_PLTT_ID(MOVE_BUTTONS_FIRST_PAL + slot), PLTT_SIZE_4BPP);
+}
+
+static void DrawMoveButtons(void)
+{
+    static const u8 sNameColor[3] = {0, MOVE_BUTTON_COLOR_TEXT, MOVE_BUTTON_COLOR_OUTLINE};
+    static const u8 sPpColor[3] = {0, MOVE_BUTTON_COLOR_PP, MOVE_BUTTON_COLOR_OUTLINE};
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+    u32 i;
+    u8 windowId, x, y;
+    u8 *txtPtr;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        windowId = B_WIN_MOVE_NAME_1 + i;
+        x = sMoveButtonPos[i][0];
+        y = sMoveButtonPos[i][1];
+        // The window has the same tile layout as the graphics
+        CpuFastCopy((const u8 *)sMoveButtonsGfx + i * MOVE_BUTTON_TILES_SIZE, (void *)GetWindowAttribute(windowId, WINDOW_TILE_DATA), MOVE_BUTTON_TILES_SIZE);
+        if (moveInfo->moves[i] != MOVE_NONE)
+        {
+            // Color 0 isn't drawn, so the button shows through the text
+            AddTextPrinterParameterized4(windowId, FONT_NORMAL, x + 6, y + 3, 0, 0, sNameColor, TEXT_SKIP_DRAW, gMoveNames[moveInfo->moves[i]]);
+            if (gBattleBufferA[gActiveBattler][2] != TRUE) // PP numbers aren't hidden
+            {
+                txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPp[i], STR_CONV_MODE_LEFT_ALIGN, 2);
+                *txtPtr++ = CHAR_SLASH;
+                ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPp[i], STR_CONV_MODE_LEFT_ALIGN, 2);
+                AddTextPrinterParameterized4(windowId, FONT_NORMAL,
+                                             x + MOVE_BUTTON_WIDTH - 6 - GetStringWidth(FONT_NORMAL, gDisplayedStringBattle, 0), y + 3,
+                                             0, 0, sPpColor, TEXT_SKIP_DRAW, gDisplayedStringBattle);
+            }
+        }
+        LoadMoveButtonPalette(i, MOVE_BUTTON_NORMAL);
+        PutWindowTilemap(windowId);
+        CopyWindowToVram(windowId, COPYWIN_FULL);
+    }
+}
+
 static void MoveSelectionDisplayMoveNames(void)
 {
     s32 i;
@@ -1383,113 +1555,94 @@ static void MoveSelectionDisplayMoveNames(void)
 
     for (i = 0; i < MAX_MON_MOVES; ++i)
     {
-        MoveSelectionDestroyCursorAt(i);
-        StringCopy(gDisplayedStringBattle, gText_MoveInterfaceDynamicColors);
-        StringAppend(gDisplayedStringBattle, gMoveNames[moveInfo->moves[i]]);
-        BattlePutTextOnWindow(gDisplayedStringBattle, i + 3);
         if (moveInfo->moves[i] != MOVE_NONE)
             ++gNumberOfMovesToChoose;
     }
+    DrawMoveButtons();
 }
 
+// The move buttons already show every move's PP and type
 static void MoveSelectionDisplayPpString(void)
 {
-    StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP);
 }
 
 static void MoveSelectionDisplayPpNumber(void)
 {
-    u8 *txtPtr;
-    struct ChooseMoveStruct *moveInfo;
-
-    if (gBattleBufferA[gActiveBattler][2] == TRUE) // check if we didn't want to display pp number
-        return;
-    SetPpNumbersPaletteInMoveSelection();
-    moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
-    txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-    *txtPtr = CHAR_SLASH;
-    ConvertIntToDecimalStringN(++txtPtr, moveInfo->maxPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
 }
 
 static void MoveSelectionDisplayMoveType(void)
 {
-    u8 *txtPtr;
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
-    u16 move = moveInfo->moves[gMoveSelectionCursor[gActiveBattler]];
-    const u8 *strPtr;
-
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    *txtPtr++ = EXT_CTRL_CODE_BEGIN;
-    *txtPtr++ = 6;
-    *txtPtr++ = 1;
-    txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
-    switch(move)
-    {
-        case MOVE_HIDDEN_POWER:
-        {
-            strPtr = gTypeNames[GetHiddenPowerType(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]])];
-            break;
-        }
-        case MOVE_WEATHER_BALL:
-        {
-            strPtr = gTypeNames[GetWeatherBallType()];
-            break;
-        }
-        case MOVE_NATURE_POWER:
-        {
-            strPtr = gTypeNames[gBattleMoves[gNaturePowerMoves[gBattleTerrain]].type];
-            break;
-        }
-        default:
-        {
-            strPtr = gTypeNames[gBattleMoves[move].type];
-            break;
-        }
-    }
-    StringCopy(txtPtr, strPtr);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 
 void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 arg1)
 {
-    u16 src[2];
-
-    src[0] = arg1 + 1;
-    src[1] = arg1 + 2;
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
+    // arg1 is 29 for the move picked to be swapped, and 27 for the cursor while swapping
+    LoadMoveButtonPalette(cursorPosition, arg1 == 29 ? MOVE_BUTTON_SWAP : MOVE_BUTTON_SELECTED);
 }
 
 void MoveSelectionDestroyCursorAt(u8 cursorPosition)
 {
-    u16 src[2];
+    LoadMoveButtonPalette(cursorPosition, MOVE_BUTTON_NORMAL);
+}
 
-    src[0] = 32;
-    src[1] = 32;
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
+// ============================================================================
+// HGSS style action buttons (FIGHT / BAG / POKeMON / RUN)
+// Purely visual: the chosen action is sent exactly as before, so link battles
+// with other games are unaffected.
+// ============================================================================
+
+#define ACTION_BUTTONS_WIDTH    120 // The window and the graphics' width
+#define ACTION_BUTTONS_HEIGHT   48  // Height of one panel
+#define ACTION_BUTTON_WIDTH     56
+#define ACTION_BUTTON_HEIGHT    20
+#define ACTION_BUTTONS_PAL      6 // Must match B_WIN_ACTION_MENU's palette
+#define ACTION_BUTTONS_PANEL_SIZE (ACTION_BUTTONS_WIDTH * ACTION_BUTTONS_HEIGHT / 2) // Bytes of one panel's tiles
+
+// The labels are already drawn in the graphics, so drawing the buttons is just copying tiles
+// (printing outlined text at runtime took a couple of seconds).
+// Panels, from top to bottom: normal, all selected, Safari normal, Safari all selected.
+static const u32 sActionButtonsGfx[] = INCBIN_U32("graphics/battle_interface/action_buttons.4bpp");
+static const u16 sActionButtonsPal[] = INCBIN_U16("graphics/battle_interface/action_buttons.gbapal");
+
+static const u8 sActionButtonPos[4][2] = {{3, 3}, {61, 3}, {3, 25}, {61, 25}};
+
+static EWRAM_DATA bool8 sActionButtonsSafari = FALSE;
+
+static void DrawActionButton(u8 button, bool8 selected)
+{
+    u8 x, y;
+    u32 panel;
+
+    if (button >= 4)
+        return;
+    x = sActionButtonPos[button][0];
+    y = sActionButtonPos[button][1];
+    panel = sActionButtonsSafari * 2 + selected;
+    BlitBitmapRectToWindow(B_WIN_ACTION_MENU, (const u8 *)sActionButtonsGfx,
+                           x, panel * ACTION_BUTTONS_HEIGHT + y, ACTION_BUTTONS_WIDTH, ACTION_BUTTONS_HEIGHT * 4,
+                           x, y, ACTION_BUTTON_WIDTH, ACTION_BUTTON_HEIGHT);
+    CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_GFX);
+}
+
+void DrawBattleActionButtons(bool8 safari)
+{
+    sActionButtonsSafari = safari;
+    LoadPalette(sActionButtonsPal, BG_PLTT_ID(ACTION_BUTTONS_PAL), PLTT_SIZE_4BPP);
+    // The window has the same tile layout as the graphics, so a whole panel can be copied directly
+    CpuFastCopy((const u8 *)sActionButtonsGfx + sActionButtonsSafari * 2 * ACTION_BUTTONS_PANEL_SIZE,
+                (void *)GetWindowAttribute(B_WIN_ACTION_MENU, WINDOW_TILE_DATA), ACTION_BUTTONS_PANEL_SIZE);
+    PutWindowTilemap(B_WIN_ACTION_MENU);
+    CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_FULL);
 }
 
 void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 arg1)
 {
-    u16 src[2];
-
-    src[0] = 1;
-    src[1] = 2;
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
+    DrawActionButton(cursorPosition, TRUE);
 }
 
 void ActionSelectionDestroyCursorAt(u8 cursorPosition)
 {
-    u16 src[2];
-
-    src[0] = 32;
-    src[1] = 32;
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
-    CopyBgTilemapBufferToVram(0);
+    DrawActionButton(cursorPosition, FALSE);
 }
 
 void SetCB2ToReshowScreenAfterMenu(void)

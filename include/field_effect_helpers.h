@@ -20,6 +20,8 @@ void StartAshFieldEffect(s16, s16, u16, s16);
 void StartRevealDisguise(struct ObjectEvent *);
 bool8 UpdateRevealDisguise(struct ObjectEvent *);
 void SetUpReflection(struct ObjectEvent *, struct Sprite *, u8);
+bool32 IsReflectionSpriteMirroringPalette(struct Sprite *sprite, u8 paletteNum);
+void UpdateMirroredReflectionPalettes(u8 oldPaletteNum, u8 newPaletteNum);
 void SetUpShadow(struct ObjectEvent *objectEvent);
 bool32 ObjectEventCanHaveShadow(struct ObjectEvent *objectEvent);
 void SetUpShadowsForAllObjectEvents(void);

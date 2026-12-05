@@ -159,50 +159,58 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] = {
         .paletteNum = 0,
         .baseBlock = 0x1c0
     },
+    // HGSS style buttons: the window covers the whole right half of the textbox.
+    // Tiles 0x110-0x169 aren't used by any other battle window.
+    // Palette 6 is otherwise only used by the level up banner and the VS screen, which load it
+    // when they're shown. (It can't share a palette with the move buttons: both menus are on
+    // screen together for a few frames when switching between them.)
     [B_WIN_ACTION_MENU] = {
         .bg = 0,
-        .tilemapLeft = 17,
-        .tilemapTop = 35,
-        .width = 12,
-        .height = 4,
-        .paletteNum = 5,
-        .baseBlock = 0x190
+        .tilemapLeft = 15,
+        .tilemapTop = 34,
+        .width = 15,
+        .height = 6,
+        .paletteNum = 6,
+        .baseBlock = 0x110
     },
+    // HGSS style move buttons: each move is a button covering a quarter of the textbox, with its
+    // own palette (colored by the move's type). Tiles 0x200-0x2B3 are shared with BG1/BG2 like the
+    // vanilla move windows were; they're redrawn every time the move menu opens.
     [B_WIN_MOVE_NAME_1] = {
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 55,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x300
+        .tilemapLeft = 0,
+        .tilemapTop = 54,
+        .width = 15,
+        .height = 3,
+        .paletteNum = 12,
+        .baseBlock = 0x200
     },
     [B_WIN_MOVE_NAME_2] = {
         .bg = 0,
-        .tilemapLeft = 11,
-        .tilemapTop = 55,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x310
+        .tilemapLeft = 15,
+        .tilemapTop = 54,
+        .width = 15,
+        .height = 3,
+        .paletteNum = 13,
+        .baseBlock = 0x22D
     },
     [B_WIN_MOVE_NAME_3] = {
         .bg = 0,
-        .tilemapLeft = 2,
+        .tilemapLeft = 0,
         .tilemapTop = 57,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x320
+        .width = 15,
+        .height = 3,
+        .paletteNum = 14,
+        .baseBlock = 0x25A
     },
     [B_WIN_MOVE_NAME_4] = {
         .bg = 0,
-        .tilemapLeft = 11,
+        .tilemapLeft = 15,
         .tilemapTop = 57,
-        .width = 8,
-        .height = 2,
-        .paletteNum = 5,
-        .baseBlock = 0x330
+        .width = 15,
+        .height = 3,
+        .paletteNum = 15,
+        .baseBlock = 0x287
     },
     [B_WIN_PP] = {
         .bg = 0,

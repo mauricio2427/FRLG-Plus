@@ -9669,10 +9669,11 @@ static bool8 GetFollowerPalette(u16 species, u8 form, bool8 shiny, struct Sprite
 static void SetFollowerSpritePalette(struct Sprite *sprite, const struct SpritePalette *palette)
 {
     u8 paletteNum;
+    u8 oldPaletteNum = sprite->oam.paletteNum;
 
-    // Free the current palette if otherwise unused
+    // Free the current palette if otherwise unused (the follower's reflection doesn't count)
     sprite->inUse = FALSE;
-    FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+    FieldEffectFreePaletteIfUnused(oldPaletteNum);
     sprite->inUse = TRUE;
 
     paletteNum = LoadSpritePalette(palette);
@@ -9681,6 +9682,8 @@ static void SetFollowerSpritePalette(struct Sprite *sprite, const struct SpriteP
     else
         UpdateSpritePaletteWithWeather(paletteNum);
     sprite->oam.paletteNum = paletteNum;
+    if (oldPaletteNum >= gReservedSpritePaletteCount)
+        UpdateMirroredReflectionPalettes(oldPaletteNum, paletteNum);
 }
 
 // Fills a sprite's palette with a single color (used for the Poke Ball flash)

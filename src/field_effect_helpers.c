@@ -69,6 +69,26 @@ static u8 GetReflectionPaletteNum(u8 paletteNum)
     return paletteNum;
 }
 
+// TRUE if the sprite is a reflection that just mirrors its object's (dynamic) palette.
+// Such reflections don't own the palette, so they shouldn't keep it from being freed.
+bool32 IsReflectionSpriteMirroringPalette(struct Sprite *sprite, u8 paletteNum)
+{
+    if (sprite->callback != UpdateObjectReflectionSprite || sprite->oam.paletteNum != paletteNum)
+        return FALSE;
+    return gSprites[gObjectEvents[sprite->data[0]].spriteId].oam.paletteNum == paletteNum;
+}
+
+// Moves reflections mirroring a palette to the object's new palette right away
+void UpdateMirroredReflectionPalettes(u8 oldPaletteNum, u8 newPaletteNum)
+{
+    u32 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == UpdateObjectReflectionSprite && gSprites[i].oam.paletteNum == oldPaletteNum)
+            gSprites[i].oam.paletteNum = newPaletteNum;
+    }
+}
+
 static s16 GetReflectionVerticalOffset(struct ObjectEvent * objectEvent)
 {
     return GetObjectEventGraphicsInfo(objectEvent->graphicsId)->height - 2;

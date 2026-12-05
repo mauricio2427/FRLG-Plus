@@ -2687,6 +2687,21 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId) {
 
     u8 textFlags = windowId & 0xC0;
     windowId &= 0x3F;
+    if (windowId == B_WIN_ACTION_MENU)
+    {
+        // Drawn as HGSS style buttons instead of text
+        DrawBattleActionButtons(text == gText_SafariZoneMenu);
+        return;
+    }
+    switch (windowId)
+    {
+    case B_WIN_PP:
+    case B_WIN_PP_REMAINING:
+    case B_WIN_MOVE_TYPE:
+    case B_WIN_SWITCH_PROMPT:
+        // The move buttons show the PP and the type (by color) themselves, and cover these windows
+        return;
+    }
     if (!(textFlags & 0x80))
         FillWindowPixelBuffer(windowId, sTextOnWindowsInfo_Normal[windowId].fillValue);
     if (textFlags & 0x40) {
