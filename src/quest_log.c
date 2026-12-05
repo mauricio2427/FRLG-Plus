@@ -845,6 +845,7 @@ static void QuestLog_StartFinalScene(void)
     u8 ChangedCalcBackup = gSaveBlock1Ptr->keyFlags.changedCalcMode;
     u8 noPMCBackup = gSaveBlock1Ptr->keyFlags.noPMC;
     u8 expModBackup = gSaveBlock1Ptr->keyFlags.expMod;
+    u8 noFollowersBackup = gSaveBlock1Ptr->keyFlags.noFollowers;
     ResetSpecialVars();
     Save_ResetSaveCounters();
     LoadGameSave(SAVE_NORMAL);
@@ -855,6 +856,7 @@ static void QuestLog_StartFinalScene(void)
     gSaveBlock1Ptr->keyFlags.evCalcMode = KeyEvCalcBackup;
     gSaveBlock1Ptr->keyFlags.noPMC = noPMCBackup;
     gSaveBlock1Ptr->keyFlags.expMod = expModBackup;
+    gSaveBlock1Ptr->keyFlags.noFollowers = noFollowersBackup;
     gSaveBlock1Ptr->keyFlags.changedCalcMode = 0;
     //recalculate party stats for IV and EV keys if they were changed
     if(ChangedCalcBackup == 1)
@@ -1261,6 +1263,9 @@ static void Task_EndQuestLog(u8 taskId)
         Free(sPalettesBackup);
         sPlaybackControl = (struct PlaybackControl){};
         ClearPlayerHeldMovementAndUnfreezeObjectEvents();
+        // The last scene is the real map, but followers are blocked during playback,
+        // so spawn the follower now that the Quest Log is over and the colors are restored
+        UpdateFollowingPokemon();
         UnlockPlayerFieldControls();
         gTextFlags.autoScroll = FALSE;
         gGlobalFieldTintMode = QL_TINT_NONE;
