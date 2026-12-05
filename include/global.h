@@ -333,7 +333,8 @@ struct SaveBlock2
     /*0x012*/ u8 playTimeVBlanks;
     /*0x013*/ u8 optionsButtonMode:2;  // OPTIONS_BUTTON_MODE_[NORMAL/LR/L_EQUALS_A]
               u8 optionsHpBarAnimSpeed:2; //speed at which health bar animates
-              u8 optionsPadding:4;
+              u8 optionsStartMenuPalette:3; // color of the icon start menu frame (START_MENU_PAL_*)
+              u8 optionsPadding:1;
     /*0x014*/ u16 optionsTextSpeed:3; // OPTIONS_TEXT_SPEED_[SLOW/MID/FAST/INSTANT]
               u16 optionsWindowFrameType:5; // Specifies one of the 20 decorative borders for text boxes
     /*0x15*/  u16 optionsSound:1; // OPTIONS_SOUND_[MONO/STEREO]

@@ -464,6 +464,7 @@ enum
     HELP_TERM_ADVANCED,
     HELP_TERM_ADVANCED_KEYS_BACK,
     HELP_TERM_FOLLOWERS,
+    HELP_TERM_MENU_COLOR,
 };
 
 static const u8 *const sHelpSystemTermTextPtrs[] = {
@@ -524,6 +525,7 @@ static const u8 *const sHelpSystemTermTextPtrs[] = {
     [HELP_TERM_BATTLE_TRANSITIONS] = Help_Text_BattleTransitions,
     [HELP_TERM_EXP_MOD]        = Help_Text_ExpMod,
     [HELP_TERM_FOLLOWERS]      = Help_Text_Followers,
+    [HELP_TERM_MENU_COLOR]     = Help_Text_MenuColor,
     [HELP_TERM_BATTLE_INTRO_ANIM]   = Help_Text_BattleIntroAnim,
     [HELP_TERM_MOVE_ANIMATIONS]     = Help_Text_MoveAnimations,
     [HELP_TERM_HP_BAR_ANIM_SPEED]   = Help_Text_HpBarAnimSpeed,
@@ -591,6 +593,7 @@ static const u8 *const sHelpSystemTermDefinitionsTextPtrs[] = {
     [HELP_TERM_BATTLE_TRANSITIONS] = Help_Text_DefineBattleTransitions,
     [HELP_TERM_EXP_MOD]        = Help_Text_DefineExpMod,
     [HELP_TERM_FOLLOWERS]      = Help_Text_DefineFollowers,
+    [HELP_TERM_MENU_COLOR]     = Help_Text_DefineMenuColor,
     [HELP_TERM_BATTLE_INTRO_ANIM]   = Help_Text_DefineBattleIntroAnims,
     [HELP_TERM_MOVE_ANIMATIONS]     = Help_Text_DefineMoveAnimations,
     [HELP_TERM_HP_BAR_ANIM_SPEED]   = Help_Text_DefineHpBarAnimSpeed,
@@ -1704,6 +1707,7 @@ static const u8 sTerms_OptionsSubMenu[] = {
     HELP_TERM_MOVE_ANIMATIONS,
     HELP_TERM_HP_BAR_ANIM_SPEED,
     HELP_TERM_EXP_BAR_ANIM_SPEED,
+    HELP_TERM_MENU_COLOR,
     HELP_TERM_BACK,
     HELP_END
 };

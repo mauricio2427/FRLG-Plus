@@ -318,7 +318,15 @@ enum {
 #define sSelected data[2]
 
 static const u32 sStartMenuFrameGfx[] = INCBIN_U32("graphics/start_menu/bg.4bpp");
-static const u16 sStartMenuFramePal[] = INCBIN_U16("graphics/start_menu/bg.gbapal");
+static const u16 sStartMenuFramePals[START_MENU_PAL_COUNT][16] =
+{
+    [START_MENU_PAL_GRAY]  = INCBIN_U16("graphics/start_menu/bg.gbapal"),
+    [START_MENU_PAL_BLUE]  = INCBIN_U16("graphics/start_menu/bg1.gbapal"),
+    [START_MENU_PAL_RED]   = INCBIN_U16("graphics/start_menu/bg2.gbapal"),
+    [START_MENU_PAL_GREEN] = INCBIN_U16("graphics/start_menu/bg3.gbapal"),
+    [START_MENU_PAL_GOLD]  = INCBIN_U16("graphics/start_menu/bg4.gbapal"),
+    [START_MENU_PAL_PINK]  = INCBIN_U16("graphics/start_menu/bg5.gbapal"),
+};
 static const u16 sStartMenuFrameTilemap[] = INCBIN_U16("graphics/start_menu/frame.bin");
 static const u16 sStartMenuFrameTilemapSafari[] = INCBIN_U16("graphics/start_menu/frame_safari.bin");
 static const u32 sStartMenuIconsGfx[] = INCBIN_U32("graphics/start_menu/icons.4bpp");
@@ -494,7 +502,7 @@ static void IconStartMenu_UpdateName(void)
 
 static void IconStartMenu_Create(void)
 {
-    u32 i;
+    u32 i, paletteId;
     u16 *tilemap = GetBgTilemapBuffer(0);
     const u16 *frame = GetSafariZoneFlag() ? sStartMenuFrameTilemapSafari : sStartMenuFrameTilemap;
 
@@ -503,7 +511,10 @@ static void IconStartMenu_Create(void)
 
     // Frame
     LoadBgTiles(0, sStartMenuFrameGfx, sizeof(sStartMenuFrameGfx), START_MENU_FRAME_TILE);
-    LoadPalette(sStartMenuFramePal, BG_PLTT_ID(START_MENU_FRAME_PAL), PLTT_SIZE_4BPP);
+    paletteId = gSaveBlock2Ptr->optionsStartMenuPalette;
+    if (paletteId >= START_MENU_PAL_COUNT)
+        paletteId = START_MENU_PAL_GRAY;
+    LoadPalette(sStartMenuFramePals[paletteId], BG_PLTT_ID(START_MENU_FRAME_PAL), PLTT_SIZE_4BPP);
     for (i = 0; i < 32 * 20; i++)
     {
         if (frame[i] != 0)

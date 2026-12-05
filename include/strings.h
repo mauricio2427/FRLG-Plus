@@ -925,6 +925,14 @@ extern const u8 gText_Rooftop2[];
 // option menu
 extern const u8 gText_TextSpeed[];
 extern const u8 gText_BattleScene[];
+extern const u8 gText_MoreOptions[];
+extern const u8 gText_MenuColor[];
+extern const u8 gText_MenuColorGray[];
+extern const u8 gText_MenuColorBlue[];
+extern const u8 gText_MenuColorRed[];
+extern const u8 gText_MenuColorGreen[];
+extern const u8 gText_MenuColorGold[];
+extern const u8 gText_MenuColorPink[];
 extern const u8 gText_BattleStyle[];
 extern const u8 gText_Sound[];
 extern const u8 gText_ButtonMode[];

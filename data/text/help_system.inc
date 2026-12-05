@@ -1995,10 +1995,10 @@ Help_Text_TypeMatchupOwnPokemonBug::
 	.string "   {TRIANGLE}: GRASS, FIGHTING, GROUND$"
 
 Help_Text_UsingOptionsSubmenu::
-	.string " Using “BATTLE SCENE”$"
+	.string " Using “MORE OPTIONS”$"
 
 Help_Text_HowToUseOptionSubmenu::
-	.string "{CIRCLE_1} Select “BATTLE SCENE” on the MENU.\n"
+	.string "{CIRCLE_1} Select “MORE OPTIONS” on the MENU.\n"
 	.string "{CIRCLE_2} Press up or down on the {PLUS} Control\n"
 	.string "   Pad to select an optional item, then\n"
 	.string "   press left or right to alter the\n"
@@ -2109,6 +2109,14 @@ Help_Text_DefineFollowers::
 	.string "you around in the overworld.\l"
 	.string "Talk to it to see how it is feeling.\l"
 	.string "Set it to OFF to travel alone.$"
+
+Help_Text_MenuColor::
+	.string "MENU COLOR$"
+
+Help_Text_DefineMenuColor::
+	.string "You can change the color of the\n"
+	.string "MENU's frame. Choose one: GRAY,\n"
+	.string "BLUE, RED, GREEN, GOLD, PINK.$"
 
 Help_Text_FRExclusives::
 	.string "  POKéMON exclusive to FIRERED$"

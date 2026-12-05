@@ -11,6 +11,7 @@
 #include "event_data.h"
 #include "field_fadetransition.h"
 #include "gba/m4a_internal.h"
+#include "start_menu.h"
 
 // can't include the one in menu_helpers.h since Task_OptionMenu needs bool32 for matching
 bool32 IsActiveOverworldLinkBusy(void);
@@ -35,6 +36,7 @@ enum
     MENUITEM_MOVEANIMATIONS,
     MENUITEM_HPBARANIMSPEED,
     MENUITEM_EXPBARANIMSPEED,
+    MENUITEM_MENUCOLOR,
     MENUITEM_BACK,
     MENUITEM_COUNT2
 };
@@ -146,12 +148,12 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
 
 static const u16 sOptionMenuPalette[] = INCBIN_U16("graphics/misc/option_menu.gbapal");
 static const u16 sOptionMenuItemCounts[MENUITEM_COUNT]     = {4, 1, 3, 2, 3, 11, 0};
-static const u16 sOptionSubMenuItemCounts[MENUITEM_COUNT2] = {2, 2, 2, 4, 2, 0};
+static const u16 sOptionSubMenuItemCounts[MENUITEM_COUNT2] = {2, 2, 2, 4, 2, START_MENU_PAL_COUNT, 0};
 
 static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = gText_TextSpeed,
-    [MENUITEM_BATTLESCENE] = gText_BattleScene,
+    [MENUITEM_BATTLESCENE] = gText_MoreOptions,
     [MENUITEM_BATTLESTYLE] = gText_BattleStyle,
     [MENUITEM_SOUND]       = gText_Sound,
     [MENUITEM_BUTTONMODE]  = gText_ButtonMode,
@@ -166,6 +168,7 @@ static const u8 *const sOptionSubmenuItemsNames[MENUITEM_COUNT2] =
     [MENUITEM_MOVEANIMATIONS] = gText_MoveAnims,
     [MENUITEM_HPBARANIMSPEED] = gText_HpBarAnimSpeed,
     [MENUITEM_EXPBARANIMSPEED] = gText_ExpBarAnimSpeed,
+    [MENUITEM_MENUCOLOR] = gText_MenuColor,
     [MENUITEM_BACK] = gText_Back,
 };
 
@@ -235,6 +238,16 @@ static const u8 *const sExpBarAnimSpeedOptions[] =
     gText_TextSpeedInstant
 };
 
+static const u8 *const sMenuColorOptions[START_MENU_PAL_COUNT] =
+{
+    [START_MENU_PAL_GRAY]  = gText_MenuColorGray,
+    [START_MENU_PAL_BLUE]  = gText_MenuColorBlue,
+    [START_MENU_PAL_RED]   = gText_MenuColorRed,
+    [START_MENU_PAL_GREEN] = gText_MenuColorGreen,
+    [START_MENU_PAL_GOLD]  = gText_MenuColorGold,
+    [START_MENU_PAL_PINK]  = gText_MenuColorPink,
+};
+
 static const u8 sOptionMenuPickSwitchCancelTextColor[] = {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 static const u8 sOptionMenuTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_RED};
 
@@ -277,6 +290,7 @@ void CB2_OptionsMenuFromStartMenu(void)
     sOptionMenuPtr->subOption[MENUITEM_MOVEANIMATIONS] = gSaveBlock2Ptr->optionsBattleSceneOff;
     sOptionMenuPtr->subOption[MENUITEM_HPBARANIMSPEED] = gSaveBlock2Ptr->optionsHpBarAnimSpeed;
     sOptionMenuPtr->subOption[MENUITEM_EXPBARANIMSPEED] = gSaveBlock2Ptr->optionsExpBarAnimSpeed;
+    sOptionMenuPtr->subOption[MENUITEM_MENUCOLOR] = gSaveBlock2Ptr->optionsStartMenuPalette;
     
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
@@ -709,6 +723,9 @@ static void BufferOptionMenuString(u8 selection)
             case MENUITEM_EXPBARANIMSPEED:
                 AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sExpBarAnimSpeedOptions[sOptionMenuPtr->subOption[selection]]);
                 break;
+            case MENUITEM_MENUCOLOR:
+                AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sMenuColorOptions[sOptionMenuPtr->subOption[selection]]);
+                break;
             default:
                 break;
         }
@@ -734,6 +751,7 @@ static void CloseAndSaveOptionMenu(u8 taskId)
     gSaveBlock2Ptr->optionsBattleSceneOff = sOptionMenuPtr->subOption[MENUITEM_MOVEANIMATIONS];
     gSaveBlock2Ptr->optionsHpBarAnimSpeed = sOptionMenuPtr->subOption[MENUITEM_HPBARANIMSPEED];
     gSaveBlock2Ptr->optionsExpBarAnimSpeed = sOptionMenuPtr->subOption[MENUITEM_EXPBARANIMSPEED];
+    gSaveBlock2Ptr->optionsStartMenuPalette = sOptionMenuPtr->subOption[MENUITEM_MENUCOLOR];
     SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
     FREE_AND_SET_NULL(sOptionMenuPtr);
     FlagClear(FLAG_SYS_IN_OPTIONS_MENU);
@@ -746,7 +764,7 @@ static void PrintOptionMenuHeader(void)
     if(!sOptionMenuPtr->inSubMenu)
         AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_MenuOption, 8, 1, TEXT_SKIP_DRAW, NULL);
     else
-        AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_BattleScene, 8, 1, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_MoreOptions, 8, 1, TEXT_SKIP_DRAW, NULL);
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
 }
@@ -791,7 +809,7 @@ static void LoadOptionMenuItemNames(void)
     {
         for (i = 0; i < MENUITEM_COUNT2; i++)
         {
-            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i + MENUITEM_COUNT], 8, (u8)((i * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);    
+            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionSubmenuItemsNames[i], 8, (u8)((i * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);    
         }
     }
 }
