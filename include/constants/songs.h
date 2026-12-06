@@ -554,6 +554,7 @@
 #define MUS_VS_HO_OH				621
 #define MUS_VS_LUGIA				622
 #define MUS_HG_ROUTE1				623
+#define MUS_RG_VS_RIVAL				624
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

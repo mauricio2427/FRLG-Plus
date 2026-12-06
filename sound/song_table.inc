@@ -625,6 +625,7 @@ gSongTable::
 	song mus_vs_ho_oh, 0, 0
 	song mus_vs_lugia, 0, 0
 	song mus_hg_route1, 0, 0
+	song mus_rg_vs_rival, 0, 0
 
 	.align 2
 dummy_song_header:

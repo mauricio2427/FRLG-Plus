@@ -7686,9 +7686,11 @@ static u16 GetBattleBGM(void)
             return MUS_VS_TEAM_ROCKET;
 		case TRAINER_CLASS_TEAM_ROCKET_ADMIN:
 			return MUS_VS_TEAM_ROCKET_ADMIN;
+        case TRAINER_CLASS_RIVAL_EARLY:
+        case TRAINER_CLASS_RIVAL_LATE:
+            return MUS_RG_VS_RIVAL;
         case TRAINER_CLASS_COOLTRAINER:
         case TRAINER_CLASS_GENTLEMAN:
-        case TRAINER_CLASS_RIVAL_LATE:
         default:
 			switch (gMapHeader.regionMapSectionId)
 			{

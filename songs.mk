@@ -1301,3 +1301,6 @@ $(MID_SUBDIR)/mus_vs_lugia.s: %.s: %.mid
 
 $(MID_SUBDIR)/mus_hg_route1.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V079
+
+$(MID_SUBDIR)/mus_rg_vs_rival.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G193 -V090
