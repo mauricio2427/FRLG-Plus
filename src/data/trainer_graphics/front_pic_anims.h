@@ -901,4 +901,6 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_MASTER_SCIENTIST]      = sAnims_Painter,
     [TRAINER_PIC_MASTER_YOUNGSTER]      = sAnims_Painter,
     [TRAINER_PIC_MASTER_SWIMMER]        = sAnims_Painter,
+    [TRAINER_PIC_RED_CLASSIC]           = sAnims_Red,
+    [TRAINER_PIC_GREEN_CLASSIC]         = sAnims_Leaf,
 };

@@ -204,6 +204,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Noland;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lucy;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brandon;
 
+
+// Classic (Gen 1) player outfits
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicNormal;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicBike;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicSurf;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicFieldMove;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicFish;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicVSSeeker;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicVSSeekerBike;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedClassicUnderwater;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicNormal;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicBike;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicSurf;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicFieldMove;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicFish;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicVSSeeker;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicVSSeekerBike;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenClassicUnderwater;
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_RED_NORMAL]               = &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE]                 = &gObjectEventGraphicsInfo_RedBike,
@@ -410,4 +429,20 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BRANDON]                  = &gObjectEventGraphicsInfo_Brandon,
     [OBJ_EVENT_GFX_OW_MON]                   = &gObjectEventGraphicsInfo_Follower,
     [OBJ_EVENT_GFX_POKE_BALL]                = &gObjectEventGraphicsInfo_PokeBall,
+    [OBJ_EVENT_GFX_RED_CLASSIC_NORMAL] = &gObjectEventGraphicsInfo_RedClassicNormal,
+    [OBJ_EVENT_GFX_RED_CLASSIC_BIKE] = &gObjectEventGraphicsInfo_RedClassicBike,
+    [OBJ_EVENT_GFX_RED_CLASSIC_SURF] = &gObjectEventGraphicsInfo_RedClassicSurf,
+    [OBJ_EVENT_GFX_RED_CLASSIC_FIELD_MOVE] = &gObjectEventGraphicsInfo_RedClassicFieldMove,
+    [OBJ_EVENT_GFX_RED_CLASSIC_FISH] = &gObjectEventGraphicsInfo_RedClassicFish,
+    [OBJ_EVENT_GFX_RED_CLASSIC_VS_SEEKER] = &gObjectEventGraphicsInfo_RedClassicVSSeeker,
+    [OBJ_EVENT_GFX_RED_CLASSIC_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_RedClassicVSSeekerBike,
+    [OBJ_EVENT_GFX_RED_CLASSIC_UNDERWATER] = &gObjectEventGraphicsInfo_RedClassicUnderwater,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_NORMAL] = &gObjectEventGraphicsInfo_GreenClassicNormal,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_BIKE] = &gObjectEventGraphicsInfo_GreenClassicBike,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_SURF] = &gObjectEventGraphicsInfo_GreenClassicSurf,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_FIELD_MOVE] = &gObjectEventGraphicsInfo_GreenClassicFieldMove,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_FISH] = &gObjectEventGraphicsInfo_GreenClassicFish,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_VS_SEEKER] = &gObjectEventGraphicsInfo_GreenClassicVSSeeker,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_VS_SEEKER_BIKE] = &gObjectEventGraphicsInfo_GreenClassicVSSeekerBike,
+    [OBJ_EVENT_GFX_GREEN_CLASSIC_UNDERWATER] = &gObjectEventGraphicsInfo_GreenClassicUnderwater,
 };

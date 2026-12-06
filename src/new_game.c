@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit.h"
 #include "gflib.h"
 #include "random.h"
 #include "overworld.h"
@@ -142,6 +143,7 @@ void NewGameInitData(void)
     gSaveBlock1Ptr->registeredItem = 0;
     ClearBag();
     DeserializeTmHmItemSlots();
+    Outfit_InitNewGame();
     NewGameInitPCItems();
     ClearEnigmaBerries();
     InitEasyChatPhrases();

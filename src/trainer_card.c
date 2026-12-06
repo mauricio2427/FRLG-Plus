@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit.h"
 #include "gflib.h"
 #include "scanline_effect.h"
 #include "task.h"
@@ -46,6 +47,7 @@ struct TrainerCardData
     u8 bgPalLoadState;
     u8 flipDrawState;
     bool8 isLink;
+    bool8 isPlayerCard; // own card: shows the worn outfit
     u8 timeColonBlinkTimer;
     bool8 timeColonInvisible;
     bool8 onBack;
@@ -1859,6 +1861,7 @@ void ShowPlayerTrainerCard(void (*callback)(void))
 {
     sTrainerCardDataPtr = AllocZeroed(sizeof(*sTrainerCardDataPtr));
     sTrainerCardDataPtr->callback2 = callback;
+    sTrainerCardDataPtr->isPlayerCard = TRUE;
     if (InUnionRoom() == TRUE)
         sTrainerCardDataPtr->isLink = TRUE;
     else
@@ -1942,7 +1945,8 @@ static void CreateTrainerCardTrainerPic(void)
         }
         else
         {
-            CreateTrainerCardTrainerPicSprite(PlayerGenderToFrontTrainerPicId(sTrainerCardDataPtr->trainerCard.rse.gender, TRUE), TRUE,
+            CreateTrainerCardTrainerPicSprite(sTrainerCardDataPtr->isPlayerCard ? GetPlayerFrontTrainerPicId()
+                                                                               : PlayerGenderToFrontTrainerPicId(sTrainerCardDataPtr->trainerCard.rse.gender, TRUE), TRUE,
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][0],
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][1],
                     8, 2);

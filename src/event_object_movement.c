@@ -18,6 +18,7 @@
 #include "trig.h"
 #include "event_scripts.h"
 #include "field_weather.h"
+#include "outfit.h"
 #include "link.h"
 #include "pokemon.h"
 #include "script_movement.h"
@@ -489,6 +490,11 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #define OBJ_EVENT_PAL_TAG_33 0x1122
 #define OBJ_EVENT_PAL_TAG_34 0x1123
 #define OBJ_EVENT_PAL_TAG_LADY 0x1124
+#define OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC              0x1125
+#define OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION   0x1126
+#define OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC            0x1127
+#define OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION 0x1128
+#define OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS             0x1129
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF
 // Follower Pokemon palettes are loaded dynamically by tag (never through sObjectEventSpritePalettes)
 #define OBJ_EVENT_PAL_TAG_FOLLOWER_DYNAMIC    0x1180 // Marker: use the species' palette
@@ -545,6 +551,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gEmMayPalette,                           OBJ_EVENT_PAL_TAG_29},
     {gObjectEventPal_CableCar,                OBJ_EVENT_PAL_TAG_CABLE_CAR},
     {gObjectEventPal_Lady,                    OBJ_EVENT_PAL_TAG_LADY},
+    {gObjectEventPal_PlayerRedClassic,             OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC},
+    {gObjectEventPal_PlayerRedClassicReflection,   OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION},
+    {gObjectEventPal_PlayerGreenClassic,           OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC},
+    {gObjectEventPal_PlayerGreenClassicReflection, OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION},
     {},
 };
 
@@ -569,9 +579,25 @@ static const u16 sPlayerUnderwaterReflectionPaletteTags[] = {
     OBJ_EVENT_PAL_TAG_RS_PLAYER_UNDERWATER,
 };
 
+static const u16 sPlayerRedClassicReflectionPaletteTags[] = {
+    OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC_REFLECTION,
+};
+
+static const u16 sPlayerGreenClassicReflectionPaletteTags[] = {
+    OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION,
+    OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC_REFLECTION,
+};
+
 static const struct PairedPalettes gPlayerReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_PLAYER_RED,           sPlayerReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_PLAYER_GREEN,         sPlayerReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC,   sPlayerRedClassicReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC, sPlayerGreenClassicReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_RS_PLAYER_UNDERWATER, sPlayerUnderwaterReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_NONE, NULL},
 };
@@ -663,6 +689,8 @@ static const u16 sGreenNPCReflectionPaletteTags[] = {
 const struct PairedPalettes gSpecialObjectReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_PLAYER_RED,          sPlayerReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_PLAYER_GREEN,        sPlayerReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_PLAYER_RED_CLASSIC,   sPlayerRedClassicReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_PLAYER_GREEN_CLASSIC, sPlayerGreenClassicReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_RS_QUINTY_PLUMP,     sRSQuintyPlumpReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_RS_TRUCK,            sRSTruckReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_RS_MACHOKE,          sRSMachokeReflectionPaletteTags},
@@ -2245,6 +2273,36 @@ static u8 TryLoadObjectPalette(const struct SpritePalette *spritePalette)
         return 0xFF;
     }
     return LoadSpritePalette(spritePalette);
+}
+
+// The Fly bird and the trainer emote icons are drawn with the default player palette,
+// which normally sits in PALSLOT_PLAYER. When another outfit's palette is
+// there, a copy of the default one is loaded into a free slot for them.
+u8 GetPlayerFieldEffectPaletteNum(void)
+{
+    u8 paletteNum;
+    struct SpritePalette spritePalette = {gObjectEventPal_Player, OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS};
+
+    if (GetPlayerOutfit() == DEFAULT_OUTFIT)
+        return PALSLOT_PLAYER;
+
+    paletteNum = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS);
+    if (paletteNum == 0xFF)
+    {
+        paletteNum = LoadSpritePalette(&spritePalette);
+        if (paletteNum == 0xFF)
+            return PALSLOT_PLAYER;
+        ApplyGlobalFieldPaletteTint(paletteNum);
+        UpdateSpritePaletteWithWeather(paletteNum);
+    }
+    return paletteNum;
+}
+
+// Free it once the Fly bird is gone (emote icons free it in FieldEffectStop): the overworld
+// has very few free sprite palette slots.
+void FreePlayerFieldEffectPalette(void)
+{
+    FreeSpritePaletteByTag(OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS);
 }
 
 void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)

@@ -2604,6 +2604,8 @@ extern const u32 gTrainerFrontPic_MasterPsychicM[];
 extern const u32 gTrainerFrontPic_MasterScientist[];
 extern const u32 gTrainerFrontPic_MasterYoungster[];
 extern const u32 gTrainerFrontPic_MasterSwimmer[];
+extern const u32 gTrainerFrontPic_RedClassic[];
+extern const u32 gTrainerFrontPic_GreenClassic[];
 
 extern const u32 gTrainerPalette_AquaLeaderArchie[];
 extern const u32 gTrainerPalette_AquaGruntM[];
@@ -2770,6 +2772,10 @@ extern const u32 gTrainerPalette_MasterPsychicM[];
 extern const u32 gTrainerPalette_MasterScientist[];
 extern const u32 gTrainerPalette_MasterYoungster[];
 extern const u32 gTrainerPalette_MasterSwimmer[];
+extern const u32 gTrainerPalette_RedClassic[];
+extern const u32 gTrainerPalette_GreenClassic[];
+extern const u32 gTrainerPalette_RedClassicBackPic[];
+extern const u32 gTrainerPalette_GreenClassicBackPic[];
 
 extern const u8 gMenuInfoElements_Gfx[];
 extern const u16 gMenuInfoElements1_Pal[];
@@ -3281,6 +3287,8 @@ extern const u32 gItemIcon_Bicycle[];
 extern const u32 gItemIconPalette_Bicycle[];
 extern const u32 gItemIcon_TownMap[];
 extern const u32 gItemIconPalette_TownMap[];
+extern const u32 gItemIcon_OutfitBox[];
+extern const u32 gItemIconPalette_OutfitBox[];
 extern const u32 gItemIcon_VSSeeker[];
 extern const u32 gItemIconPalette_VSSeeker[];
 extern const u32 gItemIcon_FameChecker[];
@@ -4013,6 +4021,8 @@ extern const u8 gBerryPouchBg1Tilemap[];
 
 extern const u8 gTrainerBackPic_Red[];
 extern const u8 gTrainerBackPic_Leaf[];
+extern const u8 gTrainerBackPic_RedClassic[];
+extern const u8 gTrainerBackPic_GreenClassic[];
 extern const u8 gTrainerBackPic_Pokedude[];
 extern const u8 gTrainerBackPic_OldMan[];
 extern const u8 gTrainerBackPic_RSBrendan[];

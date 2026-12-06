@@ -17,3 +17,6 @@
 * torterra09 - HGSS Area Icons (location sign art)
 * Phantonomy (Ddaretrogamer) - Start menu color switcher ([Ddaretrogamer/pokeemerald-expansion](https://github.com/Ddaretrogamer/pokeemerald-expansion/tree/vol_start_menu_pal_switcher))
   
+* mudskipper13 - Outfit System: code, grid menu, Outfit Box menu graphics and item icon ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/archive/outfits-system-vanilla))
+* hyo - Classic (Gen 1 style) Red sprites
+* kwenio \& grintoul - Classic (Gen 1 style) Green sprites

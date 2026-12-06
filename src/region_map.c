@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit.h"
 #include "gflib.h"
 #include "scanline_effect.h"
 #include "task.h"
@@ -395,6 +396,8 @@ static const u16 sTopBar_Pal[] = INCBIN_U16("graphics/region_map/top_bar.gbapal"
 static const u16 sMapCursor_Pal[] = INCBIN_U16("graphics/region_map/cursor.gbapal");
 static const u16 sPlayerIcon_RedPal[] = INCBIN_U16("graphics/region_map/player_icon_red.gbapal");
 static const u16 sPlayerIcon_LeafPal[] = INCBIN_U16("graphics/region_map/player_icon_leaf.gbapal");
+static const u16 sPlayerIcon_RedClassicPal[] = INCBIN_U16("graphics/region_map/player_icon_red_classic.gbapal");
+static const u16 sPlayerIcon_GreenClassicPal[] = INCBIN_U16("graphics/region_map/player_icon_green_classic.gbapal");
 static const u16 sMiscIcon_Pal[] = INCBIN_U16("graphics/region_map/misc_icon.gbapal"); // For dungeon and fly icons
 static const u16 sRegionMap_Pal[] = INCBIN_U16("graphics/region_map/region_map.gbapal");
 static const u16 sUnusedPalette[] = { RGB(0, 0, 31), RGB(0, 12, 31), RGB_WHITE, RGB_WHITE };
@@ -405,6 +408,19 @@ static const u32 sSwitchMapCursorRight_Gfx[] = INCBIN_U32("graphics/region_map/s
 static const u32 sMapCursor_Gfx[] = INCBIN_U32("graphics/region_map/cursor.4bpp.lz");
 static const u32 sPlayerIcon_Red[] = INCBIN_U32("graphics/region_map/player_icon_red.4bpp.lz");
 static const u32 sPlayerIcon_Leaf[] = INCBIN_U32("graphics/region_map/player_icon_leaf.4bpp.lz");
+static const u32 sPlayerIcon_RedClassic[] = INCBIN_U32("graphics/region_map/player_icon_red_classic.4bpp.lz");
+static const u32 sPlayerIcon_GreenClassic[] = INCBIN_U32("graphics/region_map/player_icon_green_classic.4bpp.lz");
+
+// Player icon per outfit and gender
+static const u32 *const sPlayerIcons[OUTFIT_COUNT][GENDER_COUNT] = {
+    [OUTFIT_FRLG]    = {sPlayerIcon_Red, sPlayerIcon_Leaf},
+    [OUTFIT_CLASSIC] = {sPlayerIcon_RedClassic, sPlayerIcon_GreenClassic},
+};
+
+static const u16 *const sPlayerIconPals[OUTFIT_COUNT][GENDER_COUNT] = {
+    [OUTFIT_FRLG]    = {sPlayerIcon_RedPal, sPlayerIcon_LeafPal},
+    [OUTFIT_CLASSIC] = {sPlayerIcon_RedClassicPal, sPlayerIcon_GreenClassicPal},
+};
 static const u32 sRegionMap_Gfx[] = INCBIN_U32("graphics/region_map/region_map.4bpp.lz");
 static const u32 sMapEdge_Gfx[] = INCBIN_U32("graphics/region_map/map_edge.4bpp.lz");
 static const u32 sSwitchMapMenu_Gfx[] = INCBIN_U32("graphics/region_map/switch_map_menu.4bpp.lz");
@@ -3448,10 +3464,7 @@ static u8 GetSelectedMapSection(u8 whichMap, u8 layer, s16 y, s16 x)
 static void CreatePlayerIcon(u16 tileTag, u16 palTag)
 {
     sPlayerIcon = AllocZeroed(sizeof(struct PlayerIcon));
-    if (gSaveBlock2Ptr->playerGender == FEMALE)
-        LZ77UnCompWram(sPlayerIcon_Leaf, sPlayerIcon->tiles);
-    else
-        LZ77UnCompWram(sPlayerIcon_Red, sPlayerIcon->tiles);
+    LZ77UnCompWram(sPlayerIcons[GetPlayerOutfit()][gSaveBlock2Ptr->playerGender], sPlayerIcon->tiles);
     sPlayerIcon->tileTag = tileTag;
     sPlayerIcon->palTag = palTag;
     sPlayerIcon->x = GetMapCursorX();
@@ -3473,7 +3486,7 @@ static void CreatePlayerIconSprite(void)
         .tag = sPlayerIcon->tileTag
     };
     struct SpritePalette spritePalette = {
-        .data = sPlayerIcon_RedPal,
+        .data = sPlayerIconPals[GetPlayerOutfit()][gSaveBlock2Ptr->playerGender],
         .tag = sPlayerIcon->palTag
     };
     struct SpriteTemplate template = {
@@ -3485,9 +3498,6 @@ static void CreatePlayerIconSprite(void)
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCallbackDummy
     };
-
-    if (gSaveBlock2Ptr->playerGender == FEMALE)
-        spritePalette.data = sPlayerIcon_LeafPal;
 
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&spritePalette);

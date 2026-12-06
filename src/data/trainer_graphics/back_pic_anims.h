@@ -120,5 +120,7 @@ const union AnimCmd *const *const gTrainerBackAnimsPtrTable[] = {
     sBackAnims_Pokedude,
     sBackAnims_OldMan,
     sBackAnims_EmBrendan,
-    sBackAnims_EmMay
+    sBackAnims_EmMay,
+    sBackAnims_Red,  // RED_CLASSIC
+    sBackAnims_Leaf, // GREEN_CLASSIC
 };

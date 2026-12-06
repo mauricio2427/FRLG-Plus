@@ -12,6 +12,7 @@
 #include "constants/field_effects.h"
 #include "constants/region_map_sections.h"
 #include "constants/event_objects.h"
+#include "outfit.h"
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
@@ -1065,13 +1066,22 @@ static void UpdateAshFieldEffect_Step2(struct Sprite *sprite)
 #define sBobDirection   data[3]
 #define sTimer          data[4]
 
+extern const struct SpriteFrameImage gPicTable_SurfBlobRedClassic[];
+extern const struct SpriteFrameImage gPicTable_SurfBlobGreenClassic[];
+
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
     struct Sprite *sprite;
+    struct SpriteTemplate template = *gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB];
+
+    // The surf blob uses the player's palette slot, so classic outfits use a
+    // copy recolored to their palette.
+    if (GetPlayerOutfit() == OUTFIT_CLASSIC)
+        template.images = (gSaveBlock2Ptr->playerGender == MALE) ? gPicTable_SurfBlobRedClassic : gPicTable_SurfBlobGreenClassic;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 0x96);
+    spriteId = CreateSpriteAtEnd(&template, gFieldEffectArguments[0], gFieldEffectArguments[1], 0x96);
     if (spriteId != MAX_SPRITES)
     {
         sprite = &gSprites[spriteId];

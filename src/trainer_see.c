@@ -900,6 +900,9 @@ u8 FldEff_QuestionMarkIcon(void)
 
 static void SetIconSpriteData(struct Sprite *sprite, u16 fldEffId, u8 spriteAnimNum)
 {
+    // Drawn with the default player palette: classic outfits load a temporary
+    // copy of it, freed by FieldEffectStop once the last icon is gone.
+    sprite->oam.paletteNum = GetPlayerFieldEffectPaletteNum();
     sprite->oam.priority = 1;
     sprite->coordOffsetEnabled = 1;
 

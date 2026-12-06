@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit.h"
 #include "gflib.h"
 #include "bg_regs.h"
 #include "cable_club.h"
@@ -1823,6 +1824,7 @@ void CB2_ContinueSavedGame(void)
     LoadSaveblockObjEventScripts();
     UnfreezeObjectEvents();
     Overworld_ResetStateOnContinue();
+    Outfit_OnLoadSavedGame();
     InitMapFromSavedGame();
     PlayTimeCounter_Start();
     ScriptContext_Init();
@@ -2457,6 +2459,7 @@ void CB2_EnterFieldFromQuestLog(void)
     LoadSaveblockObjEventScripts();
     UnfreezeObjectEvents();
     Overworld_ResetStateOnContinue();
+    Outfit_OnLoadSavedGame();
     InitMapFromSavedGame();
     PlayTimeCounter_Start();
     CheckNationalDexEligibilityOnSaveLoad();

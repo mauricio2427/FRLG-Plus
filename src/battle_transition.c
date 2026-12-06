@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit.h"
 #include "sprite.h"
 #include "task.h"
 #include "overworld.h"
@@ -2180,7 +2181,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
                                                   sMugshotsOpponentCoords[mugshotId][0] - 32,
                                                   sMugshotsOpponentCoords[mugshotId][1] + 42,
                                                   0, gDecompressionBuffer);
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender, TRUE),
+    task->tPlayerSpriteId = CreateTrainerSprite(GetPlayerFrontTrainerPicId(),
                                                 DISPLAY_WIDTH + 32,
                                                 106,
                                                 0, gDecompressionBuffer);

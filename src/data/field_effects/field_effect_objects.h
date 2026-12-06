@@ -212,6 +212,26 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_Ash =
     .callback = UpdateAshFieldEffect,
 };
 
+const struct SpriteFrameImage gPicTable_SurfBlobRedClassic[] =
+{
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 0),
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 1),
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 2),
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 3),
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 4),
+    overworld_frame(gObjectEventPic_SurfBlobRedClassic, 2, 8, 5),
+};
+
+const struct SpriteFrameImage gPicTable_SurfBlobGreenClassic[] =
+{
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 0),
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 1),
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 2),
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 3),
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 4),
+    overworld_frame(gObjectEventPic_SurfBlobGreenClassic, 2, 8, 5),
+};
+
 static const struct SpriteFrameImage sPicTable_SurfBlob[] =
 {
     overworld_frame(gObjectEventPic_SurfBlob, 2, 8, 0),

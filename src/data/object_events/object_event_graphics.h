@@ -191,6 +191,9 @@ const u16 gEmBrendanPalette[] = INCBIN_U16("graphics/object_events/palettes/22.g
 const u16 gEmMayPalette[] = INCBIN_U16("graphics/object_events/palettes/23.gbapal");
 const u16 gObjectEventPic_SSAnne[] = INCBIN_U16("graphics/object_events/pics/misc/ss_anne.4bpp");
 const u16 gObjectEventPic_SurfBlob[] = INCBIN_U16("graphics/object_events/pics/misc/surf_blob.4bpp");
+// Surf blob recolored to each classic outfit palette (it shares the player palette slot)
+const u16 gObjectEventPic_SurfBlobRedClassic[] = INCBIN_U16("graphics/object_events/pics/misc/surf_blob_red_classic.4bpp");
+const u16 gObjectEventPic_SurfBlobGreenClassic[] = INCBIN_U16("graphics/object_events/pics/misc/surf_blob_green_classic.4bpp");
 const u16 gObjectEventPic_Policeman[] = INCBIN_U16("graphics/object_events/pics/people/policeman.4bpp");
 const u16 gObjectEventPic_CueBall[] = INCBIN_U16("graphics/object_events/pics/people/cue_ball.4bpp");
 const u16 gObjectEventPic_Painter[] = INCBIN_U16("graphics/object_events/pics/people/painter.4bpp");
@@ -290,3 +293,23 @@ const u16 gSevenIsland_Grass[] = INCBIN_U16("graphics/object_events/pics/unknown
 const u16 gBlackSandFootPrints_Pal[] = INCBIN_U16("graphics/object_events/palettes/black_sand_footprints.gbapal");
 const u16 gSnowFootPrints_Pal[] = INCBIN_U16("graphics/object_events/palettes/snow_footprints.gbapal");
 const u16 gThreeIslandGrass_Pal[] = INCBIN_U16("graphics/object_events/palettes/three_island_grass.gbapal");
+
+// Classic (Gen 1) player outfits
+const u16 gObjectEventPal_PlayerRedClassic[] = INCBIN_U16("graphics/object_events/palettes/player_red_classic.gbapal");
+const u16 gObjectEventPal_PlayerRedClassicReflection[] = INCBIN_U16("graphics/object_events/palettes/player_red_classic_reflection.gbapal");
+const u16 gObjectEventPal_PlayerGreenClassic[] = INCBIN_U16("graphics/object_events/palettes/player_green_classic.gbapal");
+const u16 gObjectEventPal_PlayerGreenClassicReflection[] = INCBIN_U16("graphics/object_events/palettes/player_green_classic_reflection.gbapal");
+const u16 gObjectEventPic_RedClassicNormal[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_normal.4bpp");
+const u16 gObjectEventPic_RedClassicSurfRun[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_surf_run.4bpp");
+const u16 gObjectEventPic_RedClassicBike[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_bike.4bpp");
+const u16 gObjectEventPic_RedClassicItem[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_item.4bpp");
+const u16 gObjectEventPic_RedClassicFish[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_fish.4bpp");
+const u16 gObjectEventPic_RedClassicVSSeekerBike[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_vs_seeker_bike.4bpp");
+const u16 gObjectEventPic_RedClassicUnderwater[] = INCBIN_U16("graphics/object_events/pics/people/red_classic_underwater.4bpp");
+const u16 gObjectEventPic_GreenClassicNormal[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_normal.4bpp");
+const u16 gObjectEventPic_GreenClassicSurfRun[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_surf_run.4bpp");
+const u16 gObjectEventPic_GreenClassicBike[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_bike.4bpp");
+const u16 gObjectEventPic_GreenClassicItem[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_item.4bpp");
+const u16 gObjectEventPic_GreenClassicFish[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_fish.4bpp");
+const u16 gObjectEventPic_GreenClassicVSSeekerBike[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_vs_seeker_bike.4bpp");
+const u16 gObjectEventPic_GreenClassicUnderwater[] = INCBIN_U16("graphics/object_events/pics/people/green_classic_underwater.4bpp");

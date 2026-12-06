@@ -27,6 +27,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/moves.h"
 #include "constants/trainer_types.h"
+#include "outfit.h"
 
 static EWRAM_DATA struct ObjectEvent * sPlayerObjectPtr = NULL;
 static EWRAM_DATA u8 sTeleportSavedFacingDirection = DIR_NONE;
@@ -1196,6 +1197,17 @@ static const u8 sPlayerAvatarGfxIds[][GENDER_COUNT] = {
     [PLAYER_AVATAR_GFX_VSSEEKER]        = {OBJ_EVENT_GFX_RED_VS_SEEKER,  OBJ_EVENT_GFX_GREEN_VS_SEEKER}, //not a real state. same as PLAYER_AVATAR_STATE_WATERING (aka PLAYER_AVATAR_STATE_DASH).
 };
 
+// Classic (Gen 1) outfit
+static const u8 sPlayerAvatarClassicGfxIds[][GENDER_COUNT] = {
+    [PLAYER_AVATAR_GFX_NORMAL]          = {OBJ_EVENT_GFX_RED_CLASSIC_NORMAL,     OBJ_EVENT_GFX_GREEN_CLASSIC_NORMAL},
+    [PLAYER_AVATAR_GFX_BIKE]            = {OBJ_EVENT_GFX_RED_CLASSIC_BIKE,       OBJ_EVENT_GFX_GREEN_CLASSIC_BIKE},
+    [PLAYER_AVATAR_GFX_RIDE]            = {OBJ_EVENT_GFX_RED_CLASSIC_SURF,       OBJ_EVENT_GFX_GREEN_CLASSIC_SURF},
+    [PLAYER_AVATAR_GFX_UNDERWATER]      = {OBJ_EVENT_GFX_RED_CLASSIC_UNDERWATER, OBJ_EVENT_GFX_GREEN_CLASSIC_UNDERWATER},
+    [PLAYER_AVATAR_GFX_FIELD_MOVE]      = {OBJ_EVENT_GFX_RED_CLASSIC_FIELD_MOVE, OBJ_EVENT_GFX_GREEN_CLASSIC_FIELD_MOVE},
+    [PLAYER_AVATAR_GFX_FISH]            = {OBJ_EVENT_GFX_RED_CLASSIC_FISH,       OBJ_EVENT_GFX_GREEN_CLASSIC_FISH},
+    [PLAYER_AVATAR_GFX_VSSEEKER]        = {OBJ_EVENT_GFX_RED_CLASSIC_VS_SEEKER,  OBJ_EVENT_GFX_GREEN_CLASSIC_VS_SEEKER},
+};
+
 static const u8 sHoennLinkPartnerGfxIds[] = {
     OBJ_EVENT_GFX_RS_BRENDAN,
     OBJ_EVENT_GFX_RS_MAY
@@ -1212,9 +1224,21 @@ u8 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender)
 }
 
 // game freak is dumb and decided to make this state-based table not relate to the states defined in global.fieldmap.h
+// Always the default outfit: used for link partners and rivals.
 u8 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender)
 {
     return sPlayerAvatarGfxIds[state][gender];
+}
+
+u8 GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(u8 outfit, u8 state, u8 gender)
+{
+    switch (outfit)
+    {
+    case OUTFIT_CLASSIC:
+        return sPlayerAvatarClassicGfxIds[state][gender];
+    default:
+        return sPlayerAvatarGfxIds[state][gender];
+    }
 }
 
 u8 GetRSAvatarGraphicsIdByGender(u8 gender)
@@ -1229,7 +1253,7 @@ u8 GetEMAvatarGraphicsIdByGender(u8 gender)
 
 u8 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 {
-    return GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender);
+    return GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(GetPlayerOutfit(), state, gPlayerAvatar.gender);
 }
 
 u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId)
@@ -1242,6 +1266,12 @@ u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId)
     case OBJ_EVENT_GFX_GREEN_FIELD_MOVE:
     case OBJ_EVENT_GFX_GREEN_FISH:
     case OBJ_EVENT_GFX_GREEN_UNDERWATER:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_NORMAL:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_BIKE:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_SURF:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_FIELD_MOVE:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_FISH:
+    case OBJ_EVENT_GFX_GREEN_CLASSIC_UNDERWATER:
         return FEMALE;
     default:
         return MALE;
@@ -1304,29 +1334,24 @@ void SetPlayerAvatarStateMask(u8 flags)
     gPlayerAvatar.flags |= flags;
 }
 
-static const u8 sPlayerAvatarGfxToStateFlag[][4][GENDER_COUNT] = {
-    [MALE] = {
-        {OBJ_EVENT_GFX_RED_NORMAL, PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_RED_BIKE,   PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_RED_SURF,   PLAYER_AVATAR_FLAG_SURFING},
-        {OBJ_EVENT_GFX_RED_UNDERWATER,   PLAYER_AVATAR_FLAG_UNDERWATER},  //change to your male dive sprite
-    },
-    [FEMALE] = {
-        {OBJ_EVENT_GFX_GREEN_NORMAL, PLAYER_AVATAR_FLAG_ON_FOOT},
-        {OBJ_EVENT_GFX_GREEN_BIKE,   PLAYER_AVATAR_FLAG_MACH_BIKE},
-        {OBJ_EVENT_GFX_GREEN_SURF,   PLAYER_AVATAR_FLAG_SURFING},
-        {OBJ_EVENT_GFX_GREEN_UNDERWATER,   PLAYER_AVATAR_FLAG_UNDERWATER},  //change to your female dive sprite
-    }
+// Avatar gfx states that map to a player state flag. The graphics id is
+// resolved through the worn outfit.
+static const u8 sPlayerAvatarGfxToStateFlag[][2] = {
+    {PLAYER_AVATAR_GFX_NORMAL,     PLAYER_AVATAR_FLAG_ON_FOOT},
+    {PLAYER_AVATAR_GFX_BIKE,       PLAYER_AVATAR_FLAG_MACH_BIKE},
+    {PLAYER_AVATAR_GFX_RIDE,       PLAYER_AVATAR_FLAG_SURFING},
+    {PLAYER_AVATAR_GFX_UNDERWATER, PLAYER_AVATAR_FLAG_UNDERWATER},
 };
 
 u8 GetPlayerAvatarStateTransitionByGraphicsId(u8 graphicsId, u8 gender)
 {
     u32 i;
 
-    for (i = 0; i < NELEMS(*sPlayerAvatarGfxToStateFlag); i++)
+    for (i = 0; i < NELEMS(sPlayerAvatarGfxToStateFlag); i++)
     {
-        if (sPlayerAvatarGfxToStateFlag[gender][i][0] == graphicsId)
-            return sPlayerAvatarGfxToStateFlag[gender][i][1];
+        if (GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(GetPlayerOutfit(), sPlayerAvatarGfxToStateFlag[i][0], gender) == graphicsId
+         || GetPlayerAvatarGraphicsIdByStateIdAndGender(sPlayerAvatarGfxToStateFlag[i][0], gender) == graphicsId)
+            return sPlayerAvatarGfxToStateFlag[i][1];
     }
     return 1;
 }
@@ -1336,10 +1361,10 @@ u8 GetPlayerAvatarGraphicsIdByCurrentState(void)
     u32 i;
     u8 flags = gPlayerAvatar.flags;
 
-    for (i = 0; i < NELEMS(*sPlayerAvatarGfxToStateFlag); i++)
+    for (i = 0; i < NELEMS(sPlayerAvatarGfxToStateFlag); i++)
     {
-        if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i][1] & flags)
-            return sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i][0];
+        if (sPlayerAvatarGfxToStateFlag[i][1] & flags)
+            return GetPlayerAvatarGraphicsIdByStateId(sPlayerAvatarGfxToStateFlag[i][0]);
     }
     return 0;
 }
@@ -1359,7 +1384,7 @@ void InitPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender)
     struct ObjectEvent *objectEvent;
 
     playerObjEventTemplate.localId = OBJ_EVENT_ID_PLAYER;
-    playerObjEventTemplate.graphicsId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_GFX_NORMAL, gender);
+    playerObjEventTemplate.graphicsId = GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(GetPlayerOutfit(), PLAYER_AVATAR_GFX_NORMAL, gender);
     playerObjEventTemplate.x = x - 7;
     playerObjEventTemplate.y = y - 7;
     playerObjEventTemplate.objUnion.normal.elevation = 0;
@@ -1391,7 +1416,7 @@ void InitDivingPlayerAvatar(s16 x, s16 y, u8 direction, u8 gender)
     struct ObjectEvent *objectEvent;
 
     playerObjEventTemplate.localId = OBJ_EVENT_ID_PLAYER;
-    playerObjEventTemplate.graphicsId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_GFX_UNDERWATER, gender);
+    playerObjEventTemplate.graphicsId = GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(GetPlayerOutfit(), PLAYER_AVATAR_GFX_UNDERWATER, gender);
     playerObjEventTemplate.x = x - 7;
     playerObjEventTemplate.y = y - 7;
     playerObjEventTemplate.objUnion.normal.elevation = 0;
@@ -1429,15 +1454,15 @@ void StartPlayerAvatarSummonMonForFieldMoveAnim(void)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], ANIM_FIELD_MOVE);
 }
 
-static const u8 sPlayerAvatarVsSeekerBikeGfxIds[] = {
-    OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE,
-    OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE
+static const u8 sPlayerAvatarVsSeekerBikeGfxIds[OUTFIT_COUNT][GENDER_COUNT] = {
+    [OUTFIT_FRLG]    = {OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE, OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE},
+    [OUTFIT_CLASSIC] = {OBJ_EVENT_GFX_RED_CLASSIC_VS_SEEKER_BIKE, OBJ_EVENT_GFX_GREEN_CLASSIC_VS_SEEKER_BIKE},
 };
 
 u8 GetPlayerAvatarVsSeekerGfxId(void)
 {
     if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
-        return sPlayerAvatarVsSeekerBikeGfxIds[gPlayerAvatar.gender];
+        return sPlayerAvatarVsSeekerBikeGfxIds[GetPlayerOutfit()][gPlayerAvatar.gender];
     else
         return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_VSSEEKER);
 }

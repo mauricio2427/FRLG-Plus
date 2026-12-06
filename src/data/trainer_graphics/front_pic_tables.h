@@ -161,6 +161,8 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1}, // RED_CLASSIC
+    {.size = 8, .y_offset = 1}, // GREEN_CLASSIC
 };
 
 const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
@@ -326,6 +328,8 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(MASTER_SCIENTIST, gTrainerFrontPic_MasterScientist, 0x800),
     TRAINER_SPRITE(MASTER_YOUNGSTER, gTrainerFrontPic_MasterYoungster, 0x800),
     TRAINER_SPRITE(MASTER_SWIMMER, gTrainerFrontPic_MasterSwimmer, 0x800),
+    TRAINER_SPRITE(RED_CLASSIC, gTrainerFrontPic_RedClassic, 0x800),
+    TRAINER_SPRITE(GREEN_CLASSIC, gTrainerFrontPic_GreenClassic, 0x800),
 };
 
 const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
@@ -491,4 +495,6 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(MASTER_SCIENTIST, gTrainerPalette_MasterScientist),
     TRAINER_PAL(MASTER_YOUNGSTER, gTrainerPalette_MasterYoungster),
     TRAINER_PAL(MASTER_SWIMMER, gTrainerPalette_MasterSwimmer),
+    TRAINER_PAL(RED_CLASSIC, gTrainerPalette_RedClassic),
+    TRAINER_PAL(GREEN_CLASSIC, gTrainerPalette_GreenClassic),
 };

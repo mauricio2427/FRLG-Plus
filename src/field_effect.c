@@ -3397,7 +3397,7 @@ u8 FldEff_NpcFlyOut(void)
     u8 spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 0x78, 0, 1);
     struct Sprite *sprite = &gSprites[spriteId];
 
-    sprite->oam.paletteNum = 0;
+    sprite->oam.paletteNum = GetPlayerFieldEffectPaletteNum();
     sprite->oam.priority = 1;
     sprite->callback = SpriteCB_NPCFlyOut;
     sprite->data[1] = gFieldEffectArguments[0];
@@ -3424,6 +3424,7 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
     if (sprite->data[2] >= 0x80)
     {
         FieldEffectStop(sprite, FLDEFF_NPCFLY_OUT);
+        FreePlayerFieldEffectPalette();
     }
 }
 
@@ -3680,7 +3681,7 @@ static u8 CreateFlyBirdSprite(void)
     struct Sprite *sprite;
     spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 255, 180, 1);
     sprite = &gSprites[spriteId];
-    sprite->oam.paletteNum = 0;
+    sprite->oam.paletteNum = GetPlayerFieldEffectPaletteNum();
     sprite->oam.priority = 1;
     sprite->callback = SpriteCB_FlyBirdLeaveBall;
     return spriteId;
@@ -3955,6 +3956,7 @@ static void FlyInFieldEffect_WaitBirdReturn(struct Task *task)
     if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
         DestroySprite(&gSprites[task->tBirdSpriteId]);
+        FreePlayerFieldEffectPalette();
         task->tState++;
         task->data[1] = 16;
     }

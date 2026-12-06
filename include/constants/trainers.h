@@ -180,6 +180,8 @@
 #define TRAINER_PIC_MASTER_SCIENTIST      158
 #define TRAINER_PIC_MASTER_YOUNGSTER      159
 #define TRAINER_PIC_MASTER_SWIMMER        160
+#define TRAINER_PIC_RED_CLASSIC           161
+#define TRAINER_PIC_GREEN_CLASSIC         162
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_RED                    0
@@ -190,6 +192,8 @@
 #define TRAINER_BACK_PIC_OLD_MAN                5
 #define TRAINER_BACK_PIC_EMERALD_BRENDAN        6
 #define TRAINER_BACK_PIC_EMERALD_MAY            7
+#define TRAINER_BACK_PIC_RED_CLASSIC            8
+#define TRAINER_BACK_PIC_GREEN_CLASSIC          9
 
 // Special Trainer Ids.
 #define TRAINER_UNION_ROOM          0xC00

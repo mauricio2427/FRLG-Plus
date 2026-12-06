@@ -19,6 +19,15 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * Trainers' lines of sight are never blocked by your follower. If a trainer has to walk over it to reach you, it goes back into its Poké Ball first.
 * Followers can be turned on or off in the **Key System Settings** (FOLLOWERS).
 
+### Outfits
+* Change the player's look with the **OUTFIT BOX**, a new Key Item you get at the start of a new game. Older saves receive it automatically when they are loaded.
+* Two outfits are available from the start, for both Red and Leaf/Green:
+  * **Kanto Style**: the usual FireRed/LeafGreen look.
+  * **Classic**: Red and Green as they looked in the original Red and Green games.
+* The outfit changes the player everywhere: walking, running, cycling, surfing, diving, fishing, field moves, the VS Seeker, the battle back sprite, the trainer pic (Trainer Card, Pokédex, Hall of Fame, battle intro) and the Town Map icon.
+* Open the OUTFIT BOX from the Bag, or register it to SELECT. Outfits can only be changed while on foot.
+* Your outfit is only shown in your own game: link battles, trades and the Union Room keep the default look, so compatibility with the vanilla games is unaffected.
+
 ### Overworld visuals
 * HGSS-style tilesets for Kanto and the Sevii Islands, plus new interior tilesets and new cave tilesets for Mt. Moon and Victory Road.
 * The player, NPCs and followers cast shadows on the ground. Shadows are hidden during weather that would clash with them.

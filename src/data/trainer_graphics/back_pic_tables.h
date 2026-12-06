@@ -7,6 +7,8 @@ const struct MonCoords gTrainerBackPicCoords[] = {
     [TRAINER_BACK_PIC_OLD_MAN] = {.size = 8, .y_offset = 4},
     [TRAINER_BACK_PIC_EMERALD_BRENDAN] = {.size = 8, .y_offset = 4},
     [TRAINER_BACK_PIC_EMERALD_MAY] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_RED_CLASSIC] = {.size = 8, .y_offset = 5},
+    [TRAINER_BACK_PIC_GREEN_CLASSIC] = {.size = 8, .y_offset = 5},
 };
 
 const struct CompressedSpriteSheet gTrainerBackPicTable[] = {
@@ -17,7 +19,9 @@ const struct CompressedSpriteSheet gTrainerBackPicTable[] = {
     { (const u32 *)gTrainerBackPic_Pokedude, 0x2000, 4 },
     { (const u32 *)gTrainerBackPic_OldMan, 0x2000, 5 },
     { (const u32 *)gTrainerBackPic_EmBrendan, 0x2000, 6 },
-    { (const u32 *)gTrainerBackPic_EmMay, 0x2000, 7 }
+    { (const u32 *)gTrainerBackPic_EmMay, 0x2000, 7 },
+    { (const u32 *)gTrainerBackPic_RedClassic, 0x2800, 8 },
+    { (const u32 *)gTrainerBackPic_GreenClassic, 0x2800, 9 }
 };
 
 const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] = {
@@ -28,5 +32,7 @@ const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] = {
     { gTrainerPalette_PokedudeBackPic, 4 },
     { gTrainerPalette_OldManBackPic, 5 },
     { gTrainerPalette_EmBrendan, 6 },
-    { gTrainerPalette_EmMay, 7 }
+    { gTrainerPalette_EmMay, 7 },
+    { gTrainerPalette_RedClassicBackPic, 8 },
+    { gTrainerPalette_GreenClassicBackPic, 9 }
 };

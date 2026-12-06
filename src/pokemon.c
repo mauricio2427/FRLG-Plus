@@ -2665,6 +2665,24 @@ static const struct SpriteTemplate sTrainerBackSpriteTemplates[] =
         .affineAnims = gAffineAnims_BattleSpritePlayerSide,
         .callback = SpriteCB_AllyMon,
     },
+    [TRAINER_BACK_PIC_RED_CLASSIC] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattlerPlayer,
+        .anims = NULL, 
+        .images = gTrainerBackPicTable_RedClassic,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_AllyMon,
+    },
+    [TRAINER_BACK_PIC_GREEN_CLASSIC] = {
+        .tileTag = TAG_NONE,
+        .paletteTag = 0,
+        .oam = &gOamData_BattlerPlayer,
+        .anims = NULL, 
+        .images = gTrainerBackPicTable_GreenClassic,
+        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
+        .callback = SpriteCB_AllyMon,
+    },
 };
 
 // Classes dummied out

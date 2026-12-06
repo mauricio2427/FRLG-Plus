@@ -481,6 +481,12 @@ const u32 gTrainerPalette_MasterYoungster[] = INCBIN_U32("graphics/trainers/pale
 const u32 gTrainerFrontPic_MasterSwimmer[] = INCBIN_U32("graphics/trainers/front_pics/master_swimmer_front_pic.4bpp.lz");
 const u32 gTrainerPalette_MasterSwimmer[] = INCBIN_U32("graphics/trainers/palettes/master_swimmer.gbapal.lz");
 
+const u32 gTrainerFrontPic_RedClassic[] = INCBIN_U32("graphics/trainers/front_pics/red_classic_front_pic.4bpp.lz");
+const u32 gTrainerPalette_RedClassic[] = INCBIN_U32("graphics/trainers/palettes/red_classic.gbapal.lz");
+
+const u32 gTrainerFrontPic_GreenClassic[] = INCBIN_U32("graphics/trainers/front_pics/green_classic_front_pic.4bpp.lz");
+const u32 gTrainerPalette_GreenClassic[] = INCBIN_U32("graphics/trainers/palettes/green_classic.gbapal.lz");
+
 const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red_back_pic.4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCBIN_U8("graphics/trainers/back_pics/leaf_back_pic.4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCBIN_U8("graphics/trainers/back_pics/pokedude_back_pic.4bpp");
@@ -493,5 +499,9 @@ const u8 gTrainerBackPic_EmMay[] = INCBIN_U8("graphics/trainers/back_pics/emeral
 
 const u32 gTrainerPalette_RedBackPic[] = INCBIN_U32("graphics/trainers/palettes/red_back_pic.gbapal.lz");
 const u32 gTrainerPalette_LeafBackPic[] = INCBIN_U32("graphics/trainers/palettes/leaf_back_pic.gbapal.lz");
+const u8 gTrainerBackPic_RedClassic[] = INCBIN_U8("graphics/trainers/back_pics/red_classic_back_pic.4bpp");
+const u8 gTrainerBackPic_GreenClassic[] = INCBIN_U8("graphics/trainers/back_pics/green_classic_back_pic.4bpp");
+const u32 gTrainerPalette_RedClassicBackPic[] = INCBIN_U32("graphics/trainers/palettes/red_classic_back_pic.gbapal.lz");
+const u32 gTrainerPalette_GreenClassicBackPic[] = INCBIN_U32("graphics/trainers/palettes/green_classic_back_pic.gbapal.lz");
 const u32 gTrainerPalette_PokedudeBackPic[] = INCBIN_U32("graphics/trainers/palettes/pokedude_back_pic.gbapal.lz");
 const u32 gTrainerPalette_OldManBackPic[] = INCBIN_U32("graphics/trainers/palettes/old_man_back_pic.gbapal.lz");
