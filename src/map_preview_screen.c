@@ -10,6 +10,7 @@
 #include "overworld.h"
 #include "event_data.h"
 #include "map_preview_screen.h"
+#include "map_name_popup.h"
 #include "constants/region_map_sections.h"
 
 static EWRAM_DATA bool8 sHasVisitedMapBefore = FALSE;
@@ -308,14 +309,17 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
     }
 };
 
+// HGSS-style location sign over the top black band of the preview.
+// The preview tiles use up to 0x198 tiles and palettes 13-14, so the sign goes after them with palette 15.
+#define MAP_PREVIEW_SIGN_PAL 15
 static const struct WindowTemplate sMapNameWindow = {
     .bg = 0,
     .tilemapLeft = 0,
     .tilemapTop = 0,
-    .width = 13,
-    .height = 2,
-    .paletteNum = 14,
-    .baseBlock = 0x1C2
+    .width = MAP_NAME_SIGN_WIDTH,
+    .height = MAP_NAME_SIGN_HEIGHT,
+    .paletteNum = MAP_PREVIEW_SIGN_PAL,
+    .baseBlock = 0x198
 };
 
 static const struct BgTemplate sMapPreviewBgTemplate[1] = {
@@ -441,19 +445,19 @@ void MapPreview_StartForestTransition(u8 mapsec)
 
 u16 MapPreview_CreateMapNameWindow(u8 mapsec)
 {
-    u16 windowId;
-    u32 xctr;
-    u8 color[3];
+    u16 windowId, x, bandEntry;
+    u16 *tilemap = GetBgTilemapBuffer(0);
+
+    // The sign is 4 tiles tall but the black band at the top is 3, so extend the band by one row
+    bandEntry = tilemap[DISPLAY_WIDTH / 8 - 1]; // top right corner, always part of the band
+    for (x = MAP_NAME_SIGN_WIDTH; x < DISPLAY_WIDTH / 8; x++)
+        tilemap[(MAP_NAME_SIGN_HEIGHT - 1) * 32 + x] = bandEntry;
 
     windowId = AddWindow(&sMapNameWindow);
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
-    PutWindowTilemap(windowId);
-    color[0] = TEXT_COLOR_WHITE; // Access violation
-    color[1] = TEXT_COLOR_RED; // Access violation
-    color[2] = TEXT_COLOR_LIGHT_GRAY; // Access violation
+    MapNameSign_LoadPalette(mapsec, MAP_PREVIEW_SIGN_PAL);
     GetMapName(gStringVar4, mapsec, 0);
-    xctr = 104 - GetStringWidth(FONT_NORMAL, gStringVar4, 0);
-    AddTextPrinterParameterized4(windowId, FONT_NORMAL, xctr / 2, 2, 0, 0, color/* Access violation */, -1, gStringVar4);
+    MapNameSign_Draw(windowId, mapsec, gStringVar4, MAP_NAME_SIGN_COLOR_BLACK);
+    PutWindowTilemap(windowId);
     return windowId;
 }
 

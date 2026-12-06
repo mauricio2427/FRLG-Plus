@@ -13,5 +13,7 @@
 * mudskipper13 - BW Battle UI, used as the base for the HGSS-style battle buttons ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/feature/bwBattleUI))
 * Vol (volromhacking) - Heat start menu: code, frame and icon art ([volromhacking/pokeemerald](https://github.com/volromhacking/pokeemerald/tree/start_menu_1))
 * Pokabbie - HGSS music (MIDIs) from [pokeemerald-rogue](https://github.com/Pokabbie/pokeemerald-rogue)
+* Jaizu - HGSS map popups for Emerald, used as the base for the HGSS-style location signs ([Jaizu/pokeemerald](https://github.com/Jaizu/pokeemerald/tree/map_popups))
+* torterra09 - HGSS Area Icons (location sign art)
 * Phantonomy (Ddaretrogamer) - Start menu color switcher ([Ddaretrogamer/pokeemerald-expansion](https://github.com/Ddaretrogamer/pokeemerald-expansion/tree/vol_start_menu_pal_switcher))
   
