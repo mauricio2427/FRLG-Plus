@@ -7,6 +7,7 @@
 #include "quest_log.h"
 #include "field_specials.h"
 #include "text_window.h"
+#include "text_window_graphics.h"
 #include "script.h"
 
 #define DLG_WINDOW_PALETTE_NUM 15
@@ -714,6 +715,8 @@ void LoadSignpostWindowFrameGfx(void)
 {
     Menu_LoadStdPal();
     LoadSignpostWindowGfx(0, DLG_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM));
+    if (IsMsgWoodenSignpost())
+        LoadPalette(gSignpostWoodWindow_Pal, BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM), PLTT_SIZE_4BPP);
     LoadUserWindowGfx(0, STD_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM));
 }
 

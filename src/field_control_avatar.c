@@ -479,6 +479,53 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     return script;
 }
 
+extern const struct Tileset gTileset_General;
+extern const struct Tileset gTileset_CeladonCity;
+extern const struct Tileset gTileset_SaffronCity;
+extern const struct Tileset gTileset_VermilionCity;
+extern const struct Tileset gTileset_Cave;
+extern const struct Tileset gTileset_RockTunnel;
+extern const struct Tileset gTileset_SeafoamIslands;
+
+// Wooden signs (Trainer Tips, Faraway Island, cave signs...) use the wooden signpost palette
+struct WoodenSignMetatile
+{
+    const struct Tileset *tileset;
+    u16 metatileId;
+};
+
+static const struct WoodenSignMetatile sWoodenSignMetatiles[] =
+{
+    {&gTileset_General,        0x003},
+    {&gTileset_General,        0x259},
+    {&gTileset_CeladonCity,    0x327},
+    {&gTileset_CeladonCity,    0x355},
+    {&gTileset_SaffronCity,    0x33C},
+    {&gTileset_VermilionCity,  0x301},
+    {&gTileset_Cave,           0x2CD},
+    {&gTileset_RockTunnel,     0x2CD},
+    {&gTileset_SeafoamIslands, 0x2CD},
+};
+
+static bool8 IsWoodenSignAt(struct MapPosition *position)
+{
+    u32 i;
+    u16 metatileId = MapGridGetMetatileIdAt(position->x, position->y);
+    const struct Tileset *tileset;
+
+    if (metatileId < NUM_METATILES_IN_PRIMARY)
+        tileset = gMapHeader.mapLayout->primaryTileset;
+    else
+        tileset = gMapHeader.mapLayout->secondaryTileset;
+
+    for (i = 0; i < NELEMS(sWoodenSignMetatiles); i++)
+    {
+        if (sWoodenSignMetatiles[i].tileset == tileset && sWoodenSignMetatiles[i].metatileId == metatileId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
 {
     u8 signpostType;
@@ -526,7 +573,9 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
         return EventScript_HiddenItemScript;
     }
 
-    if (signpostType != SIGNPOST_NA)
+    if (IsWoodenSignAt(position))
+        MsgSetWoodenSignpost();
+    else if (signpostType != SIGNPOST_NA)
         MsgSetSignpost();
     gSpecialVar_Facing = direction;
     return bgEvent->bgUnion.script;
@@ -811,6 +860,8 @@ static bool8 TrySetUpWalkIntoSignpostScript(struct MapPosition * position, u16 m
         if (signpostType != SIGNPOST_SCRIPTED)
             return FALSE;
         SetUpWalkIntoSignScript(script, playerDirection);
+        if (IsWoodenSignAt(position))
+            MsgSetWoodenSignpost();
         return TRUE;
     }
 }

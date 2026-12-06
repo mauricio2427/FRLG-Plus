@@ -64,6 +64,8 @@ void ClearQuestLogInput(void);
 void ClearQuestLogInputIsDpadFlag(void);
 void MsgSetSignpost(void);
 void MsgSetNotSignpost(void);
+void MsgSetWoodenSignpost(void);
+bool8 IsMsgWoodenSignpost(void);
 bool8 IsMsgSignpost(void);
 bool8 IsQuestLogInputDpad(void);
 u8 GetRegisteredQuestLogInput(void);

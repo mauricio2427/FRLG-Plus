@@ -55,6 +55,7 @@ static u8 sMsgBoxIsCancelable;
 static u8 sQuestLogInput;
 static u8 sQuestLogInputIsDpad;
 static u8 sMsgIsSignpost;
+static u8 sMsgIsWoodenSignpost;
 
 extern ScrCmdFunc gScriptCmdTable[];
 extern ScrCmdFunc gScriptCmdTableEnd[];
@@ -297,11 +298,24 @@ bool8 CanWalkAwayToCancelMsgBox(void)
 void MsgSetSignpost(void)
 {
     sMsgIsSignpost = TRUE;
+    sMsgIsWoodenSignpost = FALSE;
+}
+
+void MsgSetWoodenSignpost(void)
+{
+    sMsgIsSignpost = TRUE;
+    sMsgIsWoodenSignpost = TRUE;
+}
+
+bool8 IsMsgWoodenSignpost(void)
+{
+    return sMsgIsSignpost == TRUE && sMsgIsWoodenSignpost == TRUE;
 }
 
 void MsgSetNotSignpost(void)
 {
     sMsgIsSignpost = FALSE;
+    sMsgIsWoodenSignpost = FALSE;
 }
 
 bool8 IsMsgSignpost(void)
