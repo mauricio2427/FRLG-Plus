@@ -16,6 +16,16 @@ static const union AnimCmd sAnimCmd_Leaf_1[] = {
     ANIMCMD_END
 };
 
+// With a follower the Pokemon walks in on its own, so the player only points at it:
+// the throw without its last frame (frames 0-3), as long as the regular animation.
+static const union AnimCmd sAnimCmd_PlayerFollower[] = {
+    ANIMCMD_FRAME(1, 20),
+    ANIMCMD_FRAME(2, 6),
+    ANIMCMD_FRAME(3, 30),
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END
+};
+
 static const union AnimCmd sAnimCmd_Pokedude_1[] = {
     ANIMCMD_FRAME(1, 24),
     ANIMCMD_FRAME(2, 9),
@@ -72,12 +82,14 @@ static const union AnimCmd gAnimCmd_EmMay_Steven_1[] =
 
 const union AnimCmd *const sBackAnims_Red[] = {
     sAnim_GeneralFrame0,
-    sAnimCmd_Red_1
+    sAnimCmd_Red_1,
+    sAnimCmd_PlayerFollower
 };
 
 const union AnimCmd *const sBackAnims_Leaf[] = {
     sAnim_GeneralFrame0,
-    sAnimCmd_Leaf_1
+    sAnimCmd_Leaf_1,
+    sAnimCmd_PlayerFollower
 };
 
 const union AnimCmd *const sBackAnims_Pokedude[] = {

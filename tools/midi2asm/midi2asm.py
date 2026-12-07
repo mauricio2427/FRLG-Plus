@@ -31,7 +31,8 @@ What it does, like Midi2ASM:
 - default duty cycles 2 and 1, envelope fade 7, wave 0 (Midi2ASM defaults).
 What it adds for GBA MIDIs:
 - chords are reduced to one note per channel.
-- the loop markers ([ and ]) become a sound_loop.
+- the loop markers ([ and ]) become a sound_loop. Songs without them loop
+  whole, unless --once is given: then they play once and end (jingles).
 - General MIDI drums are mapped to the Crystal drum kit 3 on the noise channel.
 """
 import argparse
@@ -247,7 +248,7 @@ class Writer:
             self.emit('%s, %d' % (cmd, n) if cmd != 'rest' else 'rest %d' % n)
 
 
-def build(path, name, chans, picks, shifts, notetype, out, waves, kit_check=True):
+def build(path, name, chans, picks, shifts, notetype, out, waves, kit_check=True, once=False):
     tpb, tempo, ls, le, parts = load(path)
     by_name = {p.name(): p for p in parts}
     unit = tpb * notetype / 48
@@ -255,7 +256,9 @@ def build(path, name, chans, picks, shifts, notetype, out, waves, kit_check=True
     loop_s = round((ls or 0) / unit)
     loop_e = round((le if le is not None else end_tick) / unit)
     bar = round(tpb * 4 / unit)
-    if le is None:
+    if once:   # play once and stop (jingles): no loop, end at the last note
+        loop_s = loop_e
+    elif le is None:
         loop_e = -(-loop_e // bar) * bar
     lines = ['; %s' % os.path.basename(path), '; Converted with tools/midi2asm (Midi2ASM by TriteHexagon, ported to Python)', '',
              'Music_%s:' % name, '\tchannel_count %d' % len([c for c in chans if chans[c]])]
@@ -300,10 +303,10 @@ def build(path, name, chans, picks, shifts, notetype, out, waves, kit_check=True
         t = 0
         looped = False
         for s, e, p, vel, vol in q + [[loop_e, loop_e, None, 0, 0]]:
-            if not looped and t < loop_s <= s:     # rest that reaches the loop start
+            if not once and not looped and t < loop_s <= s:     # rest that reaches the loop start
                 w.length('rest', loop_s - t)
                 t = loop_s
-            if not looped and t == loop_s:
+            if not once and not looped and t == loop_s:
                 w.lines.append('.loop:')
                 looped = True
                 w.octave = w.env = None            # restate them after the loop label
@@ -333,7 +336,7 @@ def build(path, name, chans, picks, shifts, notetype, out, waves, kit_check=True
                     w.octave = o
                 w.length('note %s' % NOTES[p % 12], e - s)
             t = e
-        w.emit('sound_loop 0, .loop')
+        w.emit('sound_ret' if once else 'sound_loop 0, .loop')
         lines += w.lines + ['']
     with open(out, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines))
@@ -351,6 +354,7 @@ def main():
     ap.add_argument('--shift', default='', help='octave shift per channel, e.g. 3=-1')
     ap.add_argument('--notetype', type=int, default=12, help='grid: 12 = 16th note (default), 6 = 32nd note')
     ap.add_argument('--wave', type=int, default=0, help='wave instrument for channel 3 (default 0)')
+    ap.add_argument('--once', action='store_true', help='play the song once and stop (for jingles that do not loop)')
     ap.add_argument('-o', '--out', help='output .asm file')
     a = ap.parse_args()
     if a.info:
@@ -367,7 +371,7 @@ def main():
     for kv in filter(None, a.shift.split(',')):
         k, v = kv.split('=')
         shifts[int(k)] = int(v)
-    tempo, ls, le = build(a.midi, a.name, chans, picks, shifts, a.notetype, a.out, a.wave)
+    tempo, ls, le = build(a.midi, a.name, chans, picks, shifts, a.notetype, a.out, a.wave, once=a.once)
     print('%s -> %s  tempo %d  loop %d-%d (notetype %d units)' % (a.midi, a.out, tempo, ls, le, a.notetype))
 
 

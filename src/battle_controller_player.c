@@ -2912,7 +2912,8 @@ static void PlayerHandleIntroTrainerBallThrow(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = PlayerThrowBall_StartAnimLinearTranslation;
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
     StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
-    StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
+    // Anim 2 (Red/Leaf back pics only): no throw, the follower walks in by itself
+    StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], IsBattlerFollower(gActiveBattler) ? 2 : 1);
     paletteNum = AllocSpritePalette(0xD6F8);
     LoadCompressedPalette(gTrainerBackPicPaletteTable[(gBattleTypeFlags & BATTLE_TYPE_LINK) ? gSaveBlock2Ptr->playerGender : GetPlayerBackTrainerPicId()].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;

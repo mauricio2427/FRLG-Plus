@@ -107,9 +107,15 @@ const struct Song gGBSSongTable[GBS_SONG_COUNT] =
     [GBS_MUSIC_GSC_SHOW_ME_AROUND] = SONG(gbs_Music_ShowMeAround, 0),
     [GBS_MUSIC_MIDI_ENCOUNTER_DEOXYS] = SONG(gbs_Music_EncounterDeoxysGB, 0),
     [GBS_MUSIC_MIDI_SCHOOL] = SONG(gbs_Music_SchoolGB, 0),
-    [GBS_MUSIC_MIDI_BATTLE_TOWER] = SONG(gbs_Music_BattleTowerRSGB, 0),
     [GBS_MUSIC_MIDI_VS_TRAINER_RS] = SONG(gbs_Music_VsTrainerRSGB, 0),
     [GBS_MUSIC_MIDI_VS_WILD_RS] = SONG(gbs_Music_VsWildRSGB, 0),
+    [GBS_MUSIC_GSC_BATTLE_TOWER_THEME] = SONG(gbs_Music_BattleTowerTheme, 0),
+    [GBS_MUSIC_GSC_BATTLE_TOWER_LOBBY] = SONG(gbs_Music_BattleTowerLobby, 0),
+    [GBS_SFX_GSC_MOVE_DELETED] = SONG(gbs_Sfx_MoveDeleted, 2),
+    [GBS_MUSIC_GSC_PROF_OAKS_POKEMON_TALK] = SONG(gbs_Music_ProfOaksPokemonTalk, 0),
+    [GBS_MUSIC_MIDI_GAME_FREAK] = SONG(gbs_Music_GameFreakGB, 0),
+    [GBS_MUSIC_MIDI_MYSTERY_GIFT] = SONG(gbs_Music_MysteryGiftGB, 0),
+    [GBS_MUSIC_MIDI_NEW_GAME_EXIT] = SONG(gbs_Music_NewGameExitGB, 0),
 };
 
 // Songs replaced by their GB SOUNDS version while the GB SOUNDS are on.
@@ -188,6 +194,7 @@ const struct GBSSongMapEntry gGBSSongMap[] =
     { MUS_VS_DEOXYS, GBS_MUSIC_MIDI_DEOXYS_BATTLE },
     { MUS_VS_LUGIA, GBS_MUSIC_LUGIA_BATTLE },
     { MUS_ENCOUNTER_GYM_LEADER, GBS_MUSIC_MIDI_ENCOUNTER_GYM_LEADER },
+    { MUS_CAUGHT_INTRO, GBS_SFX_GSC_CAUGHT_MON },
     { MUS_CAUGHT, GBS_MUSIC_GSC_SUCCESSFUL_CAPTURE },
     // Jingles and events
     { MUS_RS_HEAL, GBS_SFX_RBY_PKMN_HEALED },
@@ -201,11 +208,18 @@ const struct GBSSongMapEntry gGBSSongMap[] =
     { MUS_FOLLOW_ME, GBS_MUSIC_GSC_SHOW_ME_AROUND },
     { MUS_NEW_GAME_INTRO, GBS_MUSIC_RBY_ROUTES2 },
     { MUS_NEW_GAME_INSTRUCT, GBS_MUSIC_RBY_ROUTES2 },
+    { MUS_NEW_GAME_EXIT, GBS_MUSIC_MIDI_NEW_GAME_EXIT },
+    { MUS_GAME_FREAK, GBS_MUSIC_MIDI_GAME_FREAK },
+    { MUS_MYSTERY_GIFT, GBS_MUSIC_MIDI_MYSTERY_GIFT },
+    { MUS_MOVE_DELETED, GBS_SFX_GSC_MOVE_DELETED },
+    { MUS_TEACHY_TV_MENU, GBS_MUSIC_GSC_PROF_OAKS_POKEMON_TALK },
     { MUS_SLOW_PALLET, GBS_MUSIC_RBY_PALLET_TOWN },
-    // Battle Tower, Artisan Cave, Deoxys and Sevault Canyon (converted from the MIDIs)
+    // Battle Frontier (Crystal's Battle Tower), Artisan Cave, Deoxys and Sevault Canyon (converted from the MIDIs)
     { MUS_ENCOUNTER_DEOXYS, GBS_MUSIC_MIDI_ENCOUNTER_DEOXYS },
     { MUS_SCHOOL, GBS_MUSIC_MIDI_SCHOOL },
-    { MUS_B_TOWER_RS, GBS_MUSIC_MIDI_BATTLE_TOWER },
+    { MUS_B_TOWER_RS, GBS_MUSIC_GSC_BATTLE_TOWER_LOBBY },
+    { MUS_B_FRONTIER, GBS_MUSIC_GSC_BATTLE_TOWER_THEME },
+    { MUS_LILYCOVE_MUSEUM, GBS_MUSIC_GSC_BATTLE_TOWER_LOBBY },
     { MUS_RS_VS_TRAINER, GBS_MUSIC_MIDI_VS_TRAINER_RS },
     { MUS_RS_VS_WILD, GBS_MUSIC_MIDI_VS_WILD_RS },
     // Sevii Islands towns

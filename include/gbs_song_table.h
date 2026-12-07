@@ -113,8 +113,14 @@ extern const struct SongHeader gbs_SFX_Slots_Reward;
 extern const struct SongHeader gbs_Music_ShowMeAround;
 extern const struct SongHeader gbs_Music_EncounterDeoxysGB;
 extern const struct SongHeader gbs_Music_SchoolGB;
-extern const struct SongHeader gbs_Music_BattleTowerRSGB;
 extern const struct SongHeader gbs_Music_VsTrainerRSGB;
 extern const struct SongHeader gbs_Music_VsWildRSGB;
+extern const struct SongHeader gbs_Music_BattleTowerTheme;
+extern const struct SongHeader gbs_Music_BattleTowerLobby;
+extern const struct SongHeader gbs_Sfx_MoveDeleted;
+extern const struct SongHeader gbs_Music_ProfOaksPokemonTalk;
+extern const struct SongHeader gbs_Music_GameFreakGB;
+extern const struct SongHeader gbs_Music_MysteryGiftGB;
+extern const struct SongHeader gbs_Music_NewGameExitGB;
 
 #endif // GUARD_GBS_SONG_TABLE_H

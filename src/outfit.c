@@ -31,7 +31,7 @@
 // ---------------------------------------------------------------------------
 
 static const u8 sText_OutfitName_FRLG[] = _("KANTO STYLE");
-static const u8 sText_OutfitDesc_FRLG[] = _("The usual look of\na young trainer\nfrom KANTO.");
+static const u8 sText_OutfitDesc_FRLG[] = _("The usual look\nof a young\nKANTO trainer.");
 static const u8 sText_OutfitName_Classic[] = _("CLASSIC");
 static const u8 sText_OutfitDesc_Classic[] = _("A retro look\nfrom the original\nadventure.");
 

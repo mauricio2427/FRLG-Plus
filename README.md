@@ -14,7 +14,7 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 ### Following Pokémon
 * The first conscious Pokémon in your party follows you around the overworld, HGSS style, with a bobbing walk and idle animations.
 * Talk to your follower to see its reactions: emotion bubbles and messages that depend on where you are and how it's feeling.
-* Followers walk into and out of battle instead of being thrown out of a Poké Ball.
+* Followers walk into and out of battle instead of being thrown out of a Poké Ball. As they walk in, your player points at them instead of throwing a ball.
 * Followers use field moves themselves when they know them: they jump into the water to Surf, take off for Fly, spin away with Teleport, dig the hole for Dig, and smash rocks with Rock Smash.
 * Trainers' lines of sight are never blocked by your follower. If a trainer has to walk over it to reach you, it goes back into its Poké Ball first.
 * Followers can be turned on or off in the **Key System Settings** (FOLLOWERS).
@@ -73,18 +73,20 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
   * Lavender Town plays the GSC Lavender Town theme once Mr. Fuji gives you the Poké Flute.
   * Sevii Islands: Lake of Rage on the routes, Azalea Town on Six Island, Violet City on Seven Island, Mt. Moon (the GSC Rock Tunnel theme) in Navel Rock, and the GSC Kanto wild and trainer battle themes.
   * The Elite Four plays the GSC Kanto Gym Leader battle theme, and Team Rocket battles (grunts, admins and Giovanni) play the GSC Team Rocket battle theme.
-  * The legendary beasts' battle (Suicune), evolution and the jingle when it ends, catching a Pokémon, and the level up, item, key item, TM and badge jingles.
+  * The legendary beasts' battle (Suicune), evolution and the jingle when it ends, catching a Pokémon and the jingle before it, and the level up, item, key item, TM and badge jingles.
   * The GSC "Show Me Around" theme plays when someone leads you somewhere, like Prof. Oak in Pallet Town or the guide in Pewter City.
+  * The Battle Frontier plays Crystal's Battle Tower music: the Battle Tower theme outside, and the Battle Tower lobby theme inside the Battle Tower and the Ranking Hall.
+  * The Move Deleter's jingle, and Prof. Oak's Pokémon Talk radio show on the Teachy TV menu.
 * Your rival's battles play the Red/Blue/Yellow trainer battle theme, Tanoby Ruins and the Dotted Hole play the Diglett's Cave / Seafoam Islands theme, and the Sevii Pokémon Center plays the Red/Blue/Yellow Pokémon Center theme.
 * **Hoenn music**: the Sevii Islands places that use Ruby/Sapphire/Emerald music play Game Boy demakes of those songs, made by the community for Gold/Silver/Crystal hacks: One Island (Dewford Town), Two Island (Fortree City), the Kindle Road (Route 113), Bond Bridge (Route 104), Cape Brink (Route 110), the Trainer Tower area (Route 119), Sevault Canyon (Route 120), Mt. Ember (Mt. Chimney), Icefall Cave (Cave of Origin), the Lost Cave (Mt. Pyre), the Faraway and Southern Islands (Abandoned Ship), the Celadon Department Store (Pokémart) and the Cable Car.
-* Songs that had no Game Boy version were converted from the game's own MIDI files with a Midi2ASM-style converter: Three, Four and Five Island, Route 122, Petalburg Woods, the Trainer Tower, diving, the Gym Leader encounter, the Two Island Game Corner, Deoxys' appearance and battle, the Chansey dance in Sevault Canyon, the Battle Tower with its battles, and the wild battles in Artisan Cave and against Latias and Latios on Southern Island. These are automatic conversions, so they are simpler than the hand-made ones.
+* Songs that had no Game Boy version were converted from the game's own MIDI files with a Midi2ASM-style converter: Three, Four and Five Island, Route 122, Petalburg Woods, the Trainer Tower, diving, the Gym Leader encounter, the Two Island Game Corner, Deoxys' appearance and battle, the Chansey dance in Sevault Canyon, the Battle Tower battles, the Game Freak logo, the end of Prof. Oak's speech, Mystery Gift, and the wild battles in Artisan Cave and against Latias and Latios on Southern Island. These are automatic conversions, so they are simpler than the hand-made ones.
 * Battles against legendary Pokémon (also Mewtwo) play a Game Boy demake of the FRLG legendary battle theme by LuciShrimp, from the Kanto Expansion Pak. Battles against Ho-Oh, Lugia and Mew have custom GB arrangements.
-* Songs without a GB version (the Union Room and link minigames, the area outside the Battle Tower and a few jingles) keep playing normally. Sound effects and cries are not affected.
+* Songs without a GB version (the Union Room and link minigames, and the Trainer Card photo jingle) keep playing normally. Sound effects and cries are not affected.
 * The GB Sounds only change your own game's music, and they are turned off while you link with another game (see *Outfits* above), so compatibility with the vanilla games is unaffected.
 * For developers:
   * `tools/red2gbs/red2gbs.py` converts songs from [pret/pokered](https://github.com/pret/pokered) to the GBS format. With `--sfx` it also converts jingles and sound effects to the GB sound effect channels.
   * `tools/crystal2gbs/crystal2gbs.py` converts songs in the [pret/pokecrystal](https://github.com/pret/pokecrystal) format, including the demixes made for Crystal-based hacks.
-  * `tools/midi2asm/midi2asm.py` turns a MIDI file into a pokecrystal song: a Python port of [Midi2ASM](https://github.com/TriteHexagon/Midi2ASM-Converter) for the GBA MIDIs.
+  * `tools/midi2asm/midi2asm.py` turns a MIDI file into a pokecrystal song: a Python port of [Midi2ASM](https://github.com/TriteHexagon/Midi2ASM-Converter) for the GBA MIDIs. With `--once` the song plays once and stops, for jingles that do not loop.
   * `tools/gbs_preview/gbs_preview.py` renders a GB song to a .wav file to listen to it without an emulator: any song of the built ROM, or a converted song file that is not in the ROM yet (`--asm`). It also prints how long a jingle lasts.
   * `src/gbs_song_table.c` lists which songs are replaced by which GB version.
 
