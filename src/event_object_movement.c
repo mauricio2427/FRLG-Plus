@@ -2305,9 +2305,24 @@ void FreePlayerFieldEffectPalette(void)
     FreeSpritePaletteByTag(OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS);
 }
 
+// PALSLOT_PLAYER is shared by every sprite drawn with the player's palette. Several paths
+// (the map's base palette set, NPC reflections, objects using the default Red/Green
+// graphics) put the default FRLG player palette there, which would recolor a player
+// wearing another outfit. Keep the worn outfit's palette in that slot instead.
+static u16 GetPlayerSlotPaletteTag(u16 paletteTag, u8 paletteSlot)
+{
+    if (paletteSlot == PALSLOT_PLAYER && GetPlayerOutfit() != DEFAULT_OUTFIT
+     && (paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_RED || paletteTag == OBJ_EVENT_PAL_TAG_PLAYER_GREEN))
+    {
+        u8 gfxId = GetPlayerAvatarGraphicsIdByOutfitStateIdAndGender(GetPlayerOutfit(), PLAYER_AVATAR_GFX_NORMAL, gSaveBlock2Ptr->playerGender);
+        return GetObjectEventGraphicsInfo(gfxId)->paletteTag;
+    }
+    return paletteTag;
+}
+
 void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
 {
-    u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
+    u8 paletteIndex = FindObjectEventPaletteIndexByTag(GetPlayerSlotPaletteTag(paletteTag, paletteSlot));
 
     LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
     ApplyGlobalFieldPaletteTint(paletteSlot);
@@ -2341,6 +2356,7 @@ void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
 {
     u32 i;
 
+    tag = GetPlayerSlotPaletteTag(tag, slot);
     PatchObjectPalette(tag, slot);
     for (i = 0; gPlayerReflectionPaletteSets[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {

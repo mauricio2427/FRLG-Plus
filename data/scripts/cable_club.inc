@@ -88,6 +88,7 @@ CableClub_EventScript_ExitLinkRoom::
 	special DrawWholeMapView
 	playse SE_CLICK
 	erasebox 0, 0, 29, 19
+	call CableClub_EventScript_RestoreLinkFeatures
 	releaseall
 	end
 
@@ -98,6 +99,7 @@ CableClub_EventScript_ExitMinigameRoom::
 	special DrawWholeMapView
 	playse SE_CLICK
 	erasebox 0, 0, 29, 19
+	call CableClub_EventScript_RestoreLinkFeatures
 	releaseall
 	end
 
@@ -125,6 +127,7 @@ CableClub_EventScript_ExitTradeCenter::
 	special DrawWholeMapView
 	playse SE_CLICK
 	erasebox 0, 0, 29, 19
+	call CableClub_EventScript_RestoreLinkFeatures
 	releaseall
 	end
 
@@ -151,6 +154,7 @@ CableClub_EventScript_ExitUnionRoom::
 	special DrawWholeMapView
 	playse SE_CLICK
 	erasebox 0, 0, 29, 19
+	call CableClub_EventScript_RestoreLinkFeatures
 	releaseall
 	end
 
@@ -365,6 +369,7 @@ CableClub_EventScript_ConfirmNumberAndRestart::
 	special CloseLink  @ Redundant
 	special HelpSystem_Enable
 	msgbox CableClub_Text_PleaseConfirmNumberAndRestart
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -447,6 +452,7 @@ CableClub_EventScript_AbortLinkPlayerNotReady::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_NotSetUpForFarAwayRegion
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -454,6 +460,7 @@ CableClub_EventScript_AbortLinkOtherTrainerNotReady::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_OtherTrainerNotReady
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -461,6 +468,7 @@ CableClub_EventScript_AbortLinkConnectionError::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_LinkErrorPleaseReset
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -468,6 +476,7 @@ CableClub_EventScript_AbortLinkSomeoneNotReady::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_SomeoneIsNotReadyToLink
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -475,6 +484,7 @@ CableClub_EventScript_AbortLinkDifferentSelections::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_PlayersMadeDifferentSelections
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -482,6 +492,7 @@ CableClub_EventScript_AbortLink::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_PleaseVisitAgain
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -489,6 +500,7 @@ CableClub_EventScript_AbortMinigame::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_ComeAgain
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -503,6 +515,7 @@ CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants::
 	special CloseLink
 	special HelpSystem_Enable
 	msgbox CableClub_Text_IncorrectNumberOfParticipants
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	end
 
@@ -512,6 +525,88 @@ CableClub_EventScript_AbortLinkPlayerHasBadEgg::
 	msgbox CableClub_Text_YouHaveAMonThatCantBeTaken
 	release
 	end
+
+@ The GB SOUNDS and outfits only exist in this hack, so they are turned off
+@ before linking and given back afterwards (see src/link_features.c).
+@ Returns VAR_RESULT FALSE if the player doesn't want to turn them off.
+CableClub_EventScript_CheckLinkFeatures::
+	callnative GetLinkIncompatibleFeatures
+	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_LinkFeaturesOk
+	goto_if_eq VAR_RESULT, LINK_FEATURE_GBS, CableClub_EventScript_AskTurnOffGBS
+	goto_if_eq VAR_RESULT, LINK_FEATURE_OUTFIT, CableClub_EventScript_AskChangeOutfit
+	msgbox CableClub_Text_TurnOffGBSAndChangeOutfit, MSGBOX_YESNO
+	goto CableClub_EventScript_LinkFeaturesAnswer
+
+CableClub_EventScript_AskTurnOffGBS::
+	msgbox CableClub_Text_TurnOffGBS, MSGBOX_YESNO
+	goto CableClub_EventScript_LinkFeaturesAnswer
+
+CableClub_EventScript_AskChangeOutfit::
+	msgbox CableClub_Text_ChangeOutfit, MSGBOX_YESNO
+	goto CableClub_EventScript_LinkFeaturesAnswer
+
+CableClub_EventScript_LinkFeaturesAnswer::
+	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_LinkFeaturesDeclined
+	closemessage
+	callnative GetLinkIncompatibleFeatures
+	goto_if_eq VAR_RESULT, LINK_FEATURE_GBS, CableClub_EventScript_TurnOffGBSOnly
+	callnative SavePlayerFacingForSpin
+	playse SE_M_TELEPORT
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_OutfitSpin
+	waitmovement 0
+	callnative DisableLinkIncompatibleFeatures
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_OutfitSpin
+	waitmovement 0
+	callnative RestorePlayerFacingAfterSpin
+	goto CableClub_EventScript_LinkFeaturesOk
+
+CableClub_EventScript_TurnOffGBSOnly::
+	playse SE_PC_OFF
+	callnative DisableLinkIncompatibleFeatures
+	waitse
+CableClub_EventScript_LinkFeaturesOk::
+	setvar VAR_RESULT, TRUE
+	return
+
+CableClub_EventScript_LinkFeaturesDeclined::
+	setvar VAR_RESULT, FALSE
+	return
+
+@ Gives back the GB SOUNDS and outfit the player had before linking, if any.
+CableClub_EventScript_RestoreLinkFeatures::
+	callnative GetLinkFeaturesToRestore
+	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_RestoreLinkFeaturesEnd
+	closemessage
+	goto_if_eq VAR_RESULT, LINK_FEATURE_GBS, CableClub_EventScript_RestoreGBSOnly
+	callnative SavePlayerFacingForSpin
+	playse SE_M_TELEPORT
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_OutfitSpin
+	waitmovement 0
+	callnative RestoreLinkIncompatibleFeatures
+	applymovement OBJ_EVENT_ID_PLAYER, Movement_OutfitSpin
+	waitmovement 0
+	callnative RestorePlayerFacingAfterSpin
+	return
+
+CableClub_EventScript_RestoreGBSOnly::
+	playse SE_PC_ON
+	callnative RestoreLinkIncompatibleFeatures
+	waitse
+CableClub_EventScript_RestoreLinkFeaturesEnd::
+	return
+
+Movement_OutfitSpin:
+	.rept 2
+	face_down
+	delay_2
+	face_left
+	delay_2
+	face_up
+	delay_2
+	face_right
+	delay_2
+	.endr
+	step_end
 
 CableClub_EventScript_WirelessClubAdjustements::
 	msgbox Text_WirelessClubUndergoingAdjustments
@@ -756,6 +851,8 @@ CableClub_EventScript_UnionRoomAttendant::
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	specialvar VAR_RESULT, IsWirelessAdapterConnected
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_UnionRoomAdapterNotConnected
+	call CableClub_EventScript_CheckLinkFeatures
+	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	message CableClub_Text_WelcomeUnionRoomEnter
 	waitmessage
 	goto CableClub_EventScript_AskEnterUnionRoom
@@ -858,6 +955,8 @@ CableClub_EventScript_DirectCornerAttendant::
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements
 	specialvar VAR_RESULT, IsBadEggInParty
 	goto_if_eq VAR_RESULT, TRUE, CableClub_EventScript_AbortLinkPlayerHasBadEgg
+	call CableClub_EventScript_CheckLinkFeatures
+	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	specialvar VAR_RESULT, IsWirelessAdapterConnected
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_WelcomeToCableClub
 	message CableClub_Text_WelcomeWhichDirectCornerRoom
@@ -978,6 +1077,7 @@ CableClub_EventScript_TryLeadGroup2Players::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderFrom2
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryLeadGroup2Players
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -986,6 +1086,7 @@ CableClub_EventScript_TryJoinGroup2Players::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderFrom2
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryJoinGroup2Players
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1007,6 +1108,7 @@ CableClub_EventScript_TryLeadGroup4Players::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderFrom4
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryLeadGroup4Players
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1015,6 +1117,7 @@ CableClub_EventScript_TryJoinGroup4Players::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderFrom4
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryJoinGroup4Players
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1036,6 +1139,7 @@ CableClub_EventScript_TryLeadGroupXPlayers::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeader
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryLeadGroupXPlayers
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1044,6 +1148,7 @@ CableClub_EventScript_TryJoinGroupXPlayers::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeader
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryJoinGroupXPlayers
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1170,6 +1275,8 @@ JoyfulGameCorner_EventScript_MinigameAttendant::
 	waitmessage
 	specialvar VAR_RESULT, IsWirelessAdapterConnected
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AdapterNotConnectedMinigame
+	call CableClub_EventScript_CheckLinkFeatures
+	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortMinigame
 	delay 60
 	special HelpSystem_Disable
 	message Text_PlayWhichGame
@@ -1230,6 +1337,7 @@ CableClub_EventScript_TryBecomeMinigameLinkLeader::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterMinigame
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderMinigame
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryBecomeMinigameLinkLeader
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1238,6 +1346,7 @@ CableClub_EventScript_TryJoinMinigameLinkGroup::
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterMinigame
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_ChooseLinkLeaderMinigame
 	goto_if_eq VAR_RESULT, LINKUP_RETRY_ROLE_ASSIGN, CableClub_EventScript_TryJoinMinigameLinkGroup
+	call CableClub_EventScript_RestoreLinkFeatures
 	release
 	return
 
@@ -1713,3 +1822,22 @@ CableClub_Text_ExplainWirelessClub::
 CableClub_Text_HopeYouEnjoyWirelessSystem::
 	.string "I hope you enjoy the Wireless\n"
 	.string "Communication System.$"
+
+CableClub_Text_TurnOffGBS::
+	.string "To link with other TRAINERS, the\n"
+	.string "GB SOUNDS must be turned off.\p"
+	.string "They'll be turned back on when\n"
+	.string "you return. Is that okay?$"
+
+CableClub_Text_ChangeOutfit::
+	.string "To link with other TRAINERS, you\n"
+	.string "must wear your usual outfit.\p"
+	.string "You'll get your outfit back when\n"
+	.string "you return. Is that okay?$"
+
+CableClub_Text_TurnOffGBSAndChangeOutfit::
+	.string "To link with other TRAINERS, the\n"
+	.string "GB SOUNDS must be turned off, and\l"
+	.string "you must wear your usual outfit.\p"
+	.string "You'll get them back when you\n"
+	.string "return. Is that okay?$"

@@ -626,6 +626,7 @@ gSongTable::
 	song mus_vs_lugia, 0, 0
 	song mus_hg_route1, 0, 0
 	song mus_rg_vs_rival, 0, 0
+	song mus_evolution, 0, 0 @ MUS_RG_SAFARI_ZONE
 
 	.align 2
 dummy_song_header:

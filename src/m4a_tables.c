@@ -1,4 +1,5 @@
 #include "gba/m4a_internal.h"
+#include "gbs.h"
 
 // Some of these functions have different signatures, so we need to make this
 // an array of void pointers or a struct. It's simpler to just make it an array
@@ -10,7 +11,7 @@ void *const gMPlayJumpTableTemplate[] =
     ply_patt,
     ply_pend,
     ply_rept,
-    ply_fine,
+    ply_gbs_switch, // 0xB6: switch this track to the GBS engine
     ply_fine,
     ply_fine,
     ply_fine,

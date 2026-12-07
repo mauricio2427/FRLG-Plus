@@ -1234,6 +1234,7 @@ SECTIONS {
         src/*.o(.text);
         src/*.o(.rodata);
         data/*.o(.rodata);
+        sound/songs/gbs/*.o(.rodata);
     } = 0
 
     /* DWARF 2 sections */

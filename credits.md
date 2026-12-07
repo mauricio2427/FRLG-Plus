@@ -16,7 +16,21 @@
 * Jaizu - HGSS map popups for Emerald, used as the base for the HGSS-style location signs ([Jaizu/pokeemerald](https://github.com/Jaizu/pokeemerald/tree/map_popups))
 * torterra09 - HGSS Area Icons (location sign art)
 * Phantonomy (Ddaretrogamer) - Start menu color switcher ([Ddaretrogamer/pokeemerald-expansion](https://github.com/Ddaretrogamer/pokeemerald-expansion/tree/vol_start_menu_pal_switcher))
-  
 * mudskipper13 - Outfit System: code, grid menu, Outfit Box menu graphics and item icon ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/archive/outfits-system-vanilla))
 * hyo - Classic (Gen 1 style) Red sprites
 * kwenio \& grintoul - Classic (Gen 1 style) Green sprites
+
+### GB Sounds
+* Jambo51/CoolerMaster, huderlem \& Sierraffinity - GB Sounds engine (GBS), which plays Game Boy music on the GBA's GB sound channels
+* ShinyDragonHunter - GB Sounds port to the decomps, Gold/Silver/Crystal song conversions, custom GB arrangements (Ho-Oh and Mew battles) and the GB SOUNDS item icon ([ShinyDragonHunter/pokeemerald](https://github.com/ShinyDragonHunter/pokeemerald/tree/GameboySounds))
+* MrCheeze - Mew battle theme demix used for its GB version
+* LuciShrimp ([Kanto Expansion Pak](https://github.com/TwitchPlaysPokemon/anniversary-kep)) - legendary Pokémon battle demake (FRLG/Emerald legendary theme), used for the legendary and Mewtwo battles
+* Mmmmmm - Ruby/Sapphire/Emerald demixes: Mt. Chimney, Mt. Pyre, Abandoned Ship and Cable Car
+* ShantyTown - Dewford Town demix (RSE)
+* Monstarules - Route 110 demix (RSE)
+* TriteHexagon - Fortree City and Route 113 demixes (RSE), and [Midi2ASM](https://github.com/TriteHexagon/Midi2ASM-Converter), whose conversion method is used by `tools/midi2asm`
+* The [Pokémon Prism](https://github.com/Xalusc/POKEPRISM) music team (LevusBevus, GRonnoc, Cat333Pokemon, KoolBoyMan and others) - Route 104, Route 119 and Route 120 demixes (RSE)
+* PiaCarrot ([Pokémon Orange](https://github.com/PiaCarrot/pokeorange)) - Cave of Origin demix (RSE) and Lugia battle GB arrangement
+* Rangi42 ([Polished Crystal](https://github.com/Rangi42/polishedcrystal) \& [Island Walker](https://github.com/Rangi42/island-walker)) - collections of the demixes above, and the RS Pokémart demix
+* pret ([pokered](https://github.com/pret/pokered), [pokecrystal](https://github.com/pret/pokecrystal) \& [pokefirered](https://github.com/pret/pokefirered)) - original Red/Blue/Yellow and Gold/Silver/Crystal music data (including the jingles: Pokémon healed, Pokédex rating, Poké Flute, Jigglypuff's song, slot machine prize, key item and caught Pokémon), and the MIDI files of the FireRed/LeafGreen sound data (also its Ruby/Sapphire songs) used for the songs converted with `tools/midi2asm`
+* Junichi Masuda, Go Ichinose \& Game Freak's sound team - composers of the original music: the Game Boy songs, and the Ruby/Sapphire/Emerald and FireRed/LeafGreen songs that were demade or converted to GB

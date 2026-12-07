@@ -1,5 +1,6 @@
 #include "global.h"
 #include "outfit.h"
+#include "gbs.h"
 #include "gflib.h"
 #include "bg_regs.h"
 #include "cable_club.h"
@@ -54,6 +55,7 @@
 #include "constants/abilities.h"
 #include "constants/cable_club.h"
 #include "constants/event_objects.h"
+#include "link_features.h"
 #include "constants/maps.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
@@ -865,6 +867,7 @@ static void LoadMapFromWarp(bool32 unused)
 {
     bool8 isOutdoors;
 
+    TryRestoreLinkFeaturesOnWarp();
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     isOutdoors = IsMapTypeOutdoors(gMapHeader.mapType);
@@ -1134,7 +1137,7 @@ void Overworld_PlaySpecialMapMusic(void)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(POKEMON_LEAGUE_CHAMPIONS_ROOM))
     {
         PlayerGetDestCoords(&x, &y);
-        if (y - 7 < 11 && gMPlayInfo_BGM.songHeader == &mus_victory_gym_leader)
+        if (y - 7 < 11 && gMPlayInfo_BGM.songHeader == GetSong(MUS_VICTORY_GYM_LEADER)->header)
         {
             FadeInBGM(4);
             return;
@@ -1825,6 +1828,8 @@ void CB2_ContinueSavedGame(void)
     UnfreezeObjectEvents();
     Overworld_ResetStateOnContinue();
     Outfit_OnLoadSavedGame();
+    if (!CheckBagHasItem(ITEM_GB_SOUNDS, 1)) // saves from before the GB SOUNDS
+        AddBagItem(ITEM_GB_SOUNDS, 1);
     InitMapFromSavedGame();
     PlayTimeCounter_Start();
     ScriptContext_Init();
@@ -2460,6 +2465,8 @@ void CB2_EnterFieldFromQuestLog(void)
     UnfreezeObjectEvents();
     Overworld_ResetStateOnContinue();
     Outfit_OnLoadSavedGame();
+    if (!CheckBagHasItem(ITEM_GB_SOUNDS, 1)) // saves from before the GB SOUNDS
+        AddBagItem(ITEM_GB_SOUNDS, 1);
     InitMapFromSavedGame();
     PlayTimeCounter_Start();
     CheckNationalDexEligibilityOnSaveLoad();

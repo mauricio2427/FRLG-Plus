@@ -301,7 +301,8 @@ struct MusicPlayerTrack
     u8 pseudoEchoLength;
     struct SoundChannel *chan;
     struct ToneData tone;
-    u8 gap[10];
+    u8 gbsChannel; // nonzero: this track is driven by the GBS engine
+    u8 gap[9];
     u16 unk_3A;
     u32 unk_3C;
     u8 *cmdPtr;
@@ -338,6 +339,7 @@ struct MusicPlayerInfo
     u16 fadeOI;
     u16 fadeOC;
     u16 fadeOV;
+    u16 gbsTempo;
     struct MusicPlayerTrack *tracks;
     struct ToneData *tone;
     u32 ident;

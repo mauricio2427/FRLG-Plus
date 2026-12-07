@@ -39,6 +39,8 @@
 #include "constants/songs.h"
 #include "constants/field_weather.h"
 #include "outfit.h"
+#include "sound.h"
+#include "constants/flags.h"
 
 static EWRAM_DATA void (*sItemUseOnFieldCB)(u8 taskId) = NULL;
 
@@ -763,6 +765,33 @@ static void Task_UseOutfitBoxFromField(u8 taskId)
         OpenOutfitMenu(CB2_ReturnToField);
         DestroyTask(taskId);
     }
+}
+
+static const u8 sText_GBSoundsOn[] = _("Turned on the power for the\nGB SOUNDS.");
+static const u8 sText_GBSoundsOff[] = _("Turned off the power for the\nGB SOUNDS.");
+
+void FieldUseFunc_GBSounds(u8 taskId)
+{
+    u16 music;
+    const u8 *text;
+
+    if (FlagGet(FLAG_SYS_GBS_ENABLED))
+    {
+        FlagClear(FLAG_SYS_GBS_ENABLED);
+        text = sText_GBSoundsOff;
+    }
+    else
+    {
+        FlagSet(FLAG_SYS_GBS_ENABLED);
+        text = sText_GBSoundsOn;
+    }
+
+    // Restart the current music so the change is heard right away.
+    music = GetCurrentMapMusic();
+    if (music != MUS_DUMMY && music != MUS_NONE)
+        PlayNewMapMusic(music);
+
+    DisplayItemMessageInCurrentContext(taskId, gTasks[taskId].data[3], FONT_NORMAL, text);
 }
 
 void FieldUseFunc_VsSeeker(u8 taskId)

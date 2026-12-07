@@ -555,6 +555,7 @@
 #define MUS_VS_LUGIA				622
 #define MUS_HG_ROUTE1				623
 #define MUS_RG_VS_RIVAL				624
+#define MUS_RG_SAFARI_ZONE			625 // same song as MUS_EVOLUTION; separate id so GB SOUNDS can tell them apart
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

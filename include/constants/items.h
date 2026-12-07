@@ -54,7 +54,7 @@
 #define ITEM_YELLOW_SHARD 50
 #define ITEM_GREEN_SHARD 51
 #define ITEM_OUTFIT_BOX 52 // was ITEM_034 (unused)
-#define ITEM_035 53
+#define ITEM_GB_SOUNDS 53 // was ITEM_035 (unused)
 #define ITEM_036 54
 #define ITEM_037 55
 #define ITEM_038 56

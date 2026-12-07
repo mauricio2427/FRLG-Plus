@@ -3289,6 +3289,8 @@ extern const u32 gItemIcon_TownMap[];
 extern const u32 gItemIconPalette_TownMap[];
 extern const u32 gItemIcon_OutfitBox[];
 extern const u32 gItemIconPalette_OutfitBox[];
+extern const u32 gItemIcon_GBSounds[];
+extern const u32 gItemIconPalette_GBSounds[];
 extern const u32 gItemIcon_VSSeeker[];
 extern const u32 gItemIconPalette_VSSeeker[];
 extern const u32 gItemIcon_FameChecker[];

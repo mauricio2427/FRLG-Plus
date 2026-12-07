@@ -1,5 +1,6 @@
 #include "global.h"
 #include "outfit.h"
+#include "constants/items.h"
 #include "gflib.h"
 #include "random.h"
 #include "overworld.h"
@@ -144,6 +145,7 @@ void NewGameInitData(void)
     ClearBag();
     DeserializeTmHmItemSlots();
     Outfit_InitNewGame();
+    AddBagItem(ITEM_GB_SOUNDS, 1);
     NewGameInitPCItems();
     ClearEnigmaBerries();
     InitEasyChatPhrases();

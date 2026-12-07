@@ -27,6 +27,7 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * The outfit changes the player everywhere: walking, running, cycling, surfing, diving, fishing, field moves, the VS Seeker, the battle back sprite, the trainer pic (Trainer Card, Pokédex, Hall of Fame, battle intro) and the Town Map icon.
 * Open the OUTFIT BOX from the Bag, or register it to SELECT. Outfits can only be changed while on foot.
 * Your outfit is only shown in your own game: link battles, trades and the Union Room keep the default look, so compatibility with the vanilla games is unaffected.
+* Before you link with another game (Cable Club, Wireless Club, Union Room or the Two Island minigames), the attendant asks you to change back into your usual outfit and turn off the GB SOUNDS. Your player spins around while changing clothes, and gets the outfit and the GB SOUNDS back when leaving the link room.
 
 ### Overworld visuals
 * HGSS-style tilesets for Kanto and the Sevii Islands, plus new interior tilesets and new cave tilesets for Mt. Moon and Victory Road.
@@ -54,6 +55,38 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
   * A peaceful **Lavender Town** theme that plays once Mr. Fuji gives you the Poké Flute.
   * Updated Route 11 theme and other MIDI updates.
 * The sound engine supports songs with more tracks to fit the new arrangements.
+
+### GB Sounds
+* The **GB SOUNDS** are a new Key Item that switches the music to its original **Game Boy** versions, like the GB Sounds of HeartGold and SoulSilver. You get it at the start of a new game, and older saves receive it automatically when they are loaded.
+* Use it from the Bag or register it to SELECT to turn the GB Sounds on or off. The music changes right away, and the setting is saved with your game.
+* The GB songs are not recordings: they are Game Boy music data (the original songs, or demakes made in the same format), played by a Game Boy sound engine (GBS) on the GBA's own GB sound channels, so they sound like a real Game Boy game.
+* **Kanto uses the Red/Blue/Yellow music**:
+  * Towns and cities: Pallet Town, Viridian/Pewter/Saffron, Cerulean/Fuchsia, Vermilion, Lavender Town, Celadon and Cinnabar Island.
+  * Routes: Routes 1–2, Routes 3–10 and 16–22 (including the sea routes), Routes 11–15 and Routes 24–25, plus Cycling Road.
+  * Caves and buildings: Mt. Moon and Rock Tunnel, Diglett's Cave and the Seafoam Islands, the Rocket Hideout and Cerulean Cave, the S.S. Anne, the Pokémon Tower, Silph Co., the Pokémon Mansion, the Game Corner, the Safari Zone, Gyms, Pokémon Centers, and Route 23/Indigo Plateau.
+  * Events: the title screen and the Gengar vs. Nidorino intro, Prof. Oak's speech at the start of a new game, Prof. Oak and his lab, your rival's appearance and exit, Surfing, the Hall of Fame room and the Hall of Fame, and the credits.
+  * Jingles: healing your Pokémon, Prof. Oak's Pokédex rating, the Poké Flute, the Jigglypuff song in Pewter City and the slot machine prizes.
+  * Battles: wild, trainer, Gym Leader and Champion battles, their victory themes, and the trainer encounter themes.
+* **Gold/Silver/Crystal music is kept for special places**:
+  * Viridian Forest, Berry Forest and Pattern Bush play the GSC Route 2 theme.
+  * Victory Road plays the GSC Victory Road theme.
+  * Lavender Town plays the GSC Lavender Town theme once Mr. Fuji gives you the Poké Flute.
+  * Sevii Islands: Lake of Rage on the routes, Azalea Town on Six Island, Violet City on Seven Island, Mt. Moon (the GSC Rock Tunnel theme) in Navel Rock, and the GSC Kanto wild and trainer battle themes.
+  * The Elite Four plays the GSC Kanto Gym Leader battle theme, and Team Rocket battles (grunts, admins and Giovanni) play the GSC Team Rocket battle theme.
+  * The legendary beasts' battle (Suicune), evolution and the jingle when it ends, catching a Pokémon, and the level up, item, key item, TM and badge jingles.
+  * The GSC "Show Me Around" theme plays when someone leads you somewhere, like Prof. Oak in Pallet Town or the guide in Pewter City.
+* Your rival's battles play the Red/Blue/Yellow trainer battle theme, Tanoby Ruins and the Dotted Hole play the Diglett's Cave / Seafoam Islands theme, and the Sevii Pokémon Center plays the Red/Blue/Yellow Pokémon Center theme.
+* **Hoenn music**: the Sevii Islands places that use Ruby/Sapphire/Emerald music play Game Boy demakes of those songs, made by the community for Gold/Silver/Crystal hacks: One Island (Dewford Town), Two Island (Fortree City), the Kindle Road (Route 113), Bond Bridge (Route 104), Cape Brink (Route 110), the Trainer Tower area (Route 119), Sevault Canyon (Route 120), Mt. Ember (Mt. Chimney), Icefall Cave (Cave of Origin), the Lost Cave (Mt. Pyre), the Faraway and Southern Islands (Abandoned Ship), the Celadon Department Store (Pokémart) and the Cable Car.
+* Songs that had no Game Boy version were converted from the game's own MIDI files with a Midi2ASM-style converter: Three, Four and Five Island, Route 122, Petalburg Woods, the Trainer Tower, diving, the Gym Leader encounter, the Two Island Game Corner, Deoxys' appearance and battle, the Chansey dance in Sevault Canyon, the Battle Tower with its battles, and the wild battles in Artisan Cave and against Latias and Latios on Southern Island. These are automatic conversions, so they are simpler than the hand-made ones.
+* Battles against legendary Pokémon (also Mewtwo) play a Game Boy demake of the FRLG legendary battle theme by LuciShrimp, from the Kanto Expansion Pak. Battles against Ho-Oh, Lugia and Mew have custom GB arrangements.
+* Songs without a GB version (the Union Room and link minigames, the area outside the Battle Tower and a few jingles) keep playing normally. Sound effects and cries are not affected.
+* The GB Sounds only change your own game's music, and they are turned off while you link with another game (see *Outfits* above), so compatibility with the vanilla games is unaffected.
+* For developers:
+  * `tools/red2gbs/red2gbs.py` converts songs from [pret/pokered](https://github.com/pret/pokered) to the GBS format. With `--sfx` it also converts jingles and sound effects to the GB sound effect channels.
+  * `tools/crystal2gbs/crystal2gbs.py` converts songs in the [pret/pokecrystal](https://github.com/pret/pokecrystal) format, including the demixes made for Crystal-based hacks.
+  * `tools/midi2asm/midi2asm.py` turns a MIDI file into a pokecrystal song: a Python port of [Midi2ASM](https://github.com/TriteHexagon/Midi2ASM-Converter) for the GBA MIDIs.
+  * `tools/gbs_preview/gbs_preview.py` renders a GB song to a .wav file to listen to it without an emulator: any song of the built ROM, or a converted song file that is not in the ROM yet (`--asm`). It also prints how long a jingle lasts.
+  * `src/gbs_song_table.c` lists which songs are replaced by which GB version.
 
 ### Bug fixes
 * Diving now works on Route 20 and the Bond Bridge.
