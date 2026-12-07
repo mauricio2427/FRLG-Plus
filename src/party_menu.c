@@ -13,6 +13,7 @@
 #include "event_data.h"
 #include "evolution_scene.h"
 #include "field_effect.h"
+#include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "field_fadetransition.h"
 #include "field_weather.h"
@@ -128,7 +129,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[9]; // summary, 4 field moves, switch, item, follower, cancel
     u8 numActions;
     u16 palBuffer[BG_PLTT_SIZE / sizeof(u16)];
     s16 data[16];
@@ -165,6 +166,10 @@ static void CursorCB_Register(u8 taskId);
 static void CursorCB_Trade1(u8 taskId);
 static void CursorCB_Trade2(u8 taskId);
 static void CursorCB_FieldMove(u8 taskId);
+static void CursorCB_Follower(u8 taskId);
+static void CursorCB_FollowerSet(u8 taskId);
+static void CursorCB_FollowerUnset(u8 taskId);
+static void CursorCB_FollowerReturn(u8 taskId);
 static bool8 SetUpFieldMove_Fly(void);
 static bool8 SetUpFieldMove_Waterfall(void);
 static bool8 SetUpFieldMove_Surf(void);
@@ -2569,6 +2574,12 @@ static u8 DisplaySelectionWindow(u8 windowType)
     case SELECTWINDOW_MAIL:
         window = sMailReadTakeWindowTemplate;
         break;
+    case SELECTWINDOW_FOLLOWER:
+        window = sFollowerSetUnsetWindowTemplate;
+        break;
+    case SELECTWINDOW_FOLLOWER_RETURN:
+        window = sFollowerSetUnsetReturnWindowTemplate;
+        break;
     default: // SELECTWINDOW_MOVES
         window = sMoveSelectWindowTemplate;
         break;
@@ -3013,6 +3024,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_MAIL);
     else
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_ITEM);
+    // Choose which Pokemon follows the player, or put the follower away
+    if (OW_FOLLOWERS_ENABLED)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_FOLLOWER);
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_CANCEL1);
 }
 
@@ -3438,6 +3452,86 @@ static void CursorCB_Item(u8 taskId)
     DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_ITEM);
     gTasks[taskId].data[0] = (u8)MENU_B_PRESSED;
     gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+static void CursorCB_Follower(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    bool32 followersOn = !gSaveBlock1Ptr->keyFlags.noFollowers;
+    bool32 unset = followersOn && IsPreferredFollower(mon);
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    // RETURN is only offered for the Pokemon that is following the player right now
+    if (followersOn && mon == GetFirstLiveMon())
+    {
+        SetPartyMonSelectionActions(gPlayerParty, gPartyMenu.slotId, unset ? ACTIONS_FOLLOWER_UNSET_RETURN : ACTIONS_FOLLOWER_SET_RETURN);
+        DisplaySelectionWindow(SELECTWINDOW_FOLLOWER_RETURN);
+    }
+    else
+    {
+        SetPartyMonSelectionActions(gPlayerParty, gPartyMenu.slotId, unset ? ACTIONS_FOLLOWER_UNSET : ACTIONS_FOLLOWER_SET);
+        DisplaySelectionWindow(SELECTWINDOW_FOLLOWER);
+    }
+    DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_MON);
+    gTasks[taskId].data[0] = (u8)MENU_B_PRESSED;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+static void CursorCB_FollowerSet(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    GetMonNickname(mon, gStringVar1);
+    if (GetMonData(mon, MON_DATA_HP) == 0)
+    {
+        StringExpandPlaceholders(gStringVar4, gText_FollowerFainted);
+    }
+    else
+    {
+        // Also brings the followers back if they were put away with RETURN
+        gSaveBlock1Ptr->keyFlags.noFollowers = FALSE;
+        SetPreferredFollower(mon);
+        StringExpandPlaceholders(gStringVar4, gText_FollowerPreferred);
+    }
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+}
+
+static void CursorCB_FollowerUnset(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    ClearPreferredFollower();
+    GetMonNickname(mon, gStringVar1);
+    StringExpandPlaceholders(gStringVar4, gText_FollowerDefaulted);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+}
+
+// Puts the follower into its Poke Ball: no Pokemon follows the player until one is SET again
+static void CursorCB_FollowerReturn(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    gSaveBlock1Ptr->keyFlags.noFollowers = TRUE;
+    GetMonNickname(mon, gStringVar1);
+    StringExpandPlaceholders(gStringVar4, gText_FollowerReturned);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
 }
 
 static void CursorCB_Give(u8 taskId)

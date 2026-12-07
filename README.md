@@ -13,11 +13,12 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 
 ### Following Pokémon
 * The first conscious Pokémon in your party follows you around the overworld, HGSS style, with a bobbing walk and idle animations.
+* Choose which Pokémon follows you: select it in the party menu and pick **FOLLOWER** > **SET**. It keeps following you even if it is not first in your party; if it faints or leaves your party, the first conscious Pokémon follows you instead. **UNSET** goes back to the usual behavior.
 * Talk to your follower to see its reactions: emotion bubbles and messages that depend on where you are and how it's feeling.
 * Followers walk into and out of battle instead of being thrown out of a Poké Ball. As they walk in, your player points at them instead of throwing a ball.
 * Followers use field moves themselves when they know them: they jump into the water to Surf, take off for Fly, spin away with Teleport, dig the hole for Dig, and smash rocks with Rock Smash.
 * Trainers' lines of sight are never blocked by your follower. If a trainer has to walk over it to reach you, it goes back into its Poké Ball first.
-* Followers can be turned on or off in the **Key System Settings** (FOLLOWERS).
+* To travel alone, pick **FOLLOWER** > **RETURN** on your follower in the party menu: it goes back into its Poké Ball until you **SET** a Pokémon as your follower again.
 
 ### Outfits
 * Change the player's look with the **OUTFIT BOX**, a new Key Item you get at the start of a new game. Older saves receive it automatically when they are loaded.

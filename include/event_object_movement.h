@@ -143,6 +143,9 @@ u8 ObjectEventCheckHeldMovementStatus(struct ObjectEvent *objectEvent);
 
 // Follower Pokemon
 struct Pokemon *GetFirstLiveMon(void);
+bool32 IsPreferredFollower(struct Pokemon *mon);
+void SetPreferredFollower(struct Pokemon *mon);
+void ClearPreferredFollower(void);
 struct ObjectEvent *GetFollowerObject(void);
 bool32 IsFollowerOutForBattle(struct Pokemon *mon);
 bool32 CanFollowerUseFieldMove(u32 partyIndex);

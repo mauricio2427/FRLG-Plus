@@ -1315,8 +1315,6 @@ extern const u8 Help_Text_UsingKeySystemSubmenu[];
 extern const u8 Help_Text_HowToUseKeySystemSubmenu[];
 extern const u8 Help_Text_ExpMod[];
 extern const u8 Help_Text_DefineExpMod[];
-extern const u8 Help_Text_Followers[];
-extern const u8 Help_Text_DefineFollowers[];
 extern const u8 Help_Text_MenuColor[];
 extern const u8 Help_Text_DefineMenuColor[];
 extern const u8 Help_Text_FRExclusives[];

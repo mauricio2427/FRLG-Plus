@@ -9673,17 +9673,64 @@ static const u8 sEnterPokeballMovement[] = {
 static const struct SpritePalette sFollowerSubstitutePalette = {gFollowerPal_Substitute, OBJ_EVENT_PAL_TAG_FOLLOWER_SUBSTITUTE};
 static const struct SpritePalette sFollowerPokeBallPalette = {gFollowerPal_PokeBall, OBJ_EVENT_PAL_TAG_FOLLOWER_POKE_BALL};
 
-// Returns the first party Pokemon that isn't an egg and isn't fainted, or NULL
+static bool32 CanMonFollow(struct Pokemon *mon)
+{
+    return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetMonData(mon, MON_DATA_HP) != 0
+        && !GetMonData(mon, MON_DATA_IS_EGG);
+}
+
+// The preferred follower is chosen in the party menu (FOLLOWER > SET). It is saved by its
+// personality, not its party slot, so it doesn't have to be updated when the party changes
+// order or the Pokemon is moved to the PC, left at the Day Care or traded away: then it just
+// isn't found in the party anymore.
+static u32 GetPreferredFollowerPersonality(void)
+{
+    return VarGet(VAR_PREFERRED_FOLLOWER_LO) | (VarGet(VAR_PREFERRED_FOLLOWER_HI) << 16);
+}
+
+bool32 IsPreferredFollower(struct Pokemon *mon)
+{
+    u32 personality = GetPreferredFollowerPersonality();
+
+    return personality != 0
+        && GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetMonData(mon, MON_DATA_PERSONALITY) == personality;
+}
+
+void SetPreferredFollower(struct Pokemon *mon)
+{
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+
+    VarSet(VAR_PREFERRED_FOLLOWER_LO, personality & 0xFFFF);
+    VarSet(VAR_PREFERRED_FOLLOWER_HI, personality >> 16);
+}
+
+void ClearPreferredFollower(void)
+{
+    VarSet(VAR_PREFERRED_FOLLOWER_LO, 0);
+    VarSet(VAR_PREFERRED_FOLLOWER_HI, 0);
+}
+
+// Returns the Pokemon that follows the player: the preferred follower if it's in the party
+// and not fainted, else the first party Pokemon that isn't an egg and isn't fainted, or NULL
 struct Pokemon *GetFirstLiveMon(void)
 {
     u32 i;
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        struct Pokemon *mon = &gPlayerParty[i];
-        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
-         && GetMonData(mon, MON_DATA_HP) != 0
-         && !GetMonData(mon, MON_DATA_IS_EGG))
-            return mon;
+        if (IsPreferredFollower(&gPlayerParty[i]))
+        {
+            if (CanMonFollow(&gPlayerParty[i]))
+                return &gPlayerParty[i];
+            break;
+        }
+    }
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (CanMonFollow(&gPlayerParty[i]))
+            return &gPlayerParty[i];
     }
     return NULL;
 }

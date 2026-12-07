@@ -483,6 +483,28 @@ static const struct WindowTemplate sItemGiveTakeWindowTemplate =
     .baseBlock = 0x373,
 };
 
+static const struct WindowTemplate sFollowerSetUnsetWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 22,
+    .tilemapTop = 15,
+    .width = 7,
+    .height = 4,
+    .paletteNum = 14,
+    .baseBlock = 0x373,
+};
+
+static const struct WindowTemplate sFollowerSetUnsetReturnWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 22,
+    .tilemapTop = 13,
+    .width = 7,
+    .height = 6,
+    .paletteNum = 14,
+    .baseBlock = 0x373,
+};
+
 static const struct WindowTemplate sMailReadTakeWindowTemplate =
 {
     .bg = 2,
@@ -988,6 +1010,10 @@ enum
     CURSOR_OPTION_REGISTER,
     CURSOR_OPTION_TRADE1,
     CURSOR_OPTION_TRADE2,
+    CURSOR_OPTION_FOLLOWER,
+    CURSOR_OPTION_FOLLOWER_SET,
+    CURSOR_OPTION_FOLLOWER_UNSET,
+    CURSOR_OPTION_FOLLOWER_RETURN,
     CURSOR_OPTION_FIELD_MOVES,
 };
 
@@ -1015,6 +1041,10 @@ static struct
     [CURSOR_OPTION_REGISTER]                             = {gText_Register,               CursorCB_Register },
     [CURSOR_OPTION_TRADE1]                               = {gText_Trade4,                 CursorCB_Trade1   },
     [CURSOR_OPTION_TRADE2]                               = {gText_Trade4,                 CursorCB_Trade2   },
+    [CURSOR_OPTION_FOLLOWER]                             = {gText_Follower,               CursorCB_Follower },
+    [CURSOR_OPTION_FOLLOWER_SET]                         = {gText_FollowerSet,            CursorCB_FollowerSet},
+    [CURSOR_OPTION_FOLLOWER_UNSET]                       = {gText_FollowerUnset,          CursorCB_FollowerUnset},
+    [CURSOR_OPTION_FOLLOWER_RETURN]                      = {gText_FollowerReturn,         CursorCB_FollowerReturn},
     [CURSOR_OPTION_FIELD_MOVES + FIELD_MOVE_FLASH]       = {gMoveNames[MOVE_FLASH],       CursorCB_FieldMove},
     [CURSOR_OPTION_FIELD_MOVES + FIELD_MOVE_CUT]         = {gMoveNames[MOVE_CUT],         CursorCB_FieldMove},
     [CURSOR_OPTION_FIELD_MOVES + FIELD_MOVE_FLY]         = {gMoveNames[MOVE_FLY],         CursorCB_FieldMove},
@@ -1042,6 +1072,10 @@ static const u8 sPartyMenuAction_ReadTakeMailCancel[]    = {CURSOR_OPTION_READ, 
 static const u8 sPartyMenuAction_RegisterSummaryCancel[] = {CURSOR_OPTION_REGISTER, CURSOR_OPTION_SUMMARY,   CURSOR_OPTION_CANCEL1};
 static const u8 sPartyMenuAction_TradeSummaryCancel1[]   = {CURSOR_OPTION_TRADE1,   CURSOR_OPTION_SUMMARY,   CURSOR_OPTION_CANCEL1};
 static const u8 sPartyMenuAction_TradeSummaryCancel2[]   = {CURSOR_OPTION_TRADE2,   CURSOR_OPTION_SUMMARY,   CURSOR_OPTION_CANCEL1};
+static const u8 sPartyMenuAction_FollowerSetCancel[]     = {CURSOR_OPTION_FOLLOWER_SET,   CURSOR_OPTION_CANCEL2};
+static const u8 sPartyMenuAction_FollowerUnsetCancel[]   = {CURSOR_OPTION_FOLLOWER_UNSET, CURSOR_OPTION_CANCEL2};
+static const u8 sPartyMenuAction_FollowerSetReturnCancel[]   = {CURSOR_OPTION_FOLLOWER_SET,   CURSOR_OPTION_FOLLOWER_RETURN, CURSOR_OPTION_CANCEL2};
+static const u8 sPartyMenuAction_FollowerUnsetReturnCancel[] = {CURSOR_OPTION_FOLLOWER_UNSET, CURSOR_OPTION_FOLLOWER_RETURN, CURSOR_OPTION_CANCEL2};
 
 // IDs for the action lists that appear when a party mon is selected
 enum
@@ -1059,6 +1093,10 @@ enum
     ACTIONS_REGISTER,
     ACTIONS_TRADE,
     ACTIONS_SPIN_TRADE,
+    ACTIONS_FOLLOWER_SET,
+    ACTIONS_FOLLOWER_UNSET,
+    ACTIONS_FOLLOWER_SET_RETURN,
+    ACTIONS_FOLLOWER_UNSET_RETURN,
 };
 
 static const u8 *const sPartyMenuActions[] =
@@ -1076,6 +1114,10 @@ static const u8 *const sPartyMenuActions[] =
     [ACTIONS_REGISTER]      = sPartyMenuAction_RegisterSummaryCancel,
     [ACTIONS_TRADE]         = sPartyMenuAction_TradeSummaryCancel1,
     [ACTIONS_SPIN_TRADE]    = sPartyMenuAction_TradeSummaryCancel2,
+    [ACTIONS_FOLLOWER_SET]   = sPartyMenuAction_FollowerSetCancel,
+    [ACTIONS_FOLLOWER_UNSET] = sPartyMenuAction_FollowerUnsetCancel,
+    [ACTIONS_FOLLOWER_SET_RETURN]   = sPartyMenuAction_FollowerSetReturnCancel,
+    [ACTIONS_FOLLOWER_UNSET_RETURN] = sPartyMenuAction_FollowerUnsetReturnCancel,
 };
 
 static const u8 sPartyMenuActionCounts[] =
@@ -1093,6 +1135,10 @@ static const u8 sPartyMenuActionCounts[] =
     [ACTIONS_REGISTER]      = NELEMS(sPartyMenuAction_RegisterSummaryCancel),
     [ACTIONS_TRADE]         = NELEMS(sPartyMenuAction_TradeSummaryCancel1),
     [ACTIONS_SPIN_TRADE]    = NELEMS(sPartyMenuAction_TradeSummaryCancel2),
+    [ACTIONS_FOLLOWER_SET]   = NELEMS(sPartyMenuAction_FollowerSetCancel),
+    [ACTIONS_FOLLOWER_UNSET] = NELEMS(sPartyMenuAction_FollowerUnsetCancel),
+    [ACTIONS_FOLLOWER_SET_RETURN]   = NELEMS(sPartyMenuAction_FollowerSetReturnCancel),
+    [ACTIONS_FOLLOWER_UNSET_RETURN] = NELEMS(sPartyMenuAction_FollowerUnsetReturnCancel),
 };
 
 static const u16 sFieldMoves[] =
