@@ -208,9 +208,32 @@ u8 CreateWarpArrowSprite(void)
     return spriteId;
 }
 
+// The warp arrow is drawn with the default player palette. When another outfit's
+// palette is in PALSLOT_PLAYER, it borrows the same temporary copy used by the
+// Fly bird and the emote icons while it's shown, and frees it once hidden
+// (unless another sprite, like an emote icon, is still using it).
+static void TryFreeWarpArrowPalette(struct Sprite *arrow)
+{
+    u32 i;
+    u8 paletteNum = arrow->oam.paletteNum;
+
+    if (paletteNum == PALSLOT_PLAYER)
+        return;
+    arrow->oam.paletteNum = PALSLOT_PLAYER;
+    if (paletteNum != GetLoadedPlayerFieldEffectPaletteNum())
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && &gSprites[i] != arrow && gSprites[i].oam.paletteNum == paletteNum)
+            return;
+    }
+    FreePlayerFieldEffectPalette();
+}
+
 void SetSpriteInvisible(u8 spriteId)
 {
     gSprites[spriteId].invisible = TRUE;
+    TryFreeWarpArrowPalette(&gSprites[spriteId]);
 }
 
 void ShowWarpArrowSprite(u8 spriteId, u8 direction, s16 x, s16 y)
@@ -231,6 +254,7 @@ void ShowWarpArrowSprite(u8 spriteId, u8 direction, s16 x, s16 y)
         sprite->data[1] = y;
         StartSpriteAnim(sprite, direction - 1);
     }
+    sprite->oam.paletteNum = GetPlayerFieldEffectPaletteNum();
 }
 
 const u8 gShadowEffectTemplateIds[] = {

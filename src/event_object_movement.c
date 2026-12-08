@@ -2300,6 +2300,12 @@ u8 GetPlayerFieldEffectPaletteNum(void)
 
 // Free it once the Fly bird is gone (emote icons free it in FieldEffectStop): the overworld
 // has very few free sprite palette slots.
+// Slot of the temporary copy of the default player palette, or 0xFF if not loaded
+u8 GetLoadedPlayerFieldEffectPaletteNum(void)
+{
+    return IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS);
+}
+
 void FreePlayerFieldEffectPalette(void)
 {
     FreeSpritePaletteByTag(OBJ_EVENT_PAL_TAG_PLAYER_FIELD_EFFECTS);

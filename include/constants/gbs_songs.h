@@ -110,7 +110,9 @@
 #define GBS_MUSIC_MIDI_MYSTERY_GIFT          106
 #define GBS_MUSIC_MIDI_NEW_GAME_EXIT         107
 #define GBS_MUSIC_GSC_LOOK_ROCKET            108
+#define GBS_MUSIC_GSC_ROUTE_1                109
+#define GBS_MUSIC_GSC_VIRIDIAN_CITY          110
 
-#define GBS_SONG_COUNT 109
+#define GBS_SONG_COUNT 111
 
 #endif // GUARD_CONSTANTS_GBS_SONGS_H

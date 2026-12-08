@@ -123,5 +123,7 @@ extern const struct SongHeader gbs_Music_GameFreakGB;
 extern const struct SongHeader gbs_Music_MysteryGiftGB;
 extern const struct SongHeader gbs_Music_NewGameExitGB;
 extern const struct SongHeader gbs_Music_LookRocket;
+extern const struct SongHeader gbs_Music_Route1;
+extern const struct SongHeader gbs_Music_ViridianCity;
 
 #endif // GUARD_GBS_SONG_TABLE_H

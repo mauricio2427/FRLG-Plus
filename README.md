@@ -67,13 +67,15 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * The GB songs are not recordings: they are Game Boy music data (the original songs, or demakes made in the same format), played by a Game Boy sound engine (GBS) on the GBA's own GB sound channels, so they sound like a real Game Boy game.
 * **Kanto uses the Red/Blue/Yellow music**:
   * Towns and cities: Pallet Town, Viridian/Pewter/Saffron, Cerulean/Fuchsia, Vermilion, Lavender Town, Celadon and Cinnabar Island.
-  * Routes: Routes 1–2, Routes 3–10 and 16–22 (including the sea routes), Routes 11–15 and Routes 24–25, plus Cycling Road.
-  * Caves and buildings: Mt. Moon and Rock Tunnel, Diglett's Cave and the Seafoam Islands, the Rocket Hideout and Cerulean Cave, the S.S. Anne, the Pokémon Tower, Silph Co., the Pokémon Mansion, the Game Corner, the Safari Zone, Gyms, Pokémon Centers, and Route 23/Indigo Plateau.
+  * Routes: Route 2, Routes 3–10 and 16–22 (including the sea routes), Routes 11–15 and Routes 24–25, plus Cycling Road.
+  * Caves and buildings: Mt. Moon and Rock Tunnel, Diglett's Cave and the Seafoam Islands, the Rocket Hideout and Cerulean Cave, the S.S. Anne, the Pokémon Tower, Silph Co. (while Team Rocket is there), the Pokémon Mansion, the Game Corner, the Safari Zone, Gyms, Pokémon Centers, and Route 23/Indigo Plateau.
   * Events: the title screen and the Gengar vs. Nidorino intro, Prof. Oak's speech at the start of a new game, Prof. Oak and his lab, your rival's appearance and exit, Surfing, the Hall of Fame room and the Hall of Fame, and the credits.
   * Jingles: healing your Pokémon, Prof. Oak's Pokédex rating, the Poké Flute, the Jigglypuff song in Pewter City and the slot machine prizes.
   * Battles: wild, trainer, Gym Leader and Champion battles, their victory themes, and the trainer encounter themes.
 * **Gold/Silver/Crystal music is kept for special places**:
+  * Route 1 plays the GSC Route 1 theme.
   * Viridian Forest, Berry Forest and Pattern Bush play the GSC Route 2 theme.
+  * Silph Co. plays the GSC Viridian City theme once Team Rocket has left Saffron City.
   * Victory Road plays the GSC Victory Road theme.
   * Lavender Town plays the GSC Lavender Town theme once Mr. Fuji gives you the Poké Flute.
   * Sevii Islands: Lake of Rage on the routes, Azalea Town on Six Island, Violet City on Seven Island, Mt. Moon (the GSC Rock Tunnel theme) in Navel Rock, and the GSC Kanto wild and trainer battle themes.
@@ -100,6 +102,8 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * The tall grass and long grass field effects display correctly.
 * Fixed the Pokédex bug, the Safari Zone maps, and tile issues on Six Island, Viridian City, Cinnabar Island and around the Master Trainers of Route 22 and Pewter City.
 * Fixed forest entrance map previews.
+* The follower's palette no longer changes when reading the fossil displays in the Pewter Museum, and the warp arrows keep their colors with the classic outfits.
+* The follower goes back to its Poké Ball when using the healing machine in the Seven Island rematch room, like with the Pokémon Center nurse.
 * Your follower now appears right after loading a save, and the FOLLOWERS setting is no longer reset by the Quest Log recap.
 
 ---
