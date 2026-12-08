@@ -19,6 +19,7 @@
 #include "field_camera.h"
 #include "trainer_pokemon_sprites.h"
 #include "scanline_effect.h"
+#include "gba/syscall.h"
 #include "event_object_movement.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
@@ -168,6 +169,11 @@ static void Task_Oak(u8 taskId);
 static void Task_RivalEarly(u8 taskId);
 static void Task_RivalLate(u8 taskId);
 static void Task_GymLeader(u8 taskId);
+static void Task_EnvironmentShrink(u8 taskId);
+static void Task_AirbrushTile(u8 taskId);
+static void Task_IntroWithRedTintAndGscPokeball(u8 taskId);
+static void Task_WaterDpp(u8 taskId);
+static void Task_DoubleClockWipePokeball(u8 taskId);
 static void Task_Intro(u8 taskId);
 static void DoMugshotTransition(u8 taskId);
 static void Task_BattleTransition_Intro(u8 taskId);
@@ -236,7 +242,9 @@ static const u32 sGridSquare_Gfx[] = INCBIN_U32("graphics/battle_transitions/gri
 // All battle transitions use the same intro
 static const TaskFunc sTasks_Intro[] =
 {
-    [0 ... B_TRANSITION_COUNT - 1] = &Task_Intro,
+    [0 ... B_TRANSITION_AIRBRUSH_TILE] = &Task_Intro,
+    [B_TRANSITION_AIRBRUSH_TILE_WITH_RED_TINT_AND_GSC_POKEBALL] = &Task_IntroWithRedTintAndGscPokeball,
+    [B_TRANSITION_WATER_DPP ... B_TRANSITION_COUNT - 1] = &Task_Intro,
 };
 
 // After the intro each transition has a unique main task.
@@ -266,6 +274,11 @@ static const TaskFunc sTasks_Main[] =
     [B_TRANSITION_RIVAL_LATE]      = Task_RivalLate,
     [B_TRANSITION_GYM_LEADER]      = Task_GymLeader,
     [B_TRANSITION_TEAM_ROCKET]     = Task_TeamRocket,
+    [B_TRANSITION_ENVIRONMENT_SHRINK] = Task_EnvironmentShrink,
+    [B_TRANSITION_AIRBRUSH_TILE] = Task_AirbrushTile,
+    [B_TRANSITION_AIRBRUSH_TILE_WITH_RED_TINT_AND_GSC_POKEBALL] = Task_AirbrushTile,
+    [B_TRANSITION_WATER_DPP] = Task_WaterDpp,
+    [B_TRANSITION_DOUBLE_CLOCK_WIPE_POKEBALL] = Task_DoubleClockWipePokeball,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -3187,3 +3200,1661 @@ static bool32 IsMugshotTransition(u8 transitionId)
             return FALSE;
     }
 }
+
+//-----------------------------------------------------------------
+// Transitions ported from rayrobdod/pokeemerald (battle_transitions-expansion)
+//-----------------------------------------------------------------
+
+#define DISPLAY_TILE_WIDTH  (DISPLAY_WIDTH / 8)
+#define DISPLAY_TILE_HEIGHT (DISPLAY_HEIGHT / 8)
+#define TILE_WIDTH  8
+#define TILE_HEIGHT 8
+
+//-----------------------------------
+// ENVIRONMENT_SHRINK (RBY)
+//-----------------------------------
+
+#undef tStep
+#define tStep data[2]
+#undef tDelay
+#define tDelay data[3]
+#undef tWinV
+#define tWinV data[4]
+
+static bool8 EnvironmentShrink_Init(struct Task *);
+static bool8 EnvironmentShrink_Main(struct Task *);
+static bool8 EnvironmentShrink_End(struct Task *);
+
+static const TransitionStateFunc sEnvironmentShrink_Funcs[] = {
+    EnvironmentShrink_Init,
+    EnvironmentShrink_Main,
+    EnvironmentShrink_End,
+};
+
+static void Task_EnvironmentShrink(u8 taskId)
+{
+    while (sEnvironmentShrink_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+
+static bool8 EnvironmentShrink_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    // Clear BG0 (text/window layer), as the original used an intro that does so
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuFill16(0, tileset, TILE_SIZE_4BPP);
+
+    // Assumes the 0 tile for all backgrounds is transparent
+
+    task->tState++;
+    task->tDelay = 2;
+    return TRUE;
+}
+
+static bool8 EnvironmentShrink_Main(struct Task *task)
+{
+    s32 screen_x, screen_y;
+    u32 target_x, target_y, target_flip_y;
+    u32 source_x, source_y, source_flip_y;
+    u32 tile_hofs, tile_vofs;
+
+    if (1 == task->tDelay)
+    {
+        if (task->tStep % 3 != 1) {task->tWinV += 8;}
+
+        SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(task->tStep * 8 + 8, DISPLAY_WIDTH - task->tStep * 8 - 8));
+        SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(task->tWinV, DISPLAY_HEIGHT - task->tWinV));
+    }
+    if (0 == task->tDelay)
+    {
+        u32 bg = 0;
+        volatile u16* bgcnt = (vu16 *)REG_ADDR_BG0CNT;
+
+        for (bg = 0; bg < 4; bg++, bgcnt++)
+        {
+            volatile u16* tilemap = (vu16 *)(BG_VRAM + (((*bgcnt) >> 8) << 11));
+            if (0 == bg)
+            {
+                tile_hofs = tile_vofs = 0;
+            }
+            else
+            {
+                tile_hofs = sTransitionData->cameraX / TILE_WIDTH;
+                tile_vofs = sTransitionData->cameraY / TILE_HEIGHT;
+            }
+
+            for (screen_y = DISPLAY_TILE_HEIGHT / 2 - 1; screen_y > 0; --screen_y)
+            {
+                target_y = (screen_y + tile_vofs) % 32;
+                source_y = (task->tStep % 3 == 1 ? target_y : (screen_y - 1 + tile_vofs) % 32);
+                target_flip_y = ((DISPLAY_TILE_HEIGHT - 1) - screen_y + tile_vofs) % 32;
+                source_flip_y = (task->tStep % 3 == 1 ? target_flip_y : ((DISPLAY_TILE_HEIGHT - 1) - (screen_y - 1) + tile_vofs) % 32);
+
+                for (screen_x = DISPLAY_TILE_WIDTH / 2 - 1; screen_x > 0; --screen_x)
+                {
+                    target_x = (screen_x + tile_hofs) % 32;
+                    source_x = (screen_x - 1 + tile_hofs) % 32;
+
+                    tilemap[target_y * 32 + target_x] = tilemap[source_y * 32 + source_x];
+                    tilemap[target_flip_y * 32 + target_x] = tilemap[source_flip_y * 32 + source_x];
+
+                    target_x = ((DISPLAY_TILE_WIDTH - 1) - screen_x + tile_hofs) % 32;
+                    source_x = ((DISPLAY_TILE_WIDTH - 1) - (screen_x - 1) + tile_hofs) % 32;
+
+                    tilemap[target_y * 32 + target_x] = tilemap[source_y * 32 + source_x];
+                    tilemap[target_flip_y * 32 + target_x] = tilemap[source_flip_y * 32 + source_x];
+                }
+
+                target_x = tile_hofs % 32;
+                tilemap[target_y * 32 + target_x] = 0;
+                tilemap[target_flip_y * 32 + target_x] = 0;
+
+                target_x = (target_x + DISPLAY_TILE_WIDTH - 1) % 32;
+                tilemap[target_y * 32 + target_x] = 0;
+                tilemap[target_flip_y * 32 + target_x] = 0;
+            }
+
+            for (screen_x = DISPLAY_TILE_WIDTH - 1; screen_x >= 0; --screen_x)
+            {
+                target_x = (screen_x + tile_hofs) % 32;
+                target_y = (0 + tile_vofs) % 32;
+                tilemap[target_y * 32 + target_x] = 0;
+                target_y = (19 + tile_vofs) % 32;
+                tilemap[target_y * 32 + target_x] = 0;
+            }
+        }
+
+        task->tDelay = 4;
+        // The horizontal steps cover less distance than the diagonal steps,
+        // so make the horizontal steps take less time to compensate
+        if (task->tStep % 3 == 0) {task->tDelay = 3;}
+        task->tStep++;
+    }
+    task->tDelay--;
+
+    if (task->tStep == DISPLAY_TILE_WIDTH / 2)
+    {
+        task->tState++;
+    }
+
+    return FALSE;
+}
+
+static bool8 EnvironmentShrink_End(struct Task *task)
+{
+    FadeScreenBlack();
+    DestroyTask(FindTaskIdByFunc(Task_EnvironmentShrink));
+
+    return FALSE;
+}
+
+//-----------------------------------
+// AIRBRUSH_TILE (GSC)
+//-----------------------------------
+
+/*
+A linear-feedback shift register with an appropriate polynomial has a period of `2^^n - 1`,
+selecting every value between `1` and `2^^n - 1` inclusive exactly once.
+This means that until the full period is reached,
+the lfsr is guaranteed to choose a tile that has not yet been blacked-out.
+ */
+
+#undef tLfsr
+#define tLfsr           data[2]
+#undef tInitialLfsr
+#define tInitialLfsr    data[3]
+
+static bool8 AirbrushTile_Init(struct Task *);
+static bool8 AirbrushTile_Main(struct Task *);
+
+static const TransitionStateFunc sAirbrushTile_Funcs[] = {
+    AirbrushTile_Init,
+    AirbrushTile_Main,
+};
+
+static void Task_AirbrushTile(u8 taskId)
+{
+    while (sAirbrushTile_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 AirbrushTile_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+    unsigned i;
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    FillPalette(RGB_BLACK, BG_PLTT_ID(15) + 0xF, PLTT_SIZEOF(1));
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    for (i = 0; i < TILE_SIZE_4BPP / sizeof(u16); i++)
+    {
+        tileset[i] = 0;
+        tileset[i + TILE_SIZE_4BPP/ sizeof(u16)] = 0xFFFF;
+    }
+
+    do
+    {
+         // this lfsr is 10-bit, but the exit condition requires that tInitialLfsr be less than 600
+        task->tLfsr = Random() & 0x1FF;
+    }
+    while (task->tLfsr == 0);
+
+    task->tInitialLfsr = task->tLfsr;
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 AirbrushTile_Main(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+    unsigned tile_i, x, y, j;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+
+    for (tile_i = 0; tile_i < 7; tile_i++)
+    {
+        do
+        {
+            unsigned carry = task->tLfsr & 1;
+            task->tLfsr >>= 1;
+            task->tLfsr ^= carry * 0x240;
+        }
+        while (task->tLfsr > 600);
+
+        j = (600 == task->tLfsr ? 0 : task->tLfsr);
+        x = j % 30;
+        y = j / 30;
+        tilemap[x + 32 * y] = 0xF001;
+
+        if (task->tLfsr == task->tInitialLfsr)
+        {
+            FadeScreenBlack();
+            DestroyTask(FindTaskIdByFunc(Task_AirbrushTile));
+        }
+    }
+
+    return FALSE;
+}
+
+//-----------------------------------
+// Red tint + GSC Poke Ball intro
+//-----------------------------------
+
+#undef FADE_INCREMENT
+#define FADE_INCREMENT (8)
+#undef FADE_DARKEST
+#define FADE_DARKEST (-32)
+#undef FADE_LIGHTEST
+#define FADE_LIGHTEST (32)
+#undef tBlend
+#define tBlend data[1]
+
+static bool8 IntroWithRedTintAndGscPokeball_LoadTileset(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_LoadTilemap(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_FadeJustTint(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_FadeDarken(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_FadeLighten(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_FadeDarkenToZero(struct Task *);
+static bool8 IntroWithRedTintAndGscPokeball_CopyPlttBufferFadedToUnfaded(struct Task *);
+
+static const u16 sGscPokeball_Palette[] = INCBIN_U16("graphics/battle_transitions/gsc_pokeball_tile.gbapal");
+static const ALIGNED(4) u16 sGscPokeball_Tileset[] = INCBIN_U16("graphics/battle_transitions/gsc_pokeball_tile.4bpp");
+
+#undef TILEMAP_OP
+#define TILEMAP_OP(x, dy, width) (x << 3 | dy << 2 | (width / 2 - 1))
+#undef TILEMAP_OP_X
+#define TILEMAP_OP_X(op) (op >> 3)
+#undef TILEMAP_OP_DY
+#define TILEMAP_OP_DY(op) (op & 4 ? 1 : 0)
+#undef TILEMAP_OP_WIDTH
+#define TILEMAP_OP_WIDTH(op) (((op & 3) + 1) * 2)
+static const u8 sGscPokeball_Tilemap[] = {
+    TILEMAP_OP(13, 0, 4),
+    TILEMAP_OP(11, 1, 8),
+    TILEMAP_OP( 9, 1, 4),
+    TILEMAP_OP(17, 0, 4),
+    TILEMAP_OP( 9, 1, 2),
+    TILEMAP_OP(19, 0, 2),
+    TILEMAP_OP( 8, 1, 2),
+    TILEMAP_OP(20, 0, 2),
+    TILEMAP_OP( 8, 1, 2),
+    TILEMAP_OP(20, 0, 2),
+    TILEMAP_OP(13, 0, 4),
+    TILEMAP_OP(12, 1, 2),
+    TILEMAP_OP(16, 0, 2),
+    TILEMAP_OP( 7, 0, 2),
+    TILEMAP_OP(21, 0, 2),
+    TILEMAP_OP( 7, 1, 6),
+    TILEMAP_OP(17, 0, 6),
+
+    TILEMAP_OP( 7, 1, 6),
+    TILEMAP_OP(17, 0, 6),
+    TILEMAP_OP(12, 1, 2),
+    TILEMAP_OP(16, 0, 2),
+    TILEMAP_OP( 7, 0, 2),
+    TILEMAP_OP(21, 0, 2),
+    TILEMAP_OP( 8, 1, 2),
+    TILEMAP_OP(20, 0, 2),
+    TILEMAP_OP(13, 0, 4),
+    TILEMAP_OP( 8, 1, 2),
+    TILEMAP_OP(20, 0, 2),
+    TILEMAP_OP( 9, 1, 2),
+    TILEMAP_OP(19, 0, 2),
+    TILEMAP_OP( 9, 1, 4),
+    TILEMAP_OP(17, 0, 4),
+    TILEMAP_OP(11, 1, 8),
+    TILEMAP_OP(13, 1, 4),
+};
+
+static bool8 PortIntro_Init(struct Task *task)
+{
+    task->tBlend = 0;
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 PortIntro_End(struct Task *task)
+{
+    DestroyTask(FindTaskIdByFunc(task->func));
+    return FALSE;
+}
+
+static bool8 PortIntro_ClearBg0(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuFill16(0, tileset, TILE_SIZE_4BPP);
+
+    task->tState++;
+    return TRUE;
+}
+
+static const TransitionStateFunc sIntroWithRedTintAndGscPokeball_Funcs[] = {
+    PortIntro_Init,
+    PortIntro_ClearBg0,
+    IntroWithRedTintAndGscPokeball_LoadTileset,
+    IntroWithRedTintAndGscPokeball_FadeJustTint,
+    IntroWithRedTintAndGscPokeball_LoadTilemap,
+    IntroWithRedTintAndGscPokeball_FadeDarken,
+    IntroWithRedTintAndGscPokeball_FadeLighten,
+    IntroWithRedTintAndGscPokeball_FadeDarken,
+    IntroWithRedTintAndGscPokeball_FadeLighten,
+    IntroWithRedTintAndGscPokeball_FadeDarken,
+    IntroWithRedTintAndGscPokeball_FadeLighten,
+    IntroWithRedTintAndGscPokeball_FadeDarkenToZero,
+    IntroWithRedTintAndGscPokeball_CopyPlttBufferFadedToUnfaded,
+    PortIntro_End,
+};
+
+static void Task_IntroWithRedTintAndGscPokeball(u8 taskId)
+{
+    while (sIntroWithRedTintAndGscPokeball_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_LoadTileset(struct Task *task)
+{
+    u16 charBase;
+    u16 *tileset;
+
+    LoadPalette(sGscPokeball_Palette, BG_PLTT_ID(15), sizeof(sGscPokeball_Palette));
+
+    charBase = REG_BG1CNT >> 2;
+    charBase <<= 14;
+    charBase += TILE_OFFSET_4BPP(1023);
+    tileset = (u16 *)(BG_VRAM + charBase);
+
+    CpuFastCopy(sGscPokeball_Tileset, tileset, TILE_SIZE_4BPP);
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_LoadTilemap(struct Task *task)
+{
+    s16 camera_x, camera_y;
+    s32 screen_x, screen_y;
+    u32 target_x, target_y;
+    u32 tile_hofs, tile_vofs;
+    u32 width;
+    volatile u16 *tilemap1;
+    volatile u16 *tilemap2;
+    unsigned op_i, x_i;
+
+    FieldCameraGetPixelOffsetAtGround(&camera_x, &camera_y);
+
+    tilemap1 = (vu16 *)(BG_VRAM + (((REG_BG1CNT) >> 8) << 11));
+    tilemap2 = (vu16 *)(BG_VRAM + (((REG_BG2CNT) >> 8) << 11));
+
+    tile_hofs = camera_x / TILE_WIDTH;
+    tile_vofs = camera_y / TILE_HEIGHT;
+
+    screen_y = 2;
+
+    for (op_i = 0; op_i < ARRAY_COUNT(sGscPokeball_Tilemap); op_i++)
+    {
+        screen_x = TILEMAP_OP_X(sGscPokeball_Tilemap[op_i]);
+        screen_y += TILEMAP_OP_DY(sGscPokeball_Tilemap[op_i]);
+
+        target_y = (screen_y + tile_vofs) % 32;
+
+        width = TILEMAP_OP_WIDTH(sGscPokeball_Tilemap[op_i]);
+        for (x_i = 0; x_i < width; x_i++)
+        {
+            target_x = (screen_x + tile_hofs + x_i) % 32;
+
+            tilemap1[target_y * 32 + target_x] = 0x0000;
+            tilemap2[target_y * 32 + target_x] = 0xF3FF;
+        }
+    }
+    task->tState++;
+    return TRUE;
+}
+
+static void IntroWithRedTintAndGscPokeball_LightenPallettes(s16 coeff)
+{
+    u16 color;
+    unsigned i;
+    int sum;
+    int r, g, b;
+
+    for (i = 0; i < 16 * 16 * 2; ++i)
+    {
+        color = gPlttBufferUnfaded[i];
+        r = GET_R(color) / 2;
+        g = GET_G(color);
+        b = GET_B(color) / 2;
+
+        sum = r + g + b + coeff;
+        if (sum < 0)
+            gPlttBufferFaded[i] = _RGB(0, 0, 0);
+        else if (sum < 32)
+            gPlttBufferFaded[i] = _RGB(sum, 0, 0);
+        else if (sum < 31 * 2)
+            gPlttBufferFaded[i] = _RGB(31, (sum - 31), (sum - 31));
+        else
+            gPlttBufferFaded[i] = _RGB(31, 31, 31);
+    }
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_FadeJustTint(struct Task *task)
+{
+    task->tState++;
+    IntroWithRedTintAndGscPokeball_LightenPallettes(task->tBlend);
+
+    return FALSE;
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_FadeDarken(struct Task *task)
+{
+    task->tBlend -= FADE_INCREMENT;
+    if (task->tBlend < FADE_DARKEST)
+    {
+        task->tBlend = FADE_DARKEST;
+        task->tState++;
+    }
+    IntroWithRedTintAndGscPokeball_LightenPallettes(task->tBlend);
+
+    return FALSE;
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_FadeLighten(struct Task *task)
+{
+    task->tBlend += FADE_INCREMENT;
+    if (task->tBlend > FADE_LIGHTEST)
+    {
+        task->tBlend = FADE_LIGHTEST;
+        task->tState++;
+    }
+    IntroWithRedTintAndGscPokeball_LightenPallettes(task->tBlend);
+
+    return FALSE;
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_FadeDarkenToZero(struct Task *task)
+{
+    task->tBlend -= FADE_INCREMENT;
+    if (task->tBlend < 0)
+    {
+        task->tBlend = 0;
+        task->tState++;
+    }
+    IntroWithRedTintAndGscPokeball_LightenPallettes(task->tBlend);
+
+    return FALSE;
+}
+
+static bool8 IntroWithRedTintAndGscPokeball_CopyPlttBufferFadedToUnfaded(struct Task *task)
+{
+    DmaCopy32(0, gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
+
+    task->tState++;
+    return TRUE;
+}
+
+//-----------------------------------
+// WATER_DPP
+//-----------------------------------
+
+static bool8 WaterDpp_Init(struct Task *);
+static bool8 WaterDpp_Main(struct Task *);
+static void HBlankCB_WaterDpp(void);
+static void VBlankCB_WaterDpp(void);
+
+#undef WIN_REG_BUFFER_OFFSET
+#define WIN_REG_BUFFER_OFFSET (DISPLAY_HEIGHT)
+
+#undef tTimer
+#define tTimer data[2]
+#undef tOffset
+#define tOffset data[3]
+#undef tPeriod
+#define tPeriod data[4]
+#undef tAmplitude
+#define tAmplitude data[5]
+#undef tShutter
+#define tShutter data[6]
+
+static const TransitionStateFunc sWaterDpp_Funcs[] = {
+    WaterDpp_Init,
+    WaterDpp_Main,
+};
+
+static void Task_WaterDpp(u8 taskId)
+{
+    while (sWaterDpp_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 WaterDpp_Init(struct Task *task)
+{
+    int i;
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    sTransitionData->winIn = WININ_WIN0_ALL;
+    sTransitionData->winOut = 0;
+    sTransitionData->win0V = DISPLAY_HEIGHT;
+    sTransitionData->win0H = DISPLAY_WIDTH;
+    sTransitionData->vblankDma = FALSE;
+
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
+    {
+        gScanlineEffectRegBuffers[1][i] = 0;
+        gScanlineEffectRegBuffers[1][WIN_REG_BUFFER_OFFSET + i] = DISPLAY_WIDTH;
+    }
+
+    SetVBlankCallback(VBlankCB_WaterDpp);
+    SetHBlankCallback(HBlankCB_WaterDpp);
+
+    EnableInterrupts(INTR_FLAG_HBLANK);
+
+    task->tAmplitude = 0;
+    task->tOffset = 0;
+    task->tPeriod = 60;
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 WaterDpp_Main(struct Task *task)
+{
+    int i;
+    int index_line_part;
+    int index_const_part;
+
+    task->tTimer += 1;
+    task->tOffset += 1;
+
+    if (task->tAmplitude < 16)
+        task->tAmplitude += 1;
+
+    index_line_part = 256 / task->tPeriod;
+    index_const_part = task->tOffset * index_line_part;
+
+    sTransitionData->vblankDma = FALSE;
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
+    {
+        int index = (index_const_part + i * index_line_part) % 256;
+        int sin = Sin(index, task->tAmplitude);
+
+        gScanlineEffectRegBuffers[0][i] = -sin;
+        gScanlineEffectRegBuffers[0][WIN_REG_BUFFER_OFFSET + i] = (
+            sin < 0 ?
+                WIN_RANGE(0, DISPLAY_WIDTH + sin) :
+                WIN_RANGE(sin, DISPLAY_WIDTH));
+    }
+
+    if (task->tTimer > 66)
+    {
+        task->tShutter += 2;
+
+        for (i = 0; i < task->tShutter; i++)
+        {
+            gScanlineEffectRegBuffers[0][WIN_REG_BUFFER_OFFSET + i] = 0;
+            gScanlineEffectRegBuffers[0][WIN_REG_BUFFER_OFFSET + i + 53] = 0;
+            gScanlineEffectRegBuffers[0][WIN_REG_BUFFER_OFFSET + i + 107] = 0;
+        }
+
+        if (task->tShutter > 53)
+        {
+            SetVBlankCallback(NULL);
+            SetHBlankCallback(NULL);
+            DestroyTask(FindTaskIdByFunc(Task_WaterDpp));
+        }
+    }
+
+    sTransitionData->vblankDma = TRUE;
+    return FALSE;
+}
+
+static void VBlankCB_WaterDpp(void)
+{
+    u16 offset0, offset;
+
+    VBlankCB_BattleTransition();
+    if (sTransitionData->vblankDma)
+        DmaCopy16(3, gScanlineEffectRegBuffers[0], gScanlineEffectRegBuffers[1], (WIN_REG_BUFFER_OFFSET + DISPLAY_HEIGHT) * 2);
+
+    REG_WININ = sTransitionData->winIn;
+    REG_WINOUT = sTransitionData->winOut;
+    REG_WIN0V = sTransitionData->win0V;
+
+    offset0 = gScanlineEffectRegBuffers[1][0];
+    offset = offset0 + sTransitionData->cameraX;
+    REG_BG0HOFS = offset0;
+    REG_BG1HOFS = offset;
+    REG_BG2HOFS = offset;
+    REG_BG3HOFS = offset;
+    REG_WIN0H = gScanlineEffectRegBuffers[1][WIN_REG_BUFFER_OFFSET + 0];
+}
+
+static void HBlankCB_WaterDpp(void)
+{
+    if (REG_VCOUNT < DISPLAY_HEIGHT)
+    {
+        u16 offset0 = gScanlineEffectRegBuffers[1][REG_VCOUNT];
+        u16 offset = offset0 + sTransitionData->cameraX;
+        REG_BG0HOFS = offset0;
+        REG_BG1HOFS = offset;
+        REG_BG2HOFS = offset;
+        REG_BG3HOFS = offset;
+        REG_WIN0H = gScanlineEffectRegBuffers[1][WIN_REG_BUFFER_OFFSET + REG_VCOUNT];
+    }
+}
+
+//-----------------------------------
+// DOUBLE_CLOCK_WIPE_POKEBALL
+//-----------------------------------
+
+#undef EFFECTREG_WIN0H_OFFSET
+#define EFFECTREG_WIN0H_OFFSET (0)
+#undef EFFECTREG_WIN1H_OFFSET
+#define EFFECTREG_WIN1H_OFFSET (DISPLAY_HEIGHT + EFFECTREG_WIN0H_OFFSET)
+#undef EFFECTREG_MAXCOPY
+#define EFFECTREG_MAXCOPY (DISPLAY_HEIGHT + EFFECTREG_WIN1H_OFFSET)
+
+#undef EFFECTREG_OUTER_EDGE
+#define EFFECTREG_OUTER_EDGE (EFFECTREG_MAXCOPY)
+#undef EFFECTREG_INNER_EDGE
+#define EFFECTREG_INNER_EDGE (DISPLAY_HEIGHT / 2 + EFFECTREG_OUTER_EDGE)
+#undef EFFECTREG_BUTTON
+#define EFFECTREG_BUTTON (DISPLAY_HEIGHT / 2 + EFFECTREG_INNER_EDGE)
+
+#undef RADIUS_OUTER_EDGE
+#define RADIUS_OUTER_EDGE (76)
+#undef RADIUS_INNER_EDGE
+#define RADIUS_INNER_EDGE (64)
+#undef RADIUS_BUTTON
+#define RADIUS_BUTTON (24)
+#undef HALFWIDTH_BELT
+#define HALFWIDTH_BELT (4)
+
+#undef MASK_SPRITE_1_X
+#define MASK_SPRITE_1_X (48)
+#undef MASK_SPRITE_1_Y
+#define MASK_SPRITE_1_Y (48)
+#undef MASK_SPRITE_2_X
+#define MASK_SPRITE_2_X (40)
+#undef MASK_SPRITE_2_Y
+#define MASK_SPRITE_2_Y (16)
+#undef MASK_SPRITE_3_X
+#define MASK_SPRITE_3_X (8)
+#undef MASK_SPRITE_3_Y
+#define MASK_SPRITE_3_Y (16)
+
+// Special cases for horizontal frames means assume this is a multiple of 2
+#undef FRAMES_PER_ROTATION
+#define FRAMES_PER_ROTATION (44)
+
+#undef tAngle
+#define tAngle data[2]
+#undef SPRITE_ID_OFFSET
+#define SPRITE_ID_OFFSET (7)
+
+#undef TILETAG_POKEBALL_FRAGMENT_MASK
+#define TILETAG_POKEBALL_FRAGMENT_MASK (0xFA57)
+
+static const struct SpriteSheet sSpriteSheet_Mask =
+{
+    // just reserving space with an associated tag
+    // The data is rewritten before the sprites are used, so the data value does not matter
+    .data = &sSpriteSheet_Mask,
+    .size = TILE_SIZE_4BPP * 16 * 4,
+    .tag = TILETAG_POKEBALL_FRAGMENT_MASK,
+};
+
+static const struct OamData sOamData_Mask =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_WINDOW,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sAnim_Mask_0[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Mask_1[] =
+{
+    ANIMCMD_FRAME(16, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Mask_2[] =
+{
+    ANIMCMD_FRAME(32, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_Mask_3[] =
+{
+    ANIMCMD_FRAME(48, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_Mask[] =
+{
+    sAnim_Mask_0,
+    sAnim_Mask_1,
+    sAnim_Mask_2,
+    sAnim_Mask_3,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Mask =
+{
+    .tileTag = TILETAG_POKEBALL_FRAGMENT_MASK,
+    .paletteTag = TAG_NONE,
+    .oam = &sOamData_Mask,
+    .anims = sAnimTable_Mask,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static bool8 DoubleClockWipePokeball_Init(struct Task *);
+static bool8 DoubleClockWipePokeball_NorthEast1(struct Task *);
+static bool8 DoubleClockWipePokeball_East1(struct Task *);
+static bool8 DoubleClockWipePokeball_SouthEast1(struct Task *);
+static bool8 DoubleClockWipePokeball_South1(struct Task *);
+static bool8 DoubleClockWipePokeball_SouthWest1(struct Task *);
+static bool8 DoubleClockWipePokeball_West1(struct Task *);
+static bool8 DoubleClockWipePokeball_NorthWest1(struct Task *);
+static bool8 DoubleClockWipePokeball_North1(struct Task *);
+static bool8 DoubleClockWipePokeball_NorthEast2(struct Task *);
+static bool8 DoubleClockWipePokeball_East2(struct Task *);
+static bool8 DoubleClockWipePokeball_SouthEast2(struct Task *);
+static bool8 DoubleClockWipePokeball_South2(struct Task *);
+static bool8 DoubleClockWipePokeball_SouthWest2(struct Task *);
+static bool8 DoubleClockWipePokeball_West2(struct Task *);
+static bool8 DoubleClockWipePokeball_NorthWest2(struct Task *);
+static bool8 DoubleClockWipePokeball_End(struct Task *);
+
+static const TransitionStateFunc sDoubleClockWipePokeball_Funcs[] = {
+    DoubleClockWipePokeball_Init,
+    DoubleClockWipePokeball_NorthEast1,
+    DoubleClockWipePokeball_East1,
+    DoubleClockWipePokeball_SouthEast1,
+    DoubleClockWipePokeball_South1,
+    DoubleClockWipePokeball_SouthWest1,
+    DoubleClockWipePokeball_West1,
+    DoubleClockWipePokeball_NorthWest1,
+    DoubleClockWipePokeball_North1,
+    DoubleClockWipePokeball_NorthEast2,
+    DoubleClockWipePokeball_East2,
+    DoubleClockWipePokeball_SouthEast2,
+    DoubleClockWipePokeball_South2,
+    DoubleClockWipePokeball_SouthWest2,
+    DoubleClockWipePokeball_West2,
+    DoubleClockWipePokeball_NorthWest2,
+    DoubleClockWipePokeball_End,
+};
+
+static void Task_DoubleClockWipePokeball(u8 taskId)
+{
+    while (sDoubleClockWipePokeball_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void VBlankCB_DoubleClockWipe(void)
+{
+    VBlankCB_BattleTransition();
+
+    if (sTransitionData->vblankDma)
+    {
+        DmaCopy16(3, gScanlineEffectRegBuffers[0], gScanlineEffectRegBuffers[1], EFFECTREG_MAXCOPY * 2);
+    }
+
+    REG_WIN0H = gScanlineEffectRegBuffers[1][EFFECTREG_WIN0H_OFFSET];
+    REG_WIN1H = gScanlineEffectRegBuffers[1][EFFECTREG_WIN1H_OFFSET];
+}
+
+static void HBlankCB_DoubleClockWipe(void)
+{
+    if (REG_VCOUNT < DISPLAY_HEIGHT)
+    {
+        REG_WIN0H = gScanlineEffectRegBuffers[1][REG_VCOUNT + EFFECTREG_WIN0H_OFFSET];
+        REG_WIN1H = gScanlineEffectRegBuffers[1][REG_VCOUNT + EFFECTREG_WIN1H_OFFSET];
+    }
+}
+
+static inline s32 Tan(s16 index)
+{
+    s16 sin, cos;
+    s32 retval;
+
+    cos = gSineTable[index + 64];
+    if (0 == cos) {
+        return (DISPLAY_WIDTH / 2) << 8;
+    }
+    sin = gSineTable[index];
+
+    retval = (sin << 8) / cos;
+    retval = min((DISPLAY_WIDTH / 2) << 8, retval);
+    retval = max(-(DISPLAY_WIDTH / 2) << 8, retval);
+    return retval;
+}
+
+static inline s32 MultiplyBoundedToHalfwidth(u32 y, s32 cotan)
+{
+    s32 retval;
+    retval = y * cotan;
+    retval = retval >> 8;
+    retval = min((DISPLAY_WIDTH / 2), retval);
+    retval = max(-(DISPLAY_WIDTH / 2), retval);
+    return retval;
+}
+
+inline static unsigned CircleXAt(unsigned radius, unsigned y)
+{
+    return (y > radius ? 0 : Sqrt(radius * radius - y * y));
+}
+
+static bool8 DoubleClockWipePokeball_Init(struct Task *task)
+{
+    unsigned y, y_from_center;
+
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    for (y = 0, y_from_center = DISPLAY_HEIGHT / 2 - 1; y < DISPLAY_HEIGHT / 2; y++, y_from_center--)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y] = CircleXAt(RADIUS_OUTER_EDGE, y_from_center);
+        gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y] = CircleXAt(RADIUS_INNER_EDGE, y_from_center);
+        gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y] = CircleXAt(RADIUS_BUTTON, y_from_center);
+    }
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+        gScanlineEffectRegBuffers[1][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+        gScanlineEffectRegBuffers[1][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+        gScanlineEffectRegBuffers[1][EFFECTREG_WIN0H_OFFSET + y] = DISPLAY_WIDTH;
+    }
+
+    REG_WININ = WININ_WIN0_ALL | WININ_WIN1_ALL;
+    REG_WINOUT = WINOUT_WINOBJ_ALL;
+    REG_WIN0V = DISPLAY_HEIGHT;
+    REG_WIN1V = DISPLAY_HEIGHT;
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+
+    SetVBlankCallback(VBlankCB_DoubleClockWipe);
+    SetHBlankCallback(HBlankCB_DoubleClockWipe);
+    EnableInterrupts(INTR_FLAG_VBLANK | INTR_FLAG_HBLANK);
+
+    task->tAngle = 1;
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_NorthEast1(struct Task *task)
+{
+    s32 x1, x2;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        x1 = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+        x2 = gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y];
+
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = (x1 > x2 ?
+            WIN_RANGE(DISPLAY_WIDTH / 2 + x1, DISPLAY_WIDTH / 2 + x2) :
+            WIN_RANGE(0, DISPLAY_WIDTH));
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    if (task->tAngle == 4)
+    {
+        LoadSpriteSheet(&sSpriteSheet_Mask);
+    }
+    if (task->tAngle == 5 && GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) != 0xFFFF)
+    {
+        volatile u16 *canvas = (volatile u16*) (OBJ_VRAM0 + TILE_OFFSET_4BPP(
+                GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) + 16 * 0));
+
+        for (y = 0; y < 32; y++)
+        {
+            s32 outer = gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + MASK_SPRITE_1_Y - 1 + y] - MASK_SPRITE_1_X;
+            s32 inner = gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + MASK_SPRITE_1_Y - 1 + y] - MASK_SPRITE_1_X;
+            for (x1 = 0; x1 < 32; x1 += 4)
+            {
+                u32 i = (x1 / 4) % 2 + (x1 / 8) * 16 + (y % 8) * 2 + (y / 8) * 64;
+
+                if (outer - x1 <= 0)
+                    canvas[i] = 0x0000;
+                else if (outer - x1 < 4)
+                    canvas[i] = (0xFFFFu << (32 - (outer - x1) * 4)) >> (32 - (outer - x1) * 4);
+                else if (inner - x1 <= 0)
+                    canvas[i] = 0xFFFF;
+                else if (inner - x1 < 4)
+                    canvas[i] = (0xFFFFu >> ((inner - x1) * 4)) << ((inner - x1) * 4);
+                else
+                    canvas[i] = 0x0000;
+            }
+        }
+    }
+    if (task->tAngle == 6 && GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) != 0xFFFF)
+    {
+        volatile u16 *canvas = (volatile u16*) (OBJ_VRAM0 + TILE_OFFSET_4BPP(
+                GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) + 16 * 1));
+
+        for (y = 0; y < 32; y++)
+        {
+            s32 outer = gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + MASK_SPRITE_2_Y - 1 + y] - MASK_SPRITE_2_X;
+            s32 inner = gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + MASK_SPRITE_2_Y - 1 + y] - MASK_SPRITE_2_X;
+            for (x1 = 0; x1 < 32; x1 += 4)
+            {
+                u32 i = (x1 / 4) % 2 + (x1 / 8) * 16 + (y % 8) * 2 + (y / 8) * 64;
+
+                if (outer - x1 <= 0)
+                    canvas[i] = 0x0000;
+                else if (outer - x1 < 4)
+                    canvas[i] = (0xFFFFu << (32 - (outer - x1) * 4)) >> (32 - (outer - x1) * 4);
+                else if (inner - x1 <= 0)
+                    canvas[i] = 0xFFFF;
+                else if (inner - x1 < 4)
+                    canvas[i] = (0xFFFFu >> ((inner - x1) * 4)) << ((inner - x1) * 4);
+                else
+                    canvas[i] = 0x0000;
+            }
+        }
+    }
+    if (task->tAngle == 7 && GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) != 0xFFFF)
+    {
+        volatile u16 *canvas = (volatile u16*) (OBJ_VRAM0 + TILE_OFFSET_4BPP(
+                GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) + 16 * 2));
+
+        for (y = 0; y < 32; y++)
+        {
+            s32 outer = gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + MASK_SPRITE_3_Y - 1 + y] - MASK_SPRITE_3_X;
+            s32 inner = gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + MASK_SPRITE_3_Y - 1 + y] - MASK_SPRITE_3_X;
+            for (x1 = 0; x1 < 32; x1 += 4)
+            {
+                u32 i = (x1 / 4) % 2 + (x1 / 8) * 16 + (y % 8) * 2 + (y / 8) * 64;
+
+                if (outer - x1 <= 0)
+                    canvas[i] = 0x0000;
+                else if (outer - x1 < 4)
+                    canvas[i] = (0xFFFFu << (32 - (outer - x1) * 4)) >> (32 - (outer - x1) * 4);
+                else if (inner - x1 <= 0)
+                    canvas[i] = 0xFFFF;
+                else if (inner - x1 < 4)
+                    canvas[i] = (0xFFFFu >> ((inner - x1) * 4)) << ((inner - x1) * 4);
+                else
+                    canvas[i] = 0x0000;
+            }
+        }
+    }
+    if (task->tAngle == 8 && GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) != 0xFFFF)
+    {
+        volatile u16 *canvas = (volatile u16*) (OBJ_VRAM0 + TILE_OFFSET_4BPP(
+                GetSpriteTileStartByTag(TILETAG_POKEBALL_FRAGMENT_MASK) + 16 * 3));
+
+        for (y = 0; y < 32; y++)
+        {
+            s32 buttonBorder = gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + (DISPLAY_HEIGHT / 2) - 32 + y];
+            for (x1 = 0; x1 < 32; x1 += 4)
+            {
+                u32 i = (x1 / 4) % 2 + (x1 / 8) * 16 + (y % 8) * 2 + (y / 8) * 64;
+                if (buttonBorder - x1 <= 0)
+                    canvas[i] = 0x0000;
+                else if (buttonBorder - x1 < 4)
+                    canvas[i] = (0xFFFFu << (32 - (buttonBorder - x1) * 4)) >> (32 - (buttonBorder - x1) * 4);
+                else
+                    canvas[i] = 0xFFFF;
+            }
+        }
+    }
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION / 4)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_East1(struct Task *task)
+{
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT / 2 - RADIUS_BUTTON; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, DISPLAY_WIDTH / 2);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+                WIN_RANGE(0, DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, DISPLAY_WIDTH / 2);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_SouthEast1(struct Task *task)
+{
+    s32 x1, x2;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT; y++)
+    {
+        x1 = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+        x2 = gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1];
+
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+            WIN_RANGE(0, DISPLAY_WIDTH / 2 + max(x1, x2));
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION * 2 / 4 - 1)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_South1(struct Task *task)
+{
+    unsigned i;
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, DISPLAY_WIDTH / 2);
+    }
+
+    for (y = 0; y < DISPLAY_HEIGHT / 2 - RADIUS_OUTER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - RADIUS_INNER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - RADIUS_BUTTON; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_BUTTON; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_INNER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_OUTER_EDGE + 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->data[SPRITE_ID_OFFSET + 0] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 + MASK_SPRITE_1_X + 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_1_Y - 16, 0);
+    task->data[SPRITE_ID_OFFSET + 1] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 + MASK_SPRITE_2_X + 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_2_Y - 16, 0);
+    task->data[SPRITE_ID_OFFSET + 2] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 + MASK_SPRITE_3_X + 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_3_Y - 16, 0);
+    for (i = 0; i < 3; i++)
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+        {
+            StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET + i]], i);
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].vFlip = TRUE;
+        }
+
+    task->data[SPRITE_ID_OFFSET + 3] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_1_X - 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_1_Y - 16, 0);
+    task->data[SPRITE_ID_OFFSET + 4] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_2_X - 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_2_Y - 16, 0);
+    task->data[SPRITE_ID_OFFSET + 5] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_3_X - 16, DISPLAY_HEIGHT + 2 - MASK_SPRITE_3_Y - 16, 0);
+    for (i = 3; i < 6; i++)
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+        {
+            StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET + i]], i - 3);
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].hFlip = TRUE;
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].vFlip = TRUE;
+        }
+
+    task->tState++;
+    task->tAngle++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_SouthWest1(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+            WIN_RANGE(0, DISPLAY_WIDTH / 2 + x);
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION * 3 / 4)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_West1(struct Task *task)
+{
+    unsigned i;
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2 - RADIUS_BUTTON; y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]);
+    }
+
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT / 2 + HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_BUTTON; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_INNER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1]);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 + RADIUS_OUTER_EDGE + 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+            DISPLAY_WIDTH / 2);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+    }
+    for (; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+    }
+
+    task->data[SPRITE_ID_OFFSET + 6] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_1_X - 16, MASK_SPRITE_1_Y + 16, 0);
+    task->data[SPRITE_ID_OFFSET + 7] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_2_X - 16, MASK_SPRITE_2_Y + 16, 0);
+    task->data[SPRITE_ID_OFFSET + 8] = CreateSprite(&sSpriteTemplate_Mask, DISPLAY_WIDTH / 2 - MASK_SPRITE_3_X - 16, MASK_SPRITE_3_Y + 16, 0);
+    for (i = 6; i < 9; i++)
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+        {
+            StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET + i]], i - 6);
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].hFlip = TRUE;
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].vFlip = FALSE;
+        }
+
+    for (i = 0; i < 3; i++)
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+        {
+            StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET + i]], i);
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].y = DISPLAY_HEIGHT + 2 - gSprites[task->data[SPRITE_ID_OFFSET + i]].y;
+            gSprites[task->data[SPRITE_ID_OFFSET + i]].vFlip = FALSE;
+        }
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_NorthWest1(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+            WIN_RANGE(DISPLAY_WIDTH / 2 + x, DISPLAY_WIDTH / 2);
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION - 1)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_North1(struct Task *task)
+{
+    unsigned i;
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = 0; y < DISPLAY_HEIGHT / 2 - RADIUS_OUTER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - RADIUS_INNER_EDGE; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - RADIUS_BUTTON; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y]);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    for (; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2,
+            DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    for (i = 1; i < 3; i++)
+    {
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+            DestroySprite(&gSprites[task->data[SPRITE_ID_OFFSET + i]]);
+        task->data[SPRITE_ID_OFFSET + i] = MAX_SPRITES;
+    }
+    if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET])
+    {
+        StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET]], 3);
+        gSprites[task->data[SPRITE_ID_OFFSET]].x = 120 - 16;
+        gSprites[task->data[SPRITE_ID_OFFSET]].y = 80 - 16 + 1;
+        gSprites[task->data[SPRITE_ID_OFFSET]].vFlip = FALSE;
+        gSprites[task->data[SPRITE_ID_OFFSET]].hFlip = TRUE;
+    }
+
+    task->tState++;
+    task->tAngle -= FRAMES_PER_ROTATION;
+    task->tAngle++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_NorthEast2(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2 - RADIUS_OUTER_EDGE; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        if (y < DISPLAY_HEIGHT / 2 - RADIUS_INNER_EDGE || y >= DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT)
+        {
+            gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] =
+                (x > gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y] ?
+                    WIN_RANGE(0, 0) :
+                    WIN_RANGE(
+                        DISPLAY_WIDTH / 2 + x,
+                        DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y])
+                );
+        }
+        else
+        {
+            if (x < gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y],
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+            else if (x < gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + x,
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]);
+            else
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+
+            if (y >= DISPLAY_HEIGHT / 2 - RADIUS_BUTTON)
+            {
+                if (x < gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y])
+                    gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+                        DISPLAY_WIDTH / 2 + x,
+                        DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]);
+                else
+                    gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+            }
+        }
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION / 4)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_East2(struct Task *task)
+{
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2 - RADIUS_BUTTON;
+            y < DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y],
+            DISPLAY_WIDTH / 2);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+            DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y]);
+    }
+
+    if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET])
+    {
+        StartSpriteAnim(&gSprites[task->data[SPRITE_ID_OFFSET]], 3);
+        gSprites[task->data[SPRITE_ID_OFFSET]].x = 120 - 16;
+        gSprites[task->data[SPRITE_ID_OFFSET]].y = 80 + 16 + 1;
+        gSprites[task->data[SPRITE_ID_OFFSET]].vFlip = TRUE;
+        gSprites[task->data[SPRITE_ID_OFFSET]].hFlip = TRUE;
+    }
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_SouthEast2(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT / 2 + RADIUS_OUTER_EDGE; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        if (y < DISPLAY_HEIGHT / 2 + HALFWIDTH_BELT || y >= DISPLAY_HEIGHT / 2 + RADIUS_INNER_EDGE)
+        {
+            gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] =
+                WIN_RANGE(
+                    DISPLAY_WIDTH / 2,
+                    DISPLAY_WIDTH / 2 + min(x, gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1])
+                );
+        }
+        else
+        {
+            if (x > gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1]);
+            else if (x > gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1],
+                    DISPLAY_WIDTH / 2 + x);
+            else
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+
+            if (y < DISPLAY_HEIGHT / 2 + RADIUS_BUTTON)
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+                    WIN_RANGE(
+                        DISPLAY_WIDTH / 2,
+                        DISPLAY_WIDTH / 2 + min(x, gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1])
+                    );
+        }
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION * 2 / 4)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_South2(struct Task *task)
+{
+    unsigned i;
+
+    for (i = 3; i < 9; i++)
+    {
+        if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + i])
+            DestroySprite(&gSprites[task->data[SPRITE_ID_OFFSET + i]]);
+        task->data[SPRITE_ID_OFFSET + i] = MAX_SPRITES;
+    }
+    if (MAX_SPRITES != task->data[SPRITE_ID_OFFSET + 0])
+        DestroySprite(&gSprites[task->data[SPRITE_ID_OFFSET + 0]]);
+    task->data[SPRITE_ID_OFFSET + 0] = MAX_SPRITES;
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_SouthWest2(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT / 2 + RADIUS_OUTER_EDGE; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        if (y < DISPLAY_HEIGHT / 2 + HALFWIDTH_BELT || y >= DISPLAY_HEIGHT / 2 + RADIUS_INNER_EDGE)
+        {
+            gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+                WIN_RANGE(
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+                    DISPLAY_WIDTH / 2 + max(x, -gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1])
+                );
+        }
+        else
+        {
+            if (x < -gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+            else if (x < -gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+                    DISPLAY_WIDTH / 2 + x);
+            else
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + DISPLAY_HEIGHT - y - 1],
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + DISPLAY_HEIGHT - y - 1]);
+
+            if (y < DISPLAY_HEIGHT / 2 + RADIUS_BUTTON)
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] =
+                    WIN_RANGE(
+                        DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1],
+                        DISPLAY_WIDTH / 2 + max(x, -gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + DISPLAY_HEIGHT - y - 1])
+                    );
+        }
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION * 3 / 4)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_West2(struct Task *task)
+{
+    u32 y;
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2; y < DISPLAY_HEIGHT; y++)
+    {
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+        gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] = WIN_RANGE(0, 0);
+    }
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 DoubleClockWipePokeball_NorthWest2(struct Task *task)
+{
+    s32 x;
+    u32 y;
+    const s32 tan = Tan(task->tAngle * 256 / FRAMES_PER_ROTATION);
+
+    sTransitionData->vblankDma = FALSE;
+    for (y = DISPLAY_HEIGHT / 2 - RADIUS_OUTER_EDGE; y < DISPLAY_HEIGHT / 2; y++)
+    {
+        x = MultiplyBoundedToHalfwidth(DISPLAY_HEIGHT / 2 - y, tan);
+
+        if (y < DISPLAY_HEIGHT / 2 - RADIUS_INNER_EDGE || y >= DISPLAY_HEIGHT / 2 - HALFWIDTH_BELT)
+        {
+            gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] =
+                WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + max(x, -gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y]),
+                    DISPLAY_WIDTH / 2
+                );
+        }
+        else
+        {
+            if (x > -gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(0, 0);
+            else if (x > -gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y])
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 + x,
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y]);
+            else
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN0H_OFFSET + y] = WIN_RANGE(
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_OUTER_EDGE + y],
+                    DISPLAY_WIDTH / 2 - gScanlineEffectRegBuffers[0][EFFECTREG_INNER_EDGE + y]);
+
+            if (y >= DISPLAY_HEIGHT / 2 - RADIUS_BUTTON)
+                gScanlineEffectRegBuffers[0][EFFECTREG_WIN1H_OFFSET + y] =
+                    WIN_RANGE(
+                        DISPLAY_WIDTH / 2 + max(x, -gScanlineEffectRegBuffers[0][EFFECTREG_BUTTON + y]),
+                        DISPLAY_WIDTH / 2
+                    );
+        }
+    }
+    sTransitionData->vblankDma = TRUE;
+
+    task->tAngle++;
+    if (task->tAngle > FRAMES_PER_ROTATION - 1)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 DoubleClockWipePokeball_End(struct Task *task)
+{
+    FreeSpriteTilesByTag(TILETAG_POKEBALL_FRAGMENT_MASK);
+    FadeScreenBlack();
+    DestroyTask(FindTaskIdByFunc(task->func));
+    return FALSE;
+}
+

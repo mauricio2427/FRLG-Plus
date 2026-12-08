@@ -13,6 +13,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "event_data.h"
+#include "random.h"
 #include "event_object_movement.h"
 #include "metatile_behavior.h"
 #include "event_scripts.h"
@@ -85,22 +86,23 @@ static EWRAM_DATA u8 *sTrainerABattleScriptRetAddr = NULL;
 static EWRAM_DATA u16 sRivalBattleFlags = 0;
 EWRAM_DATA u8 HasAlreadyCapturedHere = 0;
 
-// The first transition is used if the enemy pokemon are lower level than our pokemon.
-// Otherwise, the second transition is used.
-static const u8 sBattleTransitionTable_Wild[][2] =
+// The first pair is used if the enemy pokemon are lower level than our pokemon.
+// Otherwise, the second pair is used. One transition of the pair is picked at random
+// (both entries are the same where there is no alternative).
+static const u8 sBattleTransitionTable_Wild[][2][2] =
 {
-    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_SLICE,          B_TRANSITION_WHITE_BARS_FADE},
-    [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_CLOCKWISE_WIPE, B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,           B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_WAVE,           B_TRANSITION_RIPPLE},
+    [TRANSITION_TYPE_NORMAL] = {{B_TRANSITION_SLICE,          B_TRANSITION_SLICE},          {B_TRANSITION_WHITE_BARS_FADE, B_TRANSITION_WHITE_BARS_FADE}},
+    [TRANSITION_TYPE_CAVE]   = {{B_TRANSITION_CLOCKWISE_WIPE, B_TRANSITION_CLOCKWISE_WIPE}, {B_TRANSITION_GRID_SQUARES,    B_TRANSITION_GRID_SQUARES}},
+    [TRANSITION_TYPE_FLASH]  = {{B_TRANSITION_BLUR,           B_TRANSITION_BLUR},           {B_TRANSITION_GRID_SQUARES,    B_TRANSITION_GRID_SQUARES}},
+    [TRANSITION_TYPE_WATER]  = {{B_TRANSITION_WAVE,           B_TRANSITION_WATER_DPP},      {B_TRANSITION_RIPPLE,          B_TRANSITION_RIPPLE}},
 };
 
-static const u8 sBattleTransitionTable_Trainer[][2] =
+static const u8 sBattleTransitionTable_Trainer[][2][2] =
 {
-    [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_POKEBALLS_TRAIL, B_TRANSITION_ANGLED_WIPES},
-    [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_SHUFFLE,         B_TRANSITION_BIG_POKEBALL},
-    [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,            B_TRANSITION_GRID_SQUARES},
-    [TRANSITION_TYPE_WATER]  = {B_TRANSITION_SWIRL,           B_TRANSITION_RIPPLE},
+    [TRANSITION_TYPE_NORMAL] = {{B_TRANSITION_POKEBALLS_TRAIL, B_TRANSITION_POKEBALLS_TRAIL},      {B_TRANSITION_ANGLED_WIPES, B_TRANSITION_DOUBLE_CLOCK_WIPE_POKEBALL}},
+    [TRANSITION_TYPE_CAVE]   = {{B_TRANSITION_SHUFFLE,         B_TRANSITION_SHUFFLE},              {B_TRANSITION_BIG_POKEBALL, B_TRANSITION_BIG_POKEBALL}},
+    [TRANSITION_TYPE_FLASH]  = {{B_TRANSITION_BLUR,            B_TRANSITION_BLUR},                 {B_TRANSITION_GRID_SQUARES, B_TRANSITION_GRID_SQUARES}},
+    [TRANSITION_TYPE_WATER]  = {{B_TRANSITION_SWIRL,           B_TRANSITION_SWIRL},                {B_TRANSITION_RIPPLE,       B_TRANSITION_RIPPLE}},
 };
 
 static const struct TrainerBattleParameter sOrdinaryBattleParams[] =
@@ -768,10 +770,14 @@ static u8 GetWildBattleTransition(void)
     u8 enemyLevel = GetMonData(&gEnemyParty[0], MON_DATA_LEVEL);
     u8 playerLevel = GetSumOfPlayerPartyLevel(1);
 
+    // GSC-style fade when GB Sounds are on
+    if (transitionType == TRANSITION_TYPE_NORMAL && FlagGet(FLAG_SYS_GBS_ENABLED))
+        return B_TRANSITION_AIRBRUSH_TILE;
+
     if (enemyLevel < playerLevel)
-        return sBattleTransitionTable_Wild[transitionType][0];
+        return sBattleTransitionTable_Wild[transitionType][0][Random() & 1];
     else
-        return sBattleTransitionTable_Wild[transitionType][1];
+        return sBattleTransitionTable_Wild[transitionType][1][Random() & 1];
 }
 
 static u8 GetTrainerBattleTransition(void)
@@ -820,12 +826,18 @@ static u8 GetTrainerBattleTransition(void)
     else
         minPartyCount = 1;
     transitionType = GetBattleTransitionTypeByMap();
+    // GB-style trainer transitions when GB Sounds are on: GSC red tint intro or RBY environment shrink
+    if (transitionType == TRANSITION_TYPE_NORMAL && FlagGet(FLAG_SYS_GBS_ENABLED))
+        return (Random() & 1) ? B_TRANSITION_AIRBRUSH_TILE_WITH_RED_TINT_AND_GSC_POKEBALL : B_TRANSITION_ENVIRONMENT_SHRINK;
+    // Double battles outside caves/water always get the double Poke Ball wipe
+    if (transitionType == TRANSITION_TYPE_NORMAL && sTrainers[gTrainerBattleOpponent_A].doubleBattle == TRUE)
+        return B_TRANSITION_DOUBLE_CLOCK_WIPE_POKEBALL;
     enemyLevel = GetSumOfEnemyPartyLevel(gTrainerBattleOpponent_A, minPartyCount);
     playerLevel = GetSumOfPlayerPartyLevel(minPartyCount);
     if (enemyLevel < playerLevel)
-        return sBattleTransitionTable_Trainer[transitionType][0];
+        return sBattleTransitionTable_Trainer[transitionType][0][Random() & 1];
     else
-        return sBattleTransitionTable_Trainer[transitionType][1];
+        return sBattleTransitionTable_Trainer[transitionType][1][Random() & 1];
 }
 
 u8 BattleSetup_GetBattleTowerBattleTransition(void)

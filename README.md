@@ -45,6 +45,8 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * **New battle transitions**:
   * Battles against your rival (before he becomes Champion) and against Gym Leaders use a mugshot transition with their portrait, like the Elite Four and the Champion.
   * Battles against Team Rocket (grunts, admins and Giovanni outside his Gym) use a transition with the Team Rocket "R" emblem, in the style of Emerald's Team Aqua and Team Magma transitions.
+  * New regular transitions that alternate randomly with the original ones: a double Poké Ball wipe (always used in double battles on land) and a DPP-style water ripple when surfing.
+  * With GB Sounds on, battles on land use Game Boy-style transitions: the Gold/Silver red flash with a Poké Ball and the Red/Blue screen shrink for trainers, and the Gold/Silver tile fade for wild Pokémon.
 
 ### Music
 * New and remastered tracks in the FireRed/LeafGreen sound style:
