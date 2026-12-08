@@ -15,6 +15,7 @@
 #include "constants/menu.h"
 
 #define GFXTAG_FOSSIL 7000
+#define PALTAG_FOSSIL 7000
 
 #define MULTICHOICE(name) {.list = name, .count = ARRAY_COUNT(name)}
 
@@ -1276,6 +1277,7 @@ void Task_WaitMuseumFossilPic(u8 taskId)
     case 2:
         DestroySprite(&gSprites[task->tSpriteId]);
         FreeSpriteTilesByTag(GFXTAG_FOSSIL);
+        FreeSpritePaletteByTag(PALTAG_FOSSIL);
         task->tState++;
         break;
     case 3:
@@ -1285,12 +1287,15 @@ void Task_WaitMuseumFossilPic(u8 taskId)
     }
 }
 
-#define FOSSIL_PIC_PAL_NUM  13
+// The fossil palette is allocated by tag so it doesn't overwrite a slot
+// in use by the follower or other field sprites
 
 bool8 OpenMuseumFossilPic(void)
 {
     u8 spriteId;
     u8 taskId;
+    u8 paletteNum;
+    struct SpritePalette fossilPal = {NULL, PALTAG_FOSSIL};
     if (QL_AvoidDisplay(QL_DestroyAbortedDisplay) == TRUE)
         return TRUE;
     if (FindTaskIdByFunc(Task_WaitMuseumFossilPic) != TASK_NONE)
@@ -1298,19 +1303,20 @@ bool8 OpenMuseumFossilPic(void)
     if (gSpecialVar_0x8004 == SPECIES_KABUTOPS)
     {
         LoadSpriteSheets(sMuseumKabutopsSprSheets);
-        LoadPalette(sMuseumKabutopsSprPalette, OBJ_PLTT_ID(FOSSIL_PIC_PAL_NUM), sizeof(sMuseumKabutopsSprPalette));
+        fossilPal.data = sMuseumKabutopsSprPalette;
     }
     else if (gSpecialVar_0x8004 == SPECIES_AERODACTYL)
     {
         LoadSpriteSheets(sMuseumAerodactylSprSheets);
-        LoadPalette(sMuseumAerodactylSprPalette, OBJ_PLTT_ID(FOSSIL_PIC_PAL_NUM), sizeof(sMuseumAerodactylSprPalette));
+        fossilPal.data = sMuseumAerodactylSprPalette;
     }
     else
     {
         return FALSE;
     }
+    paletteNum = LoadSpritePalette(&fossilPal);
     spriteId = CreateSprite(&sMuseumFossilSprTemplate, gSpecialVar_0x8005 * 8 + 40, gSpecialVar_0x8006 * 8 + 40, 0);
-    gSprites[spriteId].oam.paletteNum = FOSSIL_PIC_PAL_NUM;
+    gSprites[spriteId].oam.paletteNum = paletteNum;
     taskId = CreateTask(Task_WaitMuseumFossilPic, 80);
     gTasks[taskId].tWindowId = CreateWindowFromRect(gSpecialVar_0x8005, gSpecialVar_0x8006, 8, 8);
     gTasks[taskId].tState = 0;
@@ -1366,6 +1372,7 @@ void QL_DestroyAbortedDisplay(void)
         {
             DestroySprite(&gSprites[tSpriteId]);
             FreeSpriteTilesByTag(GFXTAG_FOSSIL);
+            FreeSpritePaletteByTag(PALTAG_FOSSIL);
         }
     }
 }

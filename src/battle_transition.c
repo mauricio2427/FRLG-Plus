@@ -10,6 +10,7 @@
 #include "sound.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "battle.h"
 #include "field_fadetransition.h"
 #include "gpu_regs.h"
 #include "battle_transition.h"
@@ -160,6 +161,9 @@ static void Task_Lance(u8 taskId);
 static void Task_Blue(u8 taskId);
 static void Task_Spiral(u8 taskId);
 static void Task_Oak(u8 taskId);
+static void Task_RivalEarly(u8 taskId);
+static void Task_RivalLate(u8 taskId);
+static void Task_GymLeader(u8 taskId);
 static void Task_Intro(u8 taskId);
 static void DoMugshotTransition(u8 taskId);
 static void Task_BattleTransition_Intro(u8 taskId);
@@ -251,6 +255,9 @@ static const TaskFunc sTasks_Main[] =
     [B_TRANSITION_BLUE]            = Task_Blue,
     [B_TRANSITION_SPIRAL]          = Task_Spiral,
     [B_TRANSITION_OAK]             = Task_Oak,
+    [B_TRANSITION_RIVAL_EARLY]     = Task_RivalEarly,
+    [B_TRANSITION_RIVAL_LATE]      = Task_RivalLate,
+    [B_TRANSITION_GYM_LEADER]      = Task_GymLeader,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -373,6 +380,9 @@ static const u8 sMugshotsTrainerPicIDsTable[MUGSHOTS_COUNT] =
     [MUGSHOT_LANCE]   = TRAINER_PIC_ELITE_FOUR_LANCE,
     [MUGSHOT_BLUE]    = TRAINER_PIC_CHAMPION_RIVAL,
     [MUGSHOT_OAK]     = TRAINER_PIC_PROFESSOR_OAK,
+    [MUGSHOT_RIVAL_EARLY] = TRAINER_PIC_RIVAL_EARLY,
+    [MUGSHOT_RIVAL_LATE]  = TRAINER_PIC_RIVAL_LATE,
+    [MUGSHOT_GYM_LEADER]  = TRAINER_PIC_LEADER_BROCK, // replaced by the opponent's own pic
 };
 
 static const s16 sMugshotsOpponentRotationScales[MUGSHOTS_COUNT][2] =
@@ -383,6 +393,9 @@ static const s16 sMugshotsOpponentRotationScales[MUGSHOTS_COUNT][2] =
     [MUGSHOT_LANCE]   = {0x200, 0x200},
     [MUGSHOT_BLUE]    = {0x200, 0x200},
     [MUGSHOT_OAK]     = {0x200, 0x200},
+    [MUGSHOT_RIVAL_EARLY] = {0x200, 0x200},
+    [MUGSHOT_RIVAL_LATE]  = {0x200, 0x200},
+    [MUGSHOT_GYM_LEADER]  = {0x200, 0x200},
 };
 
 static const s16 sMugshotsOpponentCoords[MUGSHOTS_COUNT][2] =
@@ -393,6 +406,9 @@ static const s16 sMugshotsOpponentCoords[MUGSHOTS_COUNT][2] =
     [MUGSHOT_LANCE]   = { -32,  0 },
     [MUGSHOT_BLUE]    = {   0,  0 },
     [MUGSHOT_OAK]     = {  -6,  0 },
+    [MUGSHOT_RIVAL_EARLY] = {   0,  0 },
+    [MUGSHOT_RIVAL_LATE]  = {   0,  0 },
+    [MUGSHOT_GYM_LEADER]  = {   0,  0 },
 };
 
 static const TransitionSpriteCallback sMugshotTrainerPicFuncs[] =
@@ -602,6 +618,9 @@ static const u16 *const sOpponentMugshotsPals[MUGSHOTS_COUNT] =
     [MUGSHOT_LANCE]   = sMugshotPal_Lance,
     [MUGSHOT_BLUE]    = sMugshotPal_Blue,
     [MUGSHOT_OAK]     = sMugshotPal_Blue,
+    [MUGSHOT_RIVAL_EARLY] = sMugshotPal_Blue,
+    [MUGSHOT_RIVAL_LATE]  = sMugshotPal_Blue,
+    [MUGSHOT_GYM_LEADER]  = sMugshotPal_Blue,
 };
 
 static const u16 *const sPlayerMugshotsPals[GENDER_COUNT] =
@@ -1842,7 +1861,7 @@ static void VBlankCB_Spiral(void)
 
 //----------------------------------------------------------------
 // B_TRANSITION_LORELEI, B_TRANSITION_BRUNO, B_TRANSITION_AGATHA,
-// B_TRANSITION_LANCE, and B_TRANSITION_BLUE
+// B_TRANSITION_LANCE, B_TRANSITION_BLUE, B_TRANSITION_OAK and the rival
 //
 // These are all the "mugshot" transitions, where a banner shows
 // the trainer pic of the player and their opponent.
@@ -1897,6 +1916,24 @@ static void Task_Blue(u8 taskId)
 static void Task_Oak(u8 taskId)
 {
     gTasks[taskId].tMugshotId = MUGSHOT_OAK;
+    DoMugshotTransition(taskId);
+}
+
+static void Task_RivalEarly(u8 taskId)
+{
+    gTasks[taskId].tMugshotId = MUGSHOT_RIVAL_EARLY;
+    DoMugshotTransition(taskId);
+}
+
+static void Task_RivalLate(u8 taskId)
+{
+    gTasks[taskId].tMugshotId = MUGSHOT_RIVAL_LATE;
+    DoMugshotTransition(taskId);
+}
+
+static void Task_GymLeader(u8 taskId)
+{
+    gTasks[taskId].tMugshotId = MUGSHOT_GYM_LEADER;
     DoMugshotTransition(taskId);
 }
 
@@ -2174,10 +2211,20 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
 {
     struct Sprite *opponentSprite, *playerSprite;
     s16 mugshotId;
+    u16 opponentPic;
 
     gReservedSpritePaletteCount = 10;
     mugshotId = task->tMugshotId;
-    task->tOpponentSpriteId = CreateTrainerSprite(sMugshotsTrainerPicIDsTable[mugshotId],
+    opponentPic = sMugshotsTrainerPicIDsTable[mugshotId];
+    // Gym Leaders share one mugshot, showing the pic of the leader being fought
+    if (mugshotId == MUGSHOT_GYM_LEADER)
+    {
+        if (FlagGet(FLAG_MASTER_TRAINER_BATTLE))
+            opponentPic = gMasterTrainers[gTrainerBattleOpponent_A].trainerPic;
+        else
+            opponentPic = gTrainers[gTrainerBattleOpponent_A].trainerPic;
+    }
+    task->tOpponentSpriteId = CreateTrainerSprite(opponentPic,
                                                   sMugshotsOpponentCoords[mugshotId][0] - 32,
                                                   sMugshotsOpponentCoords[mugshotId][1] + 42,
                                                   0, gDecompressionBuffer);
@@ -3066,6 +3113,9 @@ static bool32 IsMugshotTransition(u8 transitionId)
     {
         case B_TRANSITION_LORELEI ... B_TRANSITION_BLUE:
         case B_TRANSITION_OAK:
+        case B_TRANSITION_RIVAL_EARLY:
+        case B_TRANSITION_RIVAL_LATE:
+        case B_TRANSITION_GYM_LEADER:
             return TRUE;
         default:
             return FALSE;

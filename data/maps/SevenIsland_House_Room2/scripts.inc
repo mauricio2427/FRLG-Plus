@@ -139,6 +139,7 @@ SevenIsland_House_Room2_Text_HealPokemon::
 
 SevenIsland_House_Room2_EventScript_HealPokemon::
 	release
+	callfunc ScrFunc_HideFollower
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	delay 24

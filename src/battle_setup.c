@@ -805,6 +805,12 @@ static u8 GetTrainerBattleTransition(void)
         return B_TRANSITION_BLUE;
     if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_PKMN_PROF)
         return B_TRANSITION_OAK;
+    if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_RIVAL_EARLY)
+        return B_TRANSITION_RIVAL_EARLY;
+    if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_RIVAL_LATE)
+        return B_TRANSITION_RIVAL_LATE;
+    if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER)
+        return B_TRANSITION_GYM_LEADER;
     if (sTrainers[gTrainerBattleOpponent_A].doubleBattle == TRUE)
         minPartyCount = 2; // double battles always at least have 2 pokemon.
     else
