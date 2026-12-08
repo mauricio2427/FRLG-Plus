@@ -116,6 +116,7 @@ const struct Song gGBSSongTable[GBS_SONG_COUNT] =
     [GBS_MUSIC_MIDI_GAME_FREAK] = SONG(gbs_Music_GameFreakGB, 0),
     [GBS_MUSIC_MIDI_MYSTERY_GIFT] = SONG(gbs_Music_MysteryGiftGB, 0),
     [GBS_MUSIC_MIDI_NEW_GAME_EXIT] = SONG(gbs_Music_NewGameExitGB, 0),
+    [GBS_MUSIC_GSC_LOOK_ROCKET] = SONG(gbs_Music_LookRocket, 0),
 };
 
 // Songs replaced by their GB SOUNDS version while the GB SOUNDS are on.
@@ -187,6 +188,7 @@ const struct GBSSongMapEntry gGBSSongMap[] =
     { MUS_OBTAIN_BADGE, GBS_SFX_GET_BADGE },
     // Rival, Elite Four, Team Rocket and other legendaries
     { MUS_RG_VS_RIVAL, GBS_MUSIC_RBY_TRAINER_BATTLE },
+    { MUS_HG_ENCOUNTER_ROCKET, GBS_MUSIC_GSC_LOOK_ROCKET },
     { MUS_VS_ELITE_FOUR_CUSTOM, GBS_MUSIC_GSC_KANTO_GYM_BATTLE },
     { MUS_VS_TEAM_ROCKET_BOSS, GBS_MUSIC_GSC_ROCKET_BATTLE },
     { MUS_VS_TEAM_ROCKET_ADMIN, GBS_MUSIC_GSC_ROCKET_BATTLE },

@@ -811,6 +811,10 @@ static u8 GetTrainerBattleTransition(void)
         return B_TRANSITION_RIVAL_LATE;
     if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER)
         return B_TRANSITION_GYM_LEADER;
+    if (sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_TEAM_ROCKET
+     || sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_TEAM_ROCKET_ADMIN
+     || sTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_BOSS)
+        return B_TRANSITION_TEAM_ROCKET;
     if (sTrainers[gTrainerBattleOpponent_A].doubleBattle == TRUE)
         minPartyCount = 2; // double battles always at least have 2 pokemon.
     else
@@ -1207,6 +1211,7 @@ void ShowTrainerCantBattleSpeech(void)
 void PlayTrainerEncounterMusic(void)
 {
     u16 music;
+    u8 trainerClass;
 
     if (!QL_IS_PLAYBACK_STATE
      && sTrainerBattleMode != TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC
@@ -1233,6 +1238,13 @@ void PlayTrainerEncounterMusic(void)
             music = MUS_ENCOUNTER_ROCKET;
             break;
         }
+        // Team Rocket Grunts and Admins get HGSS's Team Rocket encounter theme;
+        // other trainers that share the "suspicious" music keep FRLG's theme
+        trainerClass = FlagGet(FLAG_MASTER_TRAINER_BATTLE)
+                     ? gMasterTrainers[gTrainerBattleOpponent_A].trainerClass
+                     : gTrainers[gTrainerBattleOpponent_A].trainerClass;
+        if (trainerClass == TRAINER_CLASS_TEAM_ROCKET || trainerClass == TRAINER_CLASS_TEAM_ROCKET_ADMIN)
+            music = MUS_HG_ENCOUNTER_ROCKET;
         PlayNewMapMusic(music);
     }
 }

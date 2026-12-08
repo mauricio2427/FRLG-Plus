@@ -126,6 +126,9 @@ static bool8 PokeballsTrail_Main(struct Task *task);
 static bool8 PokeballsTrail_End(struct Task *task);
 static bool8 BigPokeball_Init(struct Task *task);
 static bool8 BigPokeball_SetGfx(struct Task *task);
+static bool8 TeamRocket_Init(struct Task *task);
+static bool8 TeamRocket_SetGfx(struct Task *task);
+static bool8 TeamRocket_Hold(struct Task *task);
 static bool8 PatternWeave_Blend1(struct Task *task);
 static bool8 PatternWeave_Blend2(struct Task *task);
 static bool8 PatternWeave_FinishAppear(struct Task *task);
@@ -146,6 +149,7 @@ static void Task_Blur(u8 taskId);
 static void Task_Swirl(u8 taskId);
 static void Task_Shuffle(u8 taskId);
 static void Task_BigPokeball(u8 taskId);
+static void Task_TeamRocket(u8 taskId);
 static void Task_PokeballsTrail(u8 taskId);
 static void Task_ClockwiseWipe(u8 taskId);
 static void Task_Ripple(u8 taskId);
@@ -219,6 +223,9 @@ static void Mugshots_CreateTrainerPics(struct Task *task);
 static bool32 IsMugshotTransition(u8 transitionId);
 
 static const u32 sBigPokeball_Gfx[] = INCBIN_U32("graphics/battle_transitions/big_pokeball.4bpp");
+static const u32 sTeamRocket_Gfx[] = INCBIN_U32("graphics/battle_transitions/team_rocket.4bpp");
+static const u16 sTeamRocket_Tilemap[] = INCBIN_U16("graphics/battle_transitions/team_rocket.bin");
+static const u16 sTeamRocket_Pal[] = INCBIN_U16("graphics/battle_transitions/team_rocket.gbapal");
 static const u32 sSlidingPokeball_Tilemap[] = INCBIN_U32("graphics/battle_transitions/sliding_pokeball.bin");
 static const u8 sSlidingPokeball_Gfx[] = INCBIN_U8("graphics/battle_transitions/sliding_pokeball.4bpp");
 static const u32 sMugshotBanner_Gfx[] = INCBIN_U32("graphics/battle_transitions/mugshot_banner.4bpp");
@@ -258,6 +265,7 @@ static const TaskFunc sTasks_Main[] =
     [B_TRANSITION_RIVAL_EARLY]     = Task_RivalEarly,
     [B_TRANSITION_RIVAL_LATE]      = Task_RivalLate,
     [B_TRANSITION_GYM_LEADER]      = Task_GymLeader,
+    [B_TRANSITION_TEAM_ROCKET]     = Task_TeamRocket,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -294,6 +302,18 @@ static const TransitionStateFunc sBigPokeball_Funcs[] =
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
+    PatternWeave_CircularMask,
+};
+
+// Team Rocket emblem, ported from Emerald's Team Aqua/Magma transitions
+static const TransitionStateFunc sTeamRocket_Funcs[] =
+{
+    TeamRocket_Init,
+    TeamRocket_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    TeamRocket_Hold,
     PatternWeave_CircularMask,
 };
 
@@ -983,6 +1003,49 @@ static bool8 BigPokeball_Init(struct Task *task)
     return FALSE;
 }
 
+static void Task_TeamRocket(u8 taskId)
+{
+    while (sTeamRocket_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 TeamRocket_Init(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    task->tEndDelay = 30;
+    InitPatternWeaveTransition(task);
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuCopy16(sTeamRocket_Gfx, tileset, sizeof(sTeamRocket_Gfx));
+    LoadPalette(sTeamRocket_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 TeamRocket_SetGfx(struct Task *task)
+{
+    s16 i, j;
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    for (i = 0; i < 20; i++)
+        for (j = 0; j < 30; j++)
+            SET_TILE(tilemap, i, j, sTeamRocket_Tilemap[i * 32 + j]);
+
+    SetSinWave(gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+    task->tState++;
+    return TRUE;
+}
+
+// Keep the emblem on screen for a moment before the circular mask closes,
+// like Emerald's FramesCountdown. Keeps the PatternWeave_FinishAppear setup.
+static bool8 TeamRocket_Hold(struct Task *task)
+{
+    if (--task->tEndDelay == 0)
+        task->tState++;
+    return FALSE;
+}
+
 static bool8 BigPokeball_SetGfx(struct Task *task)
 {
     s16 i, j;
@@ -1085,7 +1148,10 @@ static bool8 PatternWeave_CircularMask(struct Task *task)
     {
         DmaStop(0);
         FadeScreenBlack();
-        DestroyTask(FindTaskIdByFunc(Task_BigPokeball)); // FindTaskIdByFunc(task->func) in Emerald to accomdate other functions
+        if (FindTaskIdByFunc(Task_TeamRocket) != TASK_NONE)
+            DestroyTask(FindTaskIdByFunc(Task_TeamRocket));
+        else
+            DestroyTask(FindTaskIdByFunc(Task_BigPokeball)); // FindTaskIdByFunc(task->func) in Emerald to accomdate other functions
     }
     if (!task->tVBlankSet)
     {

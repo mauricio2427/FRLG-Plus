@@ -4,7 +4,7 @@
 * Deokishisu - original FRLG-Plus creator
 * Mauricio2427 - FRLG-Plus Overhauled director
 * SteVoUniT - coder
-* Nintendo Midi Music (lequietriot) - midi files (including the custom rival battle theme) and voicegroups and custom scripts
+* Nintendo Midi Music (lequietriot) - midi files (including the custom rival battle theme and the HGSS Team Rocket encounter theme) and voicegroups and custom scripts
 * Darkshade \& Omega - HGSS tileset for FireRed
 * RavePossum - Vanilla+ Battle Backgrounds
 * Gold - Interior tilesets
@@ -14,6 +14,7 @@
 * mudskipper13 - BW Battle UI, used as the base for the HGSS-style battle buttons ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/feature/bwBattleUI))
 * Vol (volromhacking) - Heat start menu: code, frame and icon art ([volromhacking/pokeemerald](https://github.com/volromhacking/pokeemerald/tree/start_menu_1))
 * Pokabbie - HGSS music (MIDIs) from [pokeemerald-rogue](https://github.com/Pokabbie/pokeemerald-rogue)
+* pret ([pokeemerald](https://github.com/pret/pokeemerald)) - Team Aqua/Magma battle transitions, used as the base for the Team Rocket transition
 * Jaizu - HGSS map popups for Emerald, used as the base for the HGSS-style location signs ([Jaizu/pokeemerald](https://github.com/Jaizu/pokeemerald/tree/map_popups))
 * torterra09 - HGSS Area Icons (location sign art)
 * Phantonomy (Ddaretrogamer) - Start menu color switcher ([Ddaretrogamer/pokeemerald-expansion](https://github.com/Ddaretrogamer/pokeemerald-expansion/tree/vol_start_menu_pal_switcher))
@@ -33,5 +34,5 @@
 * The [Pokémon Prism](https://github.com/Xalusc/POKEPRISM) music team (LevusBevus, GRonnoc, Cat333Pokemon, KoolBoyMan and others) - Route 104, Route 119 and Route 120 demixes (RSE)
 * PiaCarrot ([Pokémon Orange](https://github.com/PiaCarrot/pokeorange)) - Cave of Origin demix (RSE) and Lugia battle GB arrangement
 * Rangi42 ([Polished Crystal](https://github.com/Rangi42/polishedcrystal) \& [Island Walker](https://github.com/Rangi42/island-walker)) - collections of the demixes above, and the RS Pokémart demix
-* pret ([pokered](https://github.com/pret/pokered), [pokecrystal](https://github.com/pret/pokecrystal) \& [pokefirered](https://github.com/pret/pokefirered)) - original Red/Blue/Yellow and Gold/Silver/Crystal music data (including the jingles: Pokémon healed, Pokédex rating, Poké Flute, Jigglypuff's song, slot machine prize, key item, caught Pokémon and move deleted), and the MIDI files of the FireRed/LeafGreen sound data (also its Ruby/Sapphire songs) used for the songs converted with `tools/midi2asm`
+* pret ([pokered](https://github.com/pret/pokered), [pokecrystal](https://github.com/pret/pokecrystal) \& [pokefirered](https://github.com/pret/pokefirered)) - original Red/Blue/Yellow and Gold/Silver/Crystal music data (including the jingles: Pokémon healed, Pokédex rating, Poké Flute, Jigglypuff's song, slot machine prize, key item, caught Pokémon and move deleted, and the Team Rocket encounter theme), and the MIDI files of the FireRed/LeafGreen sound data (also its Ruby/Sapphire songs) used for the songs converted with `tools/midi2asm`
 * Junichi Masuda, Go Ichinose \& Game Freak's sound team - composers of the original music: the Game Boy songs, and the Ruby/Sapphire/Emerald and FireRed/LeafGreen songs that were demade or converted to GB

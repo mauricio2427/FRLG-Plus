@@ -42,6 +42,9 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
 * **Selectable Start Menu colors**: choose between Gray, Blue, Red, Green, Gold and Pink in *Options → More Options → Menu Color*. The Help System (L button) explains every option.
 * **HGSS-style battle buttons**: the battle menu and the move list are shown as large buttons, with each move colored by its type.
 * New battle backgrounds (Vanilla+ Battle Backgrounds).
+* **New battle transitions**:
+  * Battles against your rival (before he becomes Champion) and against Gym Leaders use a mugshot transition with their portrait, like the Elite Four and the Champion.
+  * Battles against Team Rocket (grunts, admins and Giovanni outside his Gym) use a transition with the Team Rocket "R" emblem, in the style of Emerald's Team Aqua and Team Magma transitions.
 
 ### Music
 * New and remastered tracks in the FireRed/LeafGreen sound style:
@@ -50,6 +53,7 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
   * Separate trainer and wild battle themes for the **Sevii Islands**.
   * New themes for battles against **Ho-Oh** and **Lugia**.
   * HGSS **Route 1** theme.
+  * HGSS **Team Rocket encounter** theme for Team Rocket grunts and admins. Other trainers that shared FireRed's Team Rocket encounter theme keep it.
   * A remixed Route 3 theme for the sea routes (Routes 18 to 21).
   * A peaceful **Viridian Forest** theme, also used in Berry Forest and Pattern Bush.
   * A new **Victory Road** theme.
@@ -73,7 +77,7 @@ Every feature of the original FRLG-Plus is still here: the Key System, Nuzlocke 
   * Victory Road plays the GSC Victory Road theme.
   * Lavender Town plays the GSC Lavender Town theme once Mr. Fuji gives you the Poké Flute.
   * Sevii Islands: Lake of Rage on the routes, Azalea Town on Six Island, Violet City on Seven Island, Mt. Moon (the GSC Rock Tunnel theme) in Navel Rock, and the GSC Kanto wild and trainer battle themes.
-  * The Elite Four plays the GSC Kanto Gym Leader battle theme, and Team Rocket battles (grunts, admins and Giovanni) play the GSC Team Rocket battle theme.
+  * The Elite Four plays the GSC Kanto Gym Leader battle theme, and Team Rocket battles (grunts, admins and Giovanni) play the GSC Team Rocket battle theme, and the grunts and admins' encounter plays the GSC Team Rocket encounter theme.
   * The legendary beasts' battle (Suicune), evolution and the jingle when it ends, catching a Pokémon and the jingle before it, and the level up, item, key item, TM and badge jingles.
   * The GSC "Show Me Around" theme plays when someone leads you somewhere, like Prof. Oak in Pallet Town or the guide in Pewter City.
   * The Battle Frontier plays Crystal's Battle Tower music: the Battle Tower theme outside, and the Battle Tower lobby theme inside the Battle Tower and the Ranking Hall.

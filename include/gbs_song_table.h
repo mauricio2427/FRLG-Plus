@@ -122,5 +122,6 @@ extern const struct SongHeader gbs_Music_ProfOaksPokemonTalk;
 extern const struct SongHeader gbs_Music_GameFreakGB;
 extern const struct SongHeader gbs_Music_MysteryGiftGB;
 extern const struct SongHeader gbs_Music_NewGameExitGB;
+extern const struct SongHeader gbs_Music_LookRocket;
 
 #endif // GUARD_GBS_SONG_TABLE_H
