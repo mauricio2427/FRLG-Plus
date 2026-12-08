@@ -63,3 +63,6 @@ prefabs.json
 my_script.js
 *.js
 *.sym
+
+# Map image exports
+map_renders/
