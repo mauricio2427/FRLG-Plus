@@ -269,7 +269,10 @@ static void CB2_ReturnFromChooseBattleTowerParty(void)
         gSpecialVar_Result = FALSE;
         break;
     default:
-        ReducePlayerPartyToThree();
+        // The party is not reduced here: the lobby script reloads the full party right
+        // after this anyway (to save it), and SetBattleTowerParty reduces it before the
+        // challenge. Reducing it now changed the lead Pokemon while the map was reloading,
+        // and the follower's sprite ended up drawing over the player's.
         gSpecialVar_Result = TRUE;
         break;
     }
