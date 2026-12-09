@@ -1168,6 +1168,25 @@ static const struct SpriteFrameImage sPicTable_Bird[] =
     overworld_frame(gFieldEffectObjectPic_Bird, 8, 8, 4),
 };
 
+// The bird with the classic outfit riding it, drawn with the classic player palette
+const struct SpriteFrameImage gPicTable_BirdRedClassic[] =
+{
+    overworld_frame(gFieldEffectObjectPic_BirdRedClassic, 8, 8, 0),
+    overworld_frame(gFieldEffectObjectPic_BirdRedClassic, 8, 8, 1),
+    overworld_frame(gFieldEffectObjectPic_BirdRedClassic, 8, 8, 2),
+    overworld_frame(gFieldEffectObjectPic_BirdRedClassic, 8, 8, 3),
+    overworld_frame(gFieldEffectObjectPic_BirdRedClassic, 8, 8, 4),
+};
+
+const struct SpriteFrameImage gPicTable_BirdGreenClassic[] =
+{
+    overworld_frame(gFieldEffectObjectPic_BirdGreenClassic, 8, 8, 0),
+    overworld_frame(gFieldEffectObjectPic_BirdGreenClassic, 8, 8, 1),
+    overworld_frame(gFieldEffectObjectPic_BirdGreenClassic, 8, 8, 2),
+    overworld_frame(gFieldEffectObjectPic_BirdGreenClassic, 8, 8, 3),
+    overworld_frame(gFieldEffectObjectPic_BirdGreenClassic, 8, 8, 4),
+};
+
 static const union AnimCmd sAnim_Bird_WithoutPlayer[] =
 {
     ANIMCMD_FRAME(0, 1),

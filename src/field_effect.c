@@ -3,6 +3,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "outfit.h"
 #include "field_camera.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
@@ -3675,13 +3676,23 @@ static void FlyOutFieldEffect_End(struct Task *task)
     }
 }
 
+extern const struct SpriteFrameImage gPicTable_BirdRedClassic[];
+extern const struct SpriteFrameImage gPicTable_BirdGreenClassic[];
+
 static u8 CreateFlyBirdSprite(void)
 {
     u8 spriteId;
     struct Sprite *sprite;
-    spriteId = CreateSprite(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD], 255, 180, 1);
+    struct SpriteTemplate template = *gFieldEffectObjectTemplatePointers[FLDEFFOBJ_BIRD];
+    bool32 classic = (GetPlayerOutfit() == OUTFIT_CLASSIC);
+
+    // The player is drawn on the bird sprite, so the classic outfit has its own
+    // copy of it, drawn with the classic player palette
+    if (classic)
+        template.images = (gSaveBlock2Ptr->playerGender == MALE) ? gPicTable_BirdRedClassic : gPicTable_BirdGreenClassic;
+    spriteId = CreateSprite(&template, 255, 180, 1);
     sprite = &gSprites[spriteId];
-    sprite->oam.paletteNum = GetPlayerFieldEffectPaletteNum();
+    sprite->oam.paletteNum = classic ? PALSLOT_PLAYER : GetPlayerFieldEffectPaletteNum();
     sprite->oam.priority = 1;
     sprite->callback = SpriteCB_FlyBirdLeaveBall;
     return spriteId;
