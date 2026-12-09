@@ -26,7 +26,11 @@
 #define LANGUAGE_SPANISH  7
 #define NUM_LANGUAGES     7
 
+#ifdef SPANISH
+#define GAME_LANGUAGE (LANGUAGE_SPANISH)
+#else
 #define GAME_LANGUAGE (LANGUAGE_ENGLISH)
+#endif
 
 // capacities of various saveblock objects
 #define DAYCARE_MON_COUNT   2

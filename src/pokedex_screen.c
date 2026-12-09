@@ -3150,6 +3150,10 @@ void DexScreen_PrintMonCategory(u8 windowId, u16 species, u8 x, u8 y)
     DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, gText_PokedexPokemon, x, y, 0);
 }
 
+#ifdef UNITS_METRIC
+static const u8 sText_Kilograms[] = _("kg");
+#endif
+
 void DexScreen_PrintMonHeight(u8 windowId, u16 species, u8 x, u8 y)
 {
     u16 height;
@@ -3168,6 +3172,30 @@ void DexScreen_PrintMonHeight(u8 windowId, u16 species, u8 x, u8 y)
     buffer[i++] = 5;
     buffer[i++] = CHAR_SPACE;
 
+#ifdef UNITS_METRIC
+    // Height is stored in decimeters: print "12,3 m" like the European releases.
+    (void)inches;
+    (void)feet;
+    if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_CAUGHT, FALSE))
+    {
+        if (height / 100 != 0)
+            buffer[i++] = (height / 100) % 10 + CHAR_0;
+        else
+            buffer[i++] = CHAR_SPACE;
+        buffer[i++] = (height / 10) % 10 + CHAR_0;
+        buffer[i++] = CHAR_COMMA;
+        buffer[i++] = height % 10 + CHAR_0;
+    }
+    else
+    {
+        buffer[i++] = CHAR_SPACE;
+        buffer[i++] = CHAR_QUESTION_MARK;
+        buffer[i++] = CHAR_COMMA;
+        buffer[i++] = CHAR_QUESTION_MARK;
+    }
+    buffer[i++] = CHAR_SPACE;
+    buffer[i++] = CHAR_m;
+#else
     if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_CAUGHT, FALSE))
     {
         inches = 10000 * height / 254; // actually tenths of inches here
@@ -3200,6 +3228,7 @@ void DexScreen_PrintMonHeight(u8 windowId, u16 species, u8 x, u8 y)
         buffer[i++] = CHAR_QUESTION_MARK;
         buffer[i++] = CHAR_DBL_QUOTE_RIGHT;
     }
+#endif
 
     buffer[i++] = EOS;
     DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, labelText, x, y, 0);
@@ -3228,6 +3257,28 @@ void DexScreen_PrintMonWeight(u8 windowId, u16 species, u8 x, u8 y)
     buffer[i++] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[i++] = 5;
 
+#ifdef UNITS_METRIC
+    // Weight is stored in hectograms: print "999,9 kg" like the European releases.
+    (void)lbs;
+    (void)output;
+    lbsText = sText_Kilograms;
+    if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_CAUGHT, FALSE))
+    {
+        buffer[i++] = (weight >= 1000) ? (weight / 1000) % 10 + CHAR_0 : CHAR_SPACE;
+        buffer[i++] = (weight >= 100) ? (weight / 100) % 10 + CHAR_0 : CHAR_SPACE;
+        buffer[i++] = (weight / 10) % 10 + CHAR_0;
+        buffer[i++] = CHAR_COMMA;
+        buffer[i++] = weight % 10 + CHAR_0;
+    }
+    else
+    {
+        buffer[i++] = CHAR_SPACE;
+        buffer[i++] = CHAR_QUESTION_MARK;
+        buffer[i++] = CHAR_QUESTION_MARK;
+        buffer[i++] = CHAR_COMMA;
+        buffer[i++] = CHAR_QUESTION_MARK;
+    }
+#else
     if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_CAUGHT, FALSE))
     {
         lbs = (weight * 100000) / 4536; // Convert to hundredths of lb
@@ -3285,6 +3336,7 @@ void DexScreen_PrintMonWeight(u8 windowId, u16 species, u8 x, u8 y)
         buffer[i++] = CHAR_PERIOD;
         buffer[i++] = CHAR_QUESTION_MARK;
     }
+#endif
     buffer[i++] = CHAR_SPACE;
     buffer[i++] = EXT_CTRL_CODE_BEGIN;
     buffer[i++] = EXT_CTRL_CODE_MIN_LETTER_SPACING;

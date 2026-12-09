@@ -39,8 +39,17 @@ endif
 ifeq ($(GAME_LANGUAGE),ENGLISH)
 BUILD_NAME  := $(BUILD_NAME)
 GAME_CODE   := $(GAME_CODE)E
+LANG_CODE   :=
+else
+ifeq ($(GAME_LANGUAGE),SPANISH)
+# Latin American Spanish: a separate ROM, like the official localizations.
+# Translations live in lang/es (see lang/README.md).
+BUILD_NAME  := $(BUILD_NAME)_es
+GAME_CODE   := $(GAME_CODE)S
+LANG_CODE   := es
 else
 $(error unknown language $(GAME_LANGUAGE))
+endif
 endif
 
 # Modern GCC

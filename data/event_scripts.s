@@ -514,305 +514,1473 @@ gStdScriptsEnd::
 	.include "data/maps/SixIsland_WaterPath_House2/scripts.inc"
 	.include "data/maps/SevenIsland_SevaultCanyon_House/scripts.inc"
 
+	.ifdef SPANISH
+	.include "data/maps/ViridianForest/text.es.inc"
+	.else
 	.include "data/maps/ViridianForest/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/MtMoon_1F/text.es.inc"
+	.else
 	.include "data/maps/MtMoon_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/MtMoon_B2F/text.es.inc"
+	.else
 	.include "data/maps/MtMoon_B2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Corridor/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Corridor/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Corridor/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Corridor/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_3F_Corridor/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_3F_Corridor/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_Deck/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_Deck/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_Kitchen/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_Kitchen/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_CaptainsOffice/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_CaptainsOffice/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room1/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room2/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room3/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room4/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room5/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room7/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room7/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room1/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room2/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room3/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room4/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room5/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_2F_Room6/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_2F_Room6/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_B1F_Room1/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_B1F_Room1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_B1F_Room2/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_B1F_Room2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_B1F_Room3/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_B1F_Room3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_B1F_Room4/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_B1F_Room4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_B1F_Room5/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_B1F_Room5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SSAnne_1F_Room6/text.es.inc"
+	.else
 	.include "data/maps/SSAnne_1F_Room6/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/UndergroundPath_SouthEntrance/text.es.inc"
+	.else
 	.include "data/maps/UndergroundPath_SouthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/UndergroundPath_WestEntrance/text.es.inc"
+	.else
 	.include "data/maps/UndergroundPath_WestEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/UndergroundPath_EastEntrance/text.es.inc"
+	.else
 	.include "data/maps/UndergroundPath_EastEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/DiglettsCave_NorthEntrance/text.es.inc"
+	.else
 	.include "data/maps/DiglettsCave_NorthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/DiglettsCave_SouthEntrance/text.es.inc"
+	.else
 	.include "data/maps/DiglettsCave_SouthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VictoryRoad_1F/text.es.inc"
+	.else
 	.include "data/maps/VictoryRoad_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VictoryRoad_2F/text.es.inc"
+	.else
 	.include "data/maps/VictoryRoad_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VictoryRoad_3F/text.es.inc"
+	.else
 	.include "data/maps/VictoryRoad_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RocketHideout_B1F/text.es.inc"
+	.else
 	.include "data/maps/RocketHideout_B1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RocketHideout_B2F/text.es.inc"
+	.else
 	.include "data/maps/RocketHideout_B2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RocketHideout_B3F/text.es.inc"
+	.else
 	.include "data/maps/RocketHideout_B3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RocketHideout_B4F/text.es.inc"
+	.else
 	.include "data/maps/RocketHideout_B4F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RocketHideout_Elevator/text.es.inc"
+	.else
 	.include "data/maps/RocketHideout_Elevator/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_1F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_2F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_3F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_4F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_4F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_5F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_5F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_6F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_6F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_7F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_7F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_8F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_8F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_9F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_9F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_10F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_10F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SilphCo_11F/text.es.inc"
+	.else
 	.include "data/maps/SilphCo_11F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonMansion_1F/text.es.inc"
+	.else
 	.include "data/maps/PokemonMansion_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonMansion_2F/text.es.inc"
+	.else
 	.include "data/maps/PokemonMansion_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonMansion_3F/text.es.inc"
+	.else
 	.include "data/maps/PokemonMansion_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonMansion_B1F/text.es.inc"
+	.else
 	.include "data/maps/PokemonMansion_B1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_Center/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_Center/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_East/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_East/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_North/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_North/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_West/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_West/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_Center_RestHouse/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_Center_RestHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_East_RestHouse/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_East_RestHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_North_RestHouse/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_North_RestHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_West_RestHouse/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_West_RestHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SafariZone_SecretHouse/text.es.inc"
+	.else
 	.include "data/maps/SafariZone_SecretHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCave_B1F/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCave_B1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_LoreleisRoom/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_LoreleisRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_BrunosRoom/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_BrunosRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_AgathasRoom/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_AgathasRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_LancesRoom/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_LancesRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_ChampionsRoom/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_ChampionsRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonLeague_HallOfFame/text.es.inc"
+	.else
 	.include "data/maps/PokemonLeague_HallOfFame/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RockTunnel_1F/text.es.inc"
+	.else
 	.include "data/maps/RockTunnel_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/RockTunnel_B1F/text.es.inc"
+	.else
 	.include "data/maps/RockTunnel_B1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SeafoamIslands_B4F/text.es.inc"
+	.else
 	.include "data/maps/SeafoamIslands_B4F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_1F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_2F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_3F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_4F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_4F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_5F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_5F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_6F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_6F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PokemonTower_7F/text.es.inc"
+	.else
 	.include "data/maps/PokemonTower_7F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/MtEmber_Exterior/text.es.inc"
+	.else
 	.include "data/maps/MtEmber_Exterior/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/MtEmber_RubyPath_B3F/text.es.inc"
+	.else
 	.include "data/maps/MtEmber_RubyPath_B3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_BerryForest/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_BerryForest/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland_IcefallCave_Back/text.es.inc"
+	.else
 	.include "data/maps/FourIsland_IcefallCave_Back/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_RocketWarehouse/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_RocketWarehouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_DottedHole_SapphireRoom/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_DottedHole_SapphireRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_PatternBush/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_PatternBush/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TrainerTower_Lobby/text.es.inc"
+	.else
 	.include "data/maps/TrainerTower_Lobby/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_LostCave_Room1/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_LostCave_Room1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_LostCave_Room4/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_LostCave_Room4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_LostCave_Room10/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_LostCave_Room10/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_DunsparceTunnel/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_DunsparceTunnel/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_SevaultCanyon_TanobyKey/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_SevaultCanyon_TanobyKey/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_KindleRoad_EmberSpa/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_KindleRoad_EmberSpa/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PalletTown/text.es.inc"
+	.else
 	.include "data/maps/PalletTown/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity/text.es.inc"
+	.else
 	.include "data/maps/PewterCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland/text.es.inc"
+	.else
 	.include "data/maps/OneIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TwoIsland/text.es.inc"
+	.else
 	.include "data/maps/TwoIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland/text.es.inc"
+	.else
 	.include "data/maps/FourIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland/text.es.inc"
+	.else
 	.include "data/maps/SixIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route1/text.es.inc"
+	.else
 	.include "data/maps/Route1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route2/text.es.inc"
+	.else
 	.include "data/maps/Route2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route3/text.es.inc"
+	.else
 	.include "data/maps/Route3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route4/text.es.inc"
+	.else
 	.include "data/maps/Route4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route5/text.es.inc"
+	.else
 	.include "data/maps/Route5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route6/text.es.inc"
+	.else
 	.include "data/maps/Route6/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route7/text.es.inc"
+	.else
 	.include "data/maps/Route7/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route8/text.es.inc"
+	.else
 	.include "data/maps/Route8/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route9/text.es.inc"
+	.else
 	.include "data/maps/Route9/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route10/text.es.inc"
+	.else
 	.include "data/maps/Route10/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route11/text.es.inc"
+	.else
 	.include "data/maps/Route11/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route12/text.es.inc"
+	.else
 	.include "data/maps/Route12/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route13/text.es.inc"
+	.else
 	.include "data/maps/Route13/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route14/text.es.inc"
+	.else
 	.include "data/maps/Route14/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route15/text.es.inc"
+	.else
 	.include "data/maps/Route15/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route16/text.es.inc"
+	.else
 	.include "data/maps/Route16/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route17/text.es.inc"
+	.else
 	.include "data/maps/Route17/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route18/text.es.inc"
+	.else
 	.include "data/maps/Route18/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route19/text.es.inc"
+	.else
 	.include "data/maps/Route19/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route20/text.es.inc"
+	.else
 	.include "data/maps/Route20/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route21_North/text.es.inc"
+	.else
 	.include "data/maps/Route21_North/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route21_South/text.es.inc"
+	.else
 	.include "data/maps/Route21_South/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route22/text.es.inc"
+	.else
 	.include "data/maps/Route22/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route23/text.es.inc"
+	.else
 	.include "data/maps/Route23/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route24/text.es.inc"
+	.else
 	.include "data/maps/Route24/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route25/text.es.inc"
+	.else
 	.include "data/maps/Route25/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_KindleRoad/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_KindleRoad/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_TreasureBeach/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_TreasureBeach/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_BondBridge/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_BondBridge/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_Port/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_Port/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_ResortGorgeous/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_ResortGorgeous/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_WaterLabyrinth/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_WaterLabyrinth/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_Meadow/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_Meadow/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_MemorialPillar/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_MemorialPillar/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_OutcastIsland/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_OutcastIsland/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_GreenPath/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_GreenPath/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_WaterPath/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_WaterPath/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_RuinValley/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_RuinValley/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_TrainerTower/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_TrainerTower/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_SevaultCanyon_Entrance/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_SevaultCanyon_Entrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_SevaultCanyon/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_SevaultCanyon/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_TanobyRuins/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_TanobyRuins/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PalletTown_PlayersHouse_1F/text.es.inc"
+	.else
 	.include "data/maps/PalletTown_PlayersHouse_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PalletTown_PlayersHouse_2F/text.es.inc"
+	.else
 	.include "data/maps/PalletTown_PlayersHouse_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PalletTown_RivalsHouse/text.es.inc"
+	.else
 	.include "data/maps/PalletTown_RivalsHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PalletTown_ProfessorOaksLab/text.es.inc"
+	.else
 	.include "data/maps/PalletTown_ProfessorOaksLab/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity_House/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity_School/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity_School/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ViridianCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/ViridianCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_Museum_1F/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_Museum_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_Museum_2F/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_Museum_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_House1/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/PewterCity_House2/text.es.inc"
+	.else
 	.include "data/maps/PewterCity_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_House1/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_House2/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_House3/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_House3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_BikeShop/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_BikeShop/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_House4/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_House4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeruleanCity_House5/text.es.inc"
+	.else
 	.include "data/maps/CeruleanCity_House5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown_VolunteerPokemonHouse/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown_VolunteerPokemonHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown_House1/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown_House2/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/LavenderTown_Mart/text.es.inc"
+	.else
 	.include "data/maps/LavenderTown_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_House1/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_PokemonFanClub/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_PokemonFanClub/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_House2/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/VermilionCity_House3/text.es.inc"
+	.else
 	.include "data/maps/VermilionCity_House3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_1F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_2F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_3F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_4F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_4F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_5F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_5F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_DepartmentStore_Roof/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_DepartmentStore_Roof/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Condominiums_1F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Condominiums_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Condominiums_2F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Condominiums_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Condominiums_3F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Condominiums_3F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Condominiums_Roof/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Condominiums_Roof/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Condominiums_RoofRoom/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Condominiums_RoofRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_GameCorner/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_GameCorner/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_GameCorner_PrizeRoom/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_GameCorner_PrizeRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Restaurant/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Restaurant/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_House1/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CeladonCity_Hotel/text.es.inc"
+	.else
 	.include "data/maps/CeladonCity_Hotel/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_SafariZone_Entrance/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_SafariZone_Entrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_SafariZone_Office/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_SafariZone_Office/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_House1/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_WardensHouse/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_WardensHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_House2/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FuchsiaCity_House3/text.es.inc"
+	.else
 	.include "data/maps/FuchsiaCity_House3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_Gym/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_PokemonLab_Entrance/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_PokemonLab_Entrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_PokemonLab_Lounge/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_PokemonLab_Lounge/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_PokemonLab_ResearchRoom/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_PokemonLab_ResearchRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_PokemonLab_ExperimentRoom/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_PokemonLab_ExperimentRoom/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/CinnabarIsland_Mart/text.es.inc"
+	.else
 	.include "data/maps/CinnabarIsland_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/IndigoPlateau_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/IndigoPlateau_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_CopycatsHouse_1F/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_CopycatsHouse_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_CopycatsHouse_2F/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_CopycatsHouse_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_Dojo/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_Dojo/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_Gym/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_Gym/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_House/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_Mart/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_MrPsychicsHouse/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_MrPsychicsHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SaffronCity_PokemonTrainerFanClub/text.es.inc"
+	.else
 	.include "data/maps/SaffronCity_PokemonTrainerFanClub/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route2_ViridianForest_SouthEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route2_ViridianForest_SouthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route2_House/text.es.inc"
+	.else
 	.include "data/maps/Route2_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route2_EastBuilding/text.es.inc"
+	.else
 	.include "data/maps/Route2_EastBuilding/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route2_ViridianForest_NorthEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route2_ViridianForest_NorthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route4_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/Route4_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route5_PokemonDayCare/text.es.inc"
+	.else
 	.include "data/maps/Route5_PokemonDayCare/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route5_SouthEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route5_SouthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route6_NorthEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route6_NorthEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route7_EastEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route7_EastEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route8_WestEntrance/text.es.inc"
+	.else
 	.include "data/maps/Route8_WestEntrance/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route10_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/Route10_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route11_EastEntrance_1F/text.es.inc"
+	.else
 	.include "data/maps/Route11_EastEntrance_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route11_EastEntrance_2F/text.es.inc"
+	.else
 	.include "data/maps/Route11_EastEntrance_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route12_NorthEntrance_1F/text.es.inc"
+	.else
 	.include "data/maps/Route12_NorthEntrance_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route12_NorthEntrance_2F/text.es.inc"
+	.else
 	.include "data/maps/Route12_NorthEntrance_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route12_FishingHouse/text.es.inc"
+	.else
 	.include "data/maps/Route12_FishingHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route15_WestEntrance_1F/text.es.inc"
+	.else
 	.include "data/maps/Route15_WestEntrance_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route15_WestEntrance_2F/text.es.inc"
+	.else
 	.include "data/maps/Route15_WestEntrance_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route16_House/text.es.inc"
+	.else
 	.include "data/maps/Route16_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route16_NorthEntrance_1F/text.es.inc"
+	.else
 	.include "data/maps/Route16_NorthEntrance_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route16_NorthEntrance_2F/text.es.inc"
+	.else
 	.include "data/maps/Route16_NorthEntrance_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route18_EastEntrance_1F/text.es.inc"
+	.else
 	.include "data/maps/Route18_EastEntrance_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route18_EastEntrance_2F/text.es.inc"
+	.else
 	.include "data/maps/Route18_EastEntrance_2F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/Route25_SeaCottage/text.es.inc"
+	.else
 	.include "data/maps/Route25_SeaCottage/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_House_Room1/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_House_Room1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_Mart/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_House1/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/OneIsland_House2/text.es.inc"
+	.else
 	.include "data/maps/OneIsland_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TwoIsland_JoyfulGameCorner/text.es.inc"
+	.else
 	.include "data/maps/TwoIsland_JoyfulGameCorner/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TwoIsland_House/text.es.inc"
+	.else
 	.include "data/maps/TwoIsland_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TwoIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/TwoIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_House1/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_Mart/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_House2/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_House3/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_House3/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_House4/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_House4/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/ThreeIsland_House5/text.es.inc"
+	.else
 	.include "data/maps/ThreeIsland_House5/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/FourIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland_House1/text.es.inc"
+	.else
 	.include "data/maps/FourIsland_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland_LoreleisHouse/text.es.inc"
+	.else
 	.include "data/maps/FourIsland_LoreleisHouse/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FourIsland_Mart/text.es.inc"
+	.else
 	.include "data/maps/FourIsland_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_House1/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_House2/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_PokemonCenter_1F/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_PokemonCenter_1F/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_House/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_Mart/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_Mart/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/FiveIsland_ResortGorgeous_House/text.es.inc"
+	.else
 	.include "data/maps/FiveIsland_ResortGorgeous_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/TwoIsland_CapeBrink_House/text.es.inc"
+	.else
 	.include "data/maps/TwoIsland_CapeBrink_House/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_WaterPath_House1/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_WaterPath_House1/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SixIsland_WaterPath_House2/text.es.inc"
+	.else
 	.include "data/maps/SixIsland_WaterPath_House2/text.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/maps/SevenIsland_SevaultCanyon_House/text.es.inc"
+	.else
 	.include "data/maps/SevenIsland_SevaultCanyon_House/text.inc"
+	.endif
 
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
+	.ifdef SPANISH
+	.include "data/text/pc.es.inc"
+	.else
 	.include "data/text/pc.inc"
+	.endif
 
 Text_PleaseComeAgain::
 	.string "Please come again!$"
 
+	.ifdef SPANISH
+	.include "data/text/obtain_item.es.inc"
+	.else
 	.include "data/text/obtain_item.inc"
+	.endif
 
 Text_WantWhichFloor::
 	.string "Which floor do you want?$"
@@ -865,9 +2033,21 @@ Text_GiveNicknameToThisMon::
 	.string "this {STR_VAR_1}?$"
 
 	.include "data/text/itemfinder.inc"
+	.ifdef SPANISH
+	.include "data/text/route23.es.inc"
+	.else
 	.include "data/text/route23.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/aide.es.inc"
+	.else
 	.include "data/text/aide.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/ingame_trade.es.inc"
+	.else
 	.include "data/text/ingame_trade.inc"
+	.endif
 
 Text_CardKeyOpenedDoor::
 	.string "Bingo!\n"
@@ -896,9 +2076,17 @@ Text_VoiceRangOutDontRunAway::
 Text_TheDoorIsOpen::
 	.string "The door is open…$"
 
+	.ifdef SPANISH
+	.include "data/text/pc_transfer.es.inc"
+	.else
 	.include "data/text/pc_transfer.inc"
+	.endif
 	.include "data/text/white_out.inc"
+	.ifdef SPANISH
+	.include "data/text/poke_mart.es.inc"
+	.else
 	.include "data/text/poke_mart.inc"
+	.endif
 
 Text_MonFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
@@ -907,7 +2095,11 @@ Text_FoundTMHMContainsMove::
 	.string "{PLAYER} found a {STR_VAR_2}!\n"
 	.string "It contains {STR_VAR_1}.$"
 
+	.ifdef SPANISH
+	.include "data/text/seagallop.es.inc"
+	.else
 	.include "data/text/seagallop.inc"
+	.endif
 
 @ Call for legendary bird trio
 Text_Gyaoo::
@@ -1011,7 +2203,11 @@ EventScript_WallTownMap::
 	releaseall
 	end
 
+	.ifdef SPANISH
+	.include "data/text/pokedex_rating.es.inc"
+	.else
 	.include "data/text/pokedex_rating.inc"
+	.endif
 	.include "data/scripts/pokedex_rating.inc"
 	.include "data/scripts/cave_of_origin.inc"
 
@@ -1217,9 +2413,21 @@ EventScript_NoMoreRoomForPokemon::
 	.include "data/scripts/trainers.inc"
 	.include "data/scripts/master_trainers.inc"
 	.include "data/scripts/fame_checker.inc"
+	.ifdef SPANISH
+	.include "data/text/fame_checker.es.inc"
+	.else
 	.include "data/text/fame_checker.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/sign_lady.es.inc"
+	.else
 	.include "data/text/sign_lady.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/trainer_card.es.inc"
+	.else
 	.include "data/text/trainer_card.inc"
+	.endif
 	.include "data/scripts/trainer_card.inc"
 	.include "data/text/help_system.inc"
 	.include "data/scripts/cable_club.inc"
@@ -1227,14 +2435,26 @@ EventScript_NoMoreRoomForPokemon::
 	.include "data/scripts/item_ball_scripts.inc"
 	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care.inc"
+	.ifdef SPANISH
+	.include "data/text/day_care.es.inc"
+	.else
 	.include "data/text/day_care.inc"
+	.endif
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/repel.inc"
 	.include "data/scripts/safari_zone.inc"
+	.ifdef SPANISH
+	.include "data/text/safari_zone.es.inc"
+	.else
 	.include "data/text/safari_zone.inc"
+	.endif
 	.include "data/text/flavor_text.inc"
 	.include "data/scripts/hole.inc"
+	.ifdef SPANISH
+	.include "data/text/trainers.es.inc"
+	.else
 	.include "data/text/trainers.inc"
+	.endif
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/trainer_tower.inc"
 	.include "data/text/save.inc"

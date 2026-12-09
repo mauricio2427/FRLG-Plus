@@ -72,3 +72,6 @@ graphics/battle_transitions/swords_justice_slash_page_*.bin
 __pycache__/
 *.pyc
 build_*.log
+# localization build logs
+build_*.log
+__pycache__/

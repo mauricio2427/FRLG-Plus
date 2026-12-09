@@ -1,0 +1,16 @@
+PokemonLeague_HallOfFame_Text_OakCongratulations::
+    .string "OAK: ¡Ejem!\n"
+    .string "¡Felicitaciones, {PLAYER}!\p"
+    .string "¡En este piso está el SALÓN de la\n"
+    .string "FAMA de los POKéMON!\p"
+    .string "¡Aquí son homenajeados por sus\n"
+    .string "hazañas los campeones de la LIGA\l"
+    .string "POKéMON!\p"
+    .string "¡Sus POKéMON también son\n"
+    .string "registrados en el SALÓN de la FAMA!\p"
+    .string "¡{PLAYER}!\p"
+    .string "¡Has peleado muchísimo para\n"
+    .string "ganar la LIGA!\p"
+    .string "¡Felicitaciones, {PLAYER}, tú y tus\n"
+    .string "POKéMON ya son famosos!$"
+
