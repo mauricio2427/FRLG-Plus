@@ -151,6 +151,16 @@ static void Task_Swirl(u8 taskId);
 static void Task_Shuffle(u8 taskId);
 static void Task_BigPokeball(u8 taskId);
 static void Task_TeamRocket(u8 taskId);
+static void Task_LegendArticuno(u8 taskId);
+static void Task_LegendZapdos(u8 taskId);
+static void Task_LegendMoltres(u8 taskId);
+static void Task_LegendMew(u8 taskId);
+static void Task_Mewtwo(u8 taskId);
+static void Task_Raikou(u8 taskId);
+static void Task_Entei(u8 taskId);
+static void Task_Suicune(u8 taskId);
+static void Task_Latios(u8 taskId);
+static void Task_Latias(u8 taskId);
 static void Task_PokeballsTrail(u8 taskId);
 static void Task_ClockwiseWipe(u8 taskId);
 static void Task_Ripple(u8 taskId);
@@ -274,6 +284,16 @@ static const TaskFunc sTasks_Main[] =
     [B_TRANSITION_RIVAL_LATE]      = Task_RivalLate,
     [B_TRANSITION_GYM_LEADER]      = Task_GymLeader,
     [B_TRANSITION_TEAM_ROCKET]     = Task_TeamRocket,
+    [B_TRANSITION_ARTICUNO]        = Task_LegendArticuno,
+    [B_TRANSITION_ZAPDOS]          = Task_LegendZapdos,
+    [B_TRANSITION_MOLTRES]         = Task_LegendMoltres,
+    [B_TRANSITION_MEW]             = Task_LegendMew,
+    [B_TRANSITION_MEWTWO]          = Task_Mewtwo,
+    [B_TRANSITION_RAIKOU]          = Task_Raikou,
+    [B_TRANSITION_ENTEI]           = Task_Entei,
+    [B_TRANSITION_SUICUNE]         = Task_Suicune,
+    [B_TRANSITION_LATIOS]          = Task_Latios,
+    [B_TRANSITION_LATIAS]          = Task_Latias,
     [B_TRANSITION_ENVIRONMENT_SHRINK] = Task_EnvironmentShrink,
     [B_TRANSITION_AIRBRUSH_TILE] = Task_AirbrushTile,
     [B_TRANSITION_AIRBRUSH_TILE_WITH_RED_TINT_AND_GSC_POKEBALL] = Task_AirbrushTile,
@@ -1058,6 +1078,239 @@ static bool8 TeamRocket_Hold(struct Task *task)
         task->tState++;
     return FALSE;
 }
+
+//----------------------------------------------------------------
+// Legendary silhouettes (Articuno, Zapdos, Moltres, Mew)
+// The silhouette appears like the Team Rocket emblem, then the
+// vanilla transition of that legendary finishes it (Blur / Grid Squares)
+//----------------------------------------------------------------
+
+#define tSilhouetteId  data[10]
+#define tFinishDelay   data[11]
+#define tFinishCounter data[12]
+
+enum {
+    SILHOUETTE_ARTICUNO,
+    SILHOUETTE_ZAPDOS,
+    SILHOUETTE_MOLTRES,
+    SILHOUETTE_MEW,
+};
+
+struct LegendSilhouette
+{
+    const u32 *gfx;
+    u16 gfxSize;
+    const u16 *tilemap;
+    const u16 *pal;
+};
+
+static const u32 sLegendArticuno_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_articuno.4bpp");
+static const u16 sLegendArticuno_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_articuno.bin");
+static const u16 sLegendArticuno_Pal[] = INCBIN_U16("graphics/battle_transitions/legend_articuno.gbapal");
+static const u32 sLegendZapdos_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_zapdos.4bpp");
+static const u16 sLegendZapdos_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_zapdos.bin");
+static const u16 sLegendZapdos_Pal[] = INCBIN_U16("graphics/battle_transitions/legend_zapdos.gbapal");
+static const u32 sLegendMoltres_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_moltres.4bpp");
+static const u16 sLegendMoltres_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_moltres.bin");
+static const u16 sLegendMoltres_Pal[] = INCBIN_U16("graphics/battle_transitions/legend_moltres.gbapal");
+static const u32 sLegendMew_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_mew.4bpp");
+static const u16 sLegendMew_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_mew.bin");
+static const u16 sLegendMew_Pal[] = INCBIN_U16("graphics/battle_transitions/legend_mew.gbapal");
+
+static const struct LegendSilhouette sLegendSilhouettes[] =
+{
+    [SILHOUETTE_ARTICUNO] = {sLegendArticuno_Gfx, sizeof(sLegendArticuno_Gfx), sLegendArticuno_Tilemap, sLegendArticuno_Pal},
+    [SILHOUETTE_ZAPDOS]   = {sLegendZapdos_Gfx,   sizeof(sLegendZapdos_Gfx),   sLegendZapdos_Tilemap,   sLegendZapdos_Pal},
+    [SILHOUETTE_MOLTRES]  = {sLegendMoltres_Gfx,  sizeof(sLegendMoltres_Gfx),  sLegendMoltres_Tilemap,  sLegendMoltres_Pal},
+    [SILHOUETTE_MEW]      = {sLegendMew_Gfx,      sizeof(sLegendMew_Gfx),      sLegendMew_Tilemap,      sLegendMew_Pal},
+};
+
+static bool8 Legend_Init(struct Task *task)
+{
+    const struct LegendSilhouette *sil = &sLegendSilhouettes[task->tSilhouetteId];
+    u16 *tilemap, *tileset;
+
+    task->tEndDelay = 30;
+    InitPatternWeaveTransition(task);
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuCopy16(sil->gfx, tileset, sil->gfxSize);
+    LoadPalette(sil->pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Legend_SetGfx(struct Task *task)
+{
+    const u16 *src = sLegendSilhouettes[task->tSilhouetteId].tilemap;
+    s16 i, j;
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    for (i = 0; i < 20; i++)
+        for (j = 0; j < 30; j++)
+            SET_TILE(tilemap, i, j, src[i * 32 + j]);
+
+    SetSinWave(gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+    task->tState++;
+    return TRUE;
+}
+
+// Stop the pattern weave effect, keeping the silhouette on screen
+static bool8 Legend_StopWeave(struct Task *task)
+{
+    DmaStop(0);
+    SetVBlankCallback(VBlankCB_BattleTransition);
+    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+    task->tFinishDelay = 0;
+    task->tFinishCounter = 0;
+    task->tState++;
+    return TRUE;
+}
+
+// Vanilla Blur, also applied to the silhouette (BG0)
+static bool8 Legend_BlurInit(struct Task *task)
+{
+    SetGpuReg(REG_OFFSET_MOSAIC, 0);
+    SetGpuRegBits(REG_OFFSET_BG0CNT, BGCNT_MOSAIC);
+    SetGpuRegBits(REG_OFFSET_BG1CNT, BGCNT_MOSAIC);
+    SetGpuRegBits(REG_OFFSET_BG2CNT, BGCNT_MOSAIC);
+    SetGpuRegBits(REG_OFFSET_BG3CNT, BGCNT_MOSAIC);
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 Legend_BlurMain(struct Task *task)
+{
+    if (task->tFinishDelay != 0)
+    {
+        task->tFinishDelay--;
+    }
+    else
+    {
+        task->tFinishDelay = 2;
+        if (++task->tFinishCounter == 10)
+            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+        SetGpuReg(REG_OFFSET_MOSAIC, (task->tFinishCounter & 0xF) + ((task->tFinishCounter & 0xF) << 4));
+        if (task->tFinishCounter > 14)
+            task->tState++;
+    }
+    return FALSE;
+}
+
+static bool8 Legend_BlurEnd(struct Task *task)
+{
+    if (!gPaletteFade.active)
+        DestroyTask(FindTaskIdByFunc(task->func));
+    return FALSE;
+}
+
+// Vanilla Grid Squares, drawn on the empty tiles around the silhouette
+static bool8 Legend_GridInit(struct Task *task)
+{
+    const struct LegendSilhouette *sil = &sLegendSilhouettes[task->tSilhouetteId];
+    u16 gridTile = sil->gfxSize / TILE_SIZE_4BPP;
+    u16 *tilemap, *tileset;
+    s16 i, j;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuCopy16(sGridSquare_Gfx, &tileset[gridTile * (TILE_SIZE_4BPP / 2)], TILE_SIZE_4BPP);
+    LoadPalette(sFieldEffectPal_Pokeball, BG_PLTT_ID(14), sizeof(sFieldEffectPal_Pokeball));
+    for (i = 0; i < 32; i++)
+        for (j = 0; j < 32; j++)
+            if ((tilemap[i * 32 + j] & 0x3FF) == 0)
+                tilemap[i * 32 + j] = gridTile | (14 << 12);
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Legend_GridMain(struct Task *task)
+{
+    const struct LegendSilhouette *sil = &sLegendSilhouettes[task->tSilhouetteId];
+    u16 gridTile = sil->gfxSize / TILE_SIZE_4BPP;
+    u16 *tilemap, *tileset;
+
+    if (task->tFinishDelay == 0)
+    {
+        GetBg0TilesDst(&tilemap, &tileset);
+        task->tFinishDelay = 3;
+        task->tFinishCounter++;
+        CpuCopy16(&sGridSquare_Gfx[task->tFinishCounter * 8], &tileset[gridTile * (TILE_SIZE_4BPP / 2)], TILE_SIZE_4BPP);
+        if (task->tFinishCounter > 13)
+        {
+            task->tState++;
+            task->tFinishDelay = 16;
+        }
+    }
+    task->tFinishDelay--;
+    return FALSE;
+}
+
+static bool8 Legend_GridEnd(struct Task *task)
+{
+    if (--task->tFinishDelay == 0)
+    {
+        FadeScreenBlack();
+        DestroyTask(FindTaskIdByFunc(task->func));
+    }
+    return FALSE;
+}
+
+static const TransitionStateFunc sLegendBlur_Funcs[] =
+{
+    Legend_Init,
+    Legend_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    TeamRocket_Hold,
+    Legend_StopWeave,
+    Legend_BlurInit,
+    Legend_BlurMain,
+    Legend_BlurEnd,
+};
+
+static const TransitionStateFunc sLegendGrid_Funcs[] =
+{
+    Legend_Init,
+    Legend_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    TeamRocket_Hold,
+    Legend_StopWeave,
+    Legend_GridInit,
+    Legend_GridMain,
+    Legend_GridEnd,
+};
+
+static void Task_LegendArticuno(u8 taskId)
+{
+    gTasks[taskId].tSilhouetteId = SILHOUETTE_ARTICUNO;
+    while (sLegendBlur_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_LegendZapdos(u8 taskId)
+{
+    gTasks[taskId].tSilhouetteId = SILHOUETTE_ZAPDOS;
+    while (sLegendBlur_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_LegendMoltres(u8 taskId)
+{
+    gTasks[taskId].tSilhouetteId = SILHOUETTE_MOLTRES;
+    while (sLegendBlur_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_LegendMew(u8 taskId)
+{
+    gTasks[taskId].tSilhouetteId = SILHOUETTE_MEW;
+    while (sLegendGrid_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+#undef tSilhouetteId
+#undef tFinishDelay
+#undef tFinishCounter
 
 static bool8 BigPokeball_SetGfx(struct Task *task)
 {
@@ -4858,3 +5111,769 @@ static bool8 DoubleClockWipePokeball_End(struct Task *task)
     return FALSE;
 }
 
+//-----------------------------------------------------------------
+// Mewtwo: Emerald's B_TRANSITION_BLACKHOLE_PULSATE, with the vanilla
+// Blur mosaic growing along with the black hole
+//-----------------------------------------------------------------
+
+#undef tRadius
+#undef tSinIndex
+#undef tAmplitude
+#undef tFlag
+#define tRadius    data[1]
+#define tSinIndex  data[5]
+#define tAmplitude data[6]
+#define tFlag      data[7]
+
+static bool8 Mewtwo_Init(struct Task *task);
+static bool8 Mewtwo_Main(struct Task *task);
+
+static const TransitionStateFunc sMewtwo_Funcs[] =
+{
+    Mewtwo_Init,
+    Mewtwo_Main,
+};
+
+static void Task_Mewtwo(u8 taskId)
+{
+    while (sMewtwo_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 Mewtwo_Init(struct Task *task)
+{
+    s32 i;
+
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    sTransitionData->winIn = 0;
+    sTransitionData->winOut = WINOUT_WIN01_ALL;
+    sTransitionData->win0H = DISPLAY_WIDTH;
+    sTransitionData->win0V = DISPLAY_HEIGHT;
+
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
+        gScanlineEffectRegBuffers[1][i] = 0;
+
+    // Inside the hole only the backdrop is shown, so make it black
+    gPlttBufferFaded[0] = RGB_BLACK;
+
+    SetGpuReg(REG_OFFSET_MOSAIC, 0);
+    SetGpuRegBits(REG_OFFSET_BG1CNT, BGCNT_MOSAIC);
+    SetGpuRegBits(REG_OFFSET_BG2CNT, BGCNT_MOSAIC);
+    SetGpuRegBits(REG_OFFSET_BG3CNT, BGCNT_MOSAIC);
+
+    SetVBlankCallback(VBlankCB_CircularMask);
+
+    task->tState++;
+    task->tRadius = 1;
+    task->tFlag = FALSE;
+    return FALSE;
+}
+
+static bool8 Mewtwo_Main(struct Task *task)
+{
+    u16 index;
+    s16 amplitude;
+    u16 mosaic;
+
+    sTransitionData->vblankDma = FALSE;
+    if (task->tFlag == FALSE)
+    {
+        task->tFlag++;
+        task->tSinIndex = 2;
+        task->tAmplitude = 2;
+    }
+
+    if (task->tRadius > DISPLAY_HEIGHT)
+        task->tRadius = DISPLAY_HEIGHT;
+
+    SetCircularMask(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, task->tRadius);
+    mosaic = task->tRadius * 15 / DISPLAY_HEIGHT;
+    SetGpuReg(REG_OFFSET_MOSAIC, mosaic | (mosaic << 4));
+    if (task->tRadius == DISPLAY_HEIGHT)
+    {
+        DmaStop(0);
+        FadeScreenBlack();
+        DestroyTask(FindTaskIdByFunc(task->func));
+        return FALSE;
+    }
+
+    index = task->tSinIndex;
+    if ((task->tSinIndex & 0xFF) <= 128)
+    {
+        amplitude = task->tAmplitude;
+        task->tSinIndex += 8;
+    }
+    else
+    {
+        amplitude = task->tAmplitude - 1;
+        task->tSinIndex += 16;
+    }
+    task->tRadius += Sin(index & 0xFF, amplitude);
+
+    if (task->tRadius <= 0)
+        task->tRadius = 1;
+
+    if (task->tSinIndex >= 0xFF)
+    {
+        task->tSinIndex >>= 8;
+        task->tAmplitude++;
+    }
+
+    sTransitionData->vblankDma++;
+    return FALSE;
+}
+
+#undef tRadius
+#undef tSinIndex
+#undef tAmplitude
+#undef tFlag
+
+//-----------------------------------------------------------------
+// Legendary beasts: Swords of Justice, ported from rayrobdod/pokeemerald
+// (battle_transitions-expansion), tinted per beast
+//-----------------------------------------------------------------
+
+static bool8 SwordsOfJustice_Init(struct Task *);
+static bool8 SwordsOfJustice_FadeToBlack(struct Task *task);
+static bool8 SwordsOfJustice_SetSlashGfx(struct Task *task);
+static bool8 SwordsOfJustice_AnimateSlash(struct Task *task);
+static bool8 SwordsOfJustice_End(struct Task *);
+
+static const u16 sSwordsOfJustice_Slash0_Tileset[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_0.8bpp");
+static const u16 sSwordsOfJustice_Slash1_Tileset[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_1.8bpp");
+static const u16 sSwordsOfJustice_Slash2_Tileset[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_2.8bpp");
+static const u16 sSwordsOfJustice_Slash0_Tilemap[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_0.bin");
+static const u16 sSwordsOfJustice_Slash1_Tilemap[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_1.bin");
+static const u16 sSwordsOfJustice_Slash2_Tilemap[] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_page_2.bin");
+
+static const struct { const u16* tileset; u16 tilesetSize; const u16* tilemap; } sSwordsOfJustice_Slash_Tiles[] = {
+    [0] = {
+        .tileset = sSwordsOfJustice_Slash0_Tileset,
+        .tilesetSize = sizeof(sSwordsOfJustice_Slash0_Tileset),
+        .tilemap = sSwordsOfJustice_Slash0_Tilemap,
+    },
+    [1] = {
+        .tileset = sSwordsOfJustice_Slash1_Tileset,
+        .tilesetSize = sizeof(sSwordsOfJustice_Slash1_Tileset),
+        .tilemap = sSwordsOfJustice_Slash1_Tilemap,
+    },
+    [2] = {
+        .tileset = sSwordsOfJustice_Slash2_Tileset,
+        .tilesetSize = sizeof(sSwordsOfJustice_Slash2_Tileset),
+        .tilemap = sSwordsOfJustice_Slash2_Tilemap,
+    },
+};
+
+#undef SLASH_PALETTE_SIZE
+#define SLASH_PALETTE_SIZE (51)
+#undef SLASHFRAMES_PREFIX
+#define SLASHFRAMES_PREFIX (4)
+#undef SLASHFRAMES_INCREASING
+#define SLASHFRAMES_INCREASING (7)
+#undef SLASHFRAMES_PEAK
+#define SLASHFRAMES_PEAK (3)
+#undef SLASHFRAMES_DECREASING
+#define SLASHFRAMES_DECREASING (7)
+#undef SLASHFRAMES_SUFFIX
+#define SLASHFRAMES_SUFFIX (3)
+
+static const u16 sSwordsOfJustice_Slash_Increasing_Palettes[SLASHFRAMES_INCREASING][SLASH_PALETTE_SIZE] = {
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_0.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_1.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_2.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_3.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_4.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_5.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_6.gbapal")
+};
+static const u16 sSwordsOfJustice_Slash_Peak_Palette[SLASH_PALETTE_SIZE] = INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_7.gbapal");
+static const u16 sSwordsOfJustice_Slash_Decreasing_Palettes[SLASHFRAMES_DECREASING][SLASH_PALETTE_SIZE] = {
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_8.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_9.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_10.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_11.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_12.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_13.gbapal"),
+    INCBIN_U16("graphics/battle_transitions/swords_justice_slash_anim_14.gbapal"),
+};
+
+#undef tSlashFrame
+#define tSlashFrame data[2]
+#undef tBlend
+#define tBlend data[2]
+#undef tScene
+#define tScene data[3]
+#undef tTint
+#define tTint data[4]
+
+static const TransitionStateFunc sSwordsOfJustice_Funcs[] = {
+    SwordsOfJustice_Init,
+    SwordsOfJustice_FadeToBlack,
+    SwordsOfJustice_SetSlashGfx,
+    SwordsOfJustice_AnimateSlash,
+    SwordsOfJustice_SetSlashGfx,
+    SwordsOfJustice_AnimateSlash,
+    SwordsOfJustice_SetSlashGfx,
+    SwordsOfJustice_AnimateSlash,
+    SwordsOfJustice_End,
+};
+
+enum {
+    SWORDS_TINT_GREEN,
+    SWORDS_TINT_YELLOW,
+    SWORDS_TINT_RED,
+    SWORDS_TINT_CYAN,
+};
+
+static void Task_SwordsOfJustice(u8 taskId)
+{
+    while (sSwordsOfJustice_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static bool8 SwordsOfJustice_FadeToBlack(struct Task *task)
+{
+    task->tBlend += 2;
+    if (task->tBlend > 16)
+        task->tBlend = 16;
+    BlendPalettes(PALETTES_ALL, task->tBlend, RGB_BLACK);
+
+    if (task->tBlend >= 16)
+    {
+        SetGpuRegBits(REG_OFFSET_BG0CNT, BGCNT_256COLOR);
+        task->tState++;
+    }
+    return FALSE;
+}
+
+static bool8 SwordsOfJustice_Init(struct Task *task)
+{
+    InitTransitionData();
+    ScanlineEffect_Clear();
+    SetVBlankCallback(VBlankCB_BattleTransition);
+
+    REG_WININ = WININ_WIN0_ALL;
+    REG_WINOUT = 0;
+    REG_WIN0H = DISPLAY_WIDTH;
+    REG_WIN0V = DISPLAY_HEIGHT;
+
+    task->tState++;
+    task->tBlend = 0;
+    task->tScene = 0;
+    return FALSE;
+}
+
+// The slash palettes are green (Virizion). Swap color channels to tint them for each legendary beast.
+static void SwordsOfJustice_CopyTintedPalette(const u16 *palette, u16 tint)
+{
+    u32 i;
+    for (i = 0; i < SLASH_PALETTE_SIZE; i++)
+    {
+        u16 c = palette[i];
+        u16 w = GET_R(c), g = GET_G(c);
+        switch (tint)
+        {
+        case SWORDS_TINT_YELLOW: c = RGB(g, g, w); break;
+        case SWORDS_TINT_RED:    c = RGB(g, w, w); break;
+        case SWORDS_TINT_CYAN:   c = RGB(w, g, g); break;
+        }
+        gPlttBufferFaded[1 + i] = c;
+    }
+}
+
+static bool8 SwordsOfJustice_AnimateSlash(struct Task *task)
+{
+    const u16* palette = NULL;
+
+    u16 slashFrame = task->tSlashFrame;
+
+    if (slashFrame >= SLASHFRAMES_PREFIX)
+    {
+        slashFrame -= SLASHFRAMES_PREFIX;
+        if (slashFrame < SLASHFRAMES_INCREASING)
+        {
+            palette = sSwordsOfJustice_Slash_Increasing_Palettes[slashFrame];
+        }
+        else
+        {
+            slashFrame -= SLASHFRAMES_INCREASING;
+            if (slashFrame == 0)
+            {
+                palette = sSwordsOfJustice_Slash_Peak_Palette;
+            }
+            else if (slashFrame >= SLASHFRAMES_PEAK)
+            {
+                slashFrame -= SLASHFRAMES_PEAK;
+                if (slashFrame < SLASHFRAMES_DECREASING)
+                {
+                    palette = sSwordsOfJustice_Slash_Decreasing_Palettes[slashFrame];
+                }
+                else
+                {
+                    slashFrame -= SLASHFRAMES_DECREASING;
+                    if (slashFrame == 0)
+                    {
+                        CpuFill16(RGB_BLACK, &gPlttBufferFaded[1], sizeof(u16) * SLASH_PALETTE_SIZE);
+                    }
+                    else if (slashFrame == SLASHFRAMES_SUFFIX)
+                    {
+                        task->tState++;
+                    }
+                }
+            }
+        }
+    }
+
+    if (NULL != palette) {
+        // The slash animation doesn't need palette fading,
+        // and a todo is to fade back to the overworld with an overlaid screen-shattered overlay,
+        // so preserve `gPlttBufferUnfaded` by writing to `gPlttBufferFaded` directly instead of calling `LoadPalette`
+        SwordsOfJustice_CopyTintedPalette(palette, task->tTint);
+    }
+    task->tSlashFrame++;
+    return FALSE;
+}
+
+static bool8 SwordsOfJustice_SetSlashGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuCopy16(sSwordsOfJustice_Slash_Tiles[task->tScene].tileset, tileset, sSwordsOfJustice_Slash_Tiles[task->tScene].tilesetSize);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuCopy16(sSwordsOfJustice_Slash_Tiles[task->tScene].tilemap, tilemap, 32 * DISPLAY_TILE_HEIGHT * 2);
+
+    task->tState++;
+    task->tScene++;
+    task->tSlashFrame = 0;
+    return FALSE;
+}
+
+static bool8 SwordsOfJustice_End(struct Task *task)
+{
+    DmaStop(0);
+    FadeScreenBlack();
+    DestroyTask(FindTaskIdByFunc(task->func));
+    return FALSE;
+}
+
+static void Task_Raikou(u8 taskId)
+{
+    gTasks[taskId].data[4] = SWORDS_TINT_YELLOW;
+    Task_SwordsOfJustice(taskId);
+}
+
+static void Task_Entei(u8 taskId)
+{
+    gTasks[taskId].data[4] = SWORDS_TINT_RED;
+    Task_SwordsOfJustice(taskId);
+}
+
+static void Task_Suicune(u8 taskId)
+{
+    gTasks[taskId].data[4] = SWORDS_TINT_CYAN;
+    Task_SwordsOfJustice(taskId);
+}
+
+//-----------------------------------------------------------------
+// Latios / Latias: Speed Lines, ported from rayrobdod/pokeemerald
+// (battle_transitions-expansion). Red tint for Latias
+//-----------------------------------------------------------------
+
+#undef Q_12_4
+#define Q_12_4(n) ((s16)(n * 16))
+#undef Q_12_4_TO_INT
+#define Q_12_4_TO_INT(n) ((s16)(n / 16))
+
+#undef PALTAG_SPEED_LINES
+#define PALTAG_SPEED_LINES (0xFA57)
+#undef TILETAG_SPEED_LINES
+#define TILETAG_SPEED_LINES (0xFA57)
+
+#undef SPEEDLINE_SMALL_FRAMES
+#define SPEEDLINE_SMALL_FRAMES (4)
+#undef SPEEDLINE_INITIAL_SPEED_FRAMES
+#define SPEEDLINE_INITIAL_SPEED_FRAMES (12)
+#undef INITIAL_VELOCITY
+#define INITIAL_VELOCITY (Q_12_4(4))
+#undef INITIAL_ACCELERATION
+#define INITIAL_ACCELERATION (3)
+#undef JERK
+#define JERK (Q_12_4(0))
+#undef START_FADE_VELOCITY
+#define START_FADE_VELOCITY (INITIAL_VELOCITY + Q_12_4(INITIAL_ACCELERATION * 3))
+
+static const u16 sSpeedLines_Palette[] = INCBIN_U16("graphics/battle_transitions/speedlines_bg.gbapal");
+static const u32 sSpeedLines_Bg_Tileset[] = INCBIN_U32("graphics/battle_transitions/speedlines_bg.4bpp");
+static const u32 sSpeedLines_Bg_Small_Tileset[] = INCBIN_U32("graphics/battle_transitions/speedlines_bg_small.4bpp");
+static const u32 sSpeedLines_Sprites[] = INCBIN_U32("graphics/battle_transitions/speedlines_sprites.4bpp");
+
+static bool8 SpeedLines_Init(struct Task *);
+static bool8 SpeedLines_ConstantVelocityUntilTimerZero(struct Task *);
+static bool8 SpeedLines_AccelerateUntilFadeComplete(struct Task *);
+static bool8 SpeedLines_SwapToFullSize(struct Task *);
+static bool8 SpeedLines_AccelerateUntilFadeStart(struct Task *);
+static bool8 SpeedLines_FadeToWhite(struct Task *);
+static bool8 SpeedLines_FadeWhiteToBlack(struct Task *);
+static bool8 SpeedLines_End(struct Task *);
+static void SpeedLines_SpriteCallback(struct Sprite* sprite);
+
+static const struct SpriteSheet sSpriteSheet_SpeedLines =
+{
+    .data = sSpeedLines_Sprites,
+    .size = 8 * 4 * 5 * 4,
+    .tag = TILETAG_SPEED_LINES,
+};
+
+static const struct SpritePalette sSpritePalette_SpeedLines =
+{
+    .data = sSpeedLines_Palette,
+    .tag = PALTAG_SPEED_LINES,
+};
+
+static const struct OamData sOamData_SpeedLines_16 =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x8),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct OamData sOamData_SpeedLines_32 =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x8),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sAnim_SpeedLine_0[] =
+{
+    ANIMCMD_FRAME(0, SPEEDLINE_SMALL_FRAMES),
+    ANIMCMD_FRAME(2, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_SpeedLine_1[] =
+{
+    ANIMCMD_FRAME(4, SPEEDLINE_SMALL_FRAMES),
+    ANIMCMD_FRAME(8, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_SpeedLine_2[] =
+{
+    ANIMCMD_FRAME(12, SPEEDLINE_SMALL_FRAMES),
+    ANIMCMD_FRAME(16, 1),
+    ANIMCMD_END,
+};
+
+#undef SPEED_LINE_SPRITE_VARIANT_COUNT
+#define SPEED_LINE_SPRITE_VARIANT_COUNT (4)
+static const union AnimCmd *const sAnimTable_SpeedLine[SPEED_LINE_SPRITE_VARIANT_COUNT - 1] =
+{
+    sAnim_SpeedLine_0,
+    sAnim_SpeedLine_1,
+    sAnim_SpeedLine_2,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_SpeedLine_16 =
+{
+    .tileTag = TILETAG_SPEED_LINES,
+    .paletteTag = PALTAG_SPEED_LINES,
+    .oam = &sOamData_SpeedLines_16,
+    .anims = sAnimTable_SpeedLine,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpeedLines_SpriteCallback,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_SpeedLine_32 =
+{
+    .tileTag = TILETAG_SPEED_LINES,
+    .paletteTag = PALTAG_SPEED_LINES,
+    .oam = &sOamData_SpeedLines_32,
+    .anims = sAnimTable_SpeedLine,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpeedLines_SpriteCallback,
+};
+
+#undef SPEED_LINE_BG_VARIANT_COUNT
+#define SPEED_LINE_BG_VARIANT_COUNT (6)
+static const u16 sSpeedLineVariantsBg[SPEED_LINE_BG_VARIANT_COUNT][4] = {
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {1, BG_TILE_H_FLIP(1), 0, 0},
+    {2, 3, BG_TILE_H_FLIP(3), BG_TILE_H_FLIP(2)},
+    {4, 5, BG_TILE_H_FLIP(4), 0},
+    {6, 7, BG_TILE_H_FLIP(7), BG_TILE_H_FLIP(6)},
+};
+
+static const TransitionStateFunc sSpeedLines_Funcs[] = {
+    SpeedLines_Init,
+    SpeedLines_ConstantVelocityUntilTimerZero,
+    SpeedLines_SwapToFullSize,
+    SpeedLines_ConstantVelocityUntilTimerZero,
+    SpeedLines_AccelerateUntilFadeStart,
+    SpeedLines_FadeToWhite,
+    SpeedLines_AccelerateUntilFadeComplete,
+    SpeedLines_FadeWhiteToBlack,
+    SpeedLines_End,
+};
+
+static void Task_SpeedLines(u8 taskId)
+{
+    while (sSpeedLines_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+#undef tTimer
+#define tTimer data[7]
+#undef tFade
+#define tFade data[14]
+#undef tPosition
+#define tPosition data[2]
+#undef tVelocity
+#define tVelocity data[3]
+#undef tAcceleration
+#define tAcceleration data[4]
+#undef tRedTint
+#define tRedTint data[15]
+
+static void SpeedLines_SwapRedBlue(u16 offset)
+{
+    u32 i;
+    for (i = 0; i < 16; i++)
+    {
+        u16 c = gPlttBufferUnfaded[offset + i];
+        c = RGB(GET_B(c), GET_G(c), GET_R(c));
+        gPlttBufferUnfaded[offset + i] = c;
+        gPlttBufferFaded[offset + i] = c;
+    }
+}
+
+static bool8 SpeedLines_Init(struct Task *task)
+{
+    u32 i, x, y;
+    u32 variant;
+    u16 vflip_factor;
+    u16 *tilemap, *tileset;
+
+    InitTransitionData();
+    ScanlineEffect_Clear();
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    LoadPalette(sSpeedLines_Palette, BG_PLTT_ID(15), sizeof(sSpeedLines_Palette));
+    if (task->tRedTint)
+        SpeedLines_SwapRedBlue(BG_PLTT_ID(15));
+    CpuCopy16(sSpeedLines_Bg_Small_Tileset, tileset, sizeof(sSpeedLines_Bg_Small_Tileset));
+
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+
+    x = 0;
+    for (y = 0; y < DISPLAY_TILE_HEIGHT; y++)
+    for (i = 0; i < 2; i++)
+    {
+        x += 4 + (Random() % 8);
+        x %= 32;
+
+        variant = Random() % (2 * SPEED_LINE_BG_VARIANT_COUNT);
+        if (variant >= SPEED_LINE_BG_VARIANT_COUNT)
+        {
+            variant -= SPEED_LINE_BG_VARIANT_COUNT;
+            vflip_factor = BG_TILE_V_FLIP(0);
+        }
+        else
+        {
+            vflip_factor = 0;
+        }
+
+        SET_TILE(tilemap, y, x, vflip_factor | sSpeedLineVariantsBg[variant][0]);
+        x += 1;
+        x %= 32;
+        SET_TILE(tilemap, y, x, vflip_factor | sSpeedLineVariantsBg[variant][1]);
+        x += 1;
+        x %= 32;
+        SET_TILE(tilemap, y, x, vflip_factor | sSpeedLineVariantsBg[variant][2]);
+        x += 1;
+        x %= 32;
+        SET_TILE(tilemap, y, x, vflip_factor | sSpeedLineVariantsBg[variant][3]);
+    }
+
+
+    LoadSpritePalette(&sSpritePalette_SpeedLines);
+    if (task->tRedTint && IndexOfSpritePaletteTag(PALTAG_SPEED_LINES) != 0xFF)
+        SpeedLines_SwapRedBlue(OBJ_PLTT_ID(IndexOfSpritePaletteTag(PALTAG_SPEED_LINES)));
+    LoadSpriteSheet(&sSpriteSheet_SpeedLines);
+    x = 6 * 8;
+    for (y = 0; y < DISPLAY_HEIGHT; y += 8)
+    for (i = 0; i < 2; i++)
+    {
+        x += (4 + (Random() % 8)) * 8;
+        x %= 256;
+
+        variant = Random() % (2 * SPEED_LINE_SPRITE_VARIANT_COUNT);
+        if (variant >= SPEED_LINE_SPRITE_VARIANT_COUNT)
+        {
+            variant -= SPEED_LINE_SPRITE_VARIANT_COUNT;
+            vflip_factor = 4;
+        }
+        else
+        {
+            vflip_factor = 0;
+        }
+
+        if (variant)
+        {
+            u8 spriteId;
+            if (1 == variant)
+                spriteId = CreateSprite(&sSpriteTemplate_SpeedLine_16, x, y + vflip_factor, 0);
+            else
+                spriteId = CreateSprite(&sSpriteTemplate_SpeedLine_32, x, y + vflip_factor, 0);
+
+            if (spriteId != MAX_SPRITES)
+            {
+                gSprites[spriteId].tTimer = 0;
+                gSprites[spriteId].tPosition = Q_12_4(x);
+                gSprites[spriteId].tVelocity = INITIAL_VELOCITY;
+                gSprites[spriteId].tAcceleration = INITIAL_ACCELERATION;
+                StartSpriteAnim(&gSprites[spriteId], variant - 1);
+            }
+        }
+    }
+
+    task->tTimer = SPEEDLINE_SMALL_FRAMES;
+    task->tPosition = Q_12_4(0);
+    task->tVelocity = INITIAL_VELOCITY;
+    task->tAcceleration = INITIAL_ACCELERATION;
+
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 SpeedLines_SwapToFullSize(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuCopy16(sSpeedLines_Bg_Tileset, tileset, sizeof(sSpeedLines_Bg_Tileset));
+    task->tState++;
+    task->tTimer = SPEEDLINE_INITIAL_SPEED_FRAMES;
+    return TRUE;
+}
+
+static bool8 SpeedLines_ConstantVelocityUntilTimerZero(struct Task *task)
+{
+    task->tPosition += task->tVelocity;
+    SetGpuReg(REG_OFFSET_BG0HOFS, Q_12_4_TO_INT(task->tPosition));
+
+    task->tTimer--;
+    if (task->tTimer <= 0) {
+        task->tState++;
+    }
+    return FALSE;
+}
+
+static bool8 SpeedLines_AccelerateUntilFadeStart(struct Task *task)
+{
+    task->tAcceleration += JERK;
+    task->tVelocity += task->tAcceleration;
+    task->tPosition += task->tVelocity;
+    SetGpuReg(REG_OFFSET_BG0HOFS, Q_12_4_TO_INT(task->tPosition));
+
+    if (task->tVelocity > START_FADE_VELOCITY) {
+        task->tState++;
+    }
+    return FALSE;
+}
+
+static bool8 SpeedLines_FadeToWhite(struct Task *task)
+{
+    BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_WHITE);
+    task->tState++;
+    return TRUE;
+}
+
+static bool8 SpeedLines_AccelerateUntilFadeComplete(struct Task *task)
+{
+    task->tAcceleration += JERK;
+    task->tVelocity += task->tAcceleration;
+    task->tPosition += task->tVelocity;
+    SetGpuReg(REG_OFFSET_BG0HOFS, Q_12_4_TO_INT(task->tPosition));
+
+    if (!gPaletteFade.active)
+    {
+        task->tFade = 16;
+        task->tState++;
+    }
+    return FALSE;
+}
+
+// A normal palette fade from white to black induced tearing
+// i.e. different palette entries were being updated on different frames,
+// which was much more noticeable when the screen is supposed to fade from one solid color to a different solid color
+static bool8 SpeedLines_FadeWhiteToBlack(struct Task *task)
+{
+    int color = RGB(task->tFade, task->tFade, task->tFade);
+
+    CpuFill16(color, gPlttBufferFaded, PLTT_BUFFER_SIZE * sizeof(u16));
+
+    task->tFade -= 1;
+    if (task->tFade <= 0)
+        task->tState++;
+
+    return FALSE;
+}
+
+static bool8 SpeedLines_End(struct Task *task)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeSpritePaletteByTag(PALTAG_SPEED_LINES);
+        FreeSpriteTilesByTag(TILETAG_SPEED_LINES);
+        FadeScreenBlack();
+        DestroyTask(FindTaskIdByFunc(task->func));
+    }
+    return FALSE;
+}
+
+static void SpeedLines_SpriteCallback(struct Sprite* sprite)
+{
+    if (sprite->tTimer > SPEEDLINE_INITIAL_SPEED_FRAMES + SPEEDLINE_SMALL_FRAMES)
+    {
+        sprite->tAcceleration += JERK;
+        sprite->tVelocity += sprite->tAcceleration;
+    }
+    sprite->tPosition += sprite->tVelocity;
+    sprite->x = Q_12_4_TO_INT(sprite->tPosition) & 0xFF;
+
+    sprite->tTimer++;
+}
+
+static void Task_Latios(u8 taskId)
+{
+    Task_SpeedLines(taskId);
+}
+
+static void Task_Latias(u8 taskId)
+{
+    gTasks[taskId].data[15] = TRUE;
+    Task_SpeedLines(taskId);
+}

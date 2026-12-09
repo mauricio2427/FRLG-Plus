@@ -348,6 +348,26 @@ static void DoStandardWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
 
+// Unique transitions for the legendary beasts and the eon duo
+static u8 GetLegendaryWildBattleTransition(void)
+{
+    switch (GetMonData(&gEnemyParty[0], MON_DATA_SPECIES))
+    {
+    case SPECIES_RAIKOU:
+        return B_TRANSITION_RAIKOU;
+    case SPECIES_ENTEI:
+        return B_TRANSITION_ENTEI;
+    case SPECIES_SUICUNE:
+        return B_TRANSITION_SUICUNE;
+    case SPECIES_LATIOS:
+        return B_TRANSITION_LATIOS;
+    case SPECIES_LATIAS:
+        return B_TRANSITION_LATIAS;
+    default:
+        return GetWildBattleTransition();
+    }
+}
+
 void StartRoamerBattle(void)
 {
     LockPlayerFieldControls();
@@ -355,7 +375,7 @@ void StartRoamerBattle(void)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_ROAMER;
-    CreateBattleStartTask(GetWildBattleTransition(), MUS_C_VS_LEGEND_BEAST);
+    CreateBattleStartTask(GetLegendaryWildBattleTransition(), MUS_C_VS_LEGEND_BEAST);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
@@ -433,7 +453,7 @@ void StartSouthernIslandBattle(void)
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-    CreateBattleStartTask(GetWildBattleTransition(), MUS_RS_VS_WILD);
+    CreateBattleStartTask(GetLegendaryWildBattleTransition(), MUS_RS_VS_WILD);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
@@ -449,18 +469,22 @@ void StartLegendaryBattle(void)
     switch (species)
     {
     case SPECIES_MEWTWO:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_MEWTWO);
+        CreateBattleStartTask(B_TRANSITION_MEWTWO, MUS_VS_MEWTWO);
         break;
     case SPECIES_MEW:
-        CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_VS_MEW);
+        CreateBattleStartTask(B_TRANSITION_MEW, MUS_VS_MEW);
         break;
     case SPECIES_DEOXYS:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_DEOXYS);
         break;
     case SPECIES_MOLTRES:
+        CreateBattleStartTask(B_TRANSITION_MOLTRES, MUS_VS_LEGEND);
+        break;
     case SPECIES_ARTICUNO:
+        CreateBattleStartTask(B_TRANSITION_ARTICUNO, MUS_VS_LEGEND);
+        break;
     case SPECIES_ZAPDOS:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_LEGEND);
+        CreateBattleStartTask(B_TRANSITION_ZAPDOS, MUS_VS_LEGEND);
         break;
     case SPECIES_HO_OH:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_HO_OH);
