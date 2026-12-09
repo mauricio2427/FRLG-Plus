@@ -20,6 +20,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "scanline_effect.h"
 #include "gba/syscall.h"
+#include "util.h"
 #include "event_object_movement.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
@@ -161,6 +162,9 @@ static void Task_Entei(u8 taskId);
 static void Task_Suicune(u8 taskId);
 static void Task_Latios(u8 taskId);
 static void Task_Latias(u8 taskId);
+static void Task_Lugia(u8 taskId);
+static void Task_HoOh(u8 taskId);
+static void Task_Deoxys(u8 taskId);
 static void Task_PokeballsTrail(u8 taskId);
 static void Task_ClockwiseWipe(u8 taskId);
 static void Task_Ripple(u8 taskId);
@@ -294,6 +298,9 @@ static const TaskFunc sTasks_Main[] =
     [B_TRANSITION_SUICUNE]         = Task_Suicune,
     [B_TRANSITION_LATIOS]          = Task_Latios,
     [B_TRANSITION_LATIAS]          = Task_Latias,
+    [B_TRANSITION_LUGIA]           = Task_Lugia,
+    [B_TRANSITION_HO_OH]           = Task_HoOh,
+    [B_TRANSITION_DEOXYS]          = Task_Deoxys,
     [B_TRANSITION_ENVIRONMENT_SHRINK] = Task_EnvironmentShrink,
     [B_TRANSITION_AIRBRUSH_TILE] = Task_AirbrushTile,
     [B_TRANSITION_AIRBRUSH_TILE_WITH_RED_TINT_AND_GSC_POKEBALL] = Task_AirbrushTile,
@@ -5877,3 +5884,275 @@ static void Task_Latias(u8 taskId)
     gTasks[taskId].data[15] = TRUE;
     Task_SpeedLines(taskId);
 }
+
+//-----------------------------------------------------------------
+// Lugia, Ho-Oh and Deoxys: a glowing aura around the legendary, in
+// the style of Emerald's Kyogre/Groudon/Rayquaza transitions
+// (pret/pokeemerald). Deoxys ends with Emerald's black hole.
+//-----------------------------------------------------------------
+
+#define tAuraId     data[10]
+#define tAuraTimer  data[11]
+#define tAuraDelay  data[12]
+#define tAuraRadius data[13]
+#define tAuraSpeed  data[14]
+#define tAuraFlag   data[15]
+
+enum {
+    AURA_LUGIA,
+    AURA_HO_OH,
+    AURA_DEOXYS,
+};
+
+struct LegendAura
+{
+    const u32 *gfx;
+    u16 gfxSize;
+    const u16 *tilemap;
+    const u16 *flashPal;
+    const u16 *brightenPal;
+};
+
+static const u32 sAuraLugia_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_lugia.4bpp");
+static const u16 sAuraLugia_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_lugia.bin");
+static const u16 sAuraLugia_FlashPal[] = INCBIN_U16("graphics/battle_transitions/legend_lugia_pt1.gbapal");
+static const u16 sAuraLugia_BrightenPal[] = INCBIN_U16("graphics/battle_transitions/legend_lugia_pt2.gbapal");
+static const u32 sAuraHoOh_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_ho_oh.4bpp");
+static const u16 sAuraHoOh_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_ho_oh.bin");
+static const u16 sAuraHoOh_FlashPal[] = INCBIN_U16("graphics/battle_transitions/legend_ho_oh_pt1.gbapal");
+static const u16 sAuraHoOh_BrightenPal[] = INCBIN_U16("graphics/battle_transitions/legend_ho_oh_pt2.gbapal");
+static const u32 sAuraDeoxys_Gfx[] = INCBIN_U32("graphics/battle_transitions/legend_deoxys.4bpp");
+static const u16 sAuraDeoxys_Tilemap[] = INCBIN_U16("graphics/battle_transitions/legend_deoxys.bin");
+static const u16 sAuraDeoxys_FlashPal[] = INCBIN_U16("graphics/battle_transitions/legend_deoxys_pt1.gbapal");
+static const u16 sAuraDeoxys_BrightenPal[] = INCBIN_U16("graphics/battle_transitions/legend_deoxys_pt2.gbapal");
+
+static const struct LegendAura sLegendAuras[] =
+{
+    [AURA_LUGIA]  = {sAuraLugia_Gfx,  sizeof(sAuraLugia_Gfx),  sAuraLugia_Tilemap,  sAuraLugia_FlashPal,  sAuraLugia_BrightenPal},
+    [AURA_HO_OH]  = {sAuraHoOh_Gfx,   sizeof(sAuraHoOh_Gfx),   sAuraHoOh_Tilemap,   sAuraHoOh_FlashPal,   sAuraHoOh_BrightenPal},
+    [AURA_DEOXYS] = {sAuraDeoxys_Gfx, sizeof(sAuraDeoxys_Gfx), sAuraDeoxys_Tilemap, sAuraDeoxys_FlashPal, sAuraDeoxys_BrightenPal},
+};
+
+static const s16 sAura_Vibrations[] = {-6, 4};
+
+#define AURA_FADE_IN_FRAMES 12
+
+static bool8 Aura_BgFadeBlack(struct Task *task)
+{
+    BeginNormalPaletteFade(PALETTES_BG, 1, 0, 16, RGB_BLACK);
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Aura_WaitFade(struct Task *task)
+{
+    if (!gPaletteFade.active)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 Aura_Init(struct Task *task)
+{
+    const struct LegendAura *aura = &sLegendAuras[task->tAuraId];
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    CpuCopy16(aura->gfx, tileset, aura->gfxSize);
+    LoadPalette(aura->flashPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    BlendPalette(BG_PLTT_ID(15), 16, 16, RGB_BLACK);
+    CpuCopy16(aura->tilemap, tilemap, BG_SCREEN_SIZE);
+    task->tAuraTimer = 0;
+    task->tState++;
+    return FALSE;
+}
+
+// Waves of light travel outward from the legendary
+static bool8 Aura_PaletteFlash(struct Task *task)
+{
+    if (task->tAuraTimer % 3 == 0)
+    {
+        u16 offset = (task->tAuraTimer % 30) / 3;
+        LoadPalette(&sLegendAuras[task->tAuraId].flashPal[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    // Fade the silhouette in from black over the first frames
+    if (task->tAuraTimer < AURA_FADE_IN_FRAMES)
+        BlendPalette(BG_PLTT_ID(15), 16, 16 - (task->tAuraTimer * 16) / AURA_FADE_IN_FRAMES, RGB_BLACK);
+    if (++task->tAuraTimer > 58)
+    {
+        task->tState++;
+        task->tAuraTimer = 0;
+    }
+    return FALSE;
+}
+
+// The waves fade and the legendary lights up
+static bool8 Aura_PaletteBrighten(struct Task *task)
+{
+    if (task->tAuraTimer % 5 == 0)
+    {
+        u16 offset = task->tAuraTimer / 5;
+        LoadPalette(&sLegendAuras[task->tAuraId].brightenPal[offset * 16], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    }
+    if (++task->tAuraTimer > 68)
+    {
+        task->tState++;
+        task->tAuraTimer = 0;
+        task->tAuraDelay = 30;
+    }
+    return FALSE;
+}
+
+static bool8 Aura_Countdown(struct Task *task)
+{
+    if (--task->tAuraDelay == 0)
+        task->tState++;
+    return FALSE;
+}
+
+static bool8 Aura_FadeOut(struct Task *task)
+{
+    BeginNormalPaletteFade(PALETTES_OBJECTS | (1 << 15), 1, 0, 16, RGB_BLACK);
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Aura_End(struct Task *task)
+{
+    if (!gPaletteFade.active)
+    {
+        DmaStop(0);
+        FadeScreenBlack();
+        DestroyTask(FindTaskIdByFunc(task->func));
+    }
+    return FALSE;
+}
+
+// Deoxys: the aura fades out, the area comes back dimmed and a black hole swallows it
+static bool8 Deoxys_FadeAura(struct Task *task)
+{
+    if (++task->tAuraTimer > 20)
+    {
+        task->tState++;
+        task->tAuraTimer = 0;
+        BeginNormalPaletteFade(PALETTES_OBJECTS | (1 << 15), 2, 0, 16, RGB_BLACK);
+    }
+    return FALSE;
+}
+
+static bool8 Deoxys_InitBlackhole(struct Task *task)
+{
+    u16 i;
+
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG0_ON);
+    BlendPalettes(PALETTES_BG & ~(1 << 15), 8, RGB_BLACK);
+    BlendPalettes(PALETTES_OBJECTS, 8, RGB_BLACK);
+    // Inside the hole only the backdrop is shown, so make it black
+    gPlttBufferFaded[0] = RGB_BLACK;
+
+    InitTransitionData();
+    ScanlineEffect_Clear();
+    sTransitionData->winIn = 0;
+    sTransitionData->winOut = WINOUT_WIN01_ALL;
+    sTransitionData->win0H = DISPLAY_WIDTH;
+    sTransitionData->win0V = DISPLAY_HEIGHT;
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
+        gScanlineEffectRegBuffers[1][i] = 0;
+    SetVBlankCallback(VBlankCB_CircularMask);
+
+    task->tAuraFlag = FALSE;
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Deoxys_BlackholeVibrate(struct Task *task)
+{
+    sTransitionData->vblankDma = FALSE;
+    if (task->tAuraFlag == FALSE)
+    {
+        task->tAuraFlag++;
+        task->tAuraRadius = 48;
+        task->tAuraTimer = 0;
+    }
+    task->tAuraRadius += sAura_Vibrations[task->tAuraTimer];
+    task->tAuraTimer = (task->tAuraTimer + 1) % (int)ARRAY_COUNT(sAura_Vibrations);
+    SetCircularMask(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, task->tAuraRadius);
+    if (task->tAuraRadius < 9)
+    {
+        task->tState++;
+        task->tAuraSpeed = 1 << 8;
+    }
+    sTransitionData->vblankDma++;
+    return FALSE;
+}
+
+static bool8 Deoxys_BlackholeGrow(struct Task *task)
+{
+    sTransitionData->vblankDma = FALSE;
+    if (task->tAuraSpeed < 1024)
+        task->tAuraSpeed += 128;
+    task->tAuraRadius += task->tAuraSpeed >> 8;
+    if (task->tAuraRadius > DISPLAY_HEIGHT)
+        task->tAuraRadius = DISPLAY_HEIGHT;
+    SetCircularMask(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, task->tAuraRadius);
+    if (task->tAuraRadius == DISPLAY_HEIGHT)
+    {
+        DmaStop(0);
+        FadeScreenBlack();
+        DestroyTask(FindTaskIdByFunc(task->func));
+        return FALSE;
+    }
+    sTransitionData->vblankDma++;
+    return FALSE;
+}
+
+static const TransitionStateFunc sAura_Funcs[] =
+{
+    Aura_BgFadeBlack,
+    Aura_WaitFade,
+    Aura_Init,
+    Aura_PaletteFlash,
+    Aura_PaletteBrighten,
+    Aura_Countdown,
+    Aura_FadeOut,
+    Aura_End,
+};
+
+static const TransitionStateFunc sAuraDeoxys_Funcs[] =
+{
+    Aura_BgFadeBlack,
+    Aura_WaitFade,
+    Aura_Init,
+    Aura_PaletteFlash,
+    Deoxys_FadeAura,
+    Aura_WaitFade,
+    Deoxys_InitBlackhole,
+    Deoxys_BlackholeVibrate,
+    Deoxys_BlackholeGrow,
+};
+
+static void Task_Lugia(u8 taskId)
+{
+    gTasks[taskId].tAuraId = AURA_LUGIA;
+    while (sAura_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_HoOh(u8 taskId)
+{
+    gTasks[taskId].tAuraId = AURA_HO_OH;
+    while (sAura_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_Deoxys(u8 taskId)
+{
+    gTasks[taskId].tAuraId = AURA_DEOXYS;
+    while (sAuraDeoxys_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+#undef tAuraId
+#undef tAuraTimer
+#undef tAuraDelay
+#undef tAuraRadius
+#undef tAuraSpeed
+#undef tAuraFlag
+#undef AURA_FADE_IN_FRAMES

@@ -14,7 +14,7 @@
 * mudskipper13 - BW Battle UI, used as the base for the HGSS-style battle buttons ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/feature/bwBattleUI))
 * Vol (volromhacking) - Heat start menu: code, frame and icon art ([volromhacking/pokeemerald](https://github.com/volromhacking/pokeemerald/tree/start_menu_1))
 * Pokabbie - HGSS music (MIDIs) from [pokeemerald-rogue](https://github.com/Pokabbie/pokeemerald-rogue)
-* pret ([pokeemerald](https://github.com/pret/pokeemerald)) - Team Aqua/Magma battle transitions, used as the base for the Team Rocket and legendary silhouette transitions, and the Black Hole Pulsate transition used for Mewtwo
+* pret ([pokeemerald](https://github.com/pret/pokeemerald)) - Team Aqua/Magma battle transitions, used as the base for the Team Rocket and legendary silhouette transitions, the Black Hole Pulsate transition used for Mewtwo, and the Kyogre/Groudon/Rayquaza and Black Hole transitions used as the base for the Lugia, Ho-Oh and Deoxys transitions
 * rayrobdod - Environment Shrink (RBY), Airbrush Tile and red tint Poké Ball intro (GSC), DPP water, double Poké Ball wipe, Swords of Justice slash (with its justiceslash generator) and Speed Lines battle transitions, plus the GSC Poké Ball tile ([rayrobdod/pokeemerald](https://github.com/rayrobdod/pokeemerald/tree/battle_transitions-expansion))
 * Jaizu - HGSS map popups for Emerald, used as the base for the HGSS-style location signs ([Jaizu/pokeemerald](https://github.com/Jaizu/pokeemerald/tree/map_popups))
 * torterra09 - HGSS Area Icons (location sign art)

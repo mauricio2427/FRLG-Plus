@@ -475,7 +475,7 @@ void StartLegendaryBattle(void)
         CreateBattleStartTask(B_TRANSITION_MEW, MUS_VS_MEW);
         break;
     case SPECIES_DEOXYS:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_DEOXYS);
+        CreateBattleStartTask(B_TRANSITION_DEOXYS, MUS_VS_DEOXYS);
         break;
     case SPECIES_MOLTRES:
         CreateBattleStartTask(B_TRANSITION_MOLTRES, MUS_VS_LEGEND);
@@ -487,10 +487,10 @@ void StartLegendaryBattle(void)
         CreateBattleStartTask(B_TRANSITION_ZAPDOS, MUS_VS_LEGEND);
         break;
     case SPECIES_HO_OH:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_HO_OH);
+        CreateBattleStartTask(B_TRANSITION_HO_OH, MUS_VS_HO_OH);
         break;
     case SPECIES_LUGIA:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_LUGIA);
+        CreateBattleStartTask(B_TRANSITION_LUGIA, MUS_VS_LUGIA);
         break;
     default:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RS_VS_TRAINER);
