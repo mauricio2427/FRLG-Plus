@@ -532,6 +532,9 @@ const u8 gText_HowDissapointing[] = _("OAK: Hm…\nHow disappointing…\pIf you 
 
 const u8 gText_GrandMaster[] = _("GRAND MASTER ");
 const u8 gText_Master[] = _(" MASTER ");
+#ifdef SPANISH
+static const u8 sText_TitleSpace[] = _(" ");
+#endif
 
 const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] = {
     [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START]              = sText_Trainer1LoseText,
@@ -2063,8 +2066,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {   //MON MASTER
+#ifdef SPANISH
+                        StringCopy(gStringVar1, gText_Master); // "MAESTRO "
+                        StringAppend(gStringVar1, gSpeciesNames[title]);
+                        StringAppend(gStringVar1, sText_TitleSpace);
+#else
                         StringCopy(gStringVar1, gSpeciesNames[title]);
                         StringAppend(gStringVar1, gText_Master);
+#endif
                     }
                     StringAppend(gStringVar1, gLinkPlayers[multiplayerId].name);
                     toCpy = gStringVar1;
@@ -2084,8 +2093,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {   //MON MASTER
+#ifdef SPANISH
+                        StringCopy(gStringVar1, gText_Master); // "MAESTRO "
+                        StringAppend(gStringVar1, gSpeciesNames[title]);
+                        StringAppend(gStringVar1, sText_TitleSpace);
+#else
                         StringCopy(gStringVar1, gSpeciesNames[title]);
                         StringAppend(gStringVar1, gText_Master);
+#endif
                     }
                     StringAppend(gStringVar1, gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(gLinkPlayers[multiplayerId].id))].name);
                     toCpy = gStringVar1;
@@ -2105,8 +2120,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {   //MON MASTER
+#ifdef SPANISH
+                        StringCopy(gStringVar1, gText_Master); // "MAESTRO "
+                        StringAppend(gStringVar1, gSpeciesNames[title]);
+                        StringAppend(gStringVar1, sText_TitleSpace);
+#else
                         StringCopy(gStringVar1, gSpeciesNames[title]);
                         StringAppend(gStringVar1, gText_Master);
+#endif
                     }
                     StringAppend(gStringVar1, gLinkPlayers[GetBattlerMultiplayerId(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id))].name);
                     toCpy = gStringVar1;
@@ -2126,8 +2147,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {   //MON MASTER
+#ifdef SPANISH
+                        StringCopy(gStringVar1, gText_Master); // "MAESTRO "
+                        StringAppend(gStringVar1, gSpeciesNames[title]);
+                        StringAppend(gStringVar1, sText_TitleSpace);
+#else
                         StringCopy(gStringVar1, gSpeciesNames[title]);
                         StringAppend(gStringVar1, gText_Master);
+#endif
                     }
                     StringAppend(gStringVar1, gLinkPlayers[GetBattlerMultiplayerId(BATTLE_PARTNER(BATTLE_OPPOSITE(gLinkPlayers[multiplayerId].id)))].name);
                     toCpy = gStringVar1;
@@ -2147,8 +2174,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     }
                     else
                     {   //MON MASTER
+#ifdef SPANISH
+                        StringCopy(gStringVar1, gText_Master); // "MAESTRO "
+                        StringAppend(gStringVar1, gSpeciesNames[title]);
+                        StringAppend(gStringVar1, sText_TitleSpace);
+#else
                         StringCopy(gStringVar1, gSpeciesNames[title]);
                         StringAppend(gStringVar1, gText_Master);
+#endif
                     }
                     StringAppend(gStringVar1, gLinkPlayers[GetBattlerMultiplayerId(gBattleScripting.battler)].name);
                     toCpy = gStringVar1;

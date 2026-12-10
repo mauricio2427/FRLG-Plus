@@ -613,6 +613,21 @@ PalletTown_ProfessorOaksLab_EventScript_AskBattle::
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_AskBattle::
+	.string "OAK: ¡Ah, {PLAYER}!\n"
+	.string "¡Cuánto tiempo sin verte!\l"
+	.string "Sin duda te ves más imponente.\p"
+	.string "Supe que venciste a los\n"
+	.string "ENTRENADORES MAESTROS de KANTO.\l"
+	.string "¡Es fantástico!\p"
+	.string "Tu dedicación, confianza y amor por\n"
+	.string "tus POKéMON son admirables.\p"
+	.string "Hace mucho tiempo que no tengo\n"
+	.string "un combate…\p"
+	.string "¿Te gustaría luchar contra mí\n"
+	.string "y mis viejos amigos?$"
+.else
 PalletTown_ProfessorOaksLab_Text_AskBattle::
 	.string "OAK: Ah, {PLAYER}!\n"
 	.string "It's been a long while.\l"
@@ -626,11 +641,19 @@ PalletTown_ProfessorOaksLab_Text_AskBattle::
 	.string "had a battle myself…\p"
 	.string "Would you care to have a match\n"
 	.string "with me and my old friends?$"
+.endif
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_AtLeastLetMe::
+	.string "Entonces, ya que estás aquí, déjame\n"
+	.string "ver cómo va tu POKéDEX.\p"
+	.string "A ver, déjame echarle un vistazo.$"
+.else
 PalletTown_ProfessorOaksLab_Text_AtLeastLetMe::
 	.string "Then let me see how your POKéDEX\n"
 	.string "is coming along while you're here.\p"
 	.string "Here, let me take a look.$"
+.endif
 
 PalletTown_ProfessorOaksLab_EventScript_MasterBattle::
 	msgbox PalletTown_ProfessorOaksLab_Text_StartBattle
@@ -647,16 +670,52 @@ PalletTown_ProfessorOaksLab_EventScript_MasterBattle::
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_StartBattle::
+	.string "¡Veamos qué tal te va contra\n"
+	.string "POKéMON con tanta experiencia\l"
+	.string "en combate!$"
+.else
 PalletTown_ProfessorOaksLab_Text_StartBattle::
 	.string "Let's see how you fare against\n"
 	.string "POKéMON with this much experience\l"
 	.string "in battle!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_OakDefeat::
+	.string "OAK: Increíble, {PLAYER}.\n"
+	.string "Tus POKéMON y tú son excelentes.\l"
+	.string "No me equivoqué contigo.$"
+.else
 PalletTown_ProfessorOaksLab_Text_OakDefeat::
 	.string "OAK: Amazing, {PLAYER}.\n"
 	.string "You and your POKéMON are excellent.\l"
 	.string "I was right in my assessment of you.$"
+.endif
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_WonBattle::
+	.string "OAK: {PLAYER}…\p"
+	.string "Primero, registraste en tu POKéDEX\n"
+	.string "todos los POKéMON de KANTO…\p"
+	.string "Y luego los criaste a todos y\n"
+	.string "demostraste dominarlos en combate…\p"
+	.string "Pensé que podría vencerte con mis\n"
+	.string "años de experiencia y mis sabios\l"
+	.string "y viejos POKéMON…\p"
+	.string "…Pero ahora quizá sepas más que yo\n"
+	.string "sobre cómo sacar todo el potencial\l"
+	.string "de los POKéMON.\p"
+	.string "¡Podrías ser profesor POKéMON\n"
+	.string "ahora mismo!\p"
+	.string "Pero sospecho que quieres seguir\n"
+	.string "entrenando y haciéndote más fuerte.\p"
+	.string "Por tus extraordinarios logros,\n"
+	.string "te has ganado con creces el\l"
+	.string "título de MAESTRO SUPREMO.\p"
+	.string "¡Felicidades, {PLAYER}!$"
+.else
 PalletTown_ProfessorOaksLab_Text_WonBattle::
 	.string "OAK: {PLAYER}…\p"
 	.string "First, you registered every POKéMON\n"
@@ -677,21 +736,36 @@ PalletTown_ProfessorOaksLab_Text_WonBattle::
 	.string "you have more than earned the\l"
 	.string "title of GRAND MASTER!\p"
 	.string "Congratulations, {PLAYER}!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_GrandMaster_EarnTitle:
+    .string "{COLOR DARK_GRAY}¡Obtuviste el título de\n"
+    .string "MAESTRO SUPREMO!$"
+.else
 PalletTown_ProfessorOaksLab_Text_GrandMaster_EarnTitle:
     .string "{COLOR DARK_GRAY}You have earned the title of\n"
     .string "GRAND MASTER!$"
+.endif
 
 PalletTown_ProfessorOaksLab_EventScript_BattleJustWon::
 	msgbox PalletTown_ProfessorOaksLab_Text_BattleJustWon
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_ProfessorOaksLab_Text_BattleJustWon::
+	.string "OAK: Creo que no volveré a luchar\n"
+	.string "en mucho tiempo.\p"
+	.string "Por algo mis POKéMON y yo nos\n"
+	.string "retiramos de los combates hace años.$"
+.else
 PalletTown_ProfessorOaksLab_Text_BattleJustWon::
 	.string "OAK: I don't think I'll be battling\n"
 	.string "again for a long time.\p"
 	.string "There's a reason my POKéMON and I\n"
 	.string "retired from battling ages ago.$"
+.endif
 
 PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex::
 	msgbox PokedexRating_Text_ThankYouMadeDreamReality

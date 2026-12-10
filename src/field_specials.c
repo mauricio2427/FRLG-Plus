@@ -53,7 +53,13 @@ static EWRAM_DATA u8 sBrailleTextCursorSpriteID = 0;
 
 struct ListMenuTemplate sFieldSpecialsListMenuTemplate;
 u16 sFieldSpecialsListMenuScrollBuffer;
-static const u8 gTitleNames[][18];
+// "MAESTRO CHARMANDER" needs 19 bytes
+#ifdef SPANISH
+#define TITLE_NAME_LENGTH 20
+#else
+#define TITLE_NAME_LENGTH 18
+#endif
+static const u8 gTitleNames[][TITLE_NAME_LENGTH];
 
 static void Task_AnimatePcTurnOn(u8 taskId);
 static void PcTurnOnUpdateMetatileId(bool16 flag);
@@ -2680,7 +2686,7 @@ void CableCarWarp(void)
     }
 }
 
-static const u8 gTitleNames[][18] = {
+static const u8 gTitleNames[][TITLE_NAME_LENGTH] = {
     _("NO TITLE"),
     _("BULBASAUR MASTER"),
     _("IVYSAUR MASTER"),

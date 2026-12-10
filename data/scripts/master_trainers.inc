@@ -1840,9 +1840,15 @@ MasterTrainer_EventScript_HaveTitleNoBattle:
     clearflag FLAG_MASTER_TRAINER_BATTLE
     end
 
+.ifdef SPANISH
+Text_Scientist_HaveTitleNoBattle:
+    .string "Ah, me alegra volver a verte.\n"
+    .string "¿Qué tal está tu {STR_VAR_1}?$"
+.else
 Text_Scientist_HaveTitleNoBattle:
     .string "Oh, good to see you again.\n"
     .string "How's your {STR_VAR_1} doing?$"
+.endif
 
 MasterTrainer_EventScript_DetermineScript:
     lock
@@ -2273,10 +2279,29 @@ MasterTrainer_EventScript_ReleaseEndClearFlag:
     end
 
 
+.ifdef SPANISH
+Text_Scientist_SeePowerfulMon:
+    .string "Me encantaría ver, aunque sea una\n"
+    .string "vez, un {STR_VAR_1} muy poderoso.$"
+.else
 Text_Scientist_SeePowerfulMon:
     .string "It would be wonderful to see a truly\n"
     .string "powerful {STR_VAR_1}, even just once.$"
+.endif
 
+.ifdef SPANISH
+Text_Scientist_ShowPowerfulMon:
+    .string "¿Qué tenemos aquí?\p"
+    .string "¡Ese {STR_VAR_1}!\n"
+    .string "¡Tiene algo especial!\p"
+    .string "Por la forma en que se mueve,\n"
+    .string "se nota que irradia fuerza…\l"
+    .string "¡Maravilloso!\p"
+    .string "Te lo agradezco… Me mostraste\n"
+    .string "un POKéMON realmente asombroso.\p"
+    .string "Creo que mereces el título de\n"
+    .string "¡MAESTRO {STR_VAR_1}!$"
+.else
 Text_Scientist_ShowPowerfulMon:
     .string "What do we have here?\p"
     .string "That {STR_VAR_1}!\n"
@@ -2288,217 +2313,525 @@ Text_Scientist_ShowPowerfulMon:
     .string "a truly amazing POKéMON.\p"
     .string "I think you deserve the title of\n"
     .string "{STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_Intro:
+    .string "¡Soy la MAESTRA {STR_VAR_1}!\p"
+    .string "¡Mi meta es encontrar el mejor\n"
+    .string "{STR_VAR_1} de todos!$"
+.else
 Text_BeautyLass_Intro:
     .string "I'm the {STR_VAR_1} MASTER!\p"
     .string "My goal is to find the ultimate\n"
     .string "{STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_Intro:
+    .string "¡Soy el MAESTRO {STR_VAR_1}!\p"
+    .string "¡Busco el mejor {STR_VAR_1}\n"
+    .string "que pueda existir!$"
+.else
 Text_BirdKeeperCooltrainer_Intro:
     .string "I'm the {STR_VAR_1} MASTER!\p"
     .string "I aim to find the ultimate\n"
     .string "{STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_Intro:
+    .string "¡Soy el MAESTRO {STR_VAR_1}!\n"
+    .string "¡Busco el mejor {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_Intro:
     .string "I'm the {STR_VAR_1} MASTER!\n"
     .string "I seek the ultimate {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_Intro:
+    .string "¡Soy el MAESTRO {STR_VAR_1}!\n"
+    .string "Busco el {STR_VAR_1} definitivo.$"
+.else
 Text_PsychicScientist_Intro:
     .string "I am the {STR_VAR_1} MASTER!\n"
     .string "I seek the ultimate {STR_VAR_1}.$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_Intro:
+    .string "¡Soy el MAESTRO {STR_VAR_1}!\p"
+    .string "¡Mi único deseo es encontrar\n"
+    .string "el {STR_VAR_1} definitivo!$"
+.else
 Text_BlackBeltHiker_Intro:
     .string "I am the {STR_VAR_1} MASTER!\p"
     .string "My only desire is to find the\n"
     .string "ultimate {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_NoMon:
+    .string "¡Si quieres luchar contra mí,\n"
+    .string "pon a tu {STR_VAR_1} en el primer\l"
+    .string "lugar de tu equipo!$"
+.else
 Text_BeautyLass_NoMon:
     .string "Don't forget to put your {STR_VAR_1}\n"
     .string "in the top-left position of your\l"
     .string "party if you want to battle me!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_NoMon:
+    .string "Si quieres luchar contra mí,\n"
+    .string "¡tienes que poner a tu {STR_VAR_1}\l"
+    .string "en el primer lugar de tu equipo!$"
+.else
 Text_BirdKeeperCooltrainer_NoMon:
     .string "If you want to battle me, you've\n"
     .string "got to put your {STR_VAR_1} in the\l"
     .string "top-left position of your party!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_NoMon:
+    .string "Si te interesa luchar conmigo,\n"
+    .string "¡pon a tu {STR_VAR_1} en el primer\l"
+    .string "lugar de tu equipo!$"
+.else
 Text_BugCatcherYoungster_NoMon:
     .string "If you're interested in battling me,\n"
     .string "you gotta put your {STR_VAR_1} in\l"
     .string "the top-left position of your party!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_NoMon:
+    .string "Si deseas luchar contra mí,\n"
+    .string "debes poner a tu {STR_VAR_1} en el\l"
+    .string "primer lugar de tu equipo.$"
+.else
 Text_PsychicScientist_NoMon:
     .string "If you wish to battle me, you\n"
     .string "must put your {STR_VAR_1} in the\l"
     .string "top-left position of your party!$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_NoMon:
+    .string "¡Pon a tu {STR_VAR_1} en el primer\n"
+    .string "lugar de tu equipo si quieres\l"
+    .string "enfrentarte a mí!$"
+.else
 Text_BlackBeltHiker_NoMon:
     .string "Set your {STR_VAR_1} in the top\n"
     .string "left of your party if you wish\l"
     .string "to face me in battle!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_AskBattle:
+    .string "¡Oye, tu {STR_VAR_1} se ve\n"
+    .string "muy fuerte!\p"
+    .string "¿Puedo luchar contra él con mi\n"
+    .string "{STR_VAR_1}? ¿Porfaaa?$"
+.else
 Text_BeautyLass_AskBattle:
     .string "Hey, your {STR_VAR_1} looks pretty\n"
     .string "strong!\p"
     .string "Can I battle it with my {STR_VAR_1}?\n"
     .string "Pleeeease?$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_AskBattle:
+    .string "¿Qué es esto? ¡Veo que tienes un\n"
+    .string "{STR_VAR_1} que se ve muy fuerte!\p"
+    .string "¿Por qué no lo enfrentas a mi\n"
+    .string "{STR_VAR_1}?$"
+.else
 Text_BirdKeeperCooltrainer_AskBattle:
     .string "What's this? I see you have a\n"
     .string "strong-looking {STR_VAR_1}!\p"
     .string "Why don't you have it battle my\n"
     .string "{STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_AskBattle:
+    .string "¡Oyeee, tienes un {STR_VAR_1}\n"
+    .string "muy poderoso! ¿Verdad?\p"
+    .string "¡Anda, haz que luche contra\n"
+    .string "mi {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_AskBattle:
     .string "Heeey, you have a powerful\n"
     .string "{STR_VAR_1}, don't you?\p"
     .string "C'mon, you should have it battle\n"
     .string "my own {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_AskBattle:
+    .string "¿Oh? Veo que tienes un {STR_VAR_1}\n"
+    .string "de aspecto muy poderoso…\p"
+    .string "¿Te interesaría enfrentarlo\n"
+    .string "a mi {STR_VAR_1}?$"
+.else
 Text_PsychicScientist_AskBattle:
     .string "Oh? I see you have a very\n"
     .string "potent-looking {STR_VAR_1}…\p"
     .string "Would you be interested in battling\n"
     .string "my {STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_AskBattle:
+    .string "¿Mmm? ¡Tu {STR_VAR_1} parece\n"
+    .string "muy fuerte!\p"
+    .string "¿Por qué no lo enfrentas a mi\n"
+    .string "{STR_VAR_1}?$"
+.else
 Text_BlackBeltHiker_AskBattle:
     .string "Hmm? Your {STR_VAR_1} seems very\n"
     .string "strong!\p"
     .string "Why not have it face off against\n"
     .string "my {STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_HaveTitleAskBattle:
+    .string "¡Hola! ¿Tu {STR_VAR_1} se ha\n"
+    .string "vuelto más fuerte?\p"
+    .string "¿Puedo luchar contra él con mi\n"
+    .string "{STR_VAR_1}? ¿Porfaaa?$"
+.else
 Text_BeautyLass_HaveTitleAskBattle:
     .string "Hey there! Has your {STR_VAR_1}\n"
     .string "gotten any stronger?\p"
     .string "Can I battle it with my {STR_VAR_1}?\n"
     .string "Pleeeease?$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_HaveTitleAskBattle:
+    .string "¡Ah, hola! ¿Tu {STR_VAR_1}\n"
+    .string "se ha vuelto más fuerte?\p"
+    .string "¿Por qué no lo enfrentas a mi\n"
+    .string "{STR_VAR_1}?$"
+.else
 Text_BirdKeeperCooltrainer_HaveTitleAskBattle:
     .string "Oh, hey there! Has your\n"
     .string "{STR_VAR_1} gotten any stronger?\p"
     .string "Why don't you have it battle my\n"
     .string "{STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_HaveTitleAskBattle:
+    .string "¡Hola! ¿Qué tal? ¡Seguro que sigues\n"
+    .string "entrenando a tu {STR_VAR_1}!\p"
+    .string "¡Anda, haz que luche contra\n"
+    .string "mi {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_HaveTitleAskBattle:
     .string "Hey, how's it going? Still training\n"
     .string "your {STR_VAR_1}, I bet!\p"
     .string "C'mon, you should have it battle\n"
     .string "my own {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_HaveTitleAskBattle:
+    .string "Ah, me alegra volver a verte.\n"
+    .string "¿Qué tal está tu {STR_VAR_1}?\p"
+    .string "¿Te interesaría enfrentarlo\n"
+    .string "a mi {STR_VAR_1}?$"
+.else
 Text_PsychicScientist_HaveTitleAskBattle:
     .string "Oh, good to see you again.\n"
     .string "How's your {STR_VAR_1} doing?\p"
     .string "Would you be interested in battling\n"
     .string "my {STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_HaveTitleAskBattle:
+    .string "¡Eh, tú! ¿Qué tal le va\n"
+    .string "a tu {STR_VAR_1} estos días?\p"
+    .string "¿Por qué no lo enfrentas a mi\n"
+    .string "{STR_VAR_1}?$"
+.else
 Text_BlackBeltHiker_HaveTitleAskBattle:
     .string "Ahoy, you there! How is your\n"
     .string "{STR_VAR_1} doing these days?\p"
     .string "Why not have it face off against\n"
     .string "my {STR_VAR_1}?$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_DeclinedBattle:
+    .string "¡Buuu!\n"
+    .string "¡Quería presumir a mi {STR_VAR_1}!$"
+.else
 Text_BeautyLass_DeclinedBattle:
     .string "Boo!\n"
     .string "I wanted to show off my {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_DeclinedBattle:
+    .string "¡Qué lástima! No podré mostrarte\n"
+    .string "lo increíble que es mi {STR_VAR_1}.$"
+.else
 Text_BirdKeeperCooltrainer_DeclinedBattle:
     .string "Too bad! That means I can't show\n"
     .string "you how amazing my {STR_VAR_1} is!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_DeclinedBattle:
+    .string "¡Bah! Me habría gustado ver a tu\n"
+    .string "{STR_VAR_1} en acción…$"
+.else
 Text_BugCatcherYoungster_DeclinedBattle:
     .string "Tsk! I really would have liked to\n"
     .string "see your {STR_VAR_1} in action…$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_DeclinedBattle:
+    .string "Es una pena que no pueda mostrarte\n"
+    .string "el poder de mi {STR_VAR_1}.$"
+.else
 Text_PsychicScientist_DeclinedBattle:
     .string "It is unfortunate I can't show you\n"
     .string "the power of my {STR_VAR_1}.$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_DeclinedBattle:
+    .string "Mmm… ¿Acaso mi {STR_VAR_1}\n"
+    .string "te da miedo?$"
+.else
 Text_BlackBeltHiker_DeclinedBattle:
     .string "Hmm, perhaps my {STR_VAR_1} is\n"
     .string "frightening you?$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_AcceptedBattle:
+    .string "¡Veamos cuál {STR_VAR_1}\n"
+    .string "es más fuerte!$"
+.else
 Text_BeautyLass_AcceptedBattle:
     .string "Let's see which is the stronger\n"
     .string "{STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_AcceptedBattle:
+    .string "¡Muy bien!\n"
+    .string "¡Es hora de un combate {STR_VAR_1}!$"
+.else
 Text_BirdKeeperCooltrainer_AcceptedBattle: // a/an
     .string "All right!\n"
     .string "It's time for {STR_VAR_3} {STR_VAR_1} battle!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_AcceptedBattle:
+    .string "¡Veamos qué {STR_VAR_1}\n"
+    .string "es el más poderoso!$"
+.else
 Text_BugCatcherYoungster_AcceptedBattle:
     .string "Let's find out whose {STR_VAR_1}\n"
     .string "is the most powerful!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_AcceptedBattle:
+    .string "Bien, ¡espero que estés listo!\n"
+    .string "¡Adelante, {STR_VAR_1}!$"
+.else
 Text_PsychicScientist_AcceptedBattle:
     .string "Well then, I hope you're ready!\n"
     .string "Come on, {STR_VAR_1}!$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_AcceptedBattle:
+    .string "¡Vamos, {STR_VAR_1}!\n"
+    .string "¡Tengamos un combate honorable!$"
+.else
 Text_BlackBeltHiker_AcceptedBattle:
     .string "Let's do this, {STR_VAR_1}!\n"
     .string "Let's have an honorable battle!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_LostBattle:
+    .string "¡Ji, ji! ¡Sabía que mi {STR_VAR_1}\n"
+    .string "era el mejor de los mejores!$"
+.else
 Text_BeautyLass_LostBattle:
     .string "Hee hee! I knew my {STR_VAR_1}\n"
     .string "was the best of the best!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_LostBattle:
+    .string "¡Ja, ja, ja! ¡Sabía que mi\n"
+    .string "{STR_VAR_1} era el mejor de todos!$"
+.else
 Text_BirdKeeperCooltrainer_LostBattle:
     .string "Hahaha! I knew my {STR_VAR_1}\n"
     .string "was the best of them all!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_LostBattle:
+    .string "¡Lo logramos! ¡Sabía que mi\n"
+    .string "{STR_VAR_1} era el mejor que hay!$"
+.else
 Text_BugCatcherYoungster_LostBattle:
     .string "We did it! I knew my\n"
     .string "{STR_VAR_1} was the best there is!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_LostBattle:
+    .string "Je, je, je… Sabía que mi {STR_VAR_1}\n"
+    .string "era el mejor y el más poderoso\l"
+    .string "de todos.$"
+.else
 Text_PsychicScientist_LostBattle:
     .string "Heh heh heh… I knew my {STR_VAR_1}\n"
     .string "was the best, most powerful\l"
     .string "of them all.$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_LostBattle:
+    .string "¡Ja, ja, ja! ¡Claro que mi\n"
+    .string "{STR_VAR_1} es el mejor de todos!$"
+.else
 Text_BlackBeltHiker_LostBattle:
     .string "Bahaha! Of course my {STR_VAR_1}\n"
     .string "is the best of them all!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_BattleLoss:
+    .string "¡Esa fuerza es de verdad!$"
+.else
 Text_BeautyLass_BattleLoss:
     .string "That strength is the real deal!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_BattleLoss:
+    .string "Esa fuerza es auténtica.$"
+.else
 Text_BirdKeeperCooltrainer_BattleLoss:
     .string "That strength is the real thing.$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_BattleLoss:
+    .string "¡Esa fuerza no es broma!$"
+.else
 Text_BugCatcherYoungster_BattleLoss:
     .string "That strength is no joke!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_BattleLoss:
+    .string "Eso parece verdadera fuerza.$"
+.else
 Text_PsychicScientist_BattleLoss:
     .string "That seems like true strength.$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_BattleLoss:
+    .string "¡Eso sí es fuerza de verdad!$"
+.else
 Text_BlackBeltHiker_BattleLoss:
     .string "That's some real strength!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_AfterBattleWon:
+    .string "¡Vaya… Tu {STR_VAR_1} es mucho\n"
+    .string "más fuerte de lo que pensaba!\p"
+    .string "¡Tenemos que luchar otra vez,\n"
+    .string "ya que a las dos nos encantan\l"
+    .string "los {STR_VAR_1}!$"
+.else
 Text_BeautyLass_AfterBattleWon: //already have title
     .string "Oh wow… Your {STR_VAR_1} is way\n"
     .string "stronger than I thought!\p"
     .string "We should have another battle\n"
     .string "sometime, since we both love\l"
     .string "{STR_VAR_1} so much!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_AfterBattleWon:
+    .string "No puedo creerlo… Tu {STR_VAR_1}…\n"
+    .string "¡Es demasiado poderoso!\p"
+    .string "A los dos nos encantan los\n"
+    .string "{STR_VAR_1}, ¡luchemos otra vez!$"
+.else
 Text_BirdKeeperCooltrainer_AfterBattleWon: //already have title
     .string "I can't believe it… Your\n"
     .string "{STR_VAR_1}… It's too powerful!\p"
     .string "We both seem to love {STR_VAR_1},\n"
     .string "so let's battle again sometime!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_AfterBattleWon:
+    .string "¡No puede ser! ¡Tu {STR_VAR_1}\n"
+    .string "es demasiado fuerte!\p"
+    .string "¡Me encantaría luchar otra vez,\n"
+    .string "como fan de los {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_AfterBattleWon: //already have title
     .string "Aw, c'mon! Your {STR_VAR_1}\n"
     .string "is way too strong!\p"
     .string "I'd love to battle again sometime,\n"
     .string "as a fellow {STR_VAR_1} fan!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_AfterBattleWon:
+    .string "No puedo creerlo… ¡Tu {STR_VAR_1}\n"
+    .string "es demasiado fuerte!\p"
+    .string "Como fanáticos de los {STR_VAR_1},\n"
+    .string "sin duda debemos volver a\l"
+    .string "enfrentarnos algún día.$"
+.else
 Text_PsychicScientist_AfterBattleWon: //already have title
     .string "I can't believe this… Your\n"
     .string "{STR_VAR_1} is too strong!\p"
     .string "As two {STR_VAR_1} fanatics,\n"
     .string "we should definitely battle again\l"
     .string "sometime!$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_AfterBattleWon:
+    .string "¿P-pero cómo…? ¡Tu {STR_VAR_1} es\n"
+    .string "más poderoso que cualquiera que\l"
+    .string "haya visto!\p"
+    .string "Como fanáticos de los {STR_VAR_1},\n"
+    .string "¡somos casi familia!\l"
+    .string "¡Debemos luchar otra vez!$"
+.else
 Text_BlackBeltHiker_AfterBattleWon: //already have title
     .string "B-but how…? Your {STR_VAR_1} is\n"
     .string "more powerful than any I've seen\l"
@@ -2506,61 +2839,142 @@ Text_BlackBeltHiker_AfterBattleWon: //already have title
     .string "As two {STR_VAR_1} fanatics,\n"
     .string "we are almost family!\l"
     .string "We must battle again sometime!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_GiveTitle:
+    .string "¡Vaya… Tu {STR_VAR_1} es mucho\n"
+    .string "más fuerte de lo que pensaba!\p"
+    .string "¡Creo que mereces que te llamen\n"
+    .string "MAESTRO {STR_VAR_1}!$"
+.else
 Text_BeautyLass_GiveTitle: // a/an
     .string "Oh wow… Your {STR_VAR_1} is way\n"
     .string "stronger than I thought!\p"
     .string "I think you deserve to be called\n"
     .string "{STR_VAR_3} {STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_GiveTitle:
+    .string "No puedo creerlo… Tu {STR_VAR_1}…\n"
+    .string "¡Es demasiado poderoso!\p"
+    .string "¡Tú eres quien merece el título\n"
+    .string "de MAESTRO {STR_VAR_1}!$"
+.else
 Text_BirdKeeperCooltrainer_GiveTitle:
     .string "I can't believe it… Your\n"
     .string "{STR_VAR_1}… It's too powerful!\p"
     .string "You are the one who deserves the\n"
     .string "title of {STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_GiveTitle:
+    .string "¡No puede ser! ¡Tu {STR_VAR_1}\n"
+    .string "es demasiado fuerte!\p"
+    .string "¡Sin duda mereces el título\n"
+    .string "de MAESTRO {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_GiveTitle:
     .string "Aw, c'mon! Your {STR_VAR_1}\n"
     .string "is way too strong!\p"
     .string "You definitely deserve the title\n"
     .string "of {STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_GiveTitle:
+    .string "No puedo creerlo… ¡Tu {STR_VAR_1}\n"
+    .string "es demasiado fuerte!\p"
+    .string "Creo que mereces el título de\n"
+    .string "¡MAESTRO {STR_VAR_1}!$"
+.else
 Text_PsychicScientist_GiveTitle:
     .string "I can't believe this… Your\n"
     .string "{STR_VAR_1} is too strong!\p"
     .string "I think you deserve the title of\n"
     .string "{STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_GiveTitle:
+    .string "¿P-pero cómo…? ¡Tu {STR_VAR_1} es\n"
+    .string "más poderoso que cualquiera que\l"
+    .string "haya visto!\p"
+    .string "¡Eres digno del título de\n"
+    .string "MAESTRO {STR_VAR_1}!$"
+.else
 Text_BlackBeltHiker_GiveTitle:
     .string "B-but how…? Your {STR_VAR_1} is\n"
     .string "more powerful than any I've seen\l"
     .string "before!\p"
     .string "You are truly worthy of the title\n"
     .string "{STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_MasterTrainer_EarnTitle:
+    .string "{COLOR DARK_GRAY}¡Obtuviste el título de\n"
+    .string "MAESTRO {STR_VAR_1}!$"
+.else
 Text_MasterTrainer_EarnTitle:
     .string "{COLOR DARK_GRAY}You have earned the title of\n"
     .string "{STR_VAR_1} MASTER!$"
+.endif
 
+.ifdef SPANISH
+Text_BeautyLass_AnotherBattleSometime:
+    .string "¡Tenemos que luchar otra vez,\n"
+    .string "ya que a las dos nos encantan\l"
+    .string "los {STR_VAR_1}!$"
+.else
 Text_BeautyLass_AnotherBattleSometime:
     .string "We should have another battle\n"
     .string "sometime, since we both love\l"
     .string "{STR_VAR_1} so much!$"
+.endif
 
+.ifdef SPANISH
+Text_BirdKeeperCooltrainer_AnotherBattleSometime:
+    .string "A los dos nos encantan los\n"
+    .string "{STR_VAR_1}, ¡luchemos otra vez!$"
+.else
 Text_BirdKeeperCooltrainer_AnotherBattleSometime:
     .string "We both seem to love {STR_VAR_1},\n"
     .string "so let's battle again sometime!$"
+.endif
 
+.ifdef SPANISH
+Text_BugCatcherYoungster_AnotherBattleSometime:
+    .string "¡Me encantaría luchar otra vez,\n"
+    .string "como fan de los {STR_VAR_1}!$"
+.else
 Text_BugCatcherYoungster_AnotherBattleSometime:
     .string "I'd love to battle again sometime,\n"
     .string "as a fellow {STR_VAR_1} fan!$"
+.endif
 
+.ifdef SPANISH
+Text_PsychicScientist_AnotherBattleSometime:
+    .string "Como fanáticos de los {STR_VAR_1},\n"
+    .string "sin duda debemos volver a\l"
+    .string "enfrentarnos algún día.$"
+.else
 Text_PsychicScientist_AnotherBattleSometime:
     .string "As two {STR_VAR_1} fanatics,\n"
     .string "we should definitely battle again\l"
     .string "sometime!$"
+.endif
 
+.ifdef SPANISH
+Text_BlackBeltHiker_AnotherBattleSometime:
+    .string "Como fanáticos de los {STR_VAR_1},\n"
+    .string "¡somos casi familia!\l"
+    .string "¡Debemos luchar otra vez!$"
+.else
 Text_BlackBeltHiker_AnotherBattleSometime:
     .string "As two {STR_VAR_1} fanatics,\n"
     .string "we are almost family!\l"
     .string "We must battle again sometime!$"
+.endif

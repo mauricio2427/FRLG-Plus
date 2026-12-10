@@ -68,6 +68,19 @@ PalletTown_EventScript_MasterTrainerYoungster::
 	releaseall
 	end
 
+.ifdef SPANISH
+PalletTown_Text_MasterYoungsterIntroduce:
+	.string "Oye, perdona que te moleste ahora\n"
+	.string "que tu mundo se está ampliando.\p"
+	.string "Ahora que eres CAMPEÓN,\n"
+	.string "¡tengo noticias para ti!\p"
+	.string "Los ENTRENADORES MAESTROS, que han\n"
+	.string "dedicado toda su carrera a entrenar\l"
+	.string "a una especie de POKéMON, han\l"
+	.string "aparecido por todo KANTO.\p"
+	.string "Si quieres saber más,\n"
+	.string "¡ven a hablar conmigo!$"
+.else
 PalletTown_Text_MasterYoungsterIntroduce:
 	.string "Hey, sorry to bug you while your\n"
 	.string "world's expanding.\p"
@@ -79,6 +92,7 @@ PalletTown_Text_MasterYoungsterIntroduce:
 	.string "appeared throughout KANTO.\p"
 	.string "If you want to know the details,\n"
 	.string "come talk to me!$"
+.endif
 
 PalletTown_Movement_MoveYoungsterOffScreen:
 	walk_left
@@ -532,17 +546,44 @@ PalletTown_EventScript_Nothing::
 	msgbox PalletTown_Text_Nothing, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+PalletTown_Text_AskAboutMasterTrainers::
+	.string "¿Qué quieres saber sobre\n"
+	.string "los ENTRENADORES MAESTROS?$"
+.else
 PalletTown_Text_AskAboutMasterTrainers::
 	.string "What do you want to know about\n"
 	.string "the MASTER TRAINERS?$"
+.endif
 
+.ifdef SPANISH
+PalletTown_Text_WhoAreThey::
+	.string "Cada ENTRENADOR MAESTRO se dedica\n"
+	.string "a entrenar una especie de POKéMON.\p"
+	.string "Siempre saludan a los ENTRENADORES\n"
+	.string "para empezar un combate, así que\l"
+	.string "deberías encontrarlos fácilmente.$"
+.else
 PalletTown_Text_WhoAreThey::
 	.string "The MASTER TRAINERS each focus\n"
 	.string "on training one species of POKéMON.\p"
 	.string "They're always waving at TRAINERS to\n"
 	.string "get a battle going, so you should\l"
 	.string "be able to find them pretty easily.$"
+.endif
 
+.ifdef SPANISH
+PalletTown_Text_HowDoIBattleThem::
+	.string "Si tienes un POKéMON de la misma\n"
+	.string "especie que ellos, podrás luchar\l"
+	.string "contra ellos uno contra uno.\p"
+	.string "Ningún bando podrá usar objetos,\n"
+	.string "¡así que será un combate de\l"
+	.string "pura habilidad!\p"
+	.string "Si ganas, recibirás un título\n"
+	.string "y podrás usarlo a partir\l"
+	.string "de ese momento.$"
+.else
 PalletTown_Text_HowDoIBattleThem::
 	.string "If you have the same species of\n"
 	.string "POKéMON as them, you'll be able\l"
@@ -553,12 +594,27 @@ PalletTown_Text_HowDoIBattleThem::
 	.string "If you win, you'll receive a title\n"
 	.string "and you'll be able to use it from\l"
 	.string "that point on.$"
+.endif
 
+.ifdef SPANISH
+PalletTown_Text_AboutTitles::
+	.string "Puedes cambiar el título que usas\n"
+	.string "en la empresa de videojuegos de\l"
+	.string "CIUDAD AZULONA.\p"
+	.string "¡Presúmelo en los combates\n"
+	.string "por cable!$"
+.else
 PalletTown_Text_AboutTitles::
 	.string "You can change the title you're\n"
 	.string "using at the game company in\l"
 	.string "CELADON CITY.\p"
 	.string "Show it off during link battles!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_Text_Nothing::
+	.string "¡Buena suerte!$"
+.else
 PalletTown_Text_Nothing::
 	.string "Good luck!$"
+.endif

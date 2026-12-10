@@ -164,6 +164,44 @@ CeladonCity_Condominiums_3F_EventScript_TitleGiver_PressedB:
 	msgbox CeladonCity_Condominiums_3F_Text_TitleGiver_PressedB, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+CeladonCity_Condominiums_3F_Text_TitleGiver_NoTitles:
+	.string "¡Hola!\p"
+	.string "Seguro que no sabes de qué hablo,\n"
+	.string "pero ¡vuelve cuando te hayas\l"
+	.string "ganado un título!$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_WelcomeNoTitle:
+	.string "¡Hola!\p"
+	.string "¿Quieres que te llame\n"
+	.string "por algún título?$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_WelcomeTitle:
+	.string "¡Hola, MAESTRO {STR_VAR_2}!\p"
+	.string "¿O prefieres que te llame\n"
+	.string "por otro título?$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_ChoseNoTitles:
+	.string "¿Ah, no quieres tener un título?\n"
+	.string "¡Supongo que no te hace falta!$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_ChoseGrandMaster:
+	.string "¡Hola, MAESTRO SUPREMO!\n"
+	.string "Es un título muy digno de ti.$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_PressedB:
+	.string "¿Ah, no vas a cambiar\n"
+	.string "tu título?\p"
+	.string "¡Parece que te gusta mucho\n"
+	.string "el que tienes ahora!$"
+
+CeladonCity_Condominiums_3F_Text_TitleGiver_ChoseMonMaster:
+	.string "¡Hola, MAESTRO {STR_VAR_2}!\n"
+	.string "Es un título muy digno de ti.$"
+
+CeladonCity_Condominiums_3F_EventScript_TitleGiver_Grand:
+	.string "SUPREMO$"
+.else
 CeladonCity_Condominiums_3F_Text_TitleGiver_NoTitles:
 	.string "Welcome!\p"
 	.string "You probably don't know what I'm\n"
@@ -200,4 +238,5 @@ CeladonCity_Condominiums_3F_Text_TitleGiver_ChoseMonMaster:
 
 CeladonCity_Condominiums_3F_EventScript_TitleGiver_Grand:
 	.string "GRAND$"
+.endif
 

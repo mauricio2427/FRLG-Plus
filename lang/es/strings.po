@@ -4025,9 +4025,26 @@ msgstr ""
 msgid "GRAND MASTER "
 msgstr ""
 
+# Entrenadores Maestros
+#: src/battle_message.c
+msgctxt "src/battle_message.c"
+msgid "GRAND MASTER "
+msgstr "MAESTRO SUPREMO "
+
 #: src/battle_message.c
 msgid " MASTER "
 msgstr ""
+
+# Entrenadores Maestros
+#: src/battle_message.c
+msgctxt "src/battle_message.c"
+msgid " MASTER "
+msgstr "MAESTRO "
+
+# LATAM v4.0
+#: src/battle_message.c src/berry_pouch.c src/data/pokemon/pokedex_text_lg.h src/strings.c src/tm_case.c
+msgid " "
+msgstr " "
 
 # LATAM v4.0
 #: src/battle_message.c
@@ -4941,11 +4958,6 @@ msgstr ""
 #: src/berry.c
 msgid "ENIGMA"
 msgstr ""
-
-# LATAM v4.0
-#: src/berry_pouch.c src/data/pokemon/pokedex_text_lg.h src/strings.c src/tm_case.c
-msgid " "
-msgstr " "
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "ALVIN"
@@ -52597,613 +52609,1531 @@ msgstr "·"
 msgid "NO TITLE"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NO TITLE"
+msgstr "SIN TÍTULO"
+
 #: src/field_specials.c
 msgid "BULBASAUR MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "BULBASAUR MASTER"
+msgstr "MAESTRO BULBASAUR"
 
 #: src/field_specials.c
 msgid "IVYSAUR MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "IVYSAUR MASTER"
+msgstr "MAESTRO IVYSAUR"
+
 #: src/field_specials.c
 msgid "VENUSAUR MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VENUSAUR MASTER"
+msgstr "MAESTRO VENUSAUR"
 
 #: src/field_specials.c
 msgid "CHARMANDER MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CHARMANDER MASTER"
+msgstr "MAESTRO CHARMANDER"
+
 #: src/field_specials.c
 msgid "CHARMELEON MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CHARMELEON MASTER"
+msgstr "MAESTRO CHARMELEON"
 
 #: src/field_specials.c
 msgid "CHARIZARD MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CHARIZARD MASTER"
+msgstr "MAESTRO CHARIZARD"
+
 #: src/field_specials.c
 msgid "SQUIRTLE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SQUIRTLE MASTER"
+msgstr "MAESTRO SQUIRTLE"
 
 #: src/field_specials.c
 msgid "WARTORTLE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "WARTORTLE MASTER"
+msgstr "MAESTRO WARTORTLE"
+
 #: src/field_specials.c
 msgid "BLASTOISE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "BLASTOISE MASTER"
+msgstr "MAESTRO BLASTOISE"
 
 #: src/field_specials.c
 msgid "CATERPIE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CATERPIE MASTER"
+msgstr "MAESTRO CATERPIE"
+
 #: src/field_specials.c
 msgid "METAPOD MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "METAPOD MASTER"
+msgstr "MAESTRO METAPOD"
 
 #: src/field_specials.c
 msgid "BUTTERFREE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "BUTTERFREE MASTER"
+msgstr "MAESTRO BUTTERFREE"
+
 #: src/field_specials.c
 msgid "WEEDLE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "WEEDLE MASTER"
+msgstr "MAESTRO WEEDLE"
 
 #: src/field_specials.c
 msgid "KAKUNA MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KAKUNA MASTER"
+msgstr "MAESTRO KAKUNA"
+
 #: src/field_specials.c
 msgid "BEEDRILL MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "BEEDRILL MASTER"
+msgstr "MAESTRO BEEDRILL"
 
 #: src/field_specials.c
 msgid "PIDGEY MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PIDGEY MASTER"
+msgstr "MAESTRO PIDGEY"
+
 #: src/field_specials.c
 msgid "PIDGEOTTO MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PIDGEOTTO MASTER"
+msgstr "MAESTRO PIDGEOTTO"
 
 #: src/field_specials.c
 msgid "PIDGEOT MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PIDGEOT MASTER"
+msgstr "MAESTRO PIDGEOT"
+
 #: src/field_specials.c
 msgid "RATTATA MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RATTATA MASTER"
+msgstr "MAESTRO RATTATA"
 
 #: src/field_specials.c
 msgid "RATICATE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RATICATE MASTER"
+msgstr "MAESTRO RATICATE"
+
 #: src/field_specials.c
 msgid "SPEAROW MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SPEAROW MASTER"
+msgstr "MAESTRO SPEAROW"
 
 #: src/field_specials.c
 msgid "FEAROW MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "FEAROW MASTER"
+msgstr "MAESTRO FEAROW"
+
 #: src/field_specials.c
 msgid "EKANS MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "EKANS MASTER"
+msgstr "MAESTRO EKANS"
 
 #: src/field_specials.c
 msgid "ARBOK MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ARBOK MASTER"
+msgstr "MAESTRO ARBOK"
+
 #: src/field_specials.c
 msgid "PIKACHU MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PIKACHU MASTER"
+msgstr "MAESTRO PIKACHU"
 
 #: src/field_specials.c
 msgid "RAICHU MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RAICHU MASTER"
+msgstr "MAESTRO RAICHU"
+
 #: src/field_specials.c
 msgid "SANDSHREW MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SANDSHREW MASTER"
+msgstr "MAESTRO SANDSHREW"
 
 #: src/field_specials.c
 msgid "SANDSLASH MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SANDSLASH MASTER"
+msgstr "MAESTRO SANDSLASH"
+
 #: src/field_specials.c
 msgid "NIDORAN♀ MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDORAN♀ MASTER"
+msgstr "MAESTRO NIDORAN♀"
 
 #: src/field_specials.c
 msgid "NIDORINA MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDORINA MASTER"
+msgstr "MAESTRO NIDORINA"
+
 #: src/field_specials.c
 msgid "NIDOQUEEN MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDOQUEEN MASTER"
+msgstr "MAESTRO NIDOQUEEN"
 
 #: src/field_specials.c
 msgid "NIDORAN♂ MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDORAN♂ MASTER"
+msgstr "MAESTRO NIDORAN♂"
+
 #: src/field_specials.c
 msgid "NIDORINO MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDORINO MASTER"
+msgstr "MAESTRO NIDORINO"
 
 #: src/field_specials.c
 msgid "NIDOKING MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NIDOKING MASTER"
+msgstr "MAESTRO NIDOKING"
+
 #: src/field_specials.c
 msgid "CLEFAIRY MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CLEFAIRY MASTER"
+msgstr "MAESTRO CLEFAIRY"
 
 #: src/field_specials.c
 msgid "CLEFABLE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CLEFABLE MASTER"
+msgstr "MAESTRO CLEFABLE"
+
 #: src/field_specials.c
 msgid "VULPIX MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VULPIX MASTER"
+msgstr "MAESTRO VULPIX"
 
 #: src/field_specials.c
 msgid "NINETALES MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "NINETALES MASTER"
+msgstr "MAESTRO NINETALES"
+
 #: src/field_specials.c
 msgid "JIGGLYPUFF MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "JIGGLYPUFF MASTER"
+msgstr "MAESTRO JIGGLYPUFF"
 
 #: src/field_specials.c
 msgid "WIGGLYTUFF MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "WIGGLYTUFF MASTER"
+msgstr "MAESTRO WIGGLYTUFF"
+
 #: src/field_specials.c
 msgid "ZUBAT MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ZUBAT MASTER"
+msgstr "MAESTRO ZUBAT"
 
 #: src/field_specials.c
 msgid "GOLBAT MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GOLBAT MASTER"
+msgstr "MAESTRO GOLBAT"
+
 #: src/field_specials.c
 msgid "ODDISH MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ODDISH MASTER"
+msgstr "MAESTRO ODDISH"
 
 #: src/field_specials.c
 msgid "GLOOM MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GLOOM MASTER"
+msgstr "MAESTRO GLOOM"
+
 #: src/field_specials.c
 msgid "VILEPLUME MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VILEPLUME MASTER"
+msgstr "MAESTRO VILEPLUME"
 
 #: src/field_specials.c
 msgid "PARAS MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PARAS MASTER"
+msgstr "MAESTRO PARAS"
+
 #: src/field_specials.c
 msgid "PARASECT MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PARASECT MASTER"
+msgstr "MAESTRO PARASECT"
 
 #: src/field_specials.c
 msgid "VENONAT MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VENONAT MASTER"
+msgstr "MAESTRO VENONAT"
+
 #: src/field_specials.c
 msgid "VENOMOTH MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VENOMOTH MASTER"
+msgstr "MAESTRO VENOMOTH"
 
 #: src/field_specials.c
 msgid "DIGLETT MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DIGLETT MASTER"
+msgstr "MAESTRO DIGLETT"
+
 #: src/field_specials.c
 msgid "DUGTRIO MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DUGTRIO MASTER"
+msgstr "MAESTRO DUGTRIO"
 
 #: src/field_specials.c
 msgid "MEOWTH MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MEOWTH MASTER"
+msgstr "MAESTRO MEOWTH"
+
 #: src/field_specials.c
 msgid "PERSIAN MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PERSIAN MASTER"
+msgstr "MAESTRO PERSIAN"
 
 #: src/field_specials.c
 msgid "PSYDUCK MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PSYDUCK MASTER"
+msgstr "MAESTRO PSYDUCK"
+
 #: src/field_specials.c
 msgid "GOLDUCK MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GOLDUCK MASTER"
+msgstr "MAESTRO GOLDUCK"
 
 #: src/field_specials.c
 msgid "MANKEY MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MANKEY MASTER"
+msgstr "MAESTRO MANKEY"
+
 #: src/field_specials.c
 msgid "PRIMEAPE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PRIMEAPE MASTER"
+msgstr "MAESTRO PRIMEAPE"
 
 #: src/field_specials.c
 msgid "GROWLITHE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GROWLITHE MASTER"
+msgstr "MAESTRO GROWLITHE"
+
 #: src/field_specials.c
 msgid "ARCANINE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ARCANINE MASTER"
+msgstr "MAESTRO ARCANINE"
 
 #: src/field_specials.c
 msgid "POLIWAG MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "POLIWAG MASTER"
+msgstr "MAESTRO POLIWAG"
+
 #: src/field_specials.c
 msgid "POLIWHIRL MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "POLIWHIRL MASTER"
+msgstr "MAESTRO POLIWHIRL"
 
 #: src/field_specials.c
 msgid "POLIWRATH MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "POLIWRATH MASTER"
+msgstr "MAESTRO POLIWRATH"
+
 #: src/field_specials.c
 msgid "ABRA MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ABRA MASTER"
+msgstr "MAESTRO ABRA"
 
 #: src/field_specials.c
 msgid "KADABRA MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KADABRA MASTER"
+msgstr "MAESTRO KADABRA"
+
 #: src/field_specials.c
 msgid "ALAKAZAM MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ALAKAZAM MASTER"
+msgstr "MAESTRO ALAKAZAM"
 
 #: src/field_specials.c
 msgid "MACHOP MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MACHOP MASTER"
+msgstr "MAESTRO MACHOP"
+
 #: src/field_specials.c
 msgid "MACHOKE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MACHOKE MASTER"
+msgstr "MAESTRO MACHOKE"
 
 #: src/field_specials.c
 msgid "MACHAMP MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MACHAMP MASTER"
+msgstr "MAESTRO MACHAMP"
+
 #: src/field_specials.c
 msgid "BELLSPROUT MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "BELLSPROUT MASTER"
+msgstr "MAESTRO BELLSPROUT"
 
 #: src/field_specials.c
 msgid "WEEPINBELL MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "WEEPINBELL MASTER"
+msgstr "MAESTRO WEEPINBELL"
+
 #: src/field_specials.c
 msgid "VICTREEBEL MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VICTREEBEL MASTER"
+msgstr "MAESTRO VICTREEBEL"
 
 #: src/field_specials.c
 msgid "TENTACOOL MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "TENTACOOL MASTER"
+msgstr "MAESTRO TENTACOOL"
+
 #: src/field_specials.c
 msgid "TENTACRUEL MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "TENTACRUEL MASTER"
+msgstr "MAESTRO TENTACRUEL"
 
 #: src/field_specials.c
 msgid "GEODUDE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GEODUDE MASTER"
+msgstr "MAESTRO GEODUDE"
+
 #: src/field_specials.c
 msgid "GRAVELER MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GRAVELER MASTER"
+msgstr "MAESTRO GRAVELER"
 
 #: src/field_specials.c
 msgid "GOLEM MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GOLEM MASTER"
+msgstr "MAESTRO GOLEM"
+
 #: src/field_specials.c
 msgid "PONYTA MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PONYTA MASTER"
+msgstr "MAESTRO PONYTA"
 
 #: src/field_specials.c
 msgid "RAPIDASH MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RAPIDASH MASTER"
+msgstr "MAESTRO RAPIDASH"
+
 #: src/field_specials.c
 msgid "SLOWPOKE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SLOWPOKE MASTER"
+msgstr "MAESTRO SLOWPOKE"
 
 #: src/field_specials.c
 msgid "SLOWBRO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SLOWBRO MASTER"
+msgstr "MAESTRO SLOWBRO"
+
 #: src/field_specials.c
 msgid "MAGNEMITE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MAGNEMITE MASTER"
+msgstr "MAESTRO MAGNEMITE"
 
 #: src/field_specials.c
 msgid "MAGNETON MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MAGNETON MASTER"
+msgstr "MAESTRO MAGNETON"
+
 #: src/field_specials.c
 msgid "FARFETCH'D MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "FARFETCH'D MASTER"
+msgstr "MAESTRO FARFETCH'D"
 
 #: src/field_specials.c
 msgid "DODUO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DODUO MASTER"
+msgstr "MAESTRO DODUO"
+
 #: src/field_specials.c
 msgid "DODRIO MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DODRIO MASTER"
+msgstr "MAESTRO DODRIO"
 
 #: src/field_specials.c
 msgid "SEEL MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SEEL MASTER"
+msgstr "MAESTRO SEEL"
+
 #: src/field_specials.c
 msgid "DEWGONG MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DEWGONG MASTER"
+msgstr "MAESTRO DEWGONG"
 
 #: src/field_specials.c
 msgid "GRIMER MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GRIMER MASTER"
+msgstr "MAESTRO GRIMER"
+
 #: src/field_specials.c
 msgid "MUK MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MUK MASTER"
+msgstr "MAESTRO MUK"
 
 #: src/field_specials.c
 msgid "SHELLDER MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SHELLDER MASTER"
+msgstr "MAESTRO SHELLDER"
+
 #: src/field_specials.c
 msgid "CLOYSTER MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CLOYSTER MASTER"
+msgstr "MAESTRO CLOYSTER"
 
 #: src/field_specials.c
 msgid "GASTLY MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GASTLY MASTER"
+msgstr "MAESTRO GASTLY"
+
 #: src/field_specials.c
 msgid "HAUNTER MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "HAUNTER MASTER"
+msgstr "MAESTRO HAUNTER"
 
 #: src/field_specials.c
 msgid "GENGAR MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GENGAR MASTER"
+msgstr "MAESTRO GENGAR"
+
 #: src/field_specials.c
 msgid "ONIX MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ONIX MASTER"
+msgstr "MAESTRO ONIX"
 
 #: src/field_specials.c
 msgid "DROWZEE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DROWZEE MASTER"
+msgstr "MAESTRO DROWZEE"
+
 #: src/field_specials.c
 msgid "HYPNO MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "HYPNO MASTER"
+msgstr "MAESTRO HYPNO"
 
 #: src/field_specials.c
 msgid "KRABBY MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KRABBY MASTER"
+msgstr "MAESTRO KRABBY"
+
 #: src/field_specials.c
 msgid "KINGLER MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KINGLER MASTER"
+msgstr "MAESTRO KINGLER"
 
 #: src/field_specials.c
 msgid "VOLTORB MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VOLTORB MASTER"
+msgstr "MAESTRO VOLTORB"
+
 #: src/field_specials.c
 msgid "ELECTRODE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ELECTRODE MASTER"
+msgstr "MAESTRO ELECTRODE"
 
 #: src/field_specials.c
 msgid "EXEGGCUTE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "EXEGGCUTE MASTER"
+msgstr "MAESTRO EXEGGCUTE"
+
 #: src/field_specials.c
 msgid "EXEGGUTOR MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "EXEGGUTOR MASTER"
+msgstr "MAESTRO EXEGGUTOR"
 
 #: src/field_specials.c
 msgid "CUBONE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CUBONE MASTER"
+msgstr "MAESTRO CUBONE"
+
 #: src/field_specials.c
 msgid "MAROWAK MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MAROWAK MASTER"
+msgstr "MAESTRO MAROWAK"
 
 #: src/field_specials.c
 msgid "HITMONLEE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "HITMONLEE MASTER"
+msgstr "MAESTRO HITMONLEE"
+
 #: src/field_specials.c
 msgid "HITMONCHAN MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "HITMONCHAN MASTER"
+msgstr "MAESTRO HITMONCHAN"
 
 #: src/field_specials.c
 msgid "LICKITUNG MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "LICKITUNG MASTER"
+msgstr "MAESTRO LICKITUNG"
+
 #: src/field_specials.c
 msgid "KOFFING MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KOFFING MASTER"
+msgstr "MAESTRO KOFFING"
 
 #: src/field_specials.c
 msgid "WEEZING MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "WEEZING MASTER"
+msgstr "MAESTRO WEEZING"
+
 #: src/field_specials.c
 msgid "RHYHORN MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RHYHORN MASTER"
+msgstr "MAESTRO RHYHORN"
 
 #: src/field_specials.c
 msgid "RHYDON MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "RHYDON MASTER"
+msgstr "MAESTRO RHYDON"
+
 #: src/field_specials.c
 msgid "CHANSEY MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "CHANSEY MASTER"
+msgstr "MAESTRO CHANSEY"
 
 #: src/field_specials.c
 msgid "TANGELA MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "TANGELA MASTER"
+msgstr "MAESTRO TANGELA"
+
 #: src/field_specials.c
 msgid "KANGASKHAN MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KANGASKHAN MASTER"
+msgstr "MAESTRO KANGASKHAN"
 
 #: src/field_specials.c
 msgid "HORSEA MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "HORSEA MASTER"
+msgstr "MAESTRO HORSEA"
+
 #: src/field_specials.c
 msgid "SEADRA MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SEADRA MASTER"
+msgstr "MAESTRO SEADRA"
 
 #: src/field_specials.c
 msgid "GOLDEEN MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GOLDEEN MASTER"
+msgstr "MAESTRO GOLDEEN"
+
 #: src/field_specials.c
 msgid "SEAKING MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SEAKING MASTER"
+msgstr "MAESTRO SEAKING"
 
 #: src/field_specials.c
 msgid "STARYU MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "STARYU MASTER"
+msgstr "MAESTRO STARYU"
+
 #: src/field_specials.c
 msgid "STARMIE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "STARMIE MASTER"
+msgstr "MAESTRO STARMIE"
 
 #: src/field_specials.c
 msgid "MR. MIME MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MR. MIME MASTER"
+msgstr "MAESTRO MR. MIME"
+
 #: src/field_specials.c
 msgid "SCYTHER MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SCYTHER MASTER"
+msgstr "MAESTRO SCYTHER"
 
 #: src/field_specials.c
 msgid "JYNX MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "JYNX MASTER"
+msgstr "MAESTRO JYNX"
+
 #: src/field_specials.c
 msgid "ELECTABUZZ MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ELECTABUZZ MASTER"
+msgstr "MAESTRO ELECTABUZZ"
 
 #: src/field_specials.c
 msgid "MAGMAR MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MAGMAR MASTER"
+msgstr "MAESTRO MAGMAR"
+
 #: src/field_specials.c
 msgid "PINSIR MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PINSIR MASTER"
+msgstr "MAESTRO PINSIR"
 
 #: src/field_specials.c
 msgid "TAUROS MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "TAUROS MASTER"
+msgstr "MAESTRO TAUROS"
+
 #: src/field_specials.c
 msgid "MAGIKARP MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MAGIKARP MASTER"
+msgstr "MAESTRO MAGIKARP"
 
 #: src/field_specials.c
 msgid "GYARADOS MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GYARADOS MASTER"
+msgstr "MAESTRO GYARADOS"
+
 #: src/field_specials.c
 msgid "LAPRAS MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "LAPRAS MASTER"
+msgstr "MAESTRO LAPRAS"
 
 #: src/field_specials.c
 msgid "DITTO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DITTO MASTER"
+msgstr "MAESTRO DITTO"
+
 #: src/field_specials.c
 msgid "EEVEE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "EEVEE MASTER"
+msgstr "MAESTRO EEVEE"
 
 #: src/field_specials.c
 msgid "VAPOREON MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "VAPOREON MASTER"
+msgstr "MAESTRO VAPOREON"
+
 #: src/field_specials.c
 msgid "JOLTEON MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "JOLTEON MASTER"
+msgstr "MAESTRO JOLTEON"
 
 #: src/field_specials.c
 msgid "FLAREON MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "FLAREON MASTER"
+msgstr "MAESTRO FLAREON"
+
 #: src/field_specials.c
 msgid "PORYGON MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "PORYGON MASTER"
+msgstr "MAESTRO PORYGON"
 
 #: src/field_specials.c
 msgid "OMANYTE MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "OMANYTE MASTER"
+msgstr "MAESTRO OMANYTE"
+
 #: src/field_specials.c
 msgid "OMASTAR MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "OMASTAR MASTER"
+msgstr "MAESTRO OMASTAR"
 
 #: src/field_specials.c
 msgid "KABUTO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KABUTO MASTER"
+msgstr "MAESTRO KABUTO"
+
 #: src/field_specials.c
 msgid "KABUTOPS MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "KABUTOPS MASTER"
+msgstr "MAESTRO KABUTOPS"
 
 #: src/field_specials.c
 msgid "AERODACTYL MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "AERODACTYL MASTER"
+msgstr "MAESTRO AERODACTYL"
+
 #: src/field_specials.c
 msgid "SNORLAX MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "SNORLAX MASTER"
+msgstr "MAESTRO SNORLAX"
 
 #: src/field_specials.c
 msgid "ARTICUNO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ARTICUNO MASTER"
+msgstr "MAESTRO ARTICUNO"
+
 #: src/field_specials.c
 msgid "ZAPDOS MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "ZAPDOS MASTER"
+msgstr "MAESTRO ZAPDOS"
 
 #: src/field_specials.c
 msgid "MOLTRES MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MOLTRES MASTER"
+msgstr "MAESTRO MOLTRES"
+
 #: src/field_specials.c
 msgid "DRATINI MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DRATINI MASTER"
+msgstr "MAESTRO DRATINI"
 
 #: src/field_specials.c
 msgid "DRAGONAIR MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DRAGONAIR MASTER"
+msgstr "MAESTRO DRAGONAIR"
+
 #: src/field_specials.c
 msgid "DRAGONITE MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "DRAGONITE MASTER"
+msgstr "MAESTRO DRAGONITE"
 
 #: src/field_specials.c
 msgid "MEWTWO MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MEWTWO MASTER"
+msgstr "MAESTRO MEWTWO"
+
 #: src/field_specials.c
 msgid "MEW MASTER"
 msgstr ""
 
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "MEW MASTER"
+msgstr "MAESTRO MEW"
+
 #: src/field_specials.c
 msgid "GRAND MASTER"
 msgstr ""
+
+# Títulos de Maestro (Mansión Celeste)
+#: src/field_specials.c
+msgctxt "src/field_specials.c"
+msgid "GRAND MASTER"
+msgstr "MAESTRO SUPREMO"
 
 #: src/follower_helper.c
 msgid "{STR_VAR_1} danced happily."
@@ -65904,17 +66834,35 @@ msgstr ""
 msgid "Who are they?"
 msgstr ""
 
+# Entrenadores Maestros
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "Who are they?"
+msgstr "¿Quiénes son?"
+
 #: src/strings.c
 msgid "How do I battle them?"
 msgstr ""
+
+# Entrenadores Maestros
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "How do I battle them?"
+msgstr "¿Cómo los enfrento?"
 
 #: src/strings.c
 msgid "About titles"
 msgstr ""
 
+# Entrenadores Maestros
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "About titles"
+msgstr "Sobre los títulos"
+
 #: src/strings.c
 msgid "Exit"
-msgstr ""
+msgstr "Salir"
 
 #: src/tm_case.c
 msgid "{CLEAR_TO 18}"
