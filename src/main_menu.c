@@ -160,9 +160,15 @@ static const struct WindowTemplate sWindowTemplate[] = {
     }, 
     [MAIN_MENU_WINDOW_FRLG_CHOICE] = {
         .bg = 0x00,
+#ifdef SPANISH
+        .tilemapLeft = 0x12, // "ROJO FUEGO" needs one more tile
+        .tilemapTop = 0x0f,
+        .width = 0x09,
+#else
         .tilemapLeft = 0x13,
         .tilemapTop = 0x0f,
         .width = 0x08,
+#endif
         .height = 0x04,
         .paletteNum = 2,
         .baseBlock = 0x0155
@@ -892,6 +898,13 @@ static void PrintContinueStats(void)
     PrintBadgeCount();
 }
 
+// x of the POKéDEX / BADGES values; "MEDALLAS" is wider than "BADGES"
+#ifdef SPANISH
+#define CONTINUE_RIGHT_VALUE_X 166
+#else
+#define CONTINUE_RIGHT_VALUE_X 162
+#endif
+
 static void PrintPlayerName(void)
 {
     s32 i;
@@ -933,7 +946,7 @@ static void PrintDexCount(void)
         AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 112, 18, sTextColor2, -1, gText_Pokedex);
         ptr = ConvertIntToDecimalStringN(strbuf, dexcount, STR_CONV_MODE_LEFT_ALIGN, 3);
         StringAppend(ptr, gTextJPDummy_Hiki);
-        AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 162, 18, sTextColor2, -1, strbuf);
+        AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, CONTINUE_RIGHT_VALUE_X, 18, sTextColor2, -1, strbuf);
     }
 }
 
@@ -951,7 +964,7 @@ static void PrintBadgeCount(void)
     AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 112, 34, sTextColor2, -1, gText_Badges);
     ptr = ConvertIntToDecimalStringN(strbuf, nbadges, STR_CONV_MODE_LEADING_ZEROS, 1);
     StringAppend(ptr, gTextJPDummy_Ko);
-    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 162, 34, sTextColor2, -1, strbuf);
+    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, CONTINUE_RIGHT_VALUE_X, 34, sTextColor2, -1, strbuf);
 }
 
 static void LoadUserFrameToBg(u8 bgId)

@@ -57,6 +57,10 @@ class Charmap:
                         self.symbols.setdefault(b[0], m.group(1))
                     elif len(b) >= 2:
                         self.dec_consts.setdefault(b, m.group(1))
+        # Keypad icons (F8 xx) share their bytes with song constants: text means the icon.
+        for name, b in self.consts.items():
+            if len(b) == 2 and b[0] == 0xF8 and (name.endswith("_BUTTON") or name.startswith("DPAD_")):
+                self.dec_consts[b] = name
 
     # Source text -> bytes (subset of preproc's syntax; enough to compare strings).
     def encode(self, s):
@@ -103,10 +107,10 @@ class Charmap:
             x = b[i]
             if x in names:
                 out.append(names[x]); i += 1; continue
-            if x == 0xF9 and i + 1 < len(b):    # extra symbols ({CIRCLE_1}, {PLUS}...)
+            if x in (0xF8, 0xF9) and i + 1 < len(b):    # keypad icons, extra symbols ({A_BUTTON}, {CIRCLE_1}...)
                 name = self.dec_consts.get(b[i:i + 2])
-                out.append("{%s}" % name if name else "{0xF9 0x%02X}" % b[i + 1]); i += 2; continue
-            if x == 0xFD:
+                out.append("{%s}" % name if name else "{0x%02X 0x%02X}" % (x, b[i + 1])); i += 2; continue
+            if x == 0xFD and i + 1 < len(b):
                 name = self.dec_consts.get(b[i:i + 2])
                 out.append("{%s}" % name if name else "{0x%02X 0x%02X}" % (x, b[i + 1])); i += 2; continue
             if x == 0xFC:

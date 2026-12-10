@@ -5,9 +5,10 @@
 # Add a msgctxt "<source file>" entry to translate one file differently.
 # Regenerate with: python3 tools/lang/update_po.py
 
+# LATAM v4.0
 #: src/battle_interface.c src/strings.c
 msgid "{LV_2}"
-msgstr ""
+msgstr "{LV_2}"
 
 #: src/battle_interface.c
 msgid "{COLOR 01}{HIGHLIGHT 02}"
@@ -4050,9 +4051,10 @@ msgstr ""
 msgid "{RIGHT_ARROW_2}"
 msgstr ""
 
+# LATAM v4.0
 #: src/battle_message.c src/strings.c
 msgid "{PLUS}"
-msgstr ""
+msgstr "{PLUS}"
 
 # LATAM v4.0
 #: src/battle_message.c src/data/easy_chat/easy_chat_group_voices.h src/strings.c
@@ -6517,9 +6519,16 @@ msgstr ""
 msgid "SOLID BOARD"
 msgstr ""
 
+# LATAM v4.0
 #: src/data/decoration/header.h src/data/easy_chat/easy_chat_group_actions.h
 msgid "SLIDE"
-msgstr ""
+msgstr "RESBALAR"
+
+# Menu del hack (glosario de la AYUDA)
+#: src/data/decoration/header.h
+msgctxt "src/data/decoration/header.h"
+msgid "SLIDE"
+msgstr "TOBOGÁN"
 
 #: src/data/decoration/header.h
 msgid "FENCE LENGTH"
@@ -6865,799 +6874,985 @@ msgstr ""
 msgid "REGISTEEL DOLL"
 msgstr ""
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "MEETS"
-msgstr ""
+msgstr "CONOCE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CONCEDE"
-msgstr ""
+msgstr "ADMITO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h src/strings.c
 msgid "GIVE"
 msgstr "DAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "GIVES"
-msgstr ""
+msgstr "DAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "PLAYED"
-msgstr ""
+msgstr "JUGADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "PLAYS"
-msgstr ""
+msgstr "HE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "COLLECT"
-msgstr ""
+msgstr "COLECCIONO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WALKING"
-msgstr ""
+msgstr "NADAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WALKS"
-msgstr ""
+msgstr "FUNCIONA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SAYS"
-msgstr ""
+msgstr "DICE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WENT"
-msgstr ""
+msgstr "FUE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SAID"
-msgstr ""
+msgstr "DIJO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WAKE UP"
-msgstr ""
+msgstr "DESPERTAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WAKES UP"
-msgstr ""
+msgstr "SE DESPIERTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "ANGERS"
-msgstr ""
+msgstr "ENFADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TEACH"
-msgstr ""
+msgstr "ENSEÑO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TEACHES"
-msgstr ""
+msgstr "ENSEÑAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "PLEASE"
-msgstr ""
+msgstr "CRIAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "LEARN"
-msgstr ""
+msgstr "APRENDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CHANGE"
-msgstr ""
+msgstr "CAMBIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "STORY"
-msgstr ""
+msgstr "MIENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TRUST"
-msgstr ""
+msgstr "CONFÍO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "LAVISH"
-msgstr ""
+msgstr "ATIENDE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "LISTENS"
-msgstr ""
+msgstr "EXCAVAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "HEARING"
-msgstr ""
+msgstr "ESCUCHAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TRAINS"
-msgstr ""
+msgstr "ENTRENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CHOOSE"
-msgstr ""
+msgstr "ELIJO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "COME"
-msgstr ""
+msgstr "VENGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CAME"
-msgstr ""
+msgstr "VINE"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h src/strings.c src/union_room_message.c
 msgid "SEARCH"
 msgstr "BUSCAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "MAKE"
-msgstr ""
+msgstr "HAGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CAUSE"
-msgstr ""
+msgstr "CAUSAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "KNOW"
-msgstr ""
+msgstr "CONOZCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "KNOWS"
-msgstr ""
+msgstr "PERTENECES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "REFUSE"
-msgstr ""
+msgstr "RECHAZO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "STORES"
-msgstr ""
+msgstr "GUARDAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "BRAG"
-msgstr ""
+msgstr "SIGNIFICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "IGNORANT"
-msgstr ""
+msgstr "IGNORO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "THINKS"
-msgstr ""
+msgstr "PIENSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "BELIEVE"
-msgstr ""
+msgstr "PENSAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "EATS"
-msgstr ""
+msgstr "COME"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h src/strings.c
 msgid "USE"
 msgstr "USAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "USES"
-msgstr ""
+msgstr "USA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "USING"
-msgstr ""
+msgstr "USAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "COULDN'T"
-msgstr ""
+msgstr "NO PODÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "CAPABLE"
-msgstr ""
+msgstr "SIENTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "DISAPPEAR"
-msgstr ""
+msgstr "DESAPARECER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "APPEAR"
-msgstr ""
+msgstr "APARECER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "THROW"
-msgstr ""
+msgstr "ARROJAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WORRY"
-msgstr ""
+msgstr "PREOCUPARSE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SLEPT"
-msgstr ""
+msgstr "DORMIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SLEEP"
-msgstr ""
+msgstr "DUERMO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h src/strings.c
 msgid "RELEASE"
 msgstr "SOLTAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "DRINKS"
-msgstr ""
+msgstr "BEBER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "RUNS"
-msgstr ""
+msgstr "CORRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "RUN"
-msgstr ""
+msgstr "CORRER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WORKS"
-msgstr ""
+msgstr "TRABAJA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "WORKING"
-msgstr ""
+msgstr "TRABAJAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TALKING"
-msgstr ""
+msgstr "HABLAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "TALK"
-msgstr ""
+msgstr "HABLO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SINK"
-msgstr ""
+msgstr "QUERER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SMACK"
-msgstr ""
+msgstr "GOLPEAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "PRETEND"
-msgstr ""
+msgstr "FINGIR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "PRAISE"
-msgstr ""
+msgstr "TIENE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "OVERDO"
-msgstr ""
+msgstr "EXAGERAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SHOW"
-msgstr ""
+msgstr "CONGELAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "LOOKS"
-msgstr ""
+msgstr "QUIERE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SEES"
-msgstr ""
+msgstr "OBSERVAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "SEEK"
-msgstr ""
+msgstr "BUSCAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "OWN"
-msgstr ""
+msgstr "ATRAPAR"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h src/strings.c
 msgid "TAKE"
 msgstr "QUITAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "ALLOW"
-msgstr ""
+msgstr "CONFUNDIR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "FORGET"
-msgstr ""
+msgstr "ENVENENAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "FORGETS"
-msgstr ""
+msgstr "ENTRENAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "APPEARS"
-msgstr ""
+msgstr "CURAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "FAINT"
-msgstr ""
+msgstr "VENCER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_actions.h
 msgid "FAINTED"
-msgstr ""
+msgstr "PIERDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "WANDERING"
-msgstr ""
+msgstr "RIDÍCULO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "RICKETY"
-msgstr ""
+msgstr "¡EXCELENTE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "ROCK-SOLID"
-msgstr ""
+msgstr "RUINA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "HUNGRY"
-msgstr ""
+msgstr "PRECIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "TIGHT"
-msgstr ""
+msgstr "PRECIOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "TICKLISH"
-msgstr ""
+msgstr "ODIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "TWIRLING"
-msgstr ""
+msgstr "POTENTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SPIRALING"
-msgstr ""
+msgstr "MEJOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "THIRSTY"
-msgstr ""
+msgstr "MEJORES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "LOLLING"
-msgstr ""
+msgstr "GRAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SILKY"
-msgstr ""
+msgstr "BONITO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SADLY"
-msgstr ""
+msgstr "BONITA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "HOPELESS"
-msgstr ""
+msgstr "HORRIBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "USELESS"
-msgstr ""
+msgstr "ASUSTADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "DROOLING"
-msgstr ""
+msgstr "ASUSTADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "EXCITING"
-msgstr ""
+msgstr "DEMASIADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "THICK"
-msgstr ""
+msgstr "ATROZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SMOOTH"
-msgstr ""
+msgstr "ATROCES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SLIMY"
-msgstr ""
+msgstr "BRUTAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "THIN"
-msgstr ""
+msgstr "FEROCES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "BREAK"
-msgstr ""
+msgstr "REFRESCANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "VORACIOUS"
-msgstr ""
+msgstr "VORAZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SCATTER"
-msgstr ""
+msgstr "FEROZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "AWESOME"
-msgstr ""
+msgstr "FORMIDABLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "WIMPY"
-msgstr ""
+msgstr "TERRORÍFICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "WOBBLY"
-msgstr ""
+msgstr "TERRORÍFICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SHAKY"
-msgstr ""
+msgstr "BRUTALES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "RIPPED"
-msgstr ""
+msgstr "ESPANTOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "SHREDDED"
-msgstr ""
+msgstr "ESPANTOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "INCREASING"
-msgstr ""
+msgstr "RENCOROSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "YET"
-msgstr ""
+msgstr "RENCOROSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "DESTROYED"
-msgstr ""
+msgstr "AUTÉNTICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "FIERY"
-msgstr ""
+msgstr "AUTÉNTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "LOVEY-DOVEY"
-msgstr ""
+msgstr "LLENO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "HAPPILY"
-msgstr ""
+msgstr "BUENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_adjectives.h
 msgid "ANTICIPATION"
-msgstr ""
+msgstr "BUENO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "MATCH UP"
-msgstr ""
+msgstr "IMPORTANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GO"
-msgstr ""
+msgstr "ADELANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "NO. 1"
-msgstr ""
+msgstr "N.º 1"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "DECIDE"
-msgstr ""
+msgstr "GANARÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "LET ME WIN"
-msgstr ""
+msgstr "CATEGORÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "WINS"
-msgstr ""
+msgstr "GANA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "WIN"
-msgstr ""
+msgstr "GANAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "WON"
-msgstr ""
+msgstr "GANÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "IF I WIN"
-msgstr ""
+msgstr "SI YO GANO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "WHEN I WIN"
-msgstr ""
+msgstr "FUERZAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "CAN'T WIN"
-msgstr ""
+msgstr "GANARME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "CAN WIN"
-msgstr ""
+msgstr "EMOCIONANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "NO MATCH"
-msgstr ""
+msgstr "PERDERÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "SPIRIT"
-msgstr ""
+msgstr "ESPÍRITU"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "DECIDED"
-msgstr ""
+msgstr "TU RIVAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "TRUMP CARD"
-msgstr ""
+msgstr "TRIUNFARÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "TAKE THAT"
-msgstr ""
+msgstr "FORTALECERÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "COME ON"
-msgstr ""
+msgstr "VENCERME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "SURRENDER"
-msgstr ""
+msgstr "ME RINDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GUTSY"
-msgstr ""
+msgstr "VALIENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "TALENT"
-msgstr ""
+msgstr "ESFORZARÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "STRATEGY"
-msgstr ""
+msgstr "ESTRATEGIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "SMITE"
-msgstr ""
+msgstr "ALUCINAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "MATCH"
-msgstr ""
+msgstr "CÓLERA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "VICTORY"
-msgstr ""
+msgstr "VICTORIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "OFFENSIVE"
-msgstr ""
+msgstr "OFENSIVA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "SENSE"
-msgstr ""
+msgstr "IMPRESIÓNAME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "VERSUS"
-msgstr ""
+msgstr "VERSUS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "FIGHTS"
-msgstr ""
+msgstr "LUCHAR"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "POWER"
 msgstr "POTENC."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h src/strings.c
 msgid "CHALLENGE"
-msgstr ""
+msgstr "DESAFÍO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "STRONG"
-msgstr ""
+msgstr "FUERZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "TOO STRONG"
-msgstr ""
+msgstr "ENFRENTARÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GO EASY"
-msgstr ""
+msgstr "TRANSFORMARÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "FOE"
-msgstr ""
+msgstr "¡LUCHA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GENIUS"
-msgstr ""
+msgstr "GENIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "LEGEND"
-msgstr ""
+msgstr "LEYENDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "ESCAPE"
-msgstr ""
+msgstr "ESCAPARÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "AIM"
-msgstr ""
+msgstr "ODIO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h src/strings.c src/union_room_message.c
 msgid "BATTLE"
 msgstr "COMBATE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "RESUSCITATE"
-msgstr ""
+msgstr "LUCHEMOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "POINTS"
-msgstr ""
+msgstr "ENTRENADO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h src/data/text/nature_names.h
 msgid "SERIOUS"
 msgstr "SERIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GIVE UP"
-msgstr ""
+msgstr "DERROTARÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "LOSS"
-msgstr ""
+msgstr "PERDER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "IF I LOSE"
-msgstr ""
+msgstr "PALIZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "LOST"
-msgstr ""
+msgstr "PERDERÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "LOSE"
-msgstr ""
+msgstr "PERDIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "GUARD"
-msgstr ""
+msgstr "LUCHA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "PARTNER"
-msgstr ""
+msgstr "AZOTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "REJECT"
-msgstr ""
+msgstr "RECHAZARÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "ACCEPT"
-msgstr ""
+msgstr "¡ACEPTO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "INVINCIBLE"
-msgstr ""
+msgstr "INVENCIBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "RECEIVED"
-msgstr ""
+msgstr "DESTINO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "EASY"
-msgstr ""
+msgstr "ESTROPEARME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "WEAK"
-msgstr ""
+msgstr "APRENDE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "TOO WEAK"
-msgstr ""
+msgstr "DEBILITADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "PUSHOVER"
-msgstr ""
+msgstr "MACHACAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h src/data/text/trainer_class_names.h
 msgid "LEADER"
-msgstr ""
+msgstr "LÍDER"
 
 # LATAM v4.0
 msgctxt "src/data/text/trainer_class_names.h"
 msgid "LEADER"
 msgstr "LÍDER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h
 msgid "RULE"
-msgstr ""
+msgstr "REGLAS"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_battle.h src/strings.c
 msgid "MOVE"
 msgstr "MOVER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "HOT"
-msgstr ""
+msgstr "BONDADOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "EXISTS"
-msgstr ""
+msgstr "BONDADOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "EXCESS"
-msgstr ""
+msgstr "LEAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "APPROVED"
-msgstr ""
+msgstr "FUERTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "HAS"
-msgstr ""
+msgstr "MIEDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "GOOD"
-msgstr ""
+msgstr "ÚNICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LESS"
-msgstr ""
+msgstr "ÚNICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "MOMENTUM"
-msgstr ""
+msgstr "RAPIDÍSIMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "GOING"
-msgstr ""
+msgstr "RAPIDÍSIMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "WEIRD"
-msgstr ""
+msgstr "FURIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BUSY"
-msgstr ""
+msgstr "CERTERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "TOGETHER"
-msgstr ""
+msgstr "CERTERA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "FULL"
-msgstr ""
+msgstr "FUERTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "ABSENT"
-msgstr ""
+msgstr "SAGAZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BEING"
-msgstr ""
+msgstr "GENIAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "NEED"
-msgstr ""
+msgstr "CORDIAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "TASTY"
-msgstr ""
+msgstr "MAÑOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "SKILLED"
-msgstr ""
+msgstr "MAÑOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "NOISY"
-msgstr ""
+msgstr "ASTUTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BIG"
-msgstr ""
+msgstr "ASTUTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LATE"
-msgstr ""
+msgstr "CARISMÁTICOS"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h src/strings.c
@@ -7669,244 +7864,300 @@ msgstr "CERRAR"
 msgid "DOCILE"
 msgstr "DÓCIL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "AMUSING"
-msgstr ""
+msgstr "GRACIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "ENTERTAINING"
-msgstr ""
+msgstr "GRACIOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "PERFECTION"
-msgstr ""
+msgstr "CONSTANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "PRETTY"
-msgstr ""
+msgstr "SERENO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "HEALTHY"
-msgstr ""
+msgstr "SERENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "EXCELLENT"
-msgstr ""
+msgstr "RESPETUOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "UPSIDE DOWN"
-msgstr ""
+msgstr "RESPETUOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "COLD"
-msgstr ""
+msgstr "SEGURO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "REFRESHING"
-msgstr ""
+msgstr "SEGURA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "UNAVOIDABLE"
-msgstr ""
+msgstr "TENAZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "MUCH"
-msgstr ""
+msgstr "AMABLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "OVERWHELMING"
-msgstr ""
+msgstr "PRUDENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "FABULOUS"
-msgstr ""
+msgstr "RESPONSABLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "ELSE"
-msgstr ""
+msgstr "DISCRETO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "EXPENSIVE"
-msgstr ""
+msgstr "DISCRETA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "CORRECT"
-msgstr ""
+msgstr "CORRECTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "IMPOSSIBLE"
-msgstr ""
+msgstr "CORRECTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "SMALL"
-msgstr ""
+msgstr "MODERADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "DIFFERENT"
-msgstr ""
+msgstr "MODERADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "TIRED"
-msgstr ""
+msgstr "RESISTENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "SKILL"
-msgstr ""
+msgstr "RÁPIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "TOP"
-msgstr ""
+msgstr "RÁPIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "NON-STOP"
-msgstr ""
+msgstr "SENSIBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "PREPOSTEROUS"
-msgstr ""
+msgstr "FOGOSA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h src/strings.c
 msgid "NONE"
 msgstr "NO TIENE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "NOTHING"
-msgstr ""
+msgstr "SILENCIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "NATURAL"
-msgstr ""
+msgstr "SILENCIOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BECOMES"
-msgstr ""
+msgstr "CAPAZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LUKEWARM"
-msgstr ""
+msgstr "REFLEXIVO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h src/strings.c
 msgid "FAST"
 msgstr "RÁPIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LOW"
-msgstr ""
+msgstr "ENÉRGICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "AWFUL"
-msgstr ""
+msgstr "ENÉRGICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "ALONE"
-msgstr ""
+msgstr "SENSATO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BORED"
-msgstr ""
+msgstr "SENSATA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "SECRET"
-msgstr ""
+msgstr "HUMILDE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "MYSTERY"
-msgstr ""
+msgstr "MISTERIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LACKS"
-msgstr ""
+msgstr "ENIGMÁTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BEST"
-msgstr ""
+msgstr "ENIGMÁTICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "LOUSY"
-msgstr ""
+msgstr "VELOZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "MISTAKE"
-msgstr ""
+msgstr "ÁGIL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "KIND"
-msgstr ""
+msgstr "EVASIVO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "WELL"
-msgstr ""
+msgstr "EVASIVA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "WEAKENED"
-msgstr ""
+msgstr "SENCILLO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h src/strings.c
 msgid "SIMPLE"
 msgstr "SENCILLO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "SEEMS"
-msgstr ""
+msgstr "DIVERTIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_conditions.h
 msgid "BADLY"
-msgstr ""
+msgstr "DIVERTIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WILL"
-msgstr ""
+msgstr "HAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WILL BE HERE"
-msgstr ""
+msgstr "ESTOY"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "OR"
-msgstr ""
+msgstr "VOY"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "TIMES"
-msgstr ""
+msgstr "SIENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WONDER"
-msgstr ""
+msgstr "VAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "IS IT?"
-msgstr ""
+msgstr "DEVORA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "BE"
-msgstr ""
+msgstr "SER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "GIMME"
-msgstr ""
+msgstr "SEAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "COULD"
-msgstr ""
+msgstr "DIME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "LIKELY TO"
-msgstr ""
+msgstr "VER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WOULD"
-msgstr ""
+msgstr "QUEDAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "IS"
-msgstr ""
+msgstr "ES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ISN'T IT?"
-msgstr ""
+msgstr "SOY"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h src/strings.c
@@ -7918,121 +8169,150 @@ msgstr "¡VAMOS!"
 msgid "OTHER"
 msgstr "MÁS DESTINOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ARE"
-msgstr ""
+msgstr "ESTÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WAS"
-msgstr ""
+msgstr "SON"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WERE"
-msgstr ""
+msgstr "SERÁ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "THOSE"
-msgstr ""
+msgstr "DICEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ISN'T"
-msgstr ""
+msgstr "ESPERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WON'T"
-msgstr ""
+msgstr "PREFERIRÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "CAN'T"
-msgstr ""
+msgstr "PUEDES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "CAN"
-msgstr ""
+msgstr "PUEDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DON'T"
-msgstr ""
+msgstr "ESTÁ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DO"
-msgstr ""
+msgstr "HAZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DOES"
-msgstr ""
+msgstr "SÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WHOM"
-msgstr ""
+msgstr "TENGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WHICH"
-msgstr ""
+msgstr "FALTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WASN'T"
-msgstr ""
+msgstr "COMER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WEREN'T"
-msgstr ""
+msgstr "PUEDE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "HAVE"
-msgstr ""
+msgstr "TIENES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "HAVEN'T"
-msgstr ""
+msgstr "LLEGÓ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "A"
-msgstr ""
+msgstr "NECESITO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "AN"
-msgstr ""
+msgstr "TENER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "NOT"
-msgstr ""
+msgstr "PONGAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "THERE"
-msgstr ""
+msgstr "ADORAMOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "OK?"
-msgstr ""
+msgstr "CREO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "SO"
-msgstr ""
+msgstr "CORRIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "MAYBE"
-msgstr ""
+msgstr "DEBERÍAMOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ABOUT"
-msgstr ""
+msgstr "EMPEZAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "OVER"
-msgstr ""
+msgstr "PODRÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "IT"
-msgstr ""
+msgstr "GUSTAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ALL"
-msgstr ""
+msgstr "PORTAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "FOR"
-msgstr ""
+msgstr "LLEGAN"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h src/strings.c
@@ -8044,134 +8324,165 @@ msgstr "SÍ"
 msgid "OFF"
 msgstr "NO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "AS"
-msgstr ""
+msgstr "PODRÍAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "TO"
-msgstr ""
+msgstr "UTILIZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WITH"
-msgstr ""
+msgstr "CUIDAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "BETTER"
-msgstr ""
+msgstr "VEO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "EVER"
-msgstr ""
+msgstr "EMOCIONAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "SINCE"
-msgstr ""
+msgstr "QUIERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "OF"
-msgstr ""
+msgstr "HACERME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "BELONGS TO"
-msgstr ""
+msgstr "HAY"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "AT"
-msgstr ""
+msgstr "CREAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "IN"
-msgstr ""
+msgstr "ESCUCHA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "OUT"
-msgstr ""
+msgstr "DECIDAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "TOO"
-msgstr ""
+msgstr "OBSERVA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "LIKE"
-msgstr ""
+msgstr "GUSTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DID"
-msgstr ""
+msgstr "PARECE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DIDN'T"
-msgstr ""
+msgstr "QUIERES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "DOESN'T"
-msgstr ""
+msgstr "DES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WITHOUT"
-msgstr ""
+msgstr "DA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "AFTER"
-msgstr ""
+msgstr "DESAPARECE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "BEFORE"
-msgstr ""
+msgstr "BUSCANDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "WHILE"
-msgstr ""
+msgstr "VEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "THAN"
-msgstr ""
+msgstr "DESPIERTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ONCE"
-msgstr ""
+msgstr "PASARLO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_endings.h
 msgid "ANYWHERE"
-msgstr ""
+msgstr "CONFÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "APPEAL"
-msgstr ""
+msgstr "EXHIBICIÓN"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h src/strings.c
 msgid "EVENTS"
 msgstr "ENCUENTRO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "STAY-AT-HOME"
-msgstr ""
+msgstr "SAFARI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "BERRY"
-msgstr ""
+msgstr "BAYA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "CONTEST"
-msgstr ""
+msgstr "CONCURSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "MC"
-msgstr ""
+msgstr "PRESENTADOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "JUDGE"
-msgstr ""
+msgstr "JUEZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "SUPER"
-msgstr ""
+msgstr "ALTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "STAGE"
-msgstr ""
+msgstr "ESCENARIO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h src/strings.c
@@ -8188,610 +8499,750 @@ msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "EVOLUTION"
 msgstr "EVOLUCIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "HYPER"
-msgstr ""
+msgstr "AVANZADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h src/strings.c
 msgid "BATTLE TOWER"
-msgstr ""
+msgstr "T. BATALLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "LEADERS"
-msgstr ""
+msgstr "LÍDERES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "BATTLE ROOM"
-msgstr ""
+msgstr "SALA BATALLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "HIDDEN"
-msgstr ""
+msgstr "GUARIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h src/data/region_map/region_map_entry_strings.h
 msgid "SECRET BASE"
-msgstr ""
+msgstr "BASE SECRETA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "BLEND"
-msgstr ""
+msgstr "LICUAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "{POKEBLOCK}"
-msgstr ""
+msgstr "{POKEBLOCK}"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "MASTER"
-msgstr ""
+msgstr "EXPERTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "RANK"
-msgstr ""
+msgstr "TIPOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "RIBBON"
-msgstr ""
+msgstr "CINTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "CRUSH"
-msgstr ""
+msgstr "MACHACABAYAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "DIRECT"
-msgstr ""
+msgstr "DIRECTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "TOWER"
-msgstr ""
+msgstr "TORRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "UNION"
-msgstr ""
+msgstr "UNIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "ROOM"
-msgstr ""
+msgstr "SALA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
 msgid "WIRELESS"
-msgstr ""
+msgstr "INALÁMBRICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "MEET"
-msgstr ""
+msgstr "ENFADADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "PLAY"
-msgstr ""
+msgstr "ENTRETENIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "HURRIED"
-msgstr ""
+msgstr "VELOCIDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GOES"
-msgstr ""
+msgstr "ENTRETENIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GIDDY"
-msgstr ""
+msgstr "MAREADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "HAPPY"
-msgstr ""
+msgstr "MAREADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h src/data/pokemon/pokedex_entries.h
 msgid "HAPPINESS"
-msgstr ""
+msgstr "EMOCIONADA"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "HAPPINESS"
 msgstr "FELICIDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "EXCITE"
-msgstr ""
+msgstr "EMOCIONADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "IMPORTANT"
-msgstr ""
+msgstr "CANSADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "FUNNY"
-msgstr ""
+msgstr "DÉBIL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GOT"
-msgstr ""
+msgstr "HOGAREÑO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GO HOME"
-msgstr ""
+msgstr "HOGAREÑA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DISAPPOINTED"
-msgstr ""
+msgstr "DECEPCIONADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DISAPPOINTS"
-msgstr ""
+msgstr "DECEPCIONADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SAD"
-msgstr ""
+msgstr "TRISTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "TRY"
-msgstr ""
+msgstr "HARTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "TRIES"
-msgstr ""
+msgstr "HARTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "HEARS"
-msgstr ""
+msgstr "ATENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "THINK"
-msgstr ""
+msgstr "ATENTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "HEAR"
-msgstr ""
+msgstr "ARISCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "WANTS"
-msgstr ""
+msgstr "ARISCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "MISHEARD"
-msgstr ""
+msgstr "HAMBRIENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DISLIKE"
-msgstr ""
+msgstr "HAMBRIENTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ANGRY"
-msgstr ""
+msgstr "MOSQUEADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ANGER"
-msgstr ""
+msgstr "MOSQUEADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SCARY"
-msgstr ""
+msgstr "ALUCINADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "LONESOME"
-msgstr ""
+msgstr "ALUCINADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DISAPPOINT"
-msgstr ""
+msgstr "SOLO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "JOY"
-msgstr ""
+msgstr "SOLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GETS"
-msgstr ""
+msgstr "COBARDICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "NEVER"
-msgstr ""
+msgstr "MALDITA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DARN"
-msgstr ""
+msgstr "PREPARADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DOWNCAST"
-msgstr ""
+msgstr "CANSADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "INCREDIBLE"
-msgstr ""
+msgstr "INCREÍBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "LIKES"
-msgstr ""
+msgstr "SATISFECHO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DISLIKES"
-msgstr ""
+msgstr "SATISFECHA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "BORING"
-msgstr ""
+msgstr "ABURRIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "CARE"
-msgstr ""
+msgstr "ABURRIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "CARES"
-msgstr ""
+msgstr "ENAMORADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ALL RIGHT"
-msgstr ""
+msgstr "ENAMORADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ADORE"
-msgstr ""
+msgstr "LOCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h src/data/pokemon/pokedex_entries.h
 msgid "DISASTER"
-msgstr ""
+msgstr "LOCA"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "DISASTER"
 msgstr "CATÁSTROFE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ENJOY"
-msgstr ""
+msgstr "SIMPÁTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ENJOYS"
-msgstr ""
+msgstr "SIMPÁTICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "EAT"
-msgstr ""
+msgstr "ATONTADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "LACKING"
-msgstr ""
+msgstr "ATONTADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "BAD"
-msgstr ""
+msgstr "MALO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "HARD"
-msgstr ""
+msgstr "MALA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "TERRIBLE"
-msgstr ""
+msgstr "TERRIBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SHOULD"
-msgstr ""
+msgstr "ANTIPÁTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "NICE"
-msgstr ""
+msgstr "ANTIPÁTICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DRINK"
-msgstr ""
+msgstr "SEDIENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SURPRISE"
-msgstr ""
+msgstr "SEDIENTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "FEAR"
-msgstr ""
+msgstr "MIEDOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "WANT"
-msgstr ""
+msgstr "MIEDOSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "WAIT"
-msgstr ""
+msgstr "VISCOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SATISFIED"
-msgstr ""
+msgstr "CONTENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "SEE"
-msgstr ""
+msgstr "CONTENTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "RARE"
-msgstr ""
+msgstr "RARO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "NEGATIVE"
-msgstr ""
+msgstr "RARA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DONE"
-msgstr ""
+msgstr "PELIGROSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DANGER"
-msgstr ""
+msgstr "PELIGROSA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "DEFEATED"
-msgstr ""
+msgstr "AGOTADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "BEAT"
-msgstr ""
+msgstr "AGOTADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "GREAT"
-msgstr ""
+msgstr "ROMÁNTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "ROMANTIC"
-msgstr ""
+msgstr "ROMÁNTICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "QUESTION"
-msgstr ""
+msgstr "SOCIABLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "UNDERSTAND"
-msgstr ""
+msgstr "AGOBIADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_feelings.h
 msgid "UNDERSTANDS"
-msgstr ""
+msgstr "AGOBIADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "THANKS"
-msgstr ""
+msgstr "GRACIAS"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h src/strings.c
 msgid "YES"
 msgstr "SÍ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HERE GOES"
-msgstr ""
+msgstr "¡AHÍ VA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HERE I COME"
-msgstr ""
+msgstr "¿CÓMO VAS?"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HERE IT IS"
-msgstr ""
+msgstr "¡NOS VEMOS!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "YEAH"
-msgstr ""
+msgstr "¡HASTA OTRA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "WELCOME"
-msgstr ""
+msgstr "¡BIENVENIDO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "OI"
-msgstr ""
+msgstr "¡BIENVENIDA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HOW DO"
-msgstr ""
+msgstr "DE NADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "CONGRATS"
-msgstr ""
+msgstr "ENHORABUENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "GIVE ME"
-msgstr ""
+msgstr "¡BIEN HECHO!"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h src/strings.c
 msgid "SORRY"
 msgstr "LO SIENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "APOLOGIZE"
-msgstr ""
+msgstr "¡DISCULPA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "FORGIVE"
-msgstr ""
+msgstr "¡PERDONA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HEY, THERE"
-msgstr ""
+msgstr "¡OYE!"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h src/strings.c
 msgid "HELLO"
 msgstr "¡HOLA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "GOOD-BYE"
-msgstr ""
+msgstr "¡ADIÓS!"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h src/strings.c
 msgid "THANK YOU"
 msgstr "¡GRACIAS!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "I'VE ARRIVED"
-msgstr ""
+msgstr "¡AQUÍ ESTOY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "PARDON"
-msgstr ""
+msgstr "¡PERDÓN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "EXCUSE"
-msgstr ""
+msgstr "¡QUÉ PENA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "SEE YA"
-msgstr ""
+msgstr "¡QUÉ BIEN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "EXCUSE ME"
-msgstr ""
+msgstr "¡QUÉ GUAY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "WELL, THEN"
-msgstr ""
+msgstr "¡AHORA QUÉ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "GO AHEAD"
-msgstr ""
+msgstr "TÚ MISMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "APPRECIATE"
-msgstr ""
+msgstr "¡ME GUSTAS!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HEY?"
-msgstr ""
+msgstr "¡TÚ MISMA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "WHAT'S UP?"
-msgstr ""
+msgstr "¿QUÉ PASA?"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HUH?"
-msgstr ""
+msgstr "¿QUÉ?"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h src/strings.c
 msgid "NO"
 msgstr "NO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HI"
-msgstr ""
+msgstr "¡TE DEJO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "YEAH, YEAH"
-msgstr ""
+msgstr "¡ME LARGO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "BYE-BYE"
-msgstr ""
+msgstr "¡ME VOY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "MEET YOU"
-msgstr ""
+msgstr "HASTA NUNCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HEY"
-msgstr ""
+msgstr "¡OLVÍDAME!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "SMELL"
-msgstr ""
+msgstr "¡OLVÍDATE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "LISTENING"
-msgstr ""
+msgstr "¡PASA DE MÍ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "HOO-HAH"
-msgstr ""
+msgstr "¡PASO DE TI!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "YAHOO"
-msgstr ""
+msgstr "¡ME PIRO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "YO"
-msgstr ""
+msgstr "¡PÍRATE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "COME OVER"
-msgstr ""
+msgstr "¡LÁRGATE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_greetings.h
 msgid "COUNT ON"
-msgstr ""
+msgstr "¡DÉJAME!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "IDOL"
-msgstr ""
+msgstr "ÍDOLO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "ANIME"
-msgstr ""
+msgstr "DORMIR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SONG"
-msgstr ""
+msgstr "CANTAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "MOVIE"
-msgstr ""
+msgstr "PELÍCULAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SWEETS"
-msgstr ""
+msgstr "GOLOSINAS"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h src/union_room_message.c
 msgid "CHAT"
 msgstr "CHAT"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "CHILD'S PLAY"
-msgstr ""
+msgstr "JUEGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "TOYS"
-msgstr ""
+msgstr "JUGUETES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "MUSIC"
-msgstr ""
+msgstr "MÚSICA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h src/union_room_message.c
 msgid "CARDS"
 msgstr "TARJETAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SHOPPING"
-msgstr ""
+msgstr "COMPRAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "CAMERA"
-msgstr ""
+msgstr "FOTOGRAFÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "VIEWING"
-msgstr ""
+msgstr "EXPOSICIONES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SPECTATOR"
-msgstr ""
+msgstr "ESPECTÁCULOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "GOURMET"
-msgstr ""
+msgstr "COMER BIEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "GAME"
-msgstr ""
+msgstr "CANICAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "RPG"
-msgstr ""
+msgstr "VIDEOJUEGOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "COLLECTION"
-msgstr ""
+msgstr "COLECCIONES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "COMPLETE"
-msgstr ""
+msgstr "MAGIA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
@@ -8803,146 +9254,180 @@ msgstr "REVISTA"
 msgid "WALK"
 msgstr "CAMINAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "BIKE"
-msgstr ""
+msgstr "CICLISMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "HOBBY"
-msgstr ""
+msgstr "ESTUDIAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SPORTS"
-msgstr ""
+msgstr "DEPORTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SOFTWARE"
-msgstr ""
+msgstr "INTERNET"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "SONGS"
-msgstr ""
+msgstr "VÍDEOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "DIET"
-msgstr ""
+msgstr "COCINAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "TREASURE"
-msgstr ""
+msgstr "DARDOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "TRAVEL"
-msgstr ""
+msgstr "VIAJAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "DANCE"
-msgstr ""
+msgstr "BAILAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "CHANNEL"
-msgstr ""
+msgstr "EXCURSIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "MAKING"
-msgstr ""
+msgstr "ARTESANÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "FISHING"
-msgstr ""
+msgstr "PESCAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "DATE"
-msgstr ""
+msgstr "CITAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "DESIGN"
-msgstr ""
+msgstr "DISEÑAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "LOCOMOTIVE"
-msgstr ""
+msgstr "TRENES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "PLUSH DOLL"
-msgstr ""
+msgstr "PELUCHE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "PC"
-msgstr ""
+msgstr "PC"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "FLOWERS"
-msgstr ""
+msgstr "FLORES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "HERO"
-msgstr ""
+msgstr "HÉROES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "NAP"
-msgstr ""
+msgstr "SIESTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "HEROINE"
-msgstr ""
+msgstr "CAMPAMENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "FASHION"
-msgstr ""
+msgstr "MODA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "ADVENTURE"
-msgstr ""
+msgstr "AVENTURA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "BOARD"
-msgstr ""
+msgstr "JUEGOS MESA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h src/data/pokemon/pokedex_entries.h
 msgid "BALL"
-msgstr ""
+msgstr "PELOTA"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "BALL"
 msgstr "BOLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "BOOK"
-msgstr ""
+msgstr "LIBROS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "FESTIVAL"
-msgstr ""
+msgstr "DISFRACES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "COMICS"
-msgstr ""
+msgstr "CÓMICS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "HOLIDAY"
-msgstr ""
+msgstr "FIESTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "PLANS"
-msgstr ""
+msgstr "MAQUETAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "TRENDY"
-msgstr ""
+msgstr "REFRANES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "VACATION"
-msgstr ""
+msgstr "VACACIONES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_hobbies.h
 msgid "LOOK"
-msgstr ""
+msgstr "DANZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "CHORES"
-msgstr ""
+msgstr "RUTINA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h src/data/text/quest_log.h
@@ -8954,115 +9439,140 @@ msgstr "CASA"
 msgid "MONEY"
 msgstr "DINERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "ALLOWANCE"
-msgstr ""
+msgstr "PAGA SEMANAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "BATH"
-msgstr ""
+msgstr "BAÑO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "CONVERSATION"
-msgstr ""
+msgstr "CHARLAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "SCHOOL"
-msgstr ""
+msgstr "COLEGIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "COMMEMORATE"
-msgstr ""
+msgstr "CUMPLEAÑOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "HABIT"
-msgstr ""
+msgstr "HÁBITOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "GROUP"
-msgstr ""
+msgstr "AMIGOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "WORD"
-msgstr ""
+msgstr "PRENSA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h src/strings.c
 msgid "STORE"
 msgstr "GUARDAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "SERVICE"
-msgstr ""
+msgstr "TRÁFICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "WORK"
-msgstr ""
+msgstr "TRABAJO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "SYSTEM"
-msgstr ""
+msgstr "AUTOBÚS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "TRAIN"
-msgstr ""
+msgstr "METRO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "CLASS"
-msgstr ""
+msgstr "CLASES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "LESSONS"
-msgstr ""
+msgstr "DEBERES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "INFORMATION"
-msgstr ""
+msgstr "DESAYUNAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "LIVING"
-msgstr ""
+msgstr "MERENDAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "TEACHER"
-msgstr ""
+msgstr "PROFESOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "TOURNAMENT"
-msgstr ""
+msgstr "CENAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h src/data/items.h
 msgid "LETTER"
-msgstr ""
+msgstr "CORREO"
 
 # LATAM v4.0
 msgctxt "src/data/items.h"
 msgid "LETTER"
 msgstr "CARTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "EVENT"
-msgstr ""
+msgstr "EVENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "DIGITAL"
-msgstr ""
+msgstr "NOTAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "TEST"
-msgstr ""
+msgstr "EXÁMENES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "DEPT. STORE"
-msgstr ""
+msgstr "TIENDAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "TELEVISION"
-msgstr ""
+msgstr "TELEVISIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "PHONE"
-msgstr ""
+msgstr "TELÉFONO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h src/strings.c
@@ -9074,307 +9584,392 @@ msgstr "OBJETO"
 msgid "NAME"
 msgstr "NOMBRE"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "NAME"
+msgstr "NOMBRE"
+
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "NEWS"
-msgstr ""
+msgstr "PAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "POPULAR"
-msgstr ""
+msgstr "CINE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "PARTY"
-msgstr ""
+msgstr "TEATRO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "STUDY"
-msgstr ""
+msgstr "ESTUDIOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "MACHINE"
-msgstr ""
+msgstr "COCHES"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h src/strings.c
 msgid "MAIL"
 msgstr "CARTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "MESSAGE"
-msgstr ""
+msgstr "MENSAJES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "PROMISE"
-msgstr ""
+msgstr "PARQUE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "DREAM"
-msgstr ""
+msgstr "AULA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "KINDERGARTEN"
-msgstr ""
+msgstr "PISCINA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "LIFE"
-msgstr ""
+msgstr "PLAYA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "RADIO"
-msgstr ""
+msgstr "RADIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "RENTAL"
-msgstr ""
+msgstr "REÍR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_lifestyle.h
 msgid "WORLD"
-msgstr ""
+msgstr "LLORAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "HIGHS"
-msgstr ""
+msgstr "INFANTIL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "LOWS"
-msgstr ""
+msgstr "JOVEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "UM"
-msgstr ""
+msgstr "BASTA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "REAR"
-msgstr ""
+msgstr "TIERNOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THINGS"
-msgstr ""
+msgstr "COSAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THING"
-msgstr ""
+msgstr "BIEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "BELOW"
-msgstr ""
+msgstr "A VER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "ABOVE"
-msgstr ""
+msgstr "MÁXIMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h src/strings.c
 msgid "BACK"
-msgstr ""
+msgstr "APARTE"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BACK"
+msgstr "VOLVER"
+
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "HIGH"
-msgstr ""
+msgstr "PREFIERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "HERE"
-msgstr ""
+msgstr "AQUÍ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "INSIDE"
-msgstr ""
+msgstr "AÚN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "OUTSIDE"
-msgstr ""
+msgstr "QUIZÁ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "BESIDE"
-msgstr ""
+msgstr "EN FORMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THIS IS IT!"
-msgstr ""
+msgstr "EXPERIENCIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THIS"
-msgstr ""
+msgstr "ESTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "EVERY"
-msgstr ""
+msgstr "TAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THESE"
-msgstr ""
+msgstr "ESTOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THESE WERE"
-msgstr ""
+msgstr "VERDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "DOWN"
-msgstr ""
+msgstr "QUÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THAT"
-msgstr ""
+msgstr "EMOCIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THOSE ARE"
-msgstr ""
+msgstr "GANAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THOSE WERE"
-msgstr ""
+msgstr "PIEL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THAT'S IT!"
-msgstr ""
+msgstr "ÉSOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "AM"
-msgstr ""
+msgstr "PARTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "THAT WAS"
-msgstr ""
+msgstr "ATENCIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "FRONT"
-msgstr ""
+msgstr "CANTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "UP"
-msgstr ""
+msgstr "SÍ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "CHOICE"
-msgstr ""
+msgstr "YA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "FAR"
-msgstr ""
+msgstr "NUESTRAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "AWAY"
-msgstr ""
+msgstr "NATURAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "NEAR"
-msgstr ""
+msgstr "CONMIGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "WHERE"
-msgstr ""
+msgstr "NO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "WHEN"
-msgstr ""
+msgstr "POR FAVOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "WHAT"
-msgstr ""
+msgstr "ESTILO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "DEEP"
-msgstr ""
+msgstr "MISMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "SHALLOW"
-msgstr ""
+msgstr "ENORMEMENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "WHY"
-msgstr ""
+msgstr "FORMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "CONFUSED"
-msgstr ""
+msgstr "ENSEGUIDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "OPPOSITE"
-msgstr ""
+msgstr "BAILA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "LEFT"
-msgstr ""
+msgstr "REALMENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_misc.h
 msgid "RIGHT"
-msgstr ""
+msgstr "DIARIAMENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "OPPONENT"
-msgstr ""
+msgstr "ADVERSARIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "I"
-msgstr ""
+msgstr "YO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "YOU"
-msgstr ""
+msgstr "TÚ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "YOURS"
-msgstr ""
+msgstr "NADIE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SON"
-msgstr ""
+msgstr "HIJO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "YOUR"
-msgstr ""
+msgstr "NINGUNO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "YOU'RE"
-msgstr ""
+msgstr "BRUJITA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "YOU'VE"
-msgstr ""
+msgstr "ATLETA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "MOTHER"
-msgstr ""
+msgstr "MADRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "GRANDFATHER"
-msgstr ""
+msgstr "ABUELO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "UNCLE"
-msgstr ""
+msgstr "TÍO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "FATHER"
-msgstr ""
+msgstr "PADRE"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/strings.c
 msgid "BOY"
 msgstr "CHICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "ADULT"
-msgstr ""
+msgstr "ADULTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "BROTHER"
-msgstr ""
+msgstr "HERMANO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SISTER"
-msgstr ""
+msgstr "HERMANA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "GRANDMOTHER"
-msgstr ""
+msgstr "ABUELA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "AUNT"
-msgstr ""
+msgstr "TÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/data/pokemon/pokedex_entries.h
 msgid "PARENT"
-msgstr ""
+msgstr "PADRES"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
@@ -9386,132 +9981,160 @@ msgstr "MATERNAL"
 msgid "MAN"
 msgstr "HOMBRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "ME"
-msgstr ""
+msgstr "NINGUNA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/strings.c
 msgid "GIRL"
 msgstr "CHICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "BABE"
-msgstr ""
+msgstr "BEBÉ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "FAMILY"
-msgstr ""
+msgstr "FAMILIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HER"
-msgstr ""
+msgstr "PRIMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HIM"
-msgstr ""
+msgstr "PRIMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HE"
-msgstr ""
+msgstr "ÉL"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/strings.c
 msgid "PLACE"
 msgstr "COLOCAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "DAUGHTER"
-msgstr ""
+msgstr "HIJA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HIS"
-msgstr ""
+msgstr "SOBRINA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HE'S"
-msgstr ""
+msgstr "ENTRENADORES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "AREN'T"
-msgstr ""
+msgstr "CHICA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SIBLINGS"
-msgstr ""
+msgstr "HERMANOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "KID"
-msgstr ""
+msgstr "CHAVAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "CHILDREN"
-msgstr ""
+msgstr "NIÑOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "MR."
-msgstr ""
+msgstr "SR."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "MRS."
-msgstr ""
+msgstr "SRA."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "MYSELF"
-msgstr ""
+msgstr "YO MISMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "I WAS"
-msgstr ""
+msgstr "YO MISMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "TO ME"
-msgstr ""
+msgstr "NIETO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "MY"
-msgstr ""
+msgstr "NIETA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "I AM"
-msgstr ""
+msgstr "COLEGAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "I'VE"
-msgstr ""
+msgstr "POKéFAN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WHO"
-msgstr ""
+msgstr "QUIÉN"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/strings.c
 msgid "SOMEONE"
 msgstr "ALGUIEN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WHO WAS"
-msgstr ""
+msgstr "AMIGA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "TO WHOM"
-msgstr ""
+msgstr "NOVIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WHOSE"
-msgstr ""
+msgstr "NOVIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WHO IS"
-msgstr ""
+msgstr "COMPAÑERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "IT'S"
-msgstr ""
+msgstr "COMPAÑERA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/data/text/trainer_class_names.h
 msgid "LADY"
-msgstr ""
+msgstr "SRTA."
 
 # LATAM v4.0
 msgctxt "src/data/text/trainer_class_names.h"
@@ -9523,406 +10146,495 @@ msgstr "DAMISELA"
 msgid "FRIEND"
 msgstr "OTROS ENTRENADORES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "ALLY"
-msgstr ""
+msgstr "ALIADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "PERSON"
-msgstr ""
+msgstr "PERSONA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "DUDE"
-msgstr ""
+msgstr "ALIADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "THEY"
-msgstr ""
+msgstr "ELLOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "THEY WERE"
-msgstr ""
+msgstr "ELLAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "TO THEM"
-msgstr ""
+msgstr "TODOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "THEIR"
-msgstr ""
+msgstr "TODAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "THEY'RE"
-msgstr ""
+msgstr "COMPI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "THEY'VE"
-msgstr ""
+msgstr "NOSOTRAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WE"
-msgstr ""
+msgstr "NOSOTROS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "BEEN"
-msgstr ""
+msgstr "VOSOTROS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "TO US"
-msgstr ""
+msgstr "VOSOTRAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "OUR"
-msgstr ""
+msgstr "MAESTRO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WE'RE"
-msgstr ""
+msgstr "MAESTRA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h src/data/text/trainer_class_names.h
 msgid "RIVAL"
-msgstr ""
+msgstr "RIVAL"
 
 # LATAM v4.0
 msgctxt "src/data/text/trainer_class_names.h"
 msgid "RIVAL"
 msgstr "RIVAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WE'VE"
-msgstr ""
+msgstr "COLEGIAL"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "WOMAN"
 msgstr "MUJER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SHE"
-msgstr ""
+msgstr "ELLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SHE WAS"
-msgstr ""
+msgstr "COLEGIALA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "TO HER"
-msgstr ""
+msgstr "ALGUNO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "HERS"
-msgstr ""
+msgstr "ALGUNA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SHE IS"
-msgstr ""
+msgstr "ALGUNAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_people.h
 msgid "SOME"
-msgstr ""
+msgstr "ALGUNOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "LISTEN"
-msgstr ""
+msgstr "A"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "NOT VERY"
-msgstr ""
+msgstr "ANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MEAN"
-msgstr ""
+msgstr "COMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "LIE"
-msgstr ""
+msgstr "DE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "LAY"
-msgstr ""
+msgstr "TE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "RECOMMEND"
-msgstr ""
+msgstr "PARA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "NITWIT"
-msgstr ""
+msgstr "QUE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "QUITE"
-msgstr ""
+msgstr "BASTANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "FROM"
-msgstr ""
+msgstr "DESDE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h src/data/pokemon/pokedex_entries.h
 msgid "FEELING"
-msgstr ""
+msgstr "AL"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "FEELING"
 msgstr "SENSIBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "BUT"
-msgstr ""
+msgstr "PERO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "HOWEVER"
-msgstr ""
+msgstr "POR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "CASE"
-msgstr ""
+msgstr "TODO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "THE"
-msgstr ""
+msgstr "EN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MISS"
-msgstr ""
+msgstr "CON"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "HOW"
-msgstr ""
+msgstr "VUESTROS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "HIT"
-msgstr ""
+msgstr "DEL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ENOUGH"
-msgstr ""
+msgstr "O"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "A LOT"
-msgstr ""
+msgstr "MUCHO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "A LITTLE"
-msgstr ""
+msgstr "ALGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ABSOLUTELY"
-msgstr ""
+msgstr "ME"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "AND"
-msgstr ""
+msgstr "Y"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ONLY"
-msgstr ""
+msgstr "LOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "AROUND"
-msgstr ""
+msgstr "LO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "PROBABLY"
-msgstr ""
+msgstr "LAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "IF"
-msgstr ""
+msgstr "SI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "VERY"
-msgstr ""
+msgstr "MUY"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "A TINY BIT"
-msgstr ""
+msgstr "EL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "WILD"
-msgstr ""
+msgstr "E"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "THAT'S"
-msgstr ""
+msgstr "LA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "JUST"
-msgstr ""
+msgstr "MI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "EVEN SO,"
-msgstr ""
+msgstr "CÓMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MUST BE"
-msgstr ""
+msgstr "UNAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "NATURALLY"
-msgstr ""
+msgstr "UNA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "FOR NOW,"
-msgstr ""
+msgstr "UN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "UNDERSTOOD"
-msgstr ""
+msgstr "LE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "JOKING"
-msgstr ""
+msgstr "PUES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "READY"
-msgstr ""
+msgstr "LES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "SOMETHING"
-msgstr ""
+msgstr "NUESTROS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "SOMEHOW"
-msgstr ""
+msgstr "ESO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ALTHOUGH"
-msgstr ""
+msgstr "AUNQUE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ALSO"
-msgstr ""
+msgstr "SUYA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "PERFECT"
-msgstr ""
+msgstr "ADEMÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "AS MUCH AS"
-msgstr ""
+msgstr "TUS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "REALLY"
-msgstr ""
+msgstr "TI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "TRULY"
-msgstr ""
+msgstr "TODA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "SERIOUSLY"
-msgstr ""
+msgstr "SE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "TOTALLY"
-msgstr ""
+msgstr "ALGÚN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "UNTIL"
-msgstr ""
+msgstr "TUYA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "AS IF"
-msgstr ""
+msgstr "ESA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MOOD"
-msgstr ""
+msgstr "NOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "RATHER"
-msgstr ""
+msgstr "OS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "AWFULLY"
-msgstr ""
+msgstr "TU"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MODE"
-msgstr ""
+msgstr "SU"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "MORE"
-msgstr ""
+msgstr "MÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "TOO LATE"
-msgstr ""
+msgstr "MIS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "FINALLY"
-msgstr ""
+msgstr "SUS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "ANY"
-msgstr ""
+msgstr "MÍO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "INSTEAD"
-msgstr ""
+msgstr "TUYO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_speech.h
 msgid "FANTASTIC"
-msgstr ""
+msgstr "SUYO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "STENCH"
-msgstr ""
+msgstr "HEDOR"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "STENCH"
 msgstr "HEDOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "THICK FAT"
-msgstr ""
+msgstr "SEBO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "THICK FAT"
 msgstr "SEBO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "RAIN DISH"
-msgstr ""
+msgstr "CURA LLUVIA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "RAIN DISH"
 msgstr "CURA PLUVIAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "DRIZZLE"
-msgstr ""
+msgstr "LLOVIZNA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "DRIZZLE"
 msgstr "LLOVIZNA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "ARENA TRAP"
-msgstr ""
+msgstr "TRAMPA ARENA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "ARENA TRAP"
 msgstr "TRAMPA ARENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "INTIMIDATE"
-msgstr ""
+msgstr "INTIMIDACIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "INTIMIDATE"
 msgstr "INTIMIDACIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h src/data/text/abilities.h
 msgid "ROCK HEAD"
-msgstr ""
+msgstr "CABEZA ROCA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -9934,17 +10646,20 @@ msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "ROCK HEAD"
 msgstr "CABEZA ROCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "COLOR"
-msgstr ""
+msgstr "PROFECÍAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "ALT. COLOR"
-msgstr ""
+msgstr "ENTRENANDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "BEAUTIFUL"
-msgstr ""
+msgstr "BELLO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/trainer_class_names.h src/strings.c
@@ -9956,18 +10671,20 @@ msgctxt "src/data/text/trainer_class_names.h"
 msgid "BEAUTY"
 msgstr "MODELO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "AIR LOCK"
-msgstr ""
+msgstr "BUCLE AIRE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "AIR LOCK"
 msgstr "ESCLUSA AIRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/move_names.h src/data/text/trainer_class_names.h
 msgid "PSYCHIC"
-msgstr ""
+msgstr "BELLA"
 
 # LATAM v4.0
 msgctxt "src/data/text/move_names.h"
@@ -9979,22 +10696,25 @@ msgctxt "src/data/text/trainer_class_names.h"
 msgid "PSYCHIC"
 msgstr "MÉDIUM"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "HYPER CUTTER"
-msgstr ""
+msgstr "CORTE FUERTE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "HYPER CUTTER"
 msgstr "CORTE FUERTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "FIGHTING"
-msgstr ""
+msgstr "CRUEL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SHADOW TAG"
-msgstr ""
+msgstr "SOMBRATRAMPA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10006,13 +10726,15 @@ msgstr "SOMBRATRAMPA"
 msgid "SMART"
 msgstr "INGENI"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "SMARTNESS"
-msgstr ""
+msgstr "INGENIOSO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SPEED BOOST"
-msgstr ""
+msgstr "IMPULSO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10024,13 +10746,15 @@ msgstr "IMPULSO"
 msgid "COOL"
 msgstr "CARISM"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "COOLNESS"
-msgstr ""
+msgstr "CARISMÁTICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "BATTLE ARMOR"
-msgstr ""
+msgstr "ARMAD. BAT."
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10042,49 +10766,55 @@ msgstr "ARMAD. BAT."
 msgid "CUTE"
 msgstr "DULZUR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "CUTENESS"
-msgstr ""
+msgstr "DULCE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "STURDY"
-msgstr ""
+msgstr "ROBUSTEZ"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "STURDY"
 msgstr "ROBUSTEZ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SUCTION CUPS"
-msgstr ""
+msgstr "VENTOSAS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SUCTION CUPS"
 msgstr "VENTOSAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "CLEAR BODY"
-msgstr ""
+msgstr "CUERPO PURO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "CLEAR BODY"
 msgstr "CUERPO PURO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "TORRENT"
-msgstr ""
+msgstr "TORRENTE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "TORRENT"
 msgstr "TORRENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h src/data/text/abilities.h
 msgid "GUTS"
-msgstr ""
+msgstr "AGALLAS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10096,135 +10826,150 @@ msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "GUTS"
 msgstr "VALIENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "ROUGH SKIN"
-msgstr ""
+msgstr "PIEL TOSCA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "ROUGH SKIN"
 msgstr "PIEL TOSCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SHELL ARMOR"
-msgstr ""
+msgstr "CAPARAZÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SHELL ARMOR"
 msgstr "CAPARAZÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "NATURAL CURE"
-msgstr ""
+msgstr "CURA NATURAL"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "NATURAL CURE"
 msgstr "CURA NATURAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "DAMP"
-msgstr ""
+msgstr "HUMEDAD"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "DAMP"
 msgstr "HUMEDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "LIMBER"
-msgstr ""
+msgstr "FLEXIBILIDAD"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "LIMBER"
 msgstr "FLEXIBILIDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "MAGNET PULL"
-msgstr ""
+msgstr "IMÁN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "MAGNET PULL"
 msgstr "IMÁN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "WHITE SMOKE"
-msgstr ""
+msgstr "HUMO BLANCO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "WHITE SMOKE"
 msgstr "HUMO BLANCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SYNCHRONIZE"
-msgstr ""
+msgstr "SINCRONÍA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SYNCHRONIZE"
 msgstr "SINCRONÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "OVERGROW"
-msgstr ""
+msgstr "ESPESURA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "OVERGROW"
 msgstr "ESPESURA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SWIFT SWIM"
-msgstr ""
+msgstr "NADO RÁPIDO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SWIFT SWIM"
 msgstr "NADO RÁPIDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SAND STREAM"
-msgstr ""
+msgstr "CHORRO ARENA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SAND STREAM"
 msgstr "CHORRO ARENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SAND VEIL"
-msgstr ""
+msgstr "VELO ARENA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SAND VEIL"
 msgstr "VELO ARENA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "KEEN EYE"
-msgstr ""
+msgstr "VISTA LINCE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "KEEN EYE"
 msgstr "PERSPICACIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "INNER FOCUS"
-msgstr ""
+msgstr "FUERZA MENT."
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "INNER FOCUS"
 msgstr "FUERZAMENTAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "STATIC"
-msgstr ""
+msgstr "ELEC. ESTÁT."
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10236,283 +10981,321 @@ msgstr "ELEC. ESTÁT."
 msgid "TYPE"
 msgstr "TIPO"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "TYPE"
+msgstr "TIPO"
+
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/strings.c
 msgid "TOUGH"
 msgstr "DUREZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "TOUGHNESS"
-msgstr ""
+msgstr "DURO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SHED SKIN"
-msgstr ""
+msgstr "MUDAR"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SHED SKIN"
 msgstr "MUDAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "HUGE POWER"
-msgstr ""
+msgstr "POTENCIA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "HUGE POWER"
 msgstr "POTENCIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "VOLT ABSORB"
-msgstr ""
+msgstr "ABSORBEVOLT."
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "VOLT ABSORB"
 msgstr "ABSORBEVOLT."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "WATER ABSORB"
-msgstr ""
+msgstr "ABSORBEAGUA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "WATER ABSORB"
 msgstr "ABSORBEAGUA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h
 msgid "ELECTRIC"
-msgstr ""
+msgstr "ELÉCTRICO"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "ELECTRIC"
 msgstr "ELÉCTRICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "FORECAST"
-msgstr ""
+msgstr "PREDICCIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "FORECAST"
 msgstr "PREDICCIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SERENE GRACE"
-msgstr ""
+msgstr "DICHA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SERENE GRACE"
 msgstr "DICHA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "POISON POINT"
-msgstr ""
+msgstr "PUNTO TÓXICO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "POISON POINT"
 msgstr "PUNTO TÓXICO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "TRACE"
-msgstr ""
+msgstr "CALCO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "TRACE"
 msgstr "CALCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "OBLIVIOUS"
-msgstr ""
+msgstr "DESPISTADO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "OBLIVIOUS"
 msgstr "DESPISTADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "TRUANT"
-msgstr ""
+msgstr "AUSENTE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "TRUANT"
 msgstr "PEREZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "RUN AWAY"
-msgstr ""
+msgstr "FUGA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "RUN AWAY"
 msgstr "FUGA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "STICKY HOLD"
-msgstr ""
+msgstr "VISCOSIDAD"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "STICKY HOLD"
 msgstr "VISCOSIDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "CLOUD NINE"
-msgstr ""
+msgstr "ACLIMATACIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "CLOUD NINE"
 msgstr "ACLIMATACIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "ILLUMINATE"
-msgstr ""
+msgstr "ILUMINACIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "ILLUMINATE"
 msgstr "ILUMINACIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "EARLY BIRD"
-msgstr ""
+msgstr "MADRUGADOR"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "EARLY BIRD"
 msgstr "MADRUGADOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "HUSTLE"
-msgstr ""
+msgstr "ENTUSIASMO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "HUSTLE"
 msgstr "ENTUSIASMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "SHINE"
-msgstr ""
+msgstr "SUPER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "DROUGHT"
-msgstr ""
+msgstr "SEQUÍA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "DROUGHT"
 msgstr "SEQUÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "LIGHTNINGROD"
-msgstr ""
+msgstr "PARARRAYOS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "LIGHTNINGROD"
 msgstr "PARARRAYOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "COMPOUNDEYES"
-msgstr ""
+msgstr "OJOCOMPUESTO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "COMPOUNDEYES"
 msgstr "OJOCOMPUESTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "MARVEL SCALE"
-msgstr ""
+msgstr "ESCAMA ESP."
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "MARVEL SCALE"
 msgstr "ESCAMA ESP."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "WONDER GUARD"
-msgstr ""
+msgstr "SUPERGUARDIA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "WONDER GUARD"
 msgstr "SUPERGUARDIA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "INSOMNIA"
-msgstr ""
+msgstr "INSOMNIO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "INSOMNIA"
 msgstr "INSOMNIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "LEVITATE"
-msgstr ""
+msgstr "LEVITACIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "LEVITATE"
 msgstr "LEVITACIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "PLUS"
-msgstr ""
+msgstr "MÁS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "PLUS"
 msgstr "MÁS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "PRESSURE"
-msgstr ""
+msgstr "PRESIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "PRESSURE"
 msgstr "PRESIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "LIQUID OOZE"
-msgstr ""
+msgstr "LODO LÍQUIDO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "LIQUID OOZE"
 msgstr "TOXSECRECIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "COLOR CHANGE"
-msgstr ""
+msgstr "CAMBIO COLOR"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "COLOR CHANGE"
 msgstr "CAMBIO COLOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SOUNDPROOF"
-msgstr ""
+msgstr "INSONORIZAR"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SOUNDPROOF"
 msgstr "INSONORIZAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "EFFECT SPORE"
-msgstr ""
+msgstr "EFEC. ESPORA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10523,81 +11306,90 @@ msgstr "EFEC. ESPORA"
 msgid "{PK}RS"
 msgstr ""
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "FLAME BODY"
-msgstr ""
+msgstr "CUERPO FUEGO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "FLAME BODY"
 msgstr "CUERPO FUEGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "MINUS"
-msgstr ""
+msgstr "MENOS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "MINUS"
 msgstr "MENOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "OWN TEMPO"
-msgstr ""
+msgstr "RITMO PROPIO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "OWN TEMPO"
 msgstr "RITMO PROPIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "MAGMA ARMOR"
-msgstr ""
+msgstr "ESCUDO MAGMA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "MAGMA ARMOR"
 msgstr "ESCUDO MAGMA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "WATER VEIL"
-msgstr ""
+msgstr "VELO AGUA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "WATER VEIL"
 msgstr "VELO AGUA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SWARM"
-msgstr ""
+msgstr "ENJAMBRE"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SWARM"
 msgstr "ENJAMBRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "CUTE CHARM"
-msgstr ""
+msgstr "GRAN ENCANTO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "CUTE CHARM"
 msgstr "GRAN ENCANTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "IMMUNITY"
-msgstr ""
+msgstr "INMUNIDAD"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "IMMUNITY"
 msgstr "INMUNIDAD"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h src/data/text/abilities.h
 msgid "BLAZE"
-msgstr ""
+msgstr "MAR LLAMAS"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
@@ -10609,283 +11401,352 @@ msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "BLAZE"
 msgstr "LLAMEANTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "PICKUP"
-msgstr ""
+msgstr "RECOLECCIÓN"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "PICKUP"
 msgstr "RECOLECCIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h
 msgid "PATTERN"
-msgstr ""
+msgstr "ENDEBLE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "FLASH FIRE"
-msgstr ""
+msgstr "ABSOR. FUEGO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "FLASH FIRE"
 msgstr "ABSORBEFUEGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "VITAL SPIRIT"
-msgstr ""
+msgstr "ESPÍR. VITAL"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "VITAL SPIRIT"
 msgstr "ESPÍR. VITAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "CHLOROPHYLL"
-msgstr ""
+msgstr "CLOROFILA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "CHLOROPHYLL"
 msgstr "CLOROFILA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "PURE POWER"
-msgstr ""
+msgstr "ENERGÍA PURA"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "PURE POWER"
 msgstr "ENERGÍA PURA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_status.h src/data/text/abilities.h
 msgid "SHIELD DUST"
-msgstr ""
+msgstr "POLVO ESCUDO"
 
 # LATAM v4.0
 msgctxt "src/data/text/abilities.h"
 msgid "SHIELD DUST"
 msgstr "POLVO ESCUDO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "FALL"
-msgstr ""
+msgstr "OTOÑO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "MORNING"
-msgstr ""
+msgstr "MAÑANAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "TOMORROW"
-msgstr ""
+msgstr "MAÑANA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "LAST"
-msgstr ""
+msgstr "ÚLTIMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "DAY"
-msgstr ""
+msgstr "DÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "SOMETIME"
-msgstr ""
+msgstr "ALGÚN DÍA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "ALWAYS"
-msgstr ""
+msgstr "SIEMPRE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h src/strings.c
 msgid "CURRENT"
-msgstr ""
+msgstr "ACTUAL"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "CURRENT"
+msgstr "ACTUAL"
+
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "FOREVER"
-msgstr ""
+msgstr "NUNCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "DAYS"
-msgstr ""
+msgstr "DÍAS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "END"
-msgstr ""
+msgstr "FIN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "TUESDAY"
-msgstr ""
+msgstr "MARTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "YESTERDAY"
-msgstr ""
+msgstr "AYER"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "TODAY"
-msgstr ""
+msgstr "HOY"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "FRIDAY"
-msgstr ""
+msgstr "VIERNES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "MONDAY"
-msgstr ""
+msgstr "LUNES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "LATER"
-msgstr ""
+msgstr "DESPUÉS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "EARLIER"
-msgstr ""
+msgstr "ANTES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "ANOTHER"
-msgstr ""
+msgstr "JAMÁS"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h src/strings.c
 msgid "TIME"
-msgstr "TIEMPO J."
+msgstr "TIEMPO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "FINISH"
-msgstr ""
+msgstr "MOMENTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "WEDNESDAY"
-msgstr ""
+msgstr "MIÉRCOLES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "SOON"
-msgstr ""
+msgstr "PRONTO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "START"
-msgstr ""
+msgstr "PRINCIPIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "MONTH"
-msgstr ""
+msgstr "MES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "STOP"
-msgstr ""
+msgstr "ACABAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "NOW"
-msgstr ""
+msgstr "AHORA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "FINAL"
-msgstr ""
+msgstr "FINAL"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "NEXT"
-msgstr ""
+msgstr "SIGUIENTE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "AGE"
-msgstr ""
+msgstr "ÉPOCA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "SATURDAY"
-msgstr ""
+msgstr "SÁBADO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h src/data/master_trainers.h
 msgid "SUMMER"
-msgstr ""
+msgstr "VERANO"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/data/master_trainers.h
+msgctxt "src/data/master_trainers.h"
+msgid "SUMMER"
+msgstr "SUMMER"
+
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "SUNDAY"
-msgstr ""
+msgstr "DOMINGO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "BEGINNING"
-msgstr ""
+msgstr "INICIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "SPRING"
-msgstr ""
+msgstr "PRIMAVERA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "DAYTIME"
-msgstr ""
+msgstr "DIURNO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "WINTER"
-msgstr ""
+msgstr "INVIERNO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "DAILY"
-msgstr ""
+msgstr "DIARIO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "OLDEN"
-msgstr ""
+msgstr "ANTIGUO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "ALMOST"
-msgstr ""
+msgstr "MADRUGADA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "NEARLY"
-msgstr ""
+msgstr "TEMPRANO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "THURSDAY"
-msgstr ""
+msgstr "JUEVES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "NIGHTTIME"
-msgstr ""
+msgstr "NOCTURNO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "NIGHT"
-msgstr ""
+msgstr "NOCHE"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_time.h
 msgid "WEEK"
-msgstr ""
+msgstr "SEMANA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "I CHOOSE YOU"
-msgstr ""
+msgstr "TE ELIJO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "GOTCHA"
-msgstr ""
+msgstr "HAZTE"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/strings.c
 msgid "TRADE"
 msgstr "INTERCAMBIAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/data/items.h src/strings.c
 msgid "SAPPHIRE"
-msgstr ""
+msgstr "ZAFIRO"
 
 # LATAM v4.0
 msgctxt "src/data/items.h"
 msgid "SAPPHIRE"
 msgstr "ZAFIRO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "EVOLVE"
-msgstr ""
+msgstr "EVOLUCIONAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "ENCYCLOPEDIA"
-msgstr ""
+msgstr "ENCICLOPEDIA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "NATURE"
 msgstr "NATURALEZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "CENTER"
-msgstr ""
+msgstr "CENTRO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/data/pokemon/pokedex_entries.h src/strings.c
@@ -10897,35 +11758,46 @@ msgctxt "src/data/pokemon/pokedex_entries.h"
 msgid "EGG"
 msgstr "HUEVO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "LINK"
-msgstr ""
+msgstr "CONEXIÓN"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "SP. ABILITY"
-msgstr ""
+msgstr "HAB. ESP."
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/strings.c
 msgid "TRAINER"
 msgstr "ENTRENADOR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/strings.c
 msgid "VERSION"
-msgstr ""
+msgstr "VERSIÓN"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "VERSION"
+msgstr "EDICIÓN"
+
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "POKéNAV"
-msgstr ""
+msgstr "POKéNAV"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/strings.c
 msgid "POKéMON"
 msgstr "POKéMON"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "GET"
-msgstr ""
+msgstr "CAPTURA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/strings.c
@@ -10942,9 +11814,10 @@ msgctxt "src/data/items.h"
 msgid "RUBY"
 msgstr "RUBÍ"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h
 msgid "LEVEL"
-msgstr ""
+msgstr "NIVEL"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/data/trainers.h src/strings.c
@@ -10961,9 +11834,10 @@ msgstr "VERDE"
 msgid "BAG"
 msgstr "MOCHILA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trainer.h src/data/pokemon/pokedex_entries.h
 msgid "FLAME"
-msgstr ""
+msgstr "LLAMA"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
@@ -10990,156 +11864,190 @@ msgstr "HOJA"
 msgid "SILVER"
 msgstr "PLATA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "KTHX, BYE."
-msgstr ""
+msgstr "¡QUÉ CHUNGO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "YES, SIR!"
-msgstr ""
+msgstr "¡CHACHI!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "AVANT GARDE"
-msgstr ""
+msgstr "¡QUÉ PASADA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "COUPLE"
-msgstr ""
+msgstr "¡QUÉ ROLLO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "MUCH OBLIGED"
-msgstr ""
+msgstr "PAPEAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "YEEHAW!"
-msgstr ""
+msgstr "CURRAR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "MEGA"
-msgstr ""
+msgstr "MENDA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "1-HIT KO!"
-msgstr ""
+msgstr "¡QUÉ MORRO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "DESTINY"
-msgstr ""
+msgstr "¡QUÉ JETA!"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h src/data/text/teachy_tv.h src/strings.c
 msgid "CANCEL"
 msgstr "SALIR"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "NEW"
-msgstr ""
+msgstr "LOS PIÑOS"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "FLATTEN"
-msgstr ""
+msgstr "PINRELES"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "KIDDING"
-msgstr ""
+msgstr "ESTOY SECO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "LOSER"
-msgstr ""
+msgstr "TRONCO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "LOSING"
-msgstr ""
+msgstr "¡QUÉ PLASTA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "HAPPENING"
-msgstr ""
+msgstr "¡A MOGOLLÓN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "HIP AND"
-msgstr ""
+msgstr "COLEGUITA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "SHAKE"
-msgstr ""
+msgstr "¡QUÉ MARRÓN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "SHADY"
-msgstr ""
+msgstr "ES LA CAÑA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "UPBEAT"
-msgstr ""
+msgstr "VAYA CARETO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "MODERN"
-msgstr ""
+msgstr "¡QUÉ FUERTE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "SMELL YA"
-msgstr ""
+msgstr "¡MOLA MAZO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "BANG"
-msgstr ""
+msgstr "QUÉ PETARDO"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h src/strings.c
 msgid "KNOCKOUT"
 msgstr "ELIMINATOR."
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "HASSLE"
-msgstr ""
+msgstr "¡ES TOTAL!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "WINNER"
-msgstr ""
+msgstr "ESTÁ EMPANAO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "FEVER"
-msgstr ""
+msgstr "EL BUGA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "WANNABE"
-msgstr ""
+msgstr "IDA DE OLLA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "BABY"
-msgstr ""
+msgstr "¡ME PARTO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "HEART"
-msgstr ""
+msgstr "QUÉ MUERMO"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "OLD"
-msgstr ""
+msgstr "CARROZA"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "YOUNG"
-msgstr ""
+msgstr "¡DEBUTEN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_trendy_saying.h
 msgid "UGLY"
-msgstr ""
+msgstr "¡QUÉ BAJÓN!"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "!"
 msgstr "!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "!!"
-msgstr ""
+msgstr "¡"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "?!"
-msgstr ""
+msgstr "¿"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h src/data/text/species_names.h
 msgid "?"
-msgstr ""
+msgstr "?"
 
 # LATAM v4.0
 msgctxt "src/data/text/species_names.h"
@@ -11151,233 +12059,290 @@ msgstr "(?)"
 msgid "…"
 msgstr "…"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "…!"
-msgstr ""
+msgstr "¡EXCELENTE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "………"
-msgstr ""
+msgstr "¡ESTUPENDO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "- - -"
-msgstr ""
+msgstr "¡ASOMBROSO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "UH-OH"
-msgstr ""
+msgstr "¡UYYYY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WAAAH"
-msgstr ""
+msgstr "¡GUAU!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "AHAHA"
-msgstr ""
+msgstr "¡AJAJÁ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OH?"
-msgstr ""
+msgstr "¿OH?"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "NOPE"
-msgstr ""
+msgstr "¡NANAY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "URGH"
-msgstr ""
+msgstr "¡ARGH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HMM"
-msgstr ""
+msgstr "¡MMM!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WHOAH"
-msgstr ""
+msgstr "¡CARAY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WROOOAAR!"
-msgstr ""
+msgstr "¡JI!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WOW"
-msgstr ""
+msgstr "¡CLARO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "GIGGLE"
-msgstr ""
+msgstr "¡JI, JI!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "SIGH"
-msgstr ""
+msgstr "¡UF!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "UNBELIEVABLE"
-msgstr ""
+msgstr "¡INCREÍBLE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "CRIES"
-msgstr ""
+msgstr "¡BUAAA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "AGREE"
-msgstr ""
+msgstr "¡DE ACUERDO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "EH?"
-msgstr ""
+msgstr "¿EH?"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "CRY"
-msgstr ""
+msgstr "¡AY DE MÍ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "EHEHE"
-msgstr ""
+msgstr "¡EH, JE, JE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OI, OI, OI"
-msgstr ""
+msgstr "¡AY, AY, AY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OH, YEAH"
-msgstr ""
+msgstr "¡YEAH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OH"
-msgstr ""
+msgstr "¡OH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OOPS"
-msgstr ""
+msgstr "¡MIRA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "SHOCKED"
-msgstr ""
+msgstr "¡FÍJATE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "EEK"
-msgstr ""
+msgstr "¡LUCHEMOS!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "GRAAAH"
-msgstr ""
+msgstr "¡AYYY!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "GWAHAHAHA"
-msgstr ""
+msgstr "¡JA, JA, JA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WAY"
-msgstr ""
+msgstr "¡BIEN!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "TCH"
-msgstr ""
+msgstr "¡TOMA ESO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HEHE"
-msgstr ""
+msgstr "¡JE, JE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HAH"
-msgstr ""
+msgstr "¡JA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "YUP"
-msgstr ""
+msgstr "¡BUENO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HAHAHA"
-msgstr ""
+msgstr "¡AJÁ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "AIYEEH"
-msgstr ""
+msgstr "¡VAYA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HIYAH"
-msgstr ""
+msgstr "¡LA, LA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "FUFUFU"
-msgstr ""
+msgstr "¡UF, UF, UF!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "LOL"
-msgstr ""
+msgstr "¡SNIF!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "SNORT"
-msgstr ""
+msgstr "¡TÚ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HUMPH"
-msgstr ""
+msgstr "¡AUCH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HEHEHE"
-msgstr ""
+msgstr "¡JE, JE, JE!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HEH"
-msgstr ""
+msgstr "¡EH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "HOHOHO"
-msgstr ""
+msgstr "¡OH, JO, JO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "UH-HUH"
-msgstr ""
+msgstr "¡YUJU!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OH, DEAR"
-msgstr ""
+msgstr "¡SANTO CIELO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "ARRGH"
-msgstr ""
+msgstr "¡ARGH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "MUFUFU"
-msgstr ""
+msgstr "¡AHHH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "MMM"
-msgstr ""
+msgstr "¡BAH!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OH-KAY"
-msgstr ""
+msgstr "¡OLÉ!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "OKAY"
-msgstr ""
+msgstr "¡OK!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "LALALA"
-msgstr ""
+msgstr "¡LA!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "YAY"
-msgstr ""
+msgstr "¡CUIDADO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "AWW"
-msgstr ""
+msgstr "¡AUUUU!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WOWEE"
-msgstr ""
+msgstr "¡ENTIENDO!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "GWAH"
-msgstr ""
+msgstr "¡VAMOS!"
 
+# LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_voices.h
 msgid "WAHAHAHA"
-msgstr ""
+msgstr "¡GENIAL!"
 
 # LATAM v4.0
 #: src/data/ingame_trades.h
@@ -35476,6 +36441,12 @@ msgctxt "src/data/text/move_names.h"
 msgid "RETURN"
 msgstr "RETRIBUCIÓN"
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "RETURN"
+msgstr "VOLVER"
+
 #: src/data/text/move_names.h
 msgid "PRESENT"
 msgstr ""
@@ -44584,13 +45555,31 @@ msgstr ""
 msgid "AMOUNT"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "AMOUNT"
+msgstr "CANTIDAD"
+
 #: src/item_menu.c
 msgid "NUMBER"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "NUMBER"
+msgstr "NÚMERO"
+
 #: src/item_menu.c
 msgid "There's nothing to sort!"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "There's nothing to sort!"
+msgstr "¡No hay nada que ordenar!"
 
 # LATAM v4.0
 #: src/item_menu.c
@@ -44605,25 +45594,63 @@ msgstr ""
 msgid "Sort items how?"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "Sort items how?"
+msgstr "¿Cómo los ordeno?"
+
 #: src/item_menu.c
 msgid "name"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "name"
+msgstr "nombre"
 
 #: src/item_menu.c
 msgid "type"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "type"
+msgstr "tipo"
+
 #: src/item_menu.c
 msgid "amount"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "amount"
+msgstr "cantidad"
 
 #: src/item_menu.c
 msgid "number"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "number"
+msgstr "número"
+
 #: src/item_menu.c
 msgid "Items sorted by {STR_VAR_1}!"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/item_menu.c
+msgctxt "src/item_menu.c"
+msgid "Items sorted by {STR_VAR_1}!"
+msgstr ""
+"¡Objetos ordenados\n"
+"por {STR_VAR_1}!"
 
 #: src/item_use.c
 msgid ""
@@ -44787,41 +45814,49 @@ msgstr "tuvwx"
 msgid "z    "
 msgstr "yz.,ü"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_MISCHIEVOUS}{EMOJI_HAPPY}{EMOJI_ANGRY}{EMOJI_SURPRISED}{EMOJI_BIGANGER}"
-msgstr ""
+msgstr "{EMOJI_MISCHIEVOUS}{EMOJI_HAPPY}{EMOJI_ANGRY}{EMOJI_SURPRISED}{EMOJI_BIGANGER}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_BIGSMILE}{EMOJI_EVIL}{EMOJI_NEUTRAL}{EMOJI_TIRED}{EMOJI_SHOCKED}"
-msgstr ""
+msgstr "{EMOJI_BIGSMILE}{EMOJI_EVIL}{EMOJI_NEUTRAL}{EMOJI_TIRED}{EMOJI_SHOCKED}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_LEAF}{EMOJI_FIRE}{EMOJI_WATER}{EMOJI_BOLT}{EMOJI_BALL}"
-msgstr ""
+msgstr "{EMOJI_LEAF}{EMOJI_FIRE}{EMOJI_WATER}{EMOJI_BOLT}{EMOJI_BALL}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "♂♀{EMOJI_LEFT_PAREN}{EMOJI_RIGHT_PAREN}{EMOJI_TILDE}"
-msgstr ""
+msgstr "♂♀{EMOJI_LEFT_PAREN}{EMOJI_RIGHT_PAREN}{EMOJI_TILDE}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_LEFT_EYE}{EMOJI_RIGHT_EYE}{EMOJI_SMALLWHEEL}{EMOJI_SPHERE}{EMOJI_IRRITATED}"
-msgstr ""
+msgstr "{EMOJI_LEFT_EYE}{EMOJI_RIGHT_EYE}{EMOJI_SMALLWHEEL}{EMOJI_SPHERE}{EMOJI_IRRITATED}"
 
 #: src/keyboard_text.c
 msgid "{EMOJI_AT}{EMOJI_BIGWHEEL}{EMOJI_TONGUE}{EMOJI_ACUTE}{EMOJI_GRAVE}"
 msgstr ""
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_RIGHT_FIST}{EMOJI_LEFT_FIST}{EMOJI_TRIANGLE_OUTLINE}{EMOJI_UNION}{EMOJI_GREATER_THAN}"
-msgstr ""
+msgstr "{EMOJI_RIGHT_FIST}{EMOJI_LEFT_FIST}{EMOJI_TRIANGLE_OUTLINE}{EMOJI_UNION}{EMOJI_GREATER_THAN}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_CIRCLE}{EMOJI_TRIANGLE}{EMOJI_SQUARE}{EMOJI_HEART}{EMOJI_MOON}"
-msgstr ""
+msgstr "{EMOJI_CIRCLE}{EMOJI_TRIANGLE}{EMOJI_SQUARE}{EMOJI_HEART}{EMOJI_MOON}"
 
+# LATAM v4.0
 #: src/keyboard_text.c
 msgid "{EMOJI_NOTE}{EMOJI_PLUS}{EMOJI_MINUS}{EMOJI_EQUALS}{EMOJI_PIPE}"
-msgstr ""
+msgstr "{EMOJI_NOTE}{EMOJI_PLUS}{EMOJI_MINUS}{EMOJI_EQUALS}{EMOJI_PIPE}"
 
 #: src/keyboard_text.c
 msgid "{EMOJI_HIGHBAR}{EMOJI_UNDERSCORE};: "
@@ -49254,6 +50289,12 @@ msgstr ""
 msgid "KANTO STYLE"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid "KANTO STYLE"
+msgstr "ESTILO KANTO"
+
 #: src/outfit.c
 msgid ""
 "The usual look\n"
@@ -49261,9 +50302,27 @@ msgid ""
 "KANTO trainer."
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"The usual look\n"
+"of a young\n"
+"KANTO trainer."
+msgstr ""
+"El estilo de un\n"
+"entrenador\n"
+"joven de KANTO."
+
 #: src/outfit.c
 msgid "CLASSIC"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid "CLASSIC"
+msgstr "CLÁSICO"
 
 #: src/outfit.c
 msgid ""
@@ -49272,15 +50331,43 @@ msgid ""
 "adventure."
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"A retro look\n"
+"from the original\n"
+"adventure."
+msgstr ""
+"Un aspecto retro\n"
+"de la aventura\n"
+"original."
+
 #: src/outfit.c
 msgid ""
 "You don't have this OUTFIT yet.\n"
 "Unlock it to be able to use it."
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"You don't have this OUTFIT yet.\n"
+"Unlock it to be able to use it."
+msgstr ""
+"Aún no tienes este ATUENDO.\n"
+"Desbloquéalo para poder usarlo."
+
 #: src/outfit.c
 msgid "You can't change your outfit {STR_VAR_1}"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid "You can't change your outfit {STR_VAR_1}"
+msgstr "¡No puedes cambiar de atuendo{STR_VAR_1}"
 
 #: src/outfit.c
 msgid ""
@@ -49288,11 +50375,31 @@ msgid ""
 "cycling! You might trip over!"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"while\n"
+"cycling! You might trip over!"
+msgstr ""
+"\n"
+"en bici! ¡Podrías caerte!"
+
 #: src/outfit.c
 msgid ""
 "while\n"
 "surfing! You might get wet!"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"while\n"
+"surfing! You might get wet!"
+msgstr ""
+"\n"
+"surfeando! ¡Te vas a mojar!"
 
 #: src/outfit.c
 msgid ""
@@ -49300,9 +50407,27 @@ msgid ""
 "diving!"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid ""
+"while\n"
+"diving!"
+msgstr ""
+"\n"
+"bajo el agua!"
+
 #: src/outfit.c
 msgid "now!"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/outfit.c
+msgctxt "src/outfit.c"
+msgid "now!"
+msgstr ""
+"\n"
+"ahora!"
 
 #: src/pokedex_screen.c
 msgid "kg"
@@ -49413,25 +50538,30 @@ msgstr ""
 msgid "CONTROLS"
 msgstr " LOS BOTONES"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}NEXT"
-msgstr ""
+msgstr "{A_BUTTON}SIG."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}NEXT {B_BUTTON}BACK"
-msgstr ""
+msgstr "{A_BUTTON}SIG. {B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}NEXT {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}SIG. {B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}{B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}{B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}EXIT"
-msgstr ""
+msgstr "{A_BUTTON}SALIR"
 
 # LATAM v4.0
 #: src/strings.c
@@ -49572,18 +50702,20 @@ msgstr "POKéDEX NACIONAL"
 msgid "POKéMON LIST"
 msgstr "DATOS DEL POKéDEX"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}OK {B_BUTTON}ATRÁS"
 
 # LATAM v4.0
 #: src/strings.c
 msgid "-----"
 msgstr "(?)"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_LEFTRIGHT}PICK{PLUS}FLIP PAGE {A_BUTTON}CHECK {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_LEFTRIGHT}SEL.{PLUS}PASAR PÁG. {A_BUTTON}VER {B_BUTTON}ATRÁS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -49608,17 +50740,20 @@ msgstr "m"
 msgid "lbs."
 msgstr "kg"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{START_BUTTON}CRY"
-msgstr ""
+msgstr "{START_BUTTON}GRITO"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}NEXT DATA {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{A_BUTTON}MÁS DATOS {B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}CANCEL {B_BUTTON}PREVIOUS DATA"
-msgstr ""
+msgstr "{A_BUTTON}SALIR {B_BUTTON}ATRÁS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -49635,9 +50770,10 @@ msgstr "TAM."
 msgid "AREA UNKNOWN"
 msgstr "DESCONOCIDA"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{NO}"
-msgstr ""
+msgstr "{NO}"
 
 #: src/strings.c
 msgid "PAGE"
@@ -49748,22 +50884,25 @@ msgstr "♂"
 msgid "♀"
 msgstr "♀"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{NO}{CLEAR 0x01}"
-msgstr ""
+msgstr "{NO}{CLEAR 0x01}"
 
 # LATAM v4.0
 #: src/strings.c
 msgid "{ESCAPE 0x03}"
 msgstr "{ESCAPE 0x03}"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{ID}{NO}"
-msgstr ""
+msgstr "{ID}{NO}"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{PP}"
-msgstr ""
+msgstr "{PP}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -52285,33 +53424,40 @@ msgstr ""
 msgid "RIVAL's NAME?"
 msgstr "¿Y TU RIVAL?"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_ANY}MOVE {A_BUTTON}OK {B_BUTTON}BACK"
-msgstr ""
+msgstr "{DPAD_ANY}MOVER {A_BUTTON}OK {B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}GUIDE"
-msgstr ""
+msgstr "{A_BUTTON}INFO."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}CANCEL"
-msgstr ""
+msgstr "{A_BUTTON}SALIR"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}SWITCH"
-msgstr ""
+msgstr "{A_BUTTON}CAMBIAR"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}OK"
-msgstr ""
+msgstr "{A_BUTTON}OK"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_ANY}MOVE"
-msgstr ""
+msgstr "{DPAD_ANY}MOVER"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL."
 
 # LATAM v4.0
 #: src/strings.c
@@ -52744,25 +53890,30 @@ msgstr "PUNTOS EXP."
 msgid "NEXT LV."
 msgstr "SIG. NIVEL"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_RIGHT}PAGE {A_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_RIGHT}PÁG. {A_BUTTON}SALIR"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_LEFTRIGHT}PAGE"
-msgstr ""
+msgstr "{DPAD_LEFTRIGHT}PÁG."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_LEFT}PAGE {A_BUTTON}DETAIL"
-msgstr ""
+msgstr "{DPAD_LEFT}PÁG. {A_BUTTON}INFO."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}SWITCH"
-msgstr ""
+msgstr "{DPAD_UPDOWN}PÁG. {A_BUTTON}CAMBIO"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}DELETE"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}BORRAR"
 
 # LATAM v4.0
 #: src/strings.c
@@ -52864,49 +54015,121 @@ msgstr "IMAGEN"
 msgid "SAVE AND EXIT"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "SAVE AND EXIT"
+msgstr "GUARDAR Y SALIR"
+
 #: src/strings.c
 msgid "BATTLE ANIM SPEED"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE ANIM SPEED"
+msgstr "VELOC. ANIMACIONES"
 
 #: src/strings.c
 msgid "BATTLE TRANSITIONS"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE TRANSITIONS"
+msgstr "TRANSICIONES"
+
 #: src/strings.c
 msgid "BATTLE INTRO ANIM"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE INTRO ANIM"
+msgstr "ANIM. INICIO COMBATE"
 
 #: src/strings.c
 msgid "MOVE ANIMATIONS"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "MOVE ANIMATIONS"
+msgstr "ANIM. MOVIMIENTOS"
+
 #: src/strings.c
 msgid "HP BAR ANIM SPEED"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "HP BAR ANIM SPEED"
+msgstr "VELOC. BARRA PS"
 
 #: src/strings.c
 msgid "EXP. BAR ANIM SPEED"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "EXP. BAR ANIM SPEED"
+msgstr "VELOC. BARRA EXP."
+
 #: src/strings.c
 msgid "MORE OPTIONS"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "MORE OPTIONS"
+msgstr "MÁS OPCIONES"
 
 #: src/strings.c
 msgid "MENU COLOR"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "MENU COLOR"
+msgstr "COLOR DEL MENÚ"
+
 #: src/strings.c
 msgid "GRAY"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "GRAY"
+msgstr "GRIS"
 
 #: src/strings.c
 msgid "BLUE"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BLUE"
+msgstr "AZUL"
+
 #: src/strings.c
 msgid "ADVANCED KEYS"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "ADVANCED KEYS"
+msgstr "LLAVES AVANZ."
 
 # LATAM v4.0
 #: src/strings.c
@@ -52922,13 +54145,31 @@ msgstr "MEDIA"
 msgid "FASTER"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "FASTER"
+msgstr "MÁS RÁPIDA"
+
 #: src/strings.c
 msgid "PRESS {FONT_A_BUTTON}"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "PRESS {FONT_A_BUTTON}"
+msgstr "OPRIME {FONT_A_BUTTON}"
+
 #: src/strings.c
 msgid "PREDICT"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "PREDICT"
+msgstr "PREVER"
 
 # LATAM v4.0
 #: src/strings.c
@@ -52959,17 +54200,41 @@ msgstr "LR"
 msgid "{A_BUTTON}GO {L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 13}{B_BUTTON}SAVE & EXIT"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{A_BUTTON}GO {L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 13}{B_BUTTON}SAVE & EXIT"
+msgstr "{A_BUTTON}IR {L_BUTTON}AYUDA{CLEAR 8}{DPAD_UPDOWN}SEL. {DPAD_LEFTRIGHT}CAMBIAR{CLEAR 8}{B_BUTTON}GUARDAR"
+
 #: src/strings.c
 msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 13}{B_BUTTON}SAVE & EXIT"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 13}{B_BUTTON}SAVE & EXIT"
+msgstr "{L_BUTTON}AYUDA{CLEAR 13}{DPAD_UPDOWN}SEL. {DPAD_LEFTRIGHT}CAMBIAR{CLEAR 13}{B_BUTTON}GUARDAR Y SALIR"
 
 #: src/strings.c
 msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH {A_BUTTON}{B_BUTTON}SAVE & EXIT"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH {A_BUTTON}{B_BUTTON}SAVE & EXIT"
+msgstr "{L_BUTTON}AYUDA{CLEAR 13}{DPAD_UPDOWN}SEL. {DPAD_LEFTRIGHT}CAMBIAR {A_BUTTON}{B_BUTTON}GUARDAR Y SALIR"
+
 #: src/strings.c
 msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 40}{A_BUTTON}{B_BUTTON}BACK"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{L_BUTTON}HELP{CLEAR 13}{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH{CLEAR 40}{A_BUTTON}{B_BUTTON}BACK"
+msgstr "{L_BUTTON}AYUDA{CLEAR 13}{DPAD_UPDOWN}SEL. {DPAD_LEFTRIGHT}CAMBIAR{CLEAR 40}{A_BUTTON}{B_BUTTON}VOLVER"
 
 # LATAM v4.0
 #: src/strings.c
@@ -52983,6 +54248,12 @@ msgstr ""
 #: src/strings.c
 msgid "INSTANT"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "INSTANT"
+msgstr "INSTANTÁNEA"
 
 # LATAM v4.0
 #: src/strings.c
@@ -53065,9 +54336,10 @@ msgstr ""
 msgid "{FONT_SMALL}MAX.{FONT_NORMAL} HP"
 msgstr "{FONT_SMALL}PS{FONT_NORMAL} MÁX."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{FONT_SMALL}{PLUS}{FONT_NORMAL}"
-msgstr ""
+msgstr "{FONT_SMALL}{PLUS}{FONT_NORMAL}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -53216,9 +54488,10 @@ msgstr ""
 msgid "OK!"
 msgstr "¡OK!"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "YAY{EMOJI_BIGSMILE}"
-msgstr ""
+msgstr "CUIDADO{EMOJI_BIGSMILE}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -53304,9 +54577,10 @@ msgstr ""
 msgid "Quit playing?"
 msgstr "¿Dejas de jugar?"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_LEFTRIGHT}COMBOS {DPAD_DOWN}WAGER {A_BUTTON}STOP {B_BUTTON}EXIT"
-msgstr ""
+msgstr "{DPAD_LEFTRIGHT}MÚLTIPLE {DPAD_DOWN}APOSTAR {A_BUTTON}PARAR {B_BUTTON}SALIR"
 
 # LATAM v4.0
 #: src/strings.c
@@ -54966,13 +56240,15 @@ msgstr "BRONCE"
 msgid "COPPER"
 msgstr "COBRE"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}END"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}OK {B_BUTTON}FIN"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{A_BUTTON}{B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{A_BUTTON}{B_BUTTON}ATRÁS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -55195,9 +56471,10 @@ msgstr ""
 msgid "{DYNAMIC 0x03} players"
 msgstr ""
 
+# LATAM v4.0
 #: src/strings.c src/union_room_message.c
 msgid "{B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{B_BUTTON}SALIR"
 
 # LATAM v4.0
 #: src/strings.c
@@ -55326,17 +56603,20 @@ msgstr "No se aceptó el combate.{PAUSE 0x3C}"
 msgid "Refused the battle.{PAUSE 0x3C}"
 msgstr "Rechazó el combate.{PAUSE 0x3C}"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{START_BUTTON}PICK {DPAD_UPDOWN}SELECT {A_BUTTON}OK"
-msgstr ""
+msgstr "{START_BUTTON}FOTO {DPAD_UPDOWN}SEL. {A_BUTTON}OK"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{START_BUTTON}PICK {DPAD_UPDOWN}SELECT {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{START_BUTTON}GRUPO {DPAD_UPDOWN}SEL. {B_BUTTON}ATRÁS"
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_ANY}PICK {A_BUTTON}READ {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_ANY}SEL. {A_BUTTON}LEER {B_BUTTON}ATRÁS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -55722,9 +57002,10 @@ msgstr ""
 "Se tiraron las NOTICIAS\n"
 "MISTERIOSAS."
 
+# LATAM v4.0
 #: src/strings.c
 msgid "{DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}EXIT"
-msgstr ""
+msgstr "{DPAD_UPDOWN}SEL. {A_BUTTON}OK {B_BUTTON}SALIR"
 
 # LATAM v4.0
 #: src/strings.c src/union_room_message.c
@@ -55806,89 +57087,221 @@ msgstr "MEDICINAS"
 msgid "HELD ITEMS POCKET"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "HELD ITEMS POCKET"
+msgstr "BL. EQUIPABLES"
+
 #: src/strings.c
 msgid "MEDICINE POCKET"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "MEDICINE POCKET"
+msgstr "BL. MEDICINAS"
 
 #: src/strings.c
 msgid "FIRERED VERSION"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "FIRERED VERSION"
+msgstr "ROJO FUEGO"
+
 #: src/strings.c
 msgid "LEAFGREEN VERSION"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "LEAFGREEN VERSION"
+msgstr "VERDE HOJA"
 
 #: src/strings.c
 msgid "DIFFICULTY"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "DIFFICULTY"
+msgstr "DIFICULTAD"
+
 #: src/strings.c
 msgid "EASY MODE"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "EASY MODE"
+msgstr "MODO FÁCIL"
 
 #: src/strings.c
 msgid "NORMAL MODE"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "NORMAL MODE"
+msgstr "MODO NORMAL"
+
 #: src/strings.c
 msgid "CHALLENGE MODE"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "CHALLENGE MODE"
+msgstr "MODO DESAFÍO"
 
 #: src/strings.c
 msgid "NUZLOCKE"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "NUZLOCKE"
+msgstr "NUZLOCKE"
+
 #: src/strings.c
 msgid "IV CALCULATION"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "IV CALCULATION"
+msgstr "CÁLCULO DE IV"
 
 #: src/strings.c
 msgid "ALL ZERO"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "ALL ZERO"
+msgstr "TODO CERO"
+
 #: src/strings.c
 msgid "STANDARD"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "STANDARD"
+msgstr "ESTÁNDAR"
 
 #: src/strings.c
 msgid "ALL PERFECT"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "ALL PERFECT"
+msgstr "TODO PERFECTO"
+
 #: src/strings.c
 msgid "EV CALCULATION"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "EV CALCULATION"
+msgstr "CÁLCULO DE EV"
 
 #: src/strings.c
 msgid "NO FREE HEALS"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "NO FREE HEALS"
+msgstr "SIN CURAS GRATIS"
+
 #: src/strings.c
 msgid "EXP. MODIFIER"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "EXP. MODIFIER"
+msgstr "MODIF. DE EXP."
 
 #: src/strings.c
 msgid "0×"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "0×"
+msgstr "0×"
+
 #: src/strings.c
 msgid "1/2×"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "1/2×"
+msgstr "1/2×"
 
 #: src/strings.c
 msgid "1×"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "1×"
+msgstr "1×"
+
 #: src/strings.c
 msgid "2×"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "2×"
+msgstr "2×"
 
 #: src/strings.c
 msgid "KEY SYSTEM SETTINGS"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "KEY SYSTEM SETTINGS"
+msgstr "SISTEMA DE LLAVES"
+
 #: src/strings.c
 msgid "{L_BUTTON}KEY INFO {DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH {A_BUTTON}{B_BUTTON}SAVE"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{L_BUTTON}KEY INFO {DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}SWITCH {A_BUTTON}{B_BUTTON}SAVE"
+msgstr "{L_BUTTON}INFO. LLAVE {DPAD_UPDOWN}SEL. {DPAD_LEFTRIGHT}CAMBIAR {A_BUTTON}{B_BUTTON}GUARDAR"
 
 #: src/strings.c
 msgid ""
@@ -55897,11 +57310,33 @@ msgid ""
 "be set later from the main menu."
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"Start NEW GAME on which version?\n"
+"Other KEY SYSTEM SETTINGS can\l"
+"be set later from the main menu."
+msgstr ""
+"¿En qué edición quieres empezar?\n"
+"Las otras opciones del SISTEMA\l"
+"DE LLAVES se eligen en el menú."
+
 #: src/strings.c
 msgid ""
 "FIRERED\n"
 "LEAFGREEN"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"FIRERED\n"
+"LEAFGREEN"
+msgstr ""
+"ROJO FUEGO\n"
+"VERDE HOJA"
 
 #: src/strings.c
 msgid "{FONT_SMALL}BLUE FLUTE{CLEAR_TO 0x40} 250"
@@ -55975,17 +57410,41 @@ msgstr ""
 msgid "{START_BUTTON}KANTO MODE"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{START_BUTTON}KANTO MODE"
+msgstr "{START_BUTTON}MODO KANTO"
+
 #: src/strings.c
 msgid "{START_BUTTON}EXTENDED MODE"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{START_BUTTON}EXTENDED MODE"
+msgstr "{START_BUTTON}MODO EXTENDIDO"
 
 #: src/strings.c
 msgid "EXTENDED"
 msgstr ""
 
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "EXTENDED"
+msgstr "EXTENDIDA"
+
 #: src/strings.c
 msgid "NUMERICAL MODE: EXTENDED"
 msgstr ""
+
+# Menu del hack (glosario de la AYUDA)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "NUMERICAL MODE: EXTENDED"
+msgstr "POKéDEX EXTENDIDA"
 
 #: src/strings.c
 msgid "an"
@@ -56179,9 +57638,10 @@ msgstr ""
 msgid "MIKAELA"
 msgstr ""
 
+# LATAM v4.0
 #: src/union_room_message.c
 msgid "{ID}"
-msgstr ""
+msgstr "{ID}"
 
 #: src/union_room_message.c
 msgid "Please start over from the beginning."
@@ -57465,7 +58925,8 @@ msgid ""
 "TRAINER CARD.{PAUSE 60}"
 msgstr ""
 
+# LATAM v4.0
 #: src/union_room_message.c
 msgid "Canceled reading the Card."
-msgstr ""
+msgstr "Cancelada la lectura de la TARJETA."
 
