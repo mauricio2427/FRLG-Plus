@@ -60624,7 +60624,7 @@ msgstr "Se ha añadido una palabra extraña."
 # LATAM v4.0
 #: src/mystery_event_msg.c
 msgid "{STR_VAR_1} was sent over!"
-msgstr "{STR_VAR_1} was sent over!"
+msgstr "¡Se envió a {STR_VAR_1}!"
 
 # LATAM v4.0
 #: src/mystery_event_msg.c
@@ -60632,8 +60632,8 @@ msgid ""
 "Your party is full.\n"
 "{STR_VAR_1} could not be sent over."
 msgstr ""
-"Your party is full.\n"
-"{STR_VAR_1} could not be sent over."
+"Tu equipo está lleno.\n"
+"No se pudo enviar a {STR_VAR_1}."
 
 # LATAM v4.0
 #: src/mystery_event_msg.c
@@ -63333,12 +63333,12 @@ msgstr "COLISEO"
 # LATAM v4.0
 #: src/strings.c
 msgid "Game Link cable"
-msgstr "Game Link cable"
+msgstr "Cable Game Link"
 
 # LATAM v4.0
 #: src/strings.c
 msgid "Wireless"
-msgstr "Wireless"
+msgstr "Inalámbrico"
 
 # LATAM v4.0
 #: src/strings.c
@@ -68965,10 +68965,12 @@ msgid ""
 "The other TRAINER appears\n"
 "unavailable…\p"
 msgstr ""
+"Parece que el otro ENTRENADOR\n"
+"no está disponible…\p"
 
 #: src/union_room_message.c
 msgid "{STR_VAR_1} sent back an “OK”!"
-msgstr ""
+msgstr "¡{STR_VAR_1} respondió “Sí”!"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68981,7 +68983,7 @@ msgstr ""
 
 #: src/union_room_message.c
 msgid "{STR_VAR_1} replied, “No…”\p"
-msgstr ""
+msgstr "{STR_VAR_1} respondió “No…”\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69022,10 +69024,12 @@ msgid ""
 "The link with your friend has been\n"
 "dropped…"
 msgstr ""
+"Se perdió la conexión con\n"
+"tu amigo…"
 
 #: src/union_room_message.c
 msgid "{STR_VAR_1} replied, “No…”"
-msgstr ""
+msgstr "{STR_VAR_1} respondió “No…”"
 
 #: src/union_room_message.c
 msgid ""
@@ -69419,6 +69423,9 @@ msgid ""
 "Where'd it go now?\l"
 "Sorry! I'll show you another time!\p"
 msgstr ""
+"¿Eh? Mi FICHA de ENTRENADOR…\n"
+"¿Dónde la habré dejado?\l"
+"¡Perdona! ¡Te la enseño otro día!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69426,6 +69433,9 @@ msgid ""
 "TRAINER CARD?…\l"
 "Sorry! I'll show you later!\p"
 msgstr ""
+"¿Oh? ¿Dónde puse mi\n"
+"FICHA de ENTRENADOR?…\l"
+"¡Perdona! ¡Te la enseño luego!\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69471,6 +69481,8 @@ msgid ""
 "For a battle, you need two\n"
 "POKéMON that are below Lv. 30.\p"
 msgstr ""
+"Para luchar necesitas dos\n"
+"POKéMON de Nv. inferior a 30.\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69539,12 +69551,16 @@ msgid ""
 "Oh! How could you use that\n"
 "POKéMON in that situation?\p"
 msgstr ""
+"¡Oh! ¿Cómo se te ocurrió usar\n"
+"ese POKéMON en esa situación?\p"
 
 #: src/union_room_message.c
 msgid ""
 "That POKéMON…\n"
 "It's been raised really well!\p"
 msgstr ""
+"Ese POKéMON…\n"
+"¡Está muy bien criado!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69567,6 +69583,8 @@ msgid ""
 "You have exquisite timing for\n"
 "switching POKéMON!\p"
 msgstr ""
+"¡Cambias de POKéMON en el\n"
+"momento justo!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69597,6 +69615,8 @@ msgid ""
 "Hmhm… What?\n"
 "So is this what you're saying?\p"
 msgstr ""
+"Mmm… ¿Qué?\n"
+"¿Eso es lo que quieres decir?\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69627,6 +69647,8 @@ msgid ""
 "In other words…\n"
 "Yes! That's right!\p"
 msgstr ""
+"O sea…\n"
+"¡Sí! ¡Eso es!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69661,22 +69683,30 @@ msgid ""
 "Yeahah!\n"
 "I really wanted this POKéMON!\p"
 msgstr ""
+"¡Yuju!\n"
+"¡De verdad quería este POKéMON!\p"
 
 #: src/union_room_message.c
 msgid ""
 "Finally, a trade got me that\n"
 "POKéMON I'd wanted a long time.\p"
 msgstr ""
+"Por fin conseguí con un intercambio\n"
+"el POKéMON que tanto quería.\p"
 
 #: src/union_room_message.c
 msgid "I'm trading POKéMON right now.\p"
 msgstr ""
+"Ahora mismo estoy intercambiando\n"
+"POKéMON.\p"
 
 #: src/union_room_message.c
 msgid ""
 "I finally got that POKéMON I\n"
 "wanted in a trade!\p"
 msgstr ""
+"¡Por fin conseguí el POKéMON\n"
+"que quería en un intercambio!\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69717,6 +69747,17 @@ msgid ""
 "Would you like to register one of\n"
 "your POKéMON?"
 msgstr ""
+"Este TABLÓN DE INTERCAMBIOS sirve\n"
+"para ofrecer POKéMON a cambio.\p"
+"Solo tienes que registrar un\n"
+"POKéMON para intercambiarlo.\p"
+"Otro ENTRENADOR puede ofrecerte\n"
+"un POKéMON de su equipo a cambio.\p"
+"Esperamos que registres POKéMON\n"
+"y los intercambies con muchos\l"
+"otros ENTRENADORES.\p"
+"¿Quieres registrar uno de\n"
+"tus POKéMON?"
 
 #: src/union_room_message.c
 msgid ""
@@ -69845,12 +69886,16 @@ msgid ""
 "{STR_VAR_1} can't make a trade for\n"
 "your POKéMON right now.\p"
 msgstr ""
+"{STR_VAR_1} no puede intercambiar\n"
+"por tu POKéMON ahora mismo.\p"
 
 #: src/union_room_message.c
 msgid ""
 "You can't make a trade for\n"
 "{STR_VAR_1}'s POKéMON right now.\p"
 msgstr ""
+"Ahora no puedes intercambiar\n"
+"por el POKéMON de {STR_VAR_1}.\p"
 
 #: src/union_room_message.c
 msgid "Your trade offer was rejected.\p"
@@ -69925,6 +69970,8 @@ msgid ""
 "Jump with mini POKéMON!\n"
 "Please choose the LEADER."
 msgstr ""
+"¡Salta con POKéMON pequeños!\n"
+"Elige al LÍDER."
 
 #: src/union_room_message.c
 msgid ""
@@ -69959,7 +70006,7 @@ msgstr ""
 
 #: src/union_room_message.c
 msgid "Awaiting {STR_VAR_1}'s response…"
-msgstr ""
+msgstr "Esperando a {STR_VAR_1}…"
 
 #: src/union_room_message.c
 msgid ""
@@ -70049,6 +70096,11 @@ msgid ""
 "POKéDEX: {DYNAMIC 3}\n"
 "TIME:    {DYNAMIC 4}:{DYNAMIC 5}\p"
 msgstr ""
+"Es la FICHA de ENTRENADOR de\n"
+"{DYNAMIC 0} {DYNAMIC 1}…\l"
+"{DYNAMIC 2}\p"
+"POKéDEX: {DYNAMIC 3}\n"
+"TIEMPO:  {DYNAMIC 4}:{DYNAMIC 5}\p"
 
 #: src/union_room_message.c
 msgid ""
