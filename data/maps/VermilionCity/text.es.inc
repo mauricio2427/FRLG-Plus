@@ -62,15 +62,15 @@ VermilionCity_Text_DoYouHaveATicket::
     .string "Disculpe, ¿tiene su boleto?$"
 
 VermilionCity_Text_FlashedSSTicket::
-    .string "{FONT}Á¡{PLAYER} enseñó el BOLETO\n"
+    .string "{FONT 0x02}¡{PLAYER} enseñó el BOLETO\n"
     .string "del BARCO!\p"
-    .string "{FONT}Ç¡OK!\n"
+    .string "{FONT 0x04}¡OK!\n"
     .string "¡Adelante!$"
 
 VermilionCity_Text_DontHaveNeededSSTicket::
-    .string "{FONT}Á{PLAYER} no tiene el BOLETO del\n"
+    .string "{FONT 0x02}{PLAYER} no tiene el BOLETO del\n"
     .string "BARCO.\p"
-    .string "{FONT}Ç¡Lo siento!\p"
+    .string "{FONT 0x04}¡Lo siento!\p"
     .string "Necesita un boleto para subir a\n"
     .string "bordo.$"
 

@@ -1,7 +1,7 @@
 CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink::
     .string "¡Tengo sed!\n"
     .string "¡Me gustaría beber algo!\p"
-    .string "{FONT}Á¿Le das algo de beber?$"
+    .string "{FONT 0x02}¿Le das algo de beber?$"
 
 CeladonCity_DepartmentStore_Roof_Text_GiveWhichDrink::
     .string "¿Qué bebida quieres darle?$"

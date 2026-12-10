@@ -14,6 +14,10 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 # ---------------------------------------------------------------- charmap
 
+# Argument bytes taken by each 0xFC text command (see charmap.txt).
+FC_ARGS = {0x05: 1, 0x06: 1, 0x08: 1, 0x0B: 2, 0x0C: 1, 0x0D: 1, 0x0E: 1,
+           0x10: 2, 0x11: 1, 0x12: 1, 0x13: 1, 0x14: 1}
+
 class Charmap:
     def __init__(self, path=os.path.join(REPO, "charmap.txt")):
         self.chars = {}      # char -> bytes
@@ -21,6 +25,7 @@ class Charmap:
         self.dec = {}        # byte -> char (first entry wins)
         self.dec_consts = {} # bytes -> NAME (multi-byte control codes)
         self.colors = {}     # byte -> color NAME
+        self.symbols = {}    # byte -> single-byte text symbol NAME (SUPER_ER, LV...)
         section = None
         with open(path, encoding="utf-8") as f:
             for raw in f:
@@ -48,6 +53,8 @@ class Charmap:
                     self.consts.setdefault(m.group(1), b)
                     if section == "colors" and len(b) == 1:
                         self.colors.setdefault(b[0], m.group(1))
+                    elif section is None and len(b) == 1:
+                        self.symbols.setdefault(b[0], m.group(1))
                     elif len(b) >= 2:
                         self.dec_consts.setdefault(b, m.group(1))
 
@@ -109,10 +116,20 @@ class Charmap:
                     cols = " ".join(self.colors.get(c, "0x%02X" % c) for c in b[i + 2:i + 5])
                     out.append("{COLOR_HIGHLIGHT_SHADOW %s}" % cols); i += 5; continue
                 name = self.dec_consts.get(bytes([0xFC, cmd]))
-                out.append("{%s}" % name if name else "{0xFC 0x%02X}" % cmd); i += 2; continue
+                nargs = FC_ARGS.get(cmd, 0)
+                args = "".join(" 0x%02X" % a for a in b[i + 2:i + 2 + nargs])
+                out.append("{%s%s}" % (name, args) if name else "{0xFC 0x%02X%s}" % (cmd, args))
+                i += 2 + nargs
+                continue
             if b[i:i + 2] == b"\x53\x54":
                 out.append("{PKMN}"); i += 2; continue
+            if b[i:i + 5] == b"\x55\x56\x57\x58\x59":
+                out.append("{POKEBLOCK}"); i += 5; continue
             ch = self.dec.get(x)
+            # Bytes shared by a Japanese glyph and a Latin symbol ({SUPER_ER},
+            # {LV}...): Western text means the symbol.
+            if ch is not None and "぀" <= ch <= "ヿ" and x in self.symbols:
+                out.append("{%s}" % self.symbols[x]); i += 1; continue
             if ch is None:
                 out.append("{0x%02X}" % x)
             elif ch in ('"', "\\"):
@@ -121,6 +138,24 @@ class Charmap:
                 out.append(ch)
             i += 1
         return "".join(out)
+
+
+def use_source_names(cm, translated, english):
+    """Rename {...} codes in a decoded translation to the names the English
+    source uses for the same bytes ({UNKNOWN_STR} -> {B_BUFF1} in battle text)."""
+    names = {}
+    for tok in re.findall(r"\{[^}]*\}", english):
+        try:
+            names.setdefault(cm.encode(tok), tok)
+        except (KeyError, ValueError):
+            pass
+
+    def sub(m):
+        try:
+            return names.get(cm.encode(m.group(0)), m.group(0))
+        except (KeyError, ValueError):
+            return m.group(0)
+    return re.sub(r"\{[^}]*\}", sub, translated)
 
 
 def read_string(rom, addr, limit=4096):

@@ -409,6 +409,13 @@ const u8 sText_PkmnGoodComeBack[] = _("{B_BUFF1}, good!\nCome back!");
 static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME}\nwithdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew\n{B_BUFF1}!");
 static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} withdrew\n{B_BUFF1}!");
+// In Spanish the opponent's tag goes after the name ("RATTATA enemigo"),
+// as in the official Spanish release: these two strings become suffixes.
+#ifdef SPANISH
+#define OPPONENT_TAG_IS_SUFFIX TRUE
+#else
+#define OPPONENT_TAG_IS_SUFFIX FALSE
+#endif
 static const u8 sText_WildPkmnPrefix[] = _("Wild ");
 static const u8 sText_FoePkmnPrefix[] = _("Foe ");
 static const u8 sText_FoePkmnPrefix2[] = _("Foe");
@@ -1760,19 +1767,25 @@ static const u8 *TryGetStatusString(u8 *src)
             toCpy = sText_FoePkmnPrefix;                                \
         else                                                            \
             toCpy = sText_WildPkmnPrefix;                               \
-        while (*toCpy != EOS)                                           \
+        if (!OPPONENT_TAG_IS_SUFFIX)                                    \
         {                                                               \
-            dst[dstId] = *toCpy;                                        \
-            dstId++;                                                    \
-            toCpy++;                                                    \
+            while (*toCpy != EOS)                                       \
+            {                                                           \
+                dst[dstId] = *toCpy;                                    \
+                dstId++;                                                \
+                toCpy++;                                                \
+            }                                                           \
         }                                                               \
         GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+        StringGet_Nickname(text);                                       \
+        if (OPPONENT_TAG_IS_SUFFIX)                                     \
+            StringAppend(text, toCpy);                                  \
     }                                                                   \
     else                                                                \
     {                                                                   \
         GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+        StringGet_Nickname(text);                                       \
     }                                                                   \
-    StringGet_Nickname(text);                                           \
     toCpy = text;
 
 u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
@@ -2298,15 +2311,25 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             }
             else
             {
-                if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                    StringAppend(dst, sText_FoePkmnPrefix);
-                else
-                    StringAppend(dst, sText_WildPkmnPrefix);
+                if (!OPPONENT_TAG_IS_SUFFIX)
+                {
+                    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                        StringAppend(dst, sText_FoePkmnPrefix);
+                    else
+                        StringAppend(dst, sText_WildPkmnPrefix);
+                }
 
                 GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
             }
             StringGet_Nickname(text);
             StringAppend(dst, text);
+            if (OPPONENT_TAG_IS_SUFFIX && GetBattlerSide(src[srcId + 1]) != B_SIDE_PLAYER)
+            {
+                if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                    StringAppend(dst, sText_FoePkmnPrefix);
+                else
+                    StringAppend(dst, sText_WildPkmnPrefix);
+            }
             srcId += 3;
             break;
         case B_BUFF_STAT: // stats

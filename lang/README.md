@@ -47,9 +47,12 @@ v4.0 de Shinichi999 (romhacking.net, traducción #6311). Se necesitan la ROM ing
 ```sh
 python3 tools/lang/extract_latam.py --en EN.gba --es-base ES.gba --ips LATAM.ips --stats
 python3 tools/lang/extract_latam.py ... --names                 # nombres y descripciones -> strings.po
+python3 tools/lang/extract_latam.py ... --code                  # combate, menús y demás cadenas de C -> strings.po
 python3 tools/lang/extract_latam.py ... --maps PalletTown,ViridianCity
 python3 tools/lang/sync_asm_includes.py
 ```
 
 Solo se importan los textos que el hack no ha cambiado respecto al juego original.
+`--code` empareja cada referencia a texto del código inglés con la misma referencia
+en el código latino; nunca sobrescribe un `msgstr` que ya tenga traducción.
 El resto queda como `@ TODO` o con `msgstr` vacío.

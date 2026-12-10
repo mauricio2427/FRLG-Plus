@@ -93,7 +93,7 @@ PewterCity_Gym_Text_LetsGetHappening::
     .string "¡Allá vamos!$"
 
 PewterCity_Gym_Text_TryDifferentPartyOrders::
-    .string "¡El 1.わ POKéMON que sale a luchar\n"
+    .string "¡El 1.{SUPER_ER} POKéMON que sale a luchar\n"
     .string "es el primero de la LISTA\l"
     .string "de los POKéMON!\p"
     .string "¡Cambiar el orden de los POKéMON\n"

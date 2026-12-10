@@ -51,7 +51,7 @@ PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone::
 
 PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding::
     .string "¡20 de julio de 1969!\p"
-    .string "¡1.わ alunizaje!\p"
+    .string "¡1.{SUPER_ER} alunizaje!\p"
     .string "¡Compré una tele en color para\n"
     .string "verlo!$"
 

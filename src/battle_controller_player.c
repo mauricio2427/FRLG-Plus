@@ -1602,7 +1602,11 @@ void MoveSelectionDestroyCursorAt(u8 cursorPosition)
 // The labels are already drawn in the graphics, so drawing the buttons is just copying tiles
 // (printing outlined text at runtime took a couple of seconds).
 // Panels, from top to bottom: normal, all selected, Safari normal, Safari all selected.
+#ifdef SPANISH
+static const u32 sActionButtonsGfx[] = INCBIN_U32("graphics/battle_interface/action_buttons_es.4bpp");
+#else
 static const u32 sActionButtonsGfx[] = INCBIN_U32("graphics/battle_interface/action_buttons.4bpp");
+#endif
 static const u16 sActionButtonsPal[] = INCBIN_U16("graphics/battle_interface/action_buttons.gbapal");
 
 static const u8 sActionButtonPos[4][2] = {{3, 3}, {61, 3}, {3, 25}, {61, 25}};

@@ -60,8 +60,8 @@ PalletTown_RivalsHouse_Text_LookingNiceInNoTime::
     .string "que queda.$"
 
 PalletTown_RivalsHouse_Text_ThereYouGoAllDone::
-    .string "{FONT}Á{STR_VAR_1} parece encantado.\p"
-    .string "{FONT}ÈDALIA: ¡Ya está! ¡Listo!\n"
+    .string "{FONT 0x02}{STR_VAR_1} parece encantado.\p"
+    .string "{FONT 0x05}DALIA: ¡Ya está! ¡Listo!\n"
     .string "¿Qué? ¿Tiene buen aspecto o no?\p"
     .string "¡Qué POKéMON más lindo!$"
 

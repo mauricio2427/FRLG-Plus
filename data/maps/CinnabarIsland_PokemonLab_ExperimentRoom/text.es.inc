@@ -68,7 +68,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain::
 @ TODO: Resolve text dump error below?
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor::
     .string "¡Date prisa y dame eso!\p"
-    .string "{FONT}Á¡{PLAYER} le dio {STR_VAR_2}\n"
+    .string "{FONT 0x02}¡{PLAYER} le dio {STR_VAR_2}\n"
     .string "al extraño científico!$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk::

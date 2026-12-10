@@ -29,7 +29,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lang_common import REPO, Charmap, Entry, read_po, write_po, read_string  # noqa: E402
+from lang_common import REPO, Charmap, Entry, read_po, write_po, read_string, use_source_names  # noqa: E402
 
 SHA1_EN = "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc"      # Pokemon - FireRed Version (USA)
 SHA1_ES = "ab8f6bfe0ccdaf41188cd015c8c74c314d02296a"      # Pokemon - Edicion Rojo Fuego (Spain)
@@ -42,12 +42,14 @@ NAME_TABLES = [
     ("moves", 0x247094, 0x241E1C, 13, 355, "src/data/text/move_names.h"),
     ("abilities", 0x24FC40, 0x24AA24, 13, 78, "src/data/text/abilities.h"),
     ("items", 0x3DB028, 0x3D458C, 44, 375, "src/data/items.h"),
+    ("trainer classes", 0x23E558, 0x2392E0, 13, 107, "src/data/text/trainer_class_names.h"),
 ]
 ITEM_DESC_OFFSET = 20
 # Pokédex entries: categoryName[12] at 0, description pointer at 16, 36 bytes each.
 POKEDEX = (0x44E850, 0x4485A4, 36, 387, "src/data/pokemon/pokedex_entries.h")
 
 ROM = 0x08000000
+JAPANESE = re.compile("[぀-ヿ]")   # leftover Japanese strings are never imported
 
 
 # ------------------------------------------------------------------ ROMs
@@ -363,6 +365,8 @@ def main():
     ap.add_argument("--ips", required=True)
     ap.add_argument("--maps", default="", help="comma-separated map folders to write (data/maps/<name>), or 'all'")
     ap.add_argument("--names", action="store_true", help="import name tables into lang/es/strings.po")
+    ap.add_argument("--code", action="store_true",
+                    help="import C strings (battle messages, menus...) found through the code into lang/es/strings.po")
     ap.add_argument("--stats", action="store_true", help="report coverage over all maps without writing")
     a = ap.parse_args()
 
@@ -372,6 +376,8 @@ def main():
 
     if a.names:
         import_names(cm, en, la)
+    if a.code:
+        import_code_strings(cm, en, la)
 
     if a.maps == "all":
         wanted = sorted(os.path.basename(os.path.dirname(p))
@@ -425,6 +431,8 @@ def import_names(cm, en, la):
             skipped += 1
             continue
         e = targets[0]
+        if JAPANESE.search(e.msgid):
+            continue
         for f, c in per_file.items():
             for g in (e.refs if f is None else [f]):
                 if g not in e.refs or (g, e.msgid) in existing:
@@ -445,6 +453,143 @@ def import_names(cm, en, la):
             header.append(line[1:].strip())
     write_po(po_path, entries, header)
     print("names: %d translated, %d not in the hack's sources" % (added, skipped))
+
+
+# ------------------------------------------------------------------ C strings via code
+
+CODE_END = 0x160000   # end of the code in both ROMs (data starts after it)
+WINDOW = 32
+
+
+def _masked_code(rom):
+    """Code region with every pointer-looking word blanked, so that code
+    which only differs in the addresses it refers to compares equal."""
+    m = bytearray(rom[:CODE_END + 64])
+    for o in range(0, len(m) - 3, 4):
+        v = int.from_bytes(m[o:o + 4], "little")
+        if ROM <= v < ROM + len(rom) or 0x02000000 <= v < 0x03008000:
+            m[o:o + 4] = b"\xEE\xEE\xEE\xEE"
+    return bytes(m)
+
+
+def code_literal_pairs(en, la):
+    """Map each English literal-pool word pointing to data to the LATAM
+    word in the same place of the same function."""
+    me, ml = _masked_code(en), _masked_code(la)
+    index = defaultdict(list)
+    for p in range(0, len(ml) - WINDOW, 2):
+        index[ml[p:p + WINDOW]].append(p)
+    pairs = {}
+    for o in range(0, CODE_END, 4):
+        v = ptr(en, o)
+        if v is None or v < CODE_END:
+            continue
+        for back in (WINDOW - 4, 0, WINDOW - 12, WINDOW // 2):
+            s = o - back
+            hits = index.get(me[s:s + WINDOW]) if s >= 0 else None
+            if hits and len(hits) == 1:
+                if ptr(la, hits[0] + back) is not None:
+                    pairs[o] = hits[0] + back
+                break
+    return pairs
+
+
+def import_code_strings(cm, en, la):
+    po_path = os.path.join(REPO, "lang", "es", "strings.po")
+    entries = read_po(po_path)
+    by_bytes = {}
+    for e in entries:
+        if e.ctxt is None:
+            try:
+                by_bytes.setdefault(cm.encode(e.msgid) + b"\xFF", e)
+            except (KeyError, ValueError):
+                pass
+
+    def text(rom, a):
+        if a is None:
+            return None
+        try:
+            b = read_string(rom, a, 1200)
+        except ValueError:
+            return None
+        return b
+
+    def skeleton(s):
+        return re.findall(r"\{[^}]*\}", s)
+
+    found = defaultdict(Counter)
+
+    def pair(ea, lb):
+        eb = text(en, ea)
+        if eb is None or eb not in by_bytes:
+            return False
+        lt = text(la, lb)
+        if lt is None:
+            return False
+        ls = cm.decode(lt)
+        if JAPANESE.search(ls) or JAPANESE.search(by_bytes[eb].msgid):
+            return False
+        # same placeholders ({PLAYER}, {B_ATK_NAME_WITH_PREFIX}...) in both;
+        # Spanish may put them in another order ("{X}'s {Y}" -> "{Y} de {X}")
+        if "{0x" in ls or sorted(skeleton(cm.decode(eb))) != sorted(skeleton(ls)):
+            return False
+        found[eb][ls] += 1
+        anchors[ea] = lb
+        return True
+
+    anchors = {}
+
+    for o, l in code_literal_pairs(en, la).items():
+        ea, lb = ptr(en, o), ptr(la, l)
+        if pair(ea, lb):
+            continue
+        # a table (battle messages, menu items...): walk it while both agree
+        for k in range(0, 4096, 4):
+            pe, pl = ptr(en, ea + k), ptr(la, lb + k)
+            if (pe is None) != (pl is None):
+                break
+            if pe is not None:
+                pair(pe, pl)
+
+    # Strings of one source file sit next to each other, in the same order, in
+    # both ROMs: the strings between two paired ones pair up one to one.
+    def strings_between(rom, a, b):
+        out = []
+        i = rom.index(b"\xFF", a) + 1
+        while i < b:
+            out.append(i)
+            i = rom.index(b"\xFF", i) + 1
+        return out if i == b else None
+
+    gaps = 0
+    keys = sorted(anchors)
+    for a1, a2 in zip(keys, keys[1:]):
+        b1, b2 = anchors[a1], anchors[a2]
+        if not (0 < a2 - a1 < 4096 and 0 < b2 - b1 < 8192):
+            continue
+        es, ls = strings_between(en, a1, a2), strings_between(la, b1, b2)
+        if es is None or ls is None or len(es) != len(ls):
+            continue
+        for x, y in zip(es, ls):
+            if x not in anchors and pair(x, y):
+                gaps += 1
+    print("code strings: %d more found between paired strings" % gaps)
+
+    added = 0
+    for eb, c in found.items():
+        e = by_bytes[eb]
+        if not e.msgstr:
+            e.msgstr = use_source_names(cm, c.most_common(1)[0][0], e.msgid)
+            e.comments = [x for x in e.comments if not x.startswith("LATAM")] + ["LATAM v4.0"]
+            added += 1
+    header = []
+    with open(po_path, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#") or line.startswith("#:") or line.startswith("#,"):
+                break
+            header.append(line[1:].strip())
+    write_po(po_path, entries, header)
+    print("code strings: %d matched, %d newly translated" % (len(found), added))
 
 
 def import_maps(cm, en, la, wanted, stats):
