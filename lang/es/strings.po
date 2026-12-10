@@ -2613,7 +2613,7 @@ msgstr "¡K.O. en 1 golpe!"
 
 #: src/battle_message.c
 msgid "{PAUSE 32}1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p"
-msgstr ""
+msgstr "{PAUSE 32}1, {PAUSE 15}2 y{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}¡puf!\p"
 
 # LATAM v4.0
 #: src/battle_message.c
@@ -19954,6 +19954,9 @@ msgid ""
 "Use it to change the clothes you\n"
 "are wearing."
 msgstr ""
+"Caja para guardar tus CONJUNTOS.\n"
+"Úsala para cambiarte la ropa\n"
+"que llevas puesta."
 
 #: src/data/items.h
 msgid ""
@@ -19961,6 +19964,9 @@ msgid ""
 "GAME BOY music. Use it to turn\n"
 "the GB SOUNDS on or off."
 msgstr ""
+"Aparato que reproduce la nostálgica\n"
+"música de GAME BOY. Sirve para\n"
+"activar o quitar los SONIDOS GB."
 
 #: src/data/items.h
 msgid ""
@@ -20592,6 +20598,9 @@ msgid ""
 "{RIVAL}. Wearing it makes certain\n"
 "species of POKéMON evolve."
 msgstr ""
+"Pulsera que simboliza tu lazo con\n"
+"{RIVAL}. Al llevarla, ciertas\n"
+"especies de POKéMON evolucionan."
 
 #: src/data/items.h
 msgid ""
@@ -20975,36 +20984,48 @@ msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base HP."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja sus PS base."
 
 #: src/data/items.h
 msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base ATTACK."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja su ATAQUE base."
 
 #: src/data/items.h
 msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base DEFENSE."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja su DEFENSA base."
 
 #: src/data/items.h
 msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base SP. ATK."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja su AT. ESP. base."
 
 #: src/data/items.h
 msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base SP. DEF."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja su DEF. ESP. base."
 
 #: src/data/items.h
 msgid ""
 "Makes a POKéMON friendly but\n"
 "lowers base SPEED."
 msgstr ""
+"Aumenta la amistad de un POKéMON,\n"
+"pero baja su VELOCIDAD base."
 
 #: src/data/items.h
 msgid ""
@@ -22537,6 +22558,9 @@ msgid ""
 "However, if the user is hit before\n"
 "using the move, they will flinch."
 msgstr ""
+"Ataque muy potente. Pero si el\n"
+"usuario recibe un golpe antes de\n"
+"usarlo, retrocederá."
 
 #: src/data/items.h
 msgid ""
@@ -22544,6 +22568,9 @@ msgid ""
 "the foe quickly and with great\n"
 "power."
 msgstr ""
+"Unas garras enormes y afiladas\n"
+"desgarran al rival rápidamente y\n"
+"con gran fuerza."
 
 #: src/data/items.h
 msgid ""
@@ -22551,6 +22578,8 @@ msgid ""
 "of water. It may also confuse the\n"
 "target."
 msgstr ""
+"Golpea al rival con un pulso de\n"
+"agua. También puede confundirlo."
 
 #: src/data/items.h
 msgid ""
@@ -22558,6 +22587,9 @@ msgid ""
 "focuses its mind to raise its\n"
 "SP. ATK and SP. DEF stats."
 msgstr ""
+"El usuario calma su espíritu y se\n"
+"concentra para subir su AT. ESP.\n"
+"y su DEF. ESP."
 
 #: src/data/items.h
 msgid ""
@@ -22565,6 +22597,9 @@ msgid ""
 "to switch out of battle. In the\n"
 "wild, ROAR ends the battle."
 msgstr ""
+"Un rugido feroz que obliga al rival\n"
+"a cambiar. Contra POKéMON salvajes,\n"
+"RUGIDO termina el combate."
 
 #: src/data/items.h
 msgid ""
@@ -22572,6 +22607,9 @@ msgid ""
 "poisoned. Its poison damage worsens\n"
 "every turn."
 msgstr ""
+"Envenena gravemente al rival. El\n"
+"daño del veneno empeora en cada\n"
+"turno."
 
 #: src/data/items.h
 msgid ""
@@ -22579,6 +22617,9 @@ msgid ""
 "five turns. The hailstorm damages\n"
 "all types except the ICE type."
 msgstr ""
+"Provoca una granizada durante cinco\n"
+"turnos que daña a todos los tipos\n"
+"salvo al tipo HIELO."
 
 #: src/data/items.h
 msgid ""
@@ -22586,6 +22627,9 @@ msgid ""
 "and bulks up, boosting both its\n"
 "ATTACK and DEFENSE stats."
 msgstr ""
+"El usuario tensa todos sus músculos\n"
+"y se fortalece, subiendo su ATAQUE\n"
+"y su DEFENSA."
 
 #: src/data/items.h
 msgid ""
@@ -22593,6 +22637,9 @@ msgid ""
 "in rapid succession. Two to five\n"
 "seeds are shot at once."
 msgstr ""
+"El usuario dispara semillas al rival\n"
+"en rápida sucesión. Lanza de dos a\n"
+"cinco semillas seguidas."
 
 #: src/data/items.h
 msgid ""
@@ -22600,6 +22647,9 @@ msgid ""
 "and power depending on the POKéMON\n"
 "using it."
 msgstr ""
+"Movimiento variable cuyo tipo y\n"
+"potencia dependen del POKéMON\n"
+"que lo usa."
 
 #: src/data/items.h
 msgid ""
@@ -22607,6 +22657,9 @@ msgid ""
 "five turns. Over that time, FIRE-\n"
 "type moves are powered up."
 msgstr ""
+"Hace que brille el sol cinco\n"
+"turnos. Mientras tanto, se potencian\n"
+"los movimientos de tipo FUEGO."
 
 #: src/data/items.h
 msgid ""
@@ -22614,6 +22667,9 @@ msgid ""
 "It will then only be able to use\n"
 "attack moves."
 msgstr ""
+"El rival provocado se enfurece.\n"
+"Entonces solo podrá usar\n"
+"movimientos de ataque."
 
 #: src/data/items.h
 msgid ""
@@ -22621,6 +22677,8 @@ msgid ""
 "foe. It may leave the target\n"
 "frozen."
 msgstr ""
+"Lanza al rival un rayo de hielo.\n"
+"Puede dejarlo congelado."
 
 #: src/data/items.h
 msgid ""
@@ -22628,6 +22686,9 @@ msgid ""
 "strikes all foes in battle. It may\n"
 "cause freezing."
 msgstr ""
+"Feroz ataque de nieve y viento que\n"
+"golpea a todos los rivales. Puede\n"
+"congelarlos."
 
 #: src/data/items.h
 msgid ""
@@ -22635,6 +22696,9 @@ msgid ""
 "damage on the foe. However, the\n"
 "user must rest the next turn."
 msgstr ""
+"Ataque brutal que causa graves\n"
+"daños al rival. Pero el usuario\n"
+"debe descansar el turno siguiente."
 
 #: src/data/items.h
 msgid ""
@@ -22642,6 +22706,9 @@ msgid ""
 "five turns. It reduces damage from\n"
 "SP. ATK attacks."
 msgstr ""
+"Crea un muro de luz durante cinco\n"
+"turnos que reduce el daño de los\n"
+"ataques especiales."
 
 #: src/data/items.h
 msgid ""
@@ -22649,6 +22716,9 @@ msgid ""
 "from attack in the turn it is used.\n"
 "It may fail if used in succession."
 msgstr ""
+"Protege por completo al usuario\n"
+"durante el turno en que se usa.\n"
+"Puede fallar si se usa seguido."
 
 #: src/data/items.h
 msgid ""
@@ -22656,6 +22726,9 @@ msgid ""
 "turns. Over that time, WATER-type\n"
 "moves are powered up."
 msgstr ""
+"Provoca un fuerte aguacero durante\n"
+"cinco turnos. Mientras tanto, se\n"
+"potencian los movimientos de AGUA."
 
 #: src/data/items.h
 msgid ""
@@ -22663,6 +22736,9 @@ msgid ""
 "tentacles or roots, stealing the\n"
 "target's HP and healing itself."
 msgstr ""
+"El usuario golpea al rival con\n"
+"tentáculos o raíces y le roba PS\n"
+"para curarse."
 
 #: src/data/items.h
 msgid ""
@@ -22670,6 +22746,9 @@ msgid ""
 "against all status problems over\n"
 "five turns."
 msgstr ""
+"Protege al equipo con un escudo\n"
+"contra todos los problemas de\n"
+"estado durante cinco turnos."
 
 #: src/data/items.h
 msgid ""
@@ -22677,6 +22756,9 @@ msgid ""
 "powerful the more the POKéMON\n"
 "dislikes its TRAINER."
 msgstr ""
+"Ataque que es más potente cuanto\n"
+"menos aprecia el POKéMON a su\n"
+"ENTRENADOR."
 
 #: src/data/items.h
 msgid ""
@@ -22684,6 +22766,9 @@ msgid ""
 "turn for absorbing sunlight, then\n"
 "blasting the foe in the next turn."
 msgstr ""
+"Ataque en dos turnos: en el primero\n"
+"absorbe luz solar y en el segundo\n"
+"la dispara contra el rival."
 
 #: src/data/items.h
 msgid ""
@@ -22691,6 +22776,9 @@ msgid ""
 "tail of steel. It may lower the\n"
 "target's DEFENSE stat."
 msgstr ""
+"Golpea al rival con una cola dura\n"
+"como el acero. Puede bajar su\n"
+"DEFENSA."
 
 #: src/data/items.h
 msgid ""
@@ -22698,6 +22786,8 @@ msgid ""
 "launched at the foe. It may cause\n"
 "paralysis."
 msgstr ""
+"Lanza al rival una enorme descarga\n"
+"eléctrica. Puede paralizarlo."
 
 #: src/data/items.h
 msgid ""
@@ -22705,6 +22795,8 @@ msgid ""
 "thunderbolt. It may cause\n"
 "paralysis."
 msgstr ""
+"Golpea al rival con un rayo\n"
+"enorme. Puede paralizarlo."
 
 #: src/data/items.h
 msgid ""
@@ -22712,6 +22804,9 @@ msgid ""
 "all POKéMON in battle, excluding\n"
 "the user."
 msgstr ""
+"Provoca un terremoto que golpea\n"
+"a todos los POKéMON en combate,\n"
+"salvo al usuario."
 
 #: src/data/items.h
 msgid ""
@@ -22719,6 +22814,9 @@ msgid ""
 "powerful the more the POKéMON\n"
 "likes its TRAINER."
 msgstr ""
+"Ataque que es más potente cuanto\n"
+"más aprecia el POKéMON a su\n"
+"ENTRENADOR."
 
 #: src/data/items.h
 msgid ""
@@ -22726,6 +22824,9 @@ msgid ""
 "digs underground, then strikes.\n"
 "It can be used to exit dungeons."
 msgstr ""
+"Ataque en dos turnos: el usuario\n"
+"cava bajo tierra y luego golpea.\n"
+"Sirve para salir de cuevas."
 
 #: src/data/items.h
 msgid ""
@@ -22733,6 +22834,9 @@ msgid ""
 "energy strikes the foe. It may\n"
 "lower the target's SP. DEF stat."
 msgstr ""
+"Una potente onda telequinética\n"
+"golpea al rival. Puede bajar su\n"
+"DEF. ESP."
 
 #: src/data/items.h
 msgid ""
@@ -22740,6 +22844,8 @@ msgid ""
 "lump. It may lower the target's\n"
 "SP. DEF stat."
 msgstr ""
+"Ataca al rival con una masa de\n"
+"sombras. Puede bajar su DEF. ESP."
 
 #: src/data/items.h
 msgid ""
@@ -22747,6 +22853,9 @@ msgid ""
 "fist, etc. It shatters barriers such\n"
 "as REFLECT and LIGHT SCREEN."
 msgstr ""
+"Golpea al rival con un puño duro\n"
+"como la roca. Rompe barreras como\n"
+"REFLEJO y PANTALLA LUZ."
 
 #: src/data/items.h
 msgid ""
@@ -22754,6 +22863,9 @@ msgid ""
 "that it creates illusory copies to\n"
 "raise its evasiveness."
 msgstr ""
+"El usuario se mueve tan rápido que\n"
+"crea copias ilusorias y aumenta\n"
+"su evasión."
 
 #: src/data/items.h
 msgid ""
@@ -22761,6 +22873,9 @@ msgid ""
 "turns. It reduces damage from\n"
 "physical attacks over that time."
 msgstr ""
+"Crea una barrera resistente durante\n"
+"cinco turnos que reduce el daño de\n"
+"los ataques físicos."
 
 #: src/data/items.h
 msgid ""
@@ -22768,6 +22883,9 @@ msgid ""
 "the foe. This attack is impossible\n"
 "to evade."
 msgstr ""
+"Una rápida descarga eléctrica\n"
+"golpea al rival. Este ataque\n"
+"no falla nunca."
 
 #: src/data/items.h
 msgid ""
@@ -22775,6 +22893,8 @@ msgid ""
 "blast of fire. It may leave the\n"
 "target with a burn."
 msgstr ""
+"Abrasa al rival con una gran\n"
+"llamarada. Puede quemarlo."
 
 #: src/data/items.h
 msgid ""
@@ -22782,6 +22902,8 @@ msgid ""
 "with great force. It may also\n"
 "poison the target."
 msgstr ""
+"Lanza con fuerza lodo tóxico al\n"
+"rival. También puede envenenarlo."
 
 #: src/data/items.h
 msgid ""
@@ -22789,6 +22911,9 @@ msgid ""
 "five turns. It damages all types\n"
 "except ROCK, GROUND, and STEEL."
 msgstr ""
+"Provoca una tormenta de arena\n"
+"durante cinco turnos que daña a\n"
+"todos salvo ROCA, TIERRA y ACERO."
 
 #: src/data/items.h
 msgid ""
@@ -22796,6 +22921,8 @@ msgid ""
 "intense flame. It may leave the\n"
 "target with a burn."
 msgstr ""
+"Calcina al rival con una llama\n"
+"intensa. Puede quemarlo."
 
 #: src/data/items.h
 msgid ""
@@ -22803,6 +22930,8 @@ msgid ""
 "It also lowers the target's SPEED\n"
 "stat if it hits."
 msgstr ""
+"Lanza rocas al rival. Si acierta,\n"
+"también baja su VELOCIDAD."
 
 #: src/data/items.h
 msgid ""
@@ -22810,6 +22939,8 @@ msgid ""
 "one target. It is impossible to\n"
 "evade."
 msgstr ""
+"Ataque rapidísimo contra un\n"
+"objetivo. No falla nunca."
 
 #: src/data/items.h
 msgid ""
@@ -22817,6 +22948,9 @@ msgid ""
 "becomes incapable of using the same\n"
 "move twice in a row."
 msgstr ""
+"Si se enfurece con este movimiento,\n"
+"el rival no podrá usar el mismo\n"
+"movimiento dos veces seguidas."
 
 #: src/data/items.h
 msgid ""
@@ -22824,6 +22958,9 @@ msgid ""
 "powerful if the user is poisoned,\n"
 "burned, or paralyzed."
 msgstr ""
+"Ataque muy potente si el usuario\n"
+"está envenenado, quemado o\n"
+"paralizado."
 
 #: src/data/items.h
 msgid ""
@@ -22831,6 +22968,9 @@ msgid ""
 "additional effect depending on the\n"
 "battle terrain."
 msgstr ""
+"Ataque que puede tener un efecto\n"
+"adicional según el terreno del\n"
+"combate."
 
 #: src/data/items.h
 msgid ""
@@ -22838,6 +22978,9 @@ msgid ""
 "asleep over two turns to restore HP\n"
 "and heal any status problems."
 msgstr ""
+"El usuario duerme dos turnos para\n"
+"recuperar PS y curar cualquier\n"
+"problema de estado."
 
 #: src/data/items.h
 msgid ""
@@ -22845,6 +22988,9 @@ msgid ""
 "gender as the user, becomes\n"
 "infatuated and may not attack."
 msgstr ""
+"Si el rival es del sexo opuesto\n"
+"al usuario, se enamora y puede\n"
+"que no ataque."
 
 #: src/data/items.h
 msgid ""
@@ -22852,6 +22998,9 @@ msgid ""
 "opportunity to steal the foe's hold\n"
 "item."
 msgstr ""
+"Ataque que da al usuario la\n"
+"ocasión de robar el objeto que\n"
+"lleva el rival."
 
 #: src/data/items.h
 msgid ""
@@ -22859,6 +23008,9 @@ msgid ""
 "wings. It may also raise the user's\n"
 "DEFENSE stat."
 msgstr ""
+"Golpea al rival con alas duras como\n"
+"el acero. También puede subir la\n"
+"DEFENSA del usuario."
 
 #: src/data/items.h
 msgid ""
@@ -22866,6 +23018,9 @@ msgid ""
 "the foe, causing it to switch\n"
 "abilities with the user."
 msgstr ""
+"Transmite un poder especial al\n"
+"rival que hace que intercambie\n"
+"su habilidad con el usuario."
 
 #: src/data/items.h
 msgid ""
@@ -22873,6 +23028,9 @@ msgid ""
 "any status-changing or healing move\n"
 "that the foe tries to use."
 msgstr ""
+"Roba los efectos de cualquier\n"
+"movimiento de estado o curativo\n"
+"que el rival intente usar."
 
 #: src/data/items.h
 msgid ""
@@ -22880,6 +23038,9 @@ msgid ""
 "ferocity, but one that also sharply\n"
 "reduces the user's SP. ATK stat."
 msgstr ""
+"Ataque de máxima potencia y gran\n"
+"ferocidad, pero que baja mucho\n"
+"el AT. ESP. del usuario."
 
 #: src/data/items.h
 msgid ""
@@ -22887,6 +23048,9 @@ msgid ""
 "or claws. It can also cut down thin\n"
 "trees and grass outside of battle."
 msgstr ""
+"Ataca con cuchillas o garras. Fuera\n"
+"de combate, sirve para cortar\n"
+"árboles finos y hierba."
 
 #: src/data/items.h
 msgid ""
@@ -22894,6 +23058,9 @@ msgid ""
 "then attacks next turn. It can be\n"
 "used to fly to any known town."
 msgstr ""
+"El usuario vuela en el primer turno\n"
+"y ataca en el siguiente. Sirve para\n"
+"volar a cualquier lugar conocido."
 
 #: src/data/items.h
 msgid ""
@@ -22901,6 +23068,9 @@ msgid ""
 "it down on the foe. It can be used\n"
 "for traveling on water."
 msgstr ""
+"Crea una ola enorme que cae sobre\n"
+"el rival. Sirve para desplazarse\n"
+"por el agua."
 
 #: src/data/items.h
 msgid ""
@@ -22908,6 +23078,9 @@ msgid ""
 "then slams the foe. It can be used\n"
 "for moving large, round boulders."
 msgstr ""
+"El usuario acumula una fuerza\n"
+"enorme y embiste al rival. Sirve\n"
+"para mover grandes rocas."
 
 #: src/data/items.h
 msgid ""
@@ -22915,6 +23088,9 @@ msgid ""
 "that reduces the foe's accuracy.\n"
 "It also lights up dark caves."
 msgstr ""
+"Emite un potente destello que baja\n"
+"la precisión del rival. También\n"
+"ilumina las cuevas oscuras."
 
 #: src/data/items.h
 msgid ""
@@ -22922,6 +23098,9 @@ msgid ""
 "tough attack. It can smash cracked\n"
 "boulders."
 msgstr ""
+"Un ataque capaz de romper rocas.\n"
+"Fuera de combate, sirve para romper\n"
+"rocas agrietadas."
 
 #: src/data/items.h
 msgid ""
@@ -22929,6 +23108,8 @@ msgid ""
 "be used for climbing a torrential\n"
 "waterfall."
 msgstr ""
+"Potente embestida. Sirve para\n"
+"subir por cascadas torrenciales."
 
 #: src/data/items.h
 msgid ""
@@ -22936,6 +23117,9 @@ msgid ""
 "dives underwater on the first turn,\n"
 "then strikes in the next turn."
 msgstr ""
+"Ataque en dos turnos: el usuario se\n"
+"sumerge en el primero y golpea\n"
+"en el siguiente."
 
 #: src/data/items.h
 msgid ""
@@ -23406,6 +23590,9 @@ msgid ""
 "A medal-like item in the same shape\n"
 "as TEAM MAGMA's mark."
 msgstr ""
+"Objeto parecido a una medalla, con\n"
+"la forma del emblema del EQUIPO\n"
+"MAGMA."
 
 #: src/data/items.h
 msgid ""
@@ -23413,6 +23600,9 @@ msgid ""
 "way to a certain island.\n"
 "It is yellow with age."
 msgstr ""
+"Carta náutica descolorida que\n"
+"muestra el camino a cierta isla.\n"
+"Está amarillenta por los años."
 
 # LATAM v4.0
 #: src/data/items.h src/strings.c
@@ -23902,7 +24092,7 @@ msgstr "FRAG. VERDE"
 
 #: src/data/items.h
 msgid "OUTFIT BOX"
-msgstr ""
+msgstr "CAJA ROPA"
 
 #: src/data/items.h
 msgid "GB SOUNDS"
@@ -26207,7 +26397,7 @@ msgstr "BOTE POLVOS"
 
 #: src/data/items.h
 msgid "MAGMA EMBLEM"
-msgstr ""
+msgstr "EMBLEMA MAGMA"
 
 #: src/data/items.h
 msgid "OLD SEA MAP"
@@ -55248,6 +55438,10 @@ msgid ""
 "turn. It has a high\n"
 "critical-hit ratio."
 msgstr ""
+"Ráfagas cortantes\n"
+"que golpean en el\n"
+"2.º turno. Suelen\n"
+"ser críticas."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -55313,6 +55507,10 @@ msgid ""
 "turn. Use it to fly\n"
 "to any known town."
 msgstr ""
+"Ataca en el 2.º\n"
+"turno. Sirve para\n"
+"volar a cualquier\n"
+"lugar conocido."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -55966,6 +56164,10 @@ msgid ""
 "absorbed energy in\n"
 "the 2nd turn."
 msgstr ""
+"Absorbe energía en\n"
+"el 1.er turno y la\n"
+"dispara contra el\n"
+"rival en el 2.º."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -56140,6 +56342,10 @@ msgid ""
 "Can also be used\n"
 "to exit dungeons."
 msgstr ""
+"Ataca en el 2.º\n"
+"turno. También\n"
+"sirve para salir\n"
+"de las cuevas."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -56221,6 +56427,10 @@ msgid ""
 "is certain to strike\n"
 "first."
 msgstr ""
+"Ataque tan rápido\n"
+"que casi no se ve.\n"
+"Siempre golpea\n"
+"primero."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -56603,6 +56813,9 @@ msgid ""
 "turn, then attacks\n"
 "in the 2nd turn."
 msgstr ""
+"Sube la DEFENSA en\n"
+"el 1.er turno y\n"
+"ataca en el 2.º."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -58496,6 +58709,10 @@ msgid ""
 "first turn and\n"
 "strikes next turn."
 msgstr ""
+"Se sumerge en el\n"
+"agua en el 1.er\n"
+"turno y ataca en\n"
+"el siguiente."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -59074,6 +59291,10 @@ msgid ""
 "2nd turn. It may\n"
 "paralyze the foe."
 msgstr ""
+"Salta sobre el\n"
+"rival en el 2.º\n"
+"turno. Puede\n"
+"paralizarlo."
 
 # LATAM v4.0
 #: src/move_descriptions.c
@@ -60023,7 +60244,7 @@ msgstr ""
 
 #: src/strings.c
 msgid "Welcome to the HALL OF FAME!"
-msgstr ""
+msgstr "¡Bienvenido al SALÓN DE LA FAMA!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -60270,6 +60491,8 @@ msgid ""
 "Where should the {STR_VAR_1}\n"
 "be placed?"
 msgstr ""
+"¿Dónde quieres colocar\n"
+"{STR_VAR_1}?"
 
 # LATAM v4.0
 #: src/strings.c
@@ -60290,12 +60513,16 @@ msgid ""
 "Deposit how many\n"
 "{STR_VAR_1}(s)?"
 msgstr ""
+"¿Cuántos {STR_VAR_1}\n"
+"quieres guardar?"
 
 #: src/strings.c
 msgid ""
 "Deposited {STR_VAR_2}\n"
 "{STR_VAR_1}(s)."
 msgstr ""
+"Guardaste {STR_VAR_2}\n"
+"{STR_VAR_1}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -60311,12 +60538,16 @@ msgid ""
 "Toss out how many\n"
 "{STR_VAR_1}(s)?"
 msgstr ""
+"¿Cuántos {STR_VAR_1}\n"
+"quieres tirar?"
 
 #: src/strings.c
 msgid ""
 "Threw away {STR_VAR_2}\n"
 "{STR_VAR_1}(s)."
 msgstr ""
+"Tiraste {STR_VAR_2}\n"
+"{STR_VAR_1}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -60551,7 +60782,7 @@ msgstr "No te queda sitio para más objetos.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid "{COLOR BLUE}Is there anything else I can do?"
-msgstr ""
+msgstr "{COLOR BLUE}¿Puedo ayudarte en algo más?"
 
 # LATAM v4.0
 #: src/strings.c
@@ -60585,6 +60816,8 @@ msgid ""
 "Turned over the {STR_VAR_1}シSス\n"
 "worth ¥{STR_VAR_3}."
 msgstr ""
+"Entregaste {STR_VAR_1}\n"
+"a cambio de ¥{STR_VAR_3}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -60714,6 +60947,8 @@ msgid ""
 "This can't be used until a new\n"
 "HM item is obtained.{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"No se puede usar hasta que\n"
+"consigas una nueva MO.{PAUSE_UNTIL_PRESS}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -60924,6 +61159,10 @@ msgid ""
 "use {STR_VAR_2}.\p"
 "And...{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"1, {PAUSE 0x0F}2 y{PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}{PLAY_SE SE_BALL_BOUNCE_1}¡puf!\p"
+"{STR_VAR_1} olvidó\n"
+"{STR_VAR_2}.\p"
+"Y...{PAUSE_UNTIL_PRESS}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -61011,18 +61250,24 @@ msgid ""
 "{STR_VAR_1}'s base {STR_VAR_2}\n"
 "stat was raised.{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"Subió {STR_VAR_2} base\n"
+"de {STR_VAR_1}.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} snapped out of its\n"
 "confusion.{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"{STR_VAR_1} ya no está\n"
+"confuso.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} got over its\n"
 "infatuation.{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"{STR_VAR_1} ya no está\n"
+"enamorado.{PAUSE_UNTIL_PRESS}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -61250,7 +61495,7 @@ msgstr "¿Qué quieres hacer con él?"
 
 #: src/strings.c
 msgid "No battling this way!"
-msgstr ""
+msgstr "¡Así no se puede luchar!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -61259,11 +61504,11 @@ msgstr "PS insuficientes..."
 
 #: src/strings.c
 msgid "Three {PKMN} are needed."
-msgstr ""
+msgstr "Se necesitan tres {PKMN}."
 
 #: src/strings.c
 msgid "{PKMN} can't be the same."
-msgstr ""
+msgstr "No se pueden repetir {PKMN}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -61434,7 +61679,7 @@ msgstr "Va a un lugar de cura."
 
 #: src/strings.c
 msgid "Dive underwater."
-msgstr ""
+msgstr "Sumergirse en el agua."
 
 # LATAM v4.0
 #: src/strings.c
@@ -61518,12 +61763,16 @@ msgid ""
 "Withdraw how many\n"
 "{STR_VAR_1}(s)?"
 msgstr ""
+"¿Cuántos {STR_VAR_1}\n"
+"quieres sacar?"
 
 #: src/strings.c
 msgid ""
 "Withdrew {STR_VAR_2}\n"
 "{STR_VAR_1}(s)."
 msgstr ""
+"Sacaste {STR_VAR_2}\n"
+"{STR_VAR_1}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -62051,12 +62300,12 @@ msgstr ","
 # LATAM v4.0
 #: src/strings.c
 msgid "Big guy"
-msgstr ""
+msgstr "grandote"
 
 # LATAM v4.0
 #: src/strings.c
 msgid "Big girl"
-msgstr ""
+msgstr "grandota"
 
 # LATAM v4.0
 #: src/strings.c
@@ -62243,7 +62492,7 @@ msgstr "Elige un papel pintado."
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} is selected."
-msgstr ""
+msgstr "Elegiste a {DYNAMIC 0x00}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -62257,7 +62506,7 @@ msgstr "¿Dejar en qué CAJA?"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} was deposited."
-msgstr ""
+msgstr "{DYNAMIC 0x00} se guardó."
 
 # LATAM v4.0
 #: src/strings.c
@@ -62271,11 +62520,11 @@ msgstr "¿Sueltas este POKéMON?"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} was released."
-msgstr ""
+msgstr "Liberaste a {DYNAMIC 0x00}."
 
 #: src/strings.c
 msgid "Bye-bye, {DYNAMIC 0x00}!"
-msgstr ""
+msgstr "¡Adiós, {DYNAMIC 0x00}!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -62284,7 +62533,7 @@ msgstr "Marca tu POKéMON."
 
 #: src/strings.c
 msgid "That's your last POKéMON!"
-msgstr ""
+msgstr "¡Es tu último POKéMON!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -62313,7 +62562,7 @@ msgstr "¿Hacer más cambios?"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} came back!"
-msgstr ""
+msgstr "¡{DYNAMIC 0x00} volvió!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -62352,11 +62601,11 @@ msgstr "¿Colocar en la MOCHILA?"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} is now held."
-msgstr ""
+msgstr "Ahora lleva {DYNAMIC 0x00}."
 
 #: src/strings.c
 msgid "Changed to {DYNAMIC 0x00}."
-msgstr ""
+msgstr "Cambiado por {DYNAMIC 0x00}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -62757,7 +63006,7 @@ msgstr "¿NOMBRE DE LA CAJA?"
 
 #: src/strings.c
 msgid "'s nickname?"
-msgstr ""
+msgstr ": ¿mote?"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63054,6 +63303,8 @@ msgid ""
 "{DYNAMIC 0x00} nature.\n"
 "Met in a trade."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Obtenido en un intercambio."
 
 #: src/strings.c
 msgid ""
@@ -63061,12 +63312,18 @@ msgid ""
 "Met in a fateful encounter when\n"
 "at {LV_2} {DYNAMIC 0x01}."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Encuentro fatídico\n"
+"con {LV_2} {DYNAMIC 0x01}."
 
 #: src/strings.c
 msgid ""
 "{DYNAMIC 0x00} nature.\n"
 "Met in {DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01}."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Encontrado en {DYNAMIC 0x02}\n"
+"con {LV_2} {DYNAMIC 0x01}."
 
 #: src/strings.c
 msgid ""
@@ -63074,6 +63331,9 @@ msgid ""
 "Apparently met in {DYNAMIC 0x02}\n"
 "at {LV_2} {DYNAMIC 0x01}."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Al parecer, encontrado en\n"
+"{DYNAMIC 0x02} con {LV_2} {DYNAMIC 0x01}."
 
 #: src/strings.c
 msgid ""
@@ -63081,6 +63341,9 @@ msgid ""
 "Hatched: {DYNAMIC 0x02}\n"
 "at {LV_2} {DYNAMIC 0x01}."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Eclosionó en {DYNAMIC 0x02}\n"
+"con {LV_2} {DYNAMIC 0x01}."
 
 #: src/strings.c
 msgid ""
@@ -63100,6 +63363,9 @@ msgid ""
 "encounter (hatched: {DYNAMIC 0x02}\n"
 "at {LV_2} {DYNAMIC 0x01})."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}. Encuentro\n"
+"fatídico (nació en {DYNAMIC 0x02}\n"
+"con {LV_2} {DYNAMIC 0x01})."
 
 #: src/strings.c
 msgid ""
@@ -63107,6 +63373,9 @@ msgid ""
 "a fateful encounter (hatched:\n"
 "{DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01})."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}. Al parecer,\n"
+"encuentro fatídico (eclosionó en\n"
+"{DYNAMIC 0x02} con {LV_2} {DYNAMIC 0x01})."
 
 # LATAM v4.0
 #: src/strings.c
@@ -63665,11 +63934,13 @@ msgstr ""
 
 #: src/strings.c
 msgid " was used on\n"
-msgstr ""
+msgstr " se usó en\n"
 
 #: src/strings.c
 msgid "'s level rose to\n"
 msgstr ""
+" subió al\n"
+"nivel "
 
 # LATAM v4.0
 #: src/strings.c
@@ -63706,10 +63977,12 @@ msgid ""
 "{DYNAMIC 0x00} forgot\n"
 "{DYNAMIC 0x01}.\p"
 msgstr ""
+"{DYNAMIC 0x00} olvidó\n"
+"{DYNAMIC 0x01}.\p"
 
 #: src/strings.c
 msgid "And‥\p"
-msgstr ""
+msgstr "Y‥\p"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63726,6 +63999,8 @@ msgid ""
 "{DYNAMIC 0x00} learned\n"
 "{DYNAMIC 0x01}!"
 msgstr ""
+"¡{DYNAMIC 0x00} aprendió\n"
+"{DYNAMIC 0x01}!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63769,11 +64044,11 @@ msgstr "Escribir"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} joined the chat!"
-msgstr ""
+msgstr "¡{DYNAMIC 0x00} se unió al chat!"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} left the chat."
-msgstr ""
+msgstr "{DYNAMIC 0x00} salió del chat."
 
 # LATAM v4.0
 #: src/strings.c
@@ -63785,6 +64060,8 @@ msgid ""
 "The LEADER, {DYNAMIC 0x00}, has\n"
 "left, ending the chat."
 msgstr ""
+"El LÍDER, {DYNAMIC 0x00}, se fue\n"
+"y el chat terminó."
 
 # LATAM v4.0
 #: src/strings.c
@@ -63812,7 +64089,7 @@ msgstr ""
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} saved the game."
-msgstr ""
+msgstr "{DYNAMIC 0x00} guardó la partida."
 
 # LATAM v4.0
 #: src/strings.c
@@ -63871,6 +64148,10 @@ msgid ""
 "achievement - the completion of\n"
 "the {DYNAMIC 0x01} POKéDEX."
 msgstr ""
+"Se otorga este documento en\n"
+"reconocimiento a tu magnífico\n"
+"logro: completar la POKéDEX\n"
+"{DYNAMIC 0x01}."
 
 # LATAM v4.0
 #: src/strings.c
@@ -63940,7 +64221,7 @@ msgstr " puntos"
 # LATAM v4.0
 #: src/strings.c
 msgid " time(s)"
-msgstr ""
+msgstr " vez/veces"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63967,6 +64248,8 @@ msgid ""
 "Awesome score! You've\n"
 "won {DYNAMIC 01} {DYNAMIC 00}!"
 msgstr ""
+"¡Gran puntuación! ¡Ganaste\n"
+"{DYNAMIC 01} {DYNAMIC 00}!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -64074,6 +64357,8 @@ msgid ""
 "The first-place winner gets\n"
 "this {DYNAMIC 00}!"
 msgstr ""
+"¡El primer puesto se lleva\n"
+"esta {DYNAMIC 00}!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -64108,6 +64393,10 @@ msgid ""
 "Your total amount of BERRY POWDER\n"
 "is {STR_VAR_2}.\p"
 msgstr ""
+"{PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}Conseguiste {STR_VAR_1} unidades de\n"
+"suave POLVO BAYA.{RESUME_MUSIC}\p"
+"Tu total de POLVO BAYA es\n"
+"de {STR_VAR_2}.\p"
 
 # LATAM v4.0
 #: src/strings.c
@@ -64165,7 +64454,7 @@ msgstr ""
 # LATAM v4.0
 #: src/strings.c
 msgid " times"
-msgstr ""
+msgstr " veces"
 
 # LATAM v4.0
 #: src/strings.c
@@ -64179,7 +64468,7 @@ msgstr "BAYA {STR_VAR_1}"
 
 #: src/strings.c
 msgid "Time:"
-msgstr ""
+msgstr "Tiempo:"
 
 # LATAM v4.0
 #: src/strings.c
@@ -64198,11 +64487,11 @@ msgstr "{STR_VAR_1}"
 
 #: src/strings.c
 msgid "min."
-msgstr ""
+msgstr "min."
 
 #: src/strings.c
 msgid "sec."
-msgstr ""
+msgstr "s."
 
 # LATAM v4.0
 #: src/strings.c
@@ -64241,7 +64530,7 @@ msgstr "Potencia"
 
 #: src/strings.c
 msgid "Pressing-Speed Rankings"
-msgstr ""
+msgstr "Récords de velocidad"
 
 # LATAM v4.0
 #: src/strings.c
@@ -65797,19 +66086,19 @@ msgstr "Comunicándose:"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} players"
-msgstr ""
+msgstr "{DYNAMIC 0x00} jugadores"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x01} player"
-msgstr ""
+msgstr "{DYNAMIC 0x01} jugador"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x02} players"
-msgstr ""
+msgstr "{DYNAMIC 0x02} jugadores"
 
 #: src/strings.c
 msgid "{DYNAMIC 0x03} players"
-msgstr ""
+msgstr "{DYNAMIC 0x03} jugadores"
 
 # LATAM v4.0
 #: src/strings.c src/union_room_message.c
@@ -65895,7 +66184,7 @@ msgstr ""
 
 #: src/strings.c
 msgid "{PAUSE 0x20}1, {PAUSE 0x0F}2, and {PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p"
-msgstr ""
+msgstr "{PAUSE 0x20}1, {PAUSE 0x0F}2 y {PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}‥ {PAUSE 0x0F}{PLAY_SE SE_BALL_BOUNCE_1}¡puf!\p"
 
 #: src/strings.c
 msgid ""
@@ -65904,6 +66193,10 @@ msgid ""
 "{STR_VAR_1}\n"
 "learned {STR_VAR_2}."
 msgstr ""
+"{STR_VAR_1} olvidó {STR_VAR_3}.\p"
+"Y‥\p"
+"¡{STR_VAR_1}\n"
+"aprendió {STR_VAR_2}!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -66382,36 +66675,44 @@ msgid ""
 "{DYNAMIC 0x00} nature.\n"
 "Apparently {DYNAMIC 0x02}at {LV_2} {DYNAMIC 0x01}."
 msgstr ""
+"Naturaleza {DYNAMIC 0x00}.\n"
+"Quizá {DYNAMIC 0x02}con {LV_2} {DYNAMIC 0x01}."
 
 #: src/strings.c
 msgid "You already have this TM.{PAUSE_UNTIL_PRESS}"
-msgstr ""
+msgstr "Ya tienes esta MT.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid "I'll throw in a PREMIER BALL, too.{PAUSE_UNTIL_PRESS}"
-msgstr ""
+msgstr "Te regalo también una HONORBOLA.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid "I'll throw in some Premier Balls, too.{PAUSE_UNTIL_PRESS}"
-msgstr ""
+msgstr "Te regalo también unas HONORBOLAS.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} turned friendly.\n"
 "The base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"{STR_VAR_1} es más amistoso.\n"
+"¡Bajó su {STR_VAR_2} base!{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} adores you!\n"
 "The base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"¡{STR_VAR_1} te adora!\n"
+"¡Bajó su {STR_VAR_2} base!{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} turned friendly.\n"
 "The base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}"
 msgstr ""
+"{STR_VAR_1} es más amistoso.\n"
+"¡Su {STR_VAR_2} base ya no baja!{PAUSE_UNTIL_PRESS}"
 
 # Bolsillo de la MOCHILA (el mismo nombre que en la AYUDA)
 #: src/strings.c
@@ -66768,11 +67069,11 @@ msgstr "PIRÁMIDE BATALLA"
 
 #: src/strings.c
 msgid "{COLOR RED}Hurry up, I'm missing the good stuff."
-msgstr ""
+msgstr "{COLOR RED}Date prisa, me pierdo lo mejor."
 
 #: src/strings.c
 msgid "{COLOR RED}Is there anything else I can do?"
-msgstr ""
+msgstr "{COLOR RED}¿Puedo ayudarte en algo más?"
 
 #: src/strings.c
 msgid ", "
@@ -66780,7 +67081,7 @@ msgstr ""
 
 #: src/strings.c
 msgid "and "
-msgstr ""
+msgstr "y "
 
 #: src/strings.c
 msgid "{START_BUTTON}KANTO MODE"
