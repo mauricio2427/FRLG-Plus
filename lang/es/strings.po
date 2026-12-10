@@ -3410,6 +3410,9 @@ msgid ""
 "sent out {B_LINK_PLAYER_MON2_NAME}!\l"
 "Go! {B_LINK_PLAYER_MON1_NAME}!"
 msgstr ""
+"¡{B_LINK_PARTNER_NAME} envió\n"
+"a {B_LINK_PLAYER_MON2_NAME}!\l"
+"¡Adelante, {B_LINK_PLAYER_MON1_NAME}!"
 
 #: src/battle_message.c
 msgid ""
@@ -3418,6 +3421,10 @@ msgid ""
 "{B_LINK_OPPONENT2_NAME}\n"
 "sent out {B_LINK_OPPONENT_MON2_NAME}!"
 msgstr ""
+"¡{B_LINK_OPPONENT1_NAME} envió\n"
+"a {B_LINK_OPPONENT_MON1_NAME}!\p"
+"¡{B_LINK_OPPONENT2_NAME} envió\n"
+"a {B_LINK_OPPONENT_MON2_NAME}!"
 
 #: src/battle_message.c
 msgid ""
@@ -3425,6 +3432,9 @@ msgid ""
 "sent out {B_LINK_OPPONENT_MON1_NAME}!\l"
 "{B_LINK_OPPONENT2_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!"
 msgstr ""
+"¡{B_LINK_OPPONENT1_NAME} envió\n"
+"a {B_LINK_OPPONENT_MON1_NAME}!\l"
+"¡{B_LINK_OPPONENT2_NAME} envió a {B_LINK_OPPONENT_MON2_NAME}!"
 
 #: src/battle_message.c
 msgid ""
@@ -3432,6 +3442,9 @@ msgid ""
 "{B_LINK_OPPONENT2_NAME}\n"
 "sent out {B_LINK_OPPONENT_MON2_NAME}!"
 msgstr ""
+"¡{B_LINK_OPPONENT1_NAME} envió a {B_LINK_OPPONENT_MON1_NAME}!\p"
+"¡{B_LINK_OPPONENT2_NAME} envió\n"
+"a {B_LINK_OPPONENT_MON2_NAME}!"
 
 #: src/battle_message.c
 msgid ""
@@ -29330,6 +29343,9 @@ msgid ""
 "currently under investigation. No detailed\n"
 "information is available at this time."
 msgstr ""
+"Es un POKéMON recién descubierto. Aún se\n"
+"está investigando, así que de momento\n"
+"no hay información detallada."
 
 #: src/data/pokemon/pokedex_text_fr.h
 msgid ""
@@ -32046,6 +32062,9 @@ msgid ""
 "ability to check the humidity and\n"
 "temperature."
 msgstr ""
+"Su hoja, de aroma agradable, sirve\n"
+"para medir la humedad y la\n"
+"temperatura."
 
 #: src/data/pokemon/pokedex_text_fr.h
 msgid ""
@@ -33757,6 +33776,9 @@ msgid ""
 "strength, it can even change surrounding\n"
 "landforms."
 msgstr ""
+"Es insolente por naturaleza. Tiene tanta\n"
+"fuerza que puede cambiar la forma del\n"
+"terreno que lo rodea."
 
 #: src/data/pokemon/pokedex_text_fr.h
 msgid ""
@@ -45884,6 +45906,8 @@ msgid ""
 "{DYNAMIC 0x00} had a marvelous battle\n"
 "with the CHAMPION, {DYNAMIC 0x01}."
 msgstr ""
+"{DYNAMIC 0x00} tuvo un gran combate\n"
+"contra el CAMPEÓN, {DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -45891,6 +45915,9 @@ msgid ""
 "while {DYNAMIC 0x02} countered with\n"
 "{DYNAMIC 0x03}."
 msgstr ""
+"Al final, {DYNAMIC 0x00} sacó a {DYNAMIC 0x01}\n"
+"y {DYNAMIC 0x02} respondió con\n"
+"{DYNAMIC 0x03}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -45898,6 +45925,8 @@ msgid ""
 "bit of power, {DYNAMIC 0x00} won\n"
 "the match."
 msgstr ""
+"Y, tras luchar con todas sus fuerzas,\n"
+"{DYNAMIC 0x00} ganó el combate."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -45934,6 +45963,9 @@ msgid ""
 "It was a hotly contested match that\n"
 "resulted in a {DYNAMIC 0x01}."
 msgstr ""
+"Se enfrentó a {DYNAMIC 0x00} en un COMBATE\n"
+"INDIVIDUAL. Fue un combate reñido que\n"
+"acabó en {DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -45941,6 +45973,9 @@ msgid ""
 "It was an extended match that resulted\n"
 "in a {DYNAMIC 0x01}."
 msgstr ""
+"Se enfrentó a {DYNAMIC 0x00} en un COMBATE\n"
+"DOBLE. Fue un combate largo que acabó\n"
+"en {DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -45948,6 +45983,9 @@ msgid ""
 "{DYNAMIC 0x02} and {DYNAMIC 0x03} in a\n"
 "MULTI BATTLE and got a {DYNAMIC 0x04}."
 msgstr ""
+"{DYNAMIC 0x00} y {DYNAMIC 0x01} lucharon\n"
+"contra {DYNAMIC 0x02} y {DYNAMIC 0x03}\n"
+"en un COMBATE MÚLTIPLE: {DYNAMIC 0x04}."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -45985,6 +46023,9 @@ msgid ""
 "{DYNAMIC 0x01} in {DYNAMIC 0x00} with\n"
 "{DYNAMIC 0x03} in {DYNAMIC 0x02}."
 msgstr ""
+"Tras pensarlo, cambió a {DYNAMIC 0x01}\n"
+"de {DYNAMIC 0x00} por {DYNAMIC 0x03}\n"
+"de {DYNAMIC 0x02}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -45992,40 +46033,53 @@ msgid ""
 "{DYNAMIC 0x01} in BOX “{DYNAMIC 0x00}” to\n"
 "the BOX “{DYNAMIC 0x02}.”"
 msgstr ""
+"Tras pensarlo, pasó a {DYNAMIC 0x01}\n"
+"de la CAJA “{DYNAMIC 0x00}” a\n"
+"la CAJA “{DYNAMIC 0x02}”."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Switched around {DYNAMIC 0x01} and\n"
 "{DYNAMIC 0x02} in {DYNAMIC 0x00}."
 msgstr ""
+"Intercambió de lugar a {DYNAMIC 0x01}\n"
+"y {DYNAMIC 0x02} en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid "Moved {DYNAMIC 0x01} in {DYNAMIC 0x00}."
-msgstr ""
+msgstr "Movió a {DYNAMIC 0x01} en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Switched {DYNAMIC 0x01} in {DYNAMIC 0x00}\n"
 "with {DYNAMIC 0x02} in the party."
 msgstr ""
+"Cambió a {DYNAMIC 0x01} de {DYNAMIC 0x00}\n"
+"por {DYNAMIC 0x02} del equipo."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Added {DYNAMIC 0x01} in {DYNAMIC 0x00}\n"
 "to the party."
 msgstr ""
+"Añadió a {DYNAMIC 0x01} de {DYNAMIC 0x00}\n"
+"al equipo."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Moved {DYNAMIC 0x00} from the party\n"
 "to {DYNAMIC 0x01}."
 msgstr ""
+"Pasó a {DYNAMIC 0x00} del equipo\n"
+"a {DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Moved a group of POKéMON in\n"
 "{DYNAMIC 0x00} to {DYNAMIC 0x01}."
 msgstr ""
+"Movió un grupo de POKéMON de\n"
+"{DYNAMIC 0x00} a {DYNAMIC 0x01}."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -46098,6 +46152,9 @@ msgid ""
 "{DYNAMIC 0x00} and bought one \n"
 "{DYNAMIC 0x01}."
 msgstr ""
+"Fue a la TIENDA POKéMON de\n"
+"{DYNAMIC 0x00} y compró\n"
+"{DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46105,6 +46162,9 @@ msgid ""
 "{DYNAMIC 0x00} and spent ¥{DYNAMIC 0x02} for\n"
 "items including {DYNAMIC 0x01}(s)."
 msgstr ""
+"Fue a la TIENDA POKéMON de\n"
+"{DYNAMIC 0x00} y gastó ¥{DYNAMIC 0x02} en\n"
+"objetos como {DYNAMIC 0x01}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46112,6 +46172,9 @@ msgid ""
 "{DYNAMIC 0x01} and sold {DYNAMIC 0x03} of\n"
 "the item {DYNAMIC 0x02}."
 msgstr ""
+"{DYNAMIC 0x00} fue a la TIENDA POKéMON de\n"
+"{DYNAMIC 0x01} y vendió\n"
+"{DYNAMIC 0x03} de {DYNAMIC 0x02}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46119,6 +46182,9 @@ msgid ""
 "the POKéMON MART in {DYNAMIC 0x00},\n"
 "worth ¥{DYNAMIC 0x02}."
 msgstr ""
+"Vendió objetos como {DYNAMIC 0x01} en\n"
+"la TIENDA POKéMON de {DYNAMIC 0x00},\n"
+"por ¥{DYNAMIC 0x02}."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -46172,18 +46238,24 @@ msgid ""
 "{DYNAMIC 0x05} managed to defeat the POKéMON\n"
 "{DYNAMIC 0x01} in {DYNAMIC 0x00}."
 msgstr ""
+"{DYNAMIC 0x05} logró derrotar al POKéMON\n"
+"{DYNAMIC 0x01} en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
 "Defeated {DYNAMIC 0x02} wild POKéMON including\n"
 "{DYNAMIC 0x01} in {DYNAMIC 0x00}."
 msgstr ""
+"Derrotó a {DYNAMIC 0x02} POKéMON salvajes,\n"
+"como {DYNAMIC 0x01}, en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
 "{DYNAMIC 0x05} managed to catch the POKéMON\n"
 "{DYNAMIC 0x03} in {DYNAMIC 0x00}."
 msgstr ""
+"{DYNAMIC 0x05} logró atrapar al POKéMON\n"
+"{DYNAMIC 0x03} en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46191,6 +46263,9 @@ msgid ""
 "{DYNAMIC 0x04} POKéMON including {DYNAMIC 0x03} here\n"
 "in {DYNAMIC 0x00}."
 msgstr ""
+"Lanzó POKé BALLS sin parar y atrapó\n"
+"{DYNAMIC 0x04} POKéMON, como {DYNAMIC 0x03}, aquí\n"
+"en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46198,6 +46273,9 @@ msgid ""
 "{DYNAMIC 0x01} and caught one {DYNAMIC 0x03}\n"
 "in {DYNAMIC 0x00}."
 msgstr ""
+"{DYNAMIC 0x05} derrotó al POKéMON\n"
+"{DYNAMIC 0x01} y atrapó un {DYNAMIC 0x03}\n"
+"en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46205,6 +46283,9 @@ msgid ""
 "and caught {DYNAMIC 0x04} POKéMON including\n"
 "{DYNAMIC 0x03} in {DYNAMIC 0x00}."
 msgstr ""
+"Derrotó al POKéMON {DYNAMIC 0x01}\n"
+"y atrapó {DYNAMIC 0x04} POKéMON, como\n"
+"{DYNAMIC 0x03}, en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46212,6 +46293,9 @@ msgid ""
 "{DYNAMIC 0x01} and caught one {DYNAMIC 0x03}\n"
 "in {DYNAMIC 0x00}."
 msgstr ""
+"{DYNAMIC 0x05} derrotó a {DYNAMIC 0x02} POKéMON, como\n"
+"{DYNAMIC 0x01}, y atrapó un {DYNAMIC 0x03}\n"
+"en {DYNAMIC 0x00}."
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46219,6 +46303,9 @@ msgid ""
 "{DYNAMIC 0x01} and caught {DYNAMIC 0x04} POKéMON\n"
 "including {DYNAMIC 0x03} in {DYNAMIC 0x00}."
 msgstr ""
+"Derrotó a {DYNAMIC 0x02} POKéMON, como\n"
+"{DYNAMIC 0x01}, y atrapó {DYNAMIC 0x04} POKéMON,\n"
+"como {DYNAMIC 0x03}, en {DYNAMIC 0x00}."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -46407,6 +46494,9 @@ msgid ""
 "{DYNAMIC 0x01}'s {DYNAMIC 0x02} with {DYNAMIC 0x03}\n"
 "and won {DYNAMIC 0x04}!"
 msgstr ""
+"¡Se enfrentó al {DYNAMIC 0x02} del LÍDER\n"
+"{DYNAMIC 0x01} ({DYNAMIC 0x00})\n"
+"con {DYNAMIC 0x03} y ganó {DYNAMIC 0x04}!"
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46414,6 +46504,9 @@ msgid ""
 "{DYNAMIC 0x01} with {DYNAMIC 0x02} and\n"
 "won {DYNAMIC 0x03}!"
 msgstr ""
+"¡Se enfrentó al {DYNAMIC 0x01} de\n"
+"{DYNAMIC 0x00}, del ALTO MANDO,\n"
+"con {DYNAMIC 0x02} y ganó {DYNAMIC 0x03}!"
 
 #: src/data/text/quest_log.h
 msgid ""
@@ -46421,6 +46514,9 @@ msgid ""
 "{DYNAMIC 0x01}'s {DYNAMIC 0x02} with {DYNAMIC 0x03}\n"
 "and won {DYNAMIC 0x04}!"
 msgstr ""
+"¡En {DYNAMIC 0x00}, se enfrentó al\n"
+"{DYNAMIC 0x02} de {DYNAMIC 0x01}\n"
+"con {DYNAMIC 0x03} y ganó {DYNAMIC 0x04}!"
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -46486,6 +46582,8 @@ msgid ""
 "And {PLAYER} saved the game at this\n"
 "location: {STR_VAR_1}."
 msgstr ""
+"Y {PLAYER} guardó la partida en\n"
+"este lugar: {STR_VAR_1}."
 
 # LATAM v4.0
 #: src/data/text/quest_log.h
@@ -50521,6 +50619,21 @@ msgid ""
 "Remember, TRAINERS, a good deed\n"
 "a day brings happiness to stay!"
 msgstr ""
+"¡Y ya registraste tu POKéTELE!\p"
+"¿Y cómo se usa?\n"
+"Pues te lo explico.\p"
+"Cuando registras un objeto del\n"
+"BOLSILLO de OBJ. CLAVE, puedes\l"
+"usarlo pulsando SELECT.\p"
+"Así tienes la POKéTELE a\n"
+"un solo botón.\p"
+"¡Para verme solo tienes que\n"
+"pulsar un botón!\p"
+"¡Tanta atención me da un poco\n"
+"de vergüenza!\p"
+"¡Bien, hasta la próxima!\p"
+"¡Ah, y recuerden que: las buenas\n"
+"acciones conquistan los corazones!"
 
 #: src/data/text/trainer_class_names.h
 msgid "{PKMN} TRAINER"
@@ -55089,12 +55202,16 @@ msgid ""
 "Turned on the power for the\n"
 "GB SOUNDS."
 msgstr ""
+"Se activaron los\n"
+"SONIDOS GB."
 
 #: src/item_use.c
 msgid ""
 "Turned off the power for the\n"
 "GB SOUNDS."
 msgstr ""
+"Se desactivaron los\n"
+"SONIDOS GB."
 
 # LATAM v4.0
 #: src/keyboard_text.c
@@ -59534,6 +59651,8 @@ msgid ""
 "This data can't be used in\n"
 "this version."
 msgstr ""
+"Estos datos no se pueden usar\n"
+"en esta versión."
 
 #: src/mystery_gift_menu.c
 msgid "テスト"
@@ -59548,6 +59667,8 @@ msgid ""
 "You have collected all STAMPs!\n"
 "Want to input a CARD as a prize?"
 msgstr ""
+"¡Reuniste todos los SELLOS!\n"
+"¿Quieres una TARJETA de premio?"
 
 #: src/naming_screen.c
 msgid "abcdef ."
@@ -59696,6 +59817,10 @@ msgid ""
 "\n"
 "$"
 msgstr ""
+"obtenido del padre de {DYNAMIC 0x03}.\n"
+"\n"
+"\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid ""
@@ -59704,12 +59829,18 @@ msgid ""
 "\n"
 "$"
 msgstr ""
+"era un viejo amigo de {DYNAMIC 0x03}.\n"
+"\n"
+"\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid ""
 "received from {DYNAMIC 0x03}\n"
 "$"
 msgstr ""
+"recibido de {DYNAMIC 0x03}\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid ""
@@ -59719,6 +59850,11 @@ msgid ""
 "\n"
 "$"
 msgstr ""
+"obtenido del padre de\n"
+"{JPN}{DYNAMIC 0x03}{ENG}.\n"
+"\n"
+"\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid ""
@@ -59727,22 +59863,31 @@ msgid ""
 "\n"
 "$"
 msgstr ""
+"era un viejo amigo de\n"
+"{JPN}{DYNAMIC 0x03}{ENG}.\n"
+"\n"
+"\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid ""
 "received from {JPN}{DYNAMIC 0x03}{ENG}\n"
 "$"
 msgstr ""
+"recibido de {JPN}{DYNAMIC 0x03}{ENG}\n"
+"$"
 
 #: src/orre_met_location_strings.c
 msgid "a distant land.$"
-msgstr ""
+msgstr "una tierra lejana.$"
 
 #: src/orre_met_location_strings.c
 msgid ""
 "A wondrously peculiar POKéMON EGG\n"
 "obtained from BRIGETTE at a nice place."
 msgstr ""
+"Extraño HUEVO de POKéMON que dio\n"
+"BRIGETTE en un lugar bonito."
 
 #: src/orre_met_location_strings.c
 msgid "AZUSA"
