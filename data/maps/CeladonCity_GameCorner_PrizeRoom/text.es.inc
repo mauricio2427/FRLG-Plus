@@ -27,6 +27,5 @@ CeladonCity_GameCorner_PrizeRoom_Text_YouWantTM::
 CeladonCity_GameCorner_PrizeRoom_Text_NeedMoreCoins::
     .string "Perdón, necesitas más FICHAS.$"
 
-@ TODO: sin traducir
 CeladonCity_GameCorner_PrizeRoom_Text_YouAlreadyHaveThisTM::
-    .string "You already have this TM.$"
+    .string "Esa MT ya la tienes.$"

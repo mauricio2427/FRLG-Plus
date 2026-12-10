@@ -44,17 +44,35 @@ EventScript_DontCutTree::
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_CutTreeDown::
+	.string "Parece que puedes CORTAR\n"
+	.string "este árbol.\p"
+	.string "¿Usas CORTE?$"
+.else
 Text_CutTreeDown::
 	.string "This tree looks like it can be CUT\n"
 	.string "down!\p"
 	.string "Would you like to CUT it?$"
+.endif
 
+.ifdef SPANISH
+Text_MonUsedMove::
+	.string "{STR_VAR_1} usó {STR_VAR_2}.$"
+.else
 Text_MonUsedMove::
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
+.endif
 
+.ifdef SPANISH
+Text_TreeCanBeCutDown::
+	.string "Parece que puedes CORTAR\n"
+	.string "este árbol.$"
+.else
 Text_TreeCanBeCutDown::
 	.string "This tree looks like it can be CUT\n"
 	.string "down!$"
+.endif
 
 EventScript_RockSmash::
 	goto_if_questlog EventScript_ReleaseEnd
@@ -108,13 +126,25 @@ EventScript_DontSmashRock::
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_UseRockSmash::
+	.string "Parece que se puede romper esta\n"
+	.string "roca. ¿Usas GOLPE ROCA?$"
+.else
 Text_UseRockSmash::
 	.string "This rock appears to be breakable.\n"
 	.string "Would you like to use ROCK SMASH?$"
+.endif
 
+.ifdef SPANISH
+Text_MonMaySmashRock::
+	.string "Es una roca muy dura, pero un\n"
+	.string "POKéMON podría hacerla añicos.$"
+.else
 Text_MonMaySmashRock::
 	.string "It's a rugged rock, but a POKéMON\n"
 	.string "may be able to smash it.$"
+.endif
 
 EventScript_StrengthBoulder::
 	goto_if_questlog EventScript_ReleaseEnd
@@ -157,23 +187,49 @@ EventScript_DontUseStrength::
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_UseStrength::
+	.string "Es una roca enorme, pero un\n"
+	.string "POKéMON podría moverla.\p"
+	.string "¿Usas FUERZA?$"
+.else
 Text_UseStrength::
 	.string "It's a big boulder, but a POKéMON\n"
 	.string "may be able to push it aside.\p"
 	.string "Would you like to use STRENGTH?$"
+.endif
 
+.ifdef SPANISH
+Text_MonUsedStrengthCanMoveBoulders::
+	.string "{STR_VAR_1} usó FUERZA.\p"
+	.string "La FUERZA de {STR_VAR_1} logró\n"
+	.string "desplazar la roca a un lado.$"
+.else
 Text_MonUsedStrengthCanMoveBoulders::
 	.string "{STR_VAR_1} used STRENGTH!\p"
 	.string "{STR_VAR_1}'s STRENGTH made it\n"
 	.string "possible to move boulders around!$"
+.endif
 
+.ifdef SPANISH
+Text_MonMayPushBoulder::
+	.string "Es una roca enorme, pero un\n"
+	.string "POKéMON podría apartarla.$"
+.else
 Text_MonMayPushBoulder::
 	.string "It's a big boulder, but a POKéMON\n"
 	.string "may be able to push it aside.$"
+.endif
 
+.ifdef SPANISH
+Text_StrengthMadeMovingBouldersPossible::
+	.string "Usar FUERZA permitió desplazar\n"
+	.string "la roca a un lado.$"
+.else
 Text_StrengthMadeMovingBouldersPossible::
 	.string "STRENGTH made it possible to move\n"
 	.string "boulders around.$"
+.endif
 
 EventScript_Waterfall::
 	goto_if_questlog EventScript_ReleaseEnd
@@ -196,16 +252,33 @@ EventScript_EndWaterfall:
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_WallOfWaterCrashingDown::
+	.string "Un muro de agua cae con un\n"
+	.string "rugido ensordecedor.$"
+.else
 Text_WallOfWaterCrashingDown::
 	.string "A wall of water is crashing down\n"
 	.string "with a mighty roar.$"
+.endif
 
+.ifdef SPANISH
+Text_UseWaterfall::
+	.string "Es una gran cascada.\n"
+	.string "¿Quieres usar CASCADA?$"
+.else
 Text_UseWaterfall::
 	.string "It's a large waterfall.\n"
 	.string "Would you like to use WATERFALL?$"
+.endif
 
+.ifdef SPANISH
+Text_MonUsedWaterfall::
+	.string "¡{STR_VAR_1} usó CASCADA!$"
+.else
 Text_MonUsedWaterfall::
 	.string "{STR_VAR_1} used WATERFALL.$"
+.endif
 
 EventScript_DeepWater::
 	lockall
@@ -256,38 +329,86 @@ EventScript_EndSurface:
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_MonMayGoUnderwater::
+	.string "Aquí el mar es profundo. Un POKéMON\n"
+	.string "podría sumergirse.$"
+.else
 Text_MonMayGoUnderwater::
 	.string "The sea is deep here. A POKéMON\n"
 	.string "may be able to go underwater.$"
+.endif
 
+.ifdef SPANISH
+Text_SeaIsDeepUseDive::
+	.string "Aquí el mar es profundo.\n"
+	.string "¿Quieres usar BUCEO?$"
+.else
 Text_SeaIsDeepUseDive::
 	.string "The sea is deep here.\n"
 	.string "Would you like to use DIVE?$"
+.endif
 
+.ifdef SPANISH
+Text_MonUsedDive::
+	.string "¡{STR_VAR_1} usó BUCEO!$"
+.else
 Text_MonUsedDive::
 	.string "{STR_VAR_1} used DIVE.$"
+.endif
 
+.ifdef SPANISH
+Text_MonMaySurface::
+	.string "La luz se filtra desde arriba.\n"
+	.string "Un POKéMON podría salir a la\l"
+	.string "superficie.$"
+.else
 Text_MonMaySurface::
 	.string "Light is filtering down from above.\n"
 	.string "A POKéMON may be able to surface.$"
+.endif
 
+.ifdef SPANISH
+Text_LightFilteringUseDive::
+	.string "La luz se filtra desde arriba.\n"
+	.string "¿Quieres usar BUCEO?$"
+.else
 Text_LightFilteringUseDive::
 	.string "Light is filtering down from above.\n"
 	.string "Would you like to use DIVE?$"
+.endif
 
+.ifdef SPANISH
+Text_DiveCantBeUsedHere::
+	.string "Hay un obstáculo arriba.\n"
+	.string "Aquí no se puede usar BUCEO.$"
+.else
 Text_DiveCantBeUsedHere::
 	.string "There is an obstacle above.\n"
 	.string "DIVE can't be used here.$"
+.endif
 
 EventScript_FailSweetScent::
 	msgbox Text_LooksLikeNothingHere, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+Text_LooksLikeNothingHere::
+	.string "Parece que aquí no hay nada…$"
+.else
 Text_LooksLikeNothingHere::
 	.string "Looks like there's nothing here…$"
+.endif
     
 EventScript_EnableAutoRun::
     msgbox AutoRunEnabled MSGBOX_SIGN
     end
+.ifdef SPANISH
+AutoRunEnabled:
+    .string "El Botón R activa o desactiva la\n"
+    .string "carrera automática. Ahora está\l"
+    .string "activada.$"
+.else
 AutoRunEnabled:
     .string "Pressing R toggles running by default.\nAuto running is now enabled.$"
+.endif

@@ -22,27 +22,21 @@ Text_SeismicTossTaught::
     .string "Espero que no tires la toalla.\n"
     .string "Sigue así.$"
 
-@ TODO: sin traducir
 Text_SeismicTossReteach::
-    .string "I see you still haven't tossed in\n"
-    .string "the towel when it comes to raising\l"
-    .string "your POKéMON.\p"
-    .string "The only thing you should toss is\n"
-    .string "another POKéMON with SEISMIC TOSS!\p"
-    .string "I can teach it to your POKéMON\n"
-    .string "again for ¥5000.$"
+    .string "Veo que aún no tiras la toalla\n"
+    .string "con la crianza de tus POKéMON.\p"
+    .string "¡Lo único que deberías tirar es\n"
+    .string "otro POKéMON con SÍSMICO!\p"
+    .string "Puedo enseñárselo a tu POKéMON\n"
+    .string "de nuevo por ¥5000.$"
 
-@ TODO: sin traducir
 Text_SeismicTossReteach2::
-    .string "Well, how about it?\n"
-    .string "Should I teach SEISMIC TOSS to\l"
-    .string "your POKéMON?$"
+    .string "¿Qué dices?\n"
+    .string "¿Le enseño SÍSMICO a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_SeismicTossNotEnoughMoney::
-    .string "I'm afraid I have to toss in\n"
-    .string "the towel on teaching your POKéMON\l"
-    .string "if you don't have ¥5000…$"
+    .string "Me temo que tendré que tirar\n"
+    .string "la toalla si no tienes ¥5000…$"
 
 PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone::
     .string "¿La PIEDRA LUNAR?\p"

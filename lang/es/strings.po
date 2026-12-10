@@ -23906,7 +23906,7 @@ msgstr ""
 
 #: src/data/items.h
 msgid "GB SOUNDS"
-msgstr ""
+msgstr "SONIDOS GB"
 
 #: src/data/items.h
 msgid "HP UP"
@@ -24239,7 +24239,7 @@ msgstr "ESC. CORAZÓN"
 
 #: src/data/items.h
 msgid "LINKBRACELET"
-msgstr ""
+msgstr "PULSERA LAZO"
 
 #: src/data/items.h
 msgid "ORANGE MAIL"
@@ -25297,7 +25297,7 @@ msgstr "PIEZAS DEVON"
 
 #: src/data/items.h
 msgid "SOOT SACK"
-msgstr ""
+msgstr "SACO HOLLÍN"
 
 # LATAM v4.0
 msgctxt "src/data/items.h"
@@ -26211,7 +26211,7 @@ msgstr ""
 
 #: src/data/items.h
 msgid "OLD SEA MAP"
-msgstr ""
+msgstr "MAPA VIEJO"
 
 #: src/data/master_trainers.h
 msgid "RENA"

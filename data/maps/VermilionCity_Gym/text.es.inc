@@ -1,14 +1,13 @@
-@ TODO: sin traducir
 VermilionCity_Gym_Text_LtSurgeIntro::
-    .string "Hey, kid! What do you think you're\n"
-    .string "doing here?\p"
-    .string "You won't live long in combat!\n"
-    .string "Not with your puny power!\p"
-    .string "I tell you, kid, electric POKéMON\n"
-    .string "saved me during the war!\p"
-    .string "They zapped my enemies into\n"
-    .string "paralysis!\p"
-    .string "The same as I'll do to you!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "¡Oye!\n"
+    .string "¿Pero qué haces?\p"
+    .string "¡No resistirás mucho luchando!\n"
+    .string "¡Seguro!\p"
+    .string "¡Los POKéMON ELÉCTRICOS\n"
+    .string "me salvaron en combate!\p"
+    .string "¡Paralizaron a mis enemigos!\p"
+    .string "¡Y eso mismo voy a hacer yo\n"
+    .string "contigo!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
 VermilionCity_Gym_Text_LtSurgePostBattle::
     .string "¡Te daré un pequeño consejo!\p"

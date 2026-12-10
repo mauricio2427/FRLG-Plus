@@ -34,11 +34,10 @@ FuchsiaCity_Text_WardensHomeSign::
     .string "CASA DEL GUARDIA\n"
     .string "DEL SAFARI$"
 
-@ TODO: sin traducir
 FuchsiaCity_Text_SafariZoneOfficeSign::
-    .string "POKéMON PARADISE!\n"
-    .string "Welcome to the SAFARI ZONE!\l"
-    .string "SAFARI ZONE OFFICE$"
+    .string "¡PARAÍSO POKéMON!\n"
+    .string "¡Bienvenido a la ZONA SAFARI!\l"
+    .string "OFICINA DE LA ZONA SAFARI$"
 
 FuchsiaCity_Text_GymSign::
     .string "LÍDER del GIMNASIO POKéMON\n"
@@ -80,7 +79,6 @@ FuchsiaCity_Text_KabutoSign::
     .string "a partir de un fósil.$"
 
 @ Unused. May have been meant to be the placeholder text for the zoo mons, similar to RB's "!" text
-@ TODO: sin traducir
 FuchsiaCity_Text_Ellipsis::
     .string "……$"
 
@@ -108,27 +106,24 @@ Text_SubstituteTaught::
     .string "¡Ay, lo que daría por acurrucarme\n"
     .string "en la panza de un KANGASKHAN!$"
 
-@ TODO: sin traducir
 Text_SubstituteReteach::
-    .string "I bet a KANGASKHAN's belly pouch\n"
-    .string "is so comfy and warm…\p"
-    .string "If only I could sub in for the\n"
-    .string "baby, we could take shifts!\p"
-    .string "I can teach SUBSTITUTE to one\n"
-    .string "of your POKéMON again for ¥5000!$"
+    .string "Seguro que la bolsa de KANGASKHAN\n"
+    .string "es cómoda y calentita…\p"
+    .string "¡Si pudiera sustituir a la cría,\n"
+    .string "podríamos turnarnos!\p"
+    .string "¡Puedo enseñarle SUSTITUTO otra vez\n"
+    .string "a uno de tus POKéMON por ¥5000!$"
 
-@ TODO: sin traducir
 Text_SubstituteReteach2::
-    .string "Want me to teach SUBSTITUTE to\n"
-    .string "one of your POKéMON?$"
+    .string "¿Quieres que le enseñe SUSTITUTO\n"
+    .string "a uno de tus POKéMON?$"
 
-@ TODO: sin traducir
 Text_SubstituteNotEnoughMoney::
-    .string "KANGASKHAN is rare, so if I want\n"
-    .string "to catch one, I need money for\l"
-    .string "lots of SAFARI ZONE trips.\p"
-    .string "I can't afford to teach SUBSTITUTE\n"
-    .string "for less than ¥5000 anymore!$"
+    .string "KANGASKHAN es raro, así que si\n"
+    .string "quiero atrapar uno, necesito dinero\l"
+    .string "para ir mucho a la ZONA SAFARI.\p"
+    .string "¡Ya no puedo enseñar SUSTITUTO\n"
+    .string "por menos de ¥5000!$"
 
 FuchsiaCity_Text_MyFatherIsGymLeader::
     .string "Mi padre es el LÍDER del GIMNASIO\n"

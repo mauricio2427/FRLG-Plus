@@ -85,9 +85,15 @@ FiveIsland_ResortGorgeous_House_EventScript_FirstReward::
 	release
 	end
 
+.ifdef SPANISH
+FiveIsland_ResortGorgeous_House_Text_ObtainedTheEgg::
+	.string "¡SEBASTIÁN le dio el HUEVO\n"
+	.string "a {PLAYER}!$"
+.else
 FiveIsland_ResortGorgeous_House_Text_ObtainedTheEgg::
 	.string "{PLAYER} received the EGG from\n"
 	.string "SEBASTIAN.$"
+.endif
 
 FiveIsland_ResortGorgeous_House_EventScript_NoRoomForEgg::
 	textcolor 0
@@ -99,9 +105,15 @@ FiveIsland_ResortGorgeous_House_EventScript_NoRoomForEgg::
 	release
 	end
 
+.ifdef SPANISH
+FiveIsland_ResortGorgeous_House_Text_ButlerPartyAppearsToBeFull::
+    .string "MAYORDOMO: Desafortunadamente,\n"
+    .string "parece que tiene el equipo lleno.$"
+.else
 FiveIsland_ResortGorgeous_House_Text_ButlerPartyAppearsToBeFull::
     .string "Butler: Your party appears to be\n"
     .string "unfortunately full.$"
+.endif
 
 FiveIsland_ResortGorgeous_House_EventScript_ButlerApproachPlayerNorth::
 	applymovement LOCALID_SELPHY, Common_Movement_WalkInPlaceFasterDown
@@ -193,12 +205,26 @@ FiveIsland_ResortGorgeous_House_EventScript_PaintingSelphy::
 	msgbox FiveIsland_ResortGorgeous_House_Text_SelphyWithCorsola, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+FiveIsland_ResortGorgeous_House_Text_WomanWithCorsola::
+	.string "Es una foto de una mujer\n"
+	.string "descansando en un balneario,\l"
+	.string "rodeada de POKéMON coral rosados.$"
+.else
 FiveIsland_ResortGorgeous_House_Text_WomanWithCorsola::
 	.string "It's a photo of a woman relaxing\n"
 	.string "at a resort surrounded by many\l"
 	.string "pink, coral POKéMON.$"
+.endif
 
+.ifdef SPANISH
+FiveIsland_ResortGorgeous_House_Text_SelphyWithCorsola::
+	.string "Es una foto de CONSU\n"
+	.string "descansando en un balneario,\l"
+	.string "rodeada de POKéMON coral rosados.$"
+.else
 FiveIsland_ResortGorgeous_House_Text_SelphyWithCorsola::
 	.string "It's a photo of SELPHY relaxing\n"
 	.string "at a resort surrounded by many\l"
 	.string "pink, coral POKéMON.$"
+.endif

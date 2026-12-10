@@ -71,8 +71,13 @@ PalletTown_RivalsHouse_EventScript_Squirtle::
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_Text_Squirtle:
+	.string "SQUIRTLE: ¡Squirtle squirt!$"
+.else
 PalletTown_RivalsHouse_Text_Squirtle:
 	.string "SQUIRTLE: Squirtle squirt!$"
+.endif
 
 PalletTown_RivalsHouse_EventScript_Charmander::
 	waitse
@@ -82,8 +87,13 @@ PalletTown_RivalsHouse_EventScript_Charmander::
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_Text_Charmander:
+	.string "CHARMANDER: ¡Char char!$"
+.else
 PalletTown_RivalsHouse_Text_Charmander:
 	.string "CHARMANDER: Char char!$"
+.endif
 
 PalletTown_RivalsHouse_EventScript_Bulbasaur::
 	waitse
@@ -93,8 +103,13 @@ PalletTown_RivalsHouse_EventScript_Bulbasaur::
 	release
 	end
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_Text_Bulbasaur:
+	.string "BULBASAUR: ¡Bulba! ¡Saur!$"
+.else
 PalletTown_RivalsHouse_Text_Bulbasaur:
 	.string "BULBASAUR: Bubba! Zoar!$"
+.endif
 
 PalletTown_RivalsHouse_EventScript_Daisy::
 	lock
@@ -335,29 +350,89 @@ PalletTown_RivalsHouse_Movement_FaceUp:
 	walk_in_place_faster_up
 	step_end
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_0:
+	.string "SQUIRTLE: ¡Squirt! ¡Squirtle!$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_0:
 	.string "SQUIRTLE: Squirt! Squirtle!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_1:
+	.string "CHARMANDER: ¡Charmander! ¡Char!$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_1:
 	.string "CHARMANDER: Charmander! Char!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_2:
+	.string "BULBASAUR: ¡Saur! ¡Bulba!$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_2:
 	.string "BULBASAUR: Zoar! Bubba!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_3:
+	.string "DALIA: El abuelo me pidió cuidar\n"
+	.string "a este {STR_VAR_1}, pero…\p"
+	.string "{STR_VAR_1} se aburre muchísimo\n"
+	.string "encerrado aquí en casa.\p"
+	.string "{PLAYER}, creo que sería mucho\n"
+	.string "más feliz viajando contigo.\p"
+	.string "¿Podrías llevarte a {STR_VAR_1}\n"
+	.string "en tus aventuras?$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_3:
 	.string "DAISY: Grandpa gave me this\n{STR_VAR_1} to look after, but…\p{STR_VAR_1}'s gotten terribly bored \ncooped up here at home.\p{PLAYER}, I think it would be much\nhappier traveling with you.\pWill you please take {STR_VAR_1}\nwith you on your adventures?$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_4:
+	.string "Lo entiendo, aunque {STR_VAR_1}\n"
+	.string "parece decepcionado.\p"
+	.string "Vuelve si cambias de opinión.$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_4:
 	.string "I understand, though {STR_VAR_1}\nlooks disappointed.\pPlease come back if you change\nyour mind.$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_5:
+	.string "Vaya, no tienes espacio para\n"
+	.string "llevarte a {STR_VAR_1}.\p"
+	.string "Esperaremos aquí hasta que\n"
+	.string "hagas sitio.$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_5:
 	.string "Oh, you have no room to take\n{STR_VAR_1} with you.\pWe'll wait here until you've\nmade some space.$"
+.endif
 
+.ifdef SPANISH
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_6:
 	.string "{STR_VAR_2}$"
+.else
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_6:
+	.string "{STR_VAR_2}$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_7:
+	.string "¡{PLAYER} recibió un {STR_VAR_1}\n"
+	.string "de manos de DALIA!$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_7:
 	.string "{PLAYER} received a {STR_VAR_1}\nfrom DAISY!$"
+.endif
 
+.ifdef SPANISH
+PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_8:
+	.string "DALIA: ¡Gracias, {PLAYER}!\p"
+	.string "¡Cuida bien a\n"
+	.string "{STR_VAR_1}!$"
+.else
 PalletTown_RivalsHouse_EventScript_GiveFinalStarter_Text_8:
 	.string "DAISY: Thank you, {PLAYER}!\pTake good care of\n{STR_VAR_1}!$"
+.endif

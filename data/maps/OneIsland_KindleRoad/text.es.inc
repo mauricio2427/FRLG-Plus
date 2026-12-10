@@ -1,7 +1,6 @@
-@ TODO: sin traducir
 OneIsland_KindleRoad_Text_MariaIntro::
-    .string "The weather's treacherous!\n"
-    .string "Perfect for a battle!$"
+    .string "¡Hace un tiempo traicionero!\n"
+    .string "¡El tiempo ideal para luchar!$"
 
 OneIsland_KindleRoad_Text_MariaDefeat::
     .string "¡Ayyyyyy!$"

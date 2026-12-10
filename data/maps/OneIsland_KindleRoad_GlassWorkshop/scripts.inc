@@ -282,6 +282,16 @@ OneIsland_KindleRoad_GlassWorkshop_EventScript_Sign::
 	msgbox OneIsland_KindleRoad_GlassWorkshop_Text_Sign, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_GoCollectAshWithThis:
+	.string "Esta zona está cubierta de ceniza\n"
+	.string "volcánica, ¡uf, uf!\p"
+	.string "Tengo un don especial, uf, uf.\p"
+	.string "Hago cristal con la ceniza volcánica\n"
+	.string "y fabrico objetos, uf, uf.\p"
+	.string "Ve a recoger ceniza con esto,\n"
+	.string "uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_GoCollectAshWithThis:
 	.string "This area is covered in volcanic ash,\n"
 	.string "huff-puff!\p"
@@ -289,7 +299,17 @@ OneIsland_KindleRoad_GlassWorkshop_Text_GoCollectAshWithThis:
 	.string "I make glass out of volcanic ash\n"
 	.string "and make items, huff-puff.\p"
 	.string "Go collect ashes with this,\nhuff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_ExplainSootSack:
+	.string "Lleva ese SACO HOLLÍN y camina\n"
+	.string "por los montones de ceniza, uf, uf.\p"
+	.string "Se irá llenando de ceniza\n"
+	.string "volcánica, uf, uf.\p"
+	.string "Cuando creas que tienes bastante,\n"
+	.string "vuelve aquí, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_ExplainSootSack:
 	.string "Just take that SOOT SACK and walk\n"
 	.string "through piles of ash, huff-puff.\p"
@@ -297,11 +317,27 @@ OneIsland_KindleRoad_GlassWorkshop_Text_ExplainSootSack:
 	.string " huff-puff.\p"
 	.string "Once you think you've collected a\ngood"
 	.string " amount, come back, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_LetsSeeCollectedAshes:
+	.string "¿Recogiste ceniza, uf, uf?\n"
+	.string "Déjame ver, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_LetsSeeCollectedAshes:
 	.string "Have you collected ashes, huff-puff?\n"
 	.string "Let me see, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshNeedX:
+	.string "Mmm…\n"
+	.string "No hay suficiente, uf, uf.\l"
+	.string "No puedo hacer nada con esto.\p"
+	.string "A ver… Tienes que caminar {STR_VAR_1}\n"
+	.string "pasos más para que te haga una\l"
+	.string "FLAUTA AZUL, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshNeedX:
 	.string "Hmmm…\n"
 	.string "There's not enough here, huff-puff.\l"
@@ -309,25 +345,64 @@ OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshNeedX:
 	.string "Let's see… {STR_VAR_1} is the number of\nsteps"
 	.string " you'll need to walk for me\lto make you"
 	.string " a BLUE FLUTE, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_WhichGlassItemWoudYouLike:
+	.string "¡Oh! ¡Tienes mucha ceniza,\n"
+	.string "uf, uf!\p"
+	.string "¡Te haré algo, uf, uf!\n"
+	.string "¿Cuál te gustaría, uf, uf?$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_WhichGlassItemWoudYouLike:
 	.string "Oh! You've got a lot of ashes,\n"
 	.string "huff-puff!\p"
 	.string "I'll make you something, huff-puff!\n"
 	.string "Which one would you like, huff-puff?$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_IsThatTheItemForYou:
+	.string "¿{STR_VAR_1}, uf, uf?\n"
+	.string "¿Es eso lo que quieres, uf, uf?$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_IsThatTheItemForYou:
 	.string "A {STR_VAR_1}, huff-puff?\n"
 	.string "Is that the one for you, huff-puff?$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_WhichWouldYouLike:
+	.string "¿Cuál te gustaría, uf, uf?$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_WhichWouldYouLike:
 	.string "Which one would you like, huff-puff?$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_IllMakeItemForYou:
+	.string "¡Entonces será {STR_VAR_1},\n"
+	.string "uf, uf!\p"
+	.string "¡Bien! Lo haré ahora mismo, uf, uf.\n"
+	.string "Espera un momento, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_IllMakeItemForYou:
 	.string "A {STR_VAR_1} it is, then,\nhuff-puff!\p"
 	.string "Okay! I'll make it now, huff-puff.\n"
 	.string "Just wait a little while, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshToMakeItem:
+	.string "¿{STR_VAR_1}, uf, uf?\p"
+	.string "Pero no hay suficiente ceniza\n"
+	.string "para hacerlo, uf, uf.\p"
+	.string "A ver… Tienes que caminar {STR_VAR_2}\n"
+	.string "pasos más por la ceniza volcánica\l"
+	.string "para que te lo haga, uf, uf.\p"
+	.string "¿Qué otro objeto quieres\n"
+	.string "que te haga, uf, uf?$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshToMakeItem:
 	.string "A {STR_VAR_1}, huff-puff?\p"
 	.string "There's not enough ash here to make\n"
@@ -337,27 +412,68 @@ OneIsland_KindleRoad_GlassWorkshop_Text_NotEnoughAshToMakeItem:
 	.string "for me to make that,\lhuff-puff.\p"
 	.string "Which item would you rather have\n"
 	.string "me make instead, huff-puff?$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_AllThatAshButDontWantAnything:
+	.string "Recogiste toda esa ceniza,\n"
+	.string "¿y no quieres nada, uf, uf?$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_AllThatAshButDontWantAnything:
 	.string "You've collected all that ash, but\nyou "
 	.string "don't want anything, huff-puff?$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_IveFinishedGlassItem:
+	.string "Ah, terminé tu {STR_VAR_1}.\n"
+	.string "Toma, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_IveFinishedGlassItem:
 	.string "Ah, I've finished your {STR_VAR_1}.\n"
 	.string "Take it, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_NoRoomInBag:
+	.string "¿Eh?\n"
+	.string "No tienes espacio en la MOCHILA.\p"
+	.string "Te lo guardaré, así que vuelve\n"
+	.string "más tarde, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_NoRoomInBag:
 	.string "Oh?\n"
 	.string "You've no room in your BAG, huff-puff.\p"
 	.string "I'll hold on to it, so come back later,\n"
 	.string "huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_HaventGotYourSootSack:
+	.string "¿Eh? No llevas tu SACO HOLLÍN,\n"
+	.string "uf, uf.\p"
+	.string "Tienes que llevarlo para recoger\n"
+	.string "ceniza volcánica, uf, uf.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_HaventGotYourSootSack:
 	.string "Hah? You haven't got your SOOT SACK\n"
 	.string "with you, huff-puff.\p"
 	.string "You have to keep it with you to collect\n"
 	.string "volcanic ash, huff-puff.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_FunToBlowGlassFlute:
+	.string "Soy aprendiz y estoy aprendiendo\n"
+	.string "a hacer objetos de cristal.\p"
+	.string "¿Sabías que la FLAUTA AZUL\n"
+	.string "despierta a los POKéMON que la oyen?\p"
+	.string "Pero, para mí, la flauta que mejor\n"
+	.string "suena para despertar POKéMON\l"
+	.string "es la POKéFLAUTA.\p"
+	.string "…Me pregunto si algún día\n"
+	.string "aprenderé a hacer una.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_FunToBlowGlassFlute:
 	.string "I'm an apprentice learning how to\n"
 	.string "make glass items from ash.\p"
@@ -368,13 +484,37 @@ OneIsland_KindleRoad_GlassWorkshop_Text_FunToBlowGlassFlute:
 	.string "POKéMON is the POKé FLUTE!\p"
 	.string "…I wonder if I'll ever learn to make\n"
 	.string "one of those.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_Girl:
+	.string "¡Mi tío también hace cosas de\n"
+	.string "cristal! Vive muy lejos, uf, uf.\p"
+	.string "¡Cuando fuimos a visitarlo vi un\n"
+	.string "POKéMON mareado y con manchas!$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_Girl:
 	.string "My uncle makes glass stuff too!\n"
 	.string "He lives far away, huff-puff.\p"
 	.string "I saw a dizzy, spotted POKéMON when\n"
 	.string "we went to visit him, huff-puff!$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_Sign:
+	.string "“Objetos de cristal disponibles”,\n"
+	.string "dice el cartel.\p"
+	.string "FLAUTA AZUL: Despierta a un\n"
+	.string "POKéMON dormido.\p"
+	.string "FL. AMARILLA: Quita la confusión\n"
+	.string "a un POKéMON.\p"
+	.string "FLAUTA ROJA: Quita el\n"
+	.string "enamoramiento a un POKéMON.\p"
+	.string "FL. BLANCA: Hace que aparezcan\n"
+	.string "más POKéMON salvajes.\p"
+	.string "FLAUTA NEGRA: Hace que aparezcan\n"
+	.string "menos POKéMON salvajes.$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_Sign:
 	.string "“Available Glass Items,”\n"
 	.string "the sign says.\p"
@@ -388,7 +528,14 @@ OneIsland_KindleRoad_GlassWorkshop_Text_Sign:
 	.string "appear more frequently.\p"
 	.string "BLACK FLUTE: Makes wild POKéMON\n"
 	.string "appear less frequently.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_KindleRoad_GlassWorkshop_Text_ReceivedFlute:
+	.string "¡{PLAYER} recibió\n"
+	.string "{STR_VAR_1}!$"
+.else
 OneIsland_KindleRoad_GlassWorkshop_Text_ReceivedFlute:
 	.string "{PLAYER} received the\n{STR_VAR_1}!$"
+.endif
 

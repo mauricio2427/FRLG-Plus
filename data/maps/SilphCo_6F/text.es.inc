@@ -17,10 +17,9 @@ SilphCo_6F_Text_ThatManIsSuchACoward::
     .string "¡Míralo!\n"
     .string "¡Es tan cobarde!$"
 
-@ TODO: sin traducir
 SilphCo_6F_Text_NeedsMeToLookAfterHim::
-    .string "He's so helpless, he needs\n"
-    .string "someone like me to look after him.$"
+    .string "¡Es tan indefenso que necesita\n"
+    .string "que alguien como yo lo cuide!$"
 
 SilphCo_6F_Text_RocketsTryingToConquerWorld::
     .string "¡El EQUIPO ROCKET conquistará\n"

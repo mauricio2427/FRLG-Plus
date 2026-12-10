@@ -94,8 +94,16 @@ SilphCo_6F_EventScript_SuperNerd::
 	msgbox SilphCo_6F_Text_SuperNerd, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_6F_Text_SuperNerd:
+	.string "¡Soy uno de los cuatro HERMANOS\n"
+	.string "SILPH!\p"
+	.string "¡Me aseguro de que el inventario\n"
+	.string "de la empresa cuadre!$"
+.else
 SilphCo_6F_Text_SuperNerd:
 	.string "I am one of the four SILPH\n"
     .string "BROTHERS!\p"
 	.string "I make sure the company inventory\n"
 	.string "counts are correct!$"
+.endif

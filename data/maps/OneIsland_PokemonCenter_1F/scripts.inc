@@ -405,6 +405,27 @@ OneIsland_PokemonCenter_1F_Movement_ScottExits::
 	walk_down
 	step_end
 
+.ifdef SPANISH
+OneIsland_PokemonCenter_1F_Text_ExcuseMe::
+	.string "¡Perdona!\n"
+	.string "No pude evitar escuchar.\p"
+	.string "Permíteme presentarme.\n"
+	.string "Me llamo SCOTT.\p"
+	.string "Viajo por todas partes en busca\n"
+	.string "de ENTRENADORES destacados.\p"
+	.string "En concreto, busco expertos\n"
+	.string "en combates POKéMON.\p"
+	.string "Hay un lugar al que me gustaría\n"
+	.string "invitar a alguien como tú.\p"
+	.string "¡Es la…\n"
+	.string "TORRE BATALLA!\p"
+	.string "Voy a CIUDAD CARMÍN a seguir\n"
+	.string "con mi búsqueda.\p"
+	.string "¡Le diré al barquero que te deje\n"
+	.string "zarpar a HOENN para que la veas\l"
+	.string "con tus propios ojos!\p"
+	.string "¡Bueno, nos vemos!$"
+.else
 OneIsland_PokemonCenter_1F_Text_ExcuseMe::
 	.string "Excuse me!\n"
 	.string "I couldn't help but overhear.\p"
@@ -424,6 +445,7 @@ OneIsland_PokemonCenter_1F_Text_ExcuseMe::
 	.string "you sail to HOENN and check it out\l"
 	.string "for yourself!\p"
 	.string "Well, I'll be seeing you!$"
+.endif
 
 OneIsland_PokemonCenter_1F_EventScript_ScottToLeft::
 	applymovement LOCALID_SCOTT, OneIsland_PokemonCenter_1F_Movement_ScottToLeft
@@ -440,8 +462,14 @@ OneIsland_PokemonCenter_1F_EventScript_ScottToRight::
 	waitmovement 0
 	return
 
+.ifdef SPANISH
+OneIsland_PokemonCenter_1F_Text_YoureTheChamp::
+	.string "¿Eres el CAMPEÓN de la LIGA\n"
+	.string "de KANTO?$"
+.else
 OneIsland_PokemonCenter_1F_Text_YoureTheChamp::
 	.string "You're the KANTO LEAGUE CHAMPION?$"
+.endif
 
 OneIsland_PokemonCenter_1F_EventScript_Scott::
 	msgbox OneIsland_PokemonCenter_1F_Text_ScottOnPhone
@@ -451,14 +479,28 @@ OneIsland_PokemonCenter_1F_EventScript_Scott::
 	release
 	end
 
+.ifdef SPANISH
+OneIsland_PokemonCenter_1F_Text_ScottOnPhone:
+	.string "…No estoy tan seguro de los\n"
+	.string "ENTRENADORES de aquí.\p"
+	.string "Creo que mejor recorreré\n"
+	.string "los pueblos de KANTO.$"
+.else
 OneIsland_PokemonCenter_1F_Text_ScottOnPhone:
 	.string "…I'm not so sure about the\n"
 	.string "TRAINERS here.\p"
 	.string "I think I'm going to roam the\n"
 	.string "towns in KANTO instead.$"
+.endif
 
+.ifdef SPANISH
+OneIsland_PokemonCenter_1F_Text_HeyOnCall:
+	.string "¡Oye! ¿No ves que estoy\n"
+	.string "hablando por teléfono?$"
+.else
 OneIsland_PokemonCenter_1F_Text_HeyOnCall:
 	.string "Hey! Can't you see I'm on a call?$"
+.endif
 
 OneIsland_PokemonCenter_1F_Movement_ScottToLeft::
 	walk_up

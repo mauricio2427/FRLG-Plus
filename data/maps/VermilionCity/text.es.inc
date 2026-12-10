@@ -92,27 +92,25 @@ VermilionCity_Text_BoardSeagallopRainbowPass::
     .string "¿Quieres subir a bordo del\n"
     .string "SURCAMAR?$"
 
-@ TODO: sin traducir
 VermilionCity_Text_OldSeaMapTakeYouToFarawayIsland::
-    .string "What do you have there?\n"
-    .string "A tattered old map, eh?\p"
-    .string "Let's have a look.\n"
+    .string "¿Qué tienes ahí?\n"
+    .string "Un mapa viejo y gastado, ¿eh?\p"
+    .string "Déjame ver.\n"
     .string "… … … … … …\p"
-    .string "Where you're trying to go is an\n"
-    .string "island that's far, far away.\p"
-    .string "I can take you there, but it'll\n"
-    .string "be a long trip.\p"
-    .string "Let me know when you're ready\n"
-    .string "to leave.$"
+    .string "Adonde quieres ir es una isla\n"
+    .string "que está muy, muy lejos.\p"
+    .string "Puedo llevarte, pero será\n"
+    .string "un viaje largo.\p"
+    .string "Avísame cuando estés\n"
+    .string "listo para partir.$"
 
-@ TODO: sin traducir
 VermilionCity_Text_OhEonTicketTakeYouToSouthernIsland::
-    .string "Oh! That's an EON TICKET!\n"
-    .string "Now that is rare.\p"
-    .string "It points to a tiny spit of an\n"
-    .string "island south of HOENN.\p"
-    .string "We'll be happy to take you to\n"
-    .string "SOUTHERN ISLAND anytime.$"
+    .string "¡Vaya, es el BOLETO EÓN!\n"
+    .string "¡Qué curioso!\p"
+    .string "Indica una pequeña isla al sur\n"
+    .string "de HOENN.\p"
+    .string "Estaremos encantados de llevarte\n"
+    .string "a ISLA SUR cuando quieras.$"
 
 VermilionCity_Text_OhMysticTicketTakeYouToNavelRock::
     .string "¡Vaya, es el MISTI-BOLETO!\n"
@@ -144,19 +142,19 @@ VermilionCity_Text_Seagallop12Departing::
     .string "El SURCAMAR VELOCE 12\n"
     .string "zarpará en breve.$"
 
-@ TODO: sin traducir
 VermilionCity_Text_Seagallop14Departing::
-    .string "Okay, everything's in order for you\n"
-    .string "to board a special ferry.\p"
-    .string "SEAGALLOP HI-SPEED 14 will be\n"
-    .string "departing immediately.$"
+    .string "Estupendo, todo está listo para\n"
+    .string "que subas a bordo de un ferry\l"
+    .string "muy especial.\p"
+    .string "El SURCAMAR VELOCE 14\n"
+    .string "zarpará en breve.$"
 
-@ TODO: sin traducir
 VermilionCity_Text_Seagallop13Departing::
-    .string "Okay, everything's in order for you\n"
-    .string "to board a special ferry to HOENN.\p"
-    .string "SEAGALLOP HI-SPEED 13 will be\n"
-    .string "departing immediately.$"
+    .string "Estupendo, todo está listo para\n"
+    .string "que subas a bordo de un ferry\l"
+    .string "muy especial a HOENN.\p"
+    .string "El SURCAMAR VELOCE 13\n"
+    .string "zarpará en breve.$"
 
 VermilionCity_Text_Route2AideHasPackageForYou::
     .string "¡Hola, {PLAYER}!\n"

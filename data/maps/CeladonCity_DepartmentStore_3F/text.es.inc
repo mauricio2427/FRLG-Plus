@@ -69,21 +69,18 @@ Text_CounterTaught::
     .string "CONTRAATAQUE que le enseñé\l"
     .string "a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_CounterReteach::
-    .string "Still working away at POKéMON?\n"
-    .string "I've moved onto the next big thing.\p"
-    .string "If you want, I can teach you\n"
-    .string "COUNTER again for ¥5000.$"
+    .string "¿Sigues con los POKéMON?\n"
+    .string "Yo ya pasé a lo siguiente.\p"
+    .string "Si quieres, puedo enseñarte\n"
+    .string "CONTRAATAQUE otra vez por ¥5000.$"
 
-@ TODO: sin traducir
 Text_CounterReteach2::
-    .string "Should I teach COUNTER to your\n"
-    .string "POKéMON?$"
+    .string "¿Le enseño CONTRAATAQUE\n"
+    .string "a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_CounterNotEnoughMoney::
-    .string "Kid, I need money for the next\n"
-    .string "big game that's coming out soon!\p"
-    .string "I can't help you out with COUNTER\n"
-    .string "if you can't help me out by paying.$"
+    .string "¡Chico, necesito dinero para el\n"
+    .string "próximo gran juego que va a salir!\p"
+    .string "No puedo ayudarte con CONTRAATAQUE\n"
+    .string "si tú no me ayudas pagando.$"

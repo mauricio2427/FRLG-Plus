@@ -79,6 +79,18 @@ CinnabarIsland_PokemonLab_Entrance_EventScript_TransferTentacoolToPC::
 	goto CinnabarIsland_PokemonLab_Entrance_EventScript_CheckHaveHM03
 	end
 
+.ifdef SPANISH
+CinnabarIsland_PokemonLab_Entrance_Text_Trapped::
+	.string "¿Eh? ¿Acaso no tienes…\n"
+	.string "un POKéMON que pueda hacer SURF?\p"
+	.string "Eso debe ser difícil para ti.\n"
+	.string "…\p"
+	.string "¡No te preocupes!\n"
+	.string "¡Te daré un TENTACOOL!\p"
+	.string "Atrapé demasiados y lo iba a\n"
+	.string "liberar, así que llévatelo.\l"
+	.string "¡Adelante!$"
+.else
 CinnabarIsland_PokemonLab_Entrance_Text_Trapped::
 	.string "Huh? Do you happen to…\n"
 	.string "not have a POKéMON that can SURF?\p"
@@ -89,10 +101,17 @@ CinnabarIsland_PokemonLab_Entrance_Text_Trapped::
 	.string "I just caught a little too many.\n"
 	.string "I was going to release it,\l"
 	.string "so take it. Go ahead!$"
+.endif
 
+.ifdef SPANISH
+CinnabarIsland_PokemonLab_Entrance_Text_ObtainedATentacool::
+	.string "¡{PLAYER} recibió\n"
+	.string "el TENTACOOL!$"
+.else
 CinnabarIsland_PokemonLab_Entrance_Text_ObtainedATentacool::
 	.string "{PLAYER} received\n"
 	.string "the TENTACOOL!$"
+.endif
 
 CinnabarIsland_PokemonLab_Entrance_EventScript_DrFujiPhoto::
 	msgbox CinnabarIsland_PokemonLab_Entrance_Text_PhotoOfLabFounderDrFuji, MSGBOX_SIGN

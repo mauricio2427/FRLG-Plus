@@ -66,23 +66,42 @@ SilphCo_5F_EventScript_WorkerM2::
 	msgbox SilphCo_5F_Text_WorkerM2, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_5F_Text_WorkerM2:
+	.string "¡Sinergia!\n"
+	.string "¡Disrupción!\l"
+	.string "¡Cambio de paradigma!$"
+.else
 SilphCo_5F_Text_WorkerM2:
 	.string "Synergy!\n"
 	.string "Disruption!\l"
 	.string "Paradigm shift!$"
+.endif
 
 SilphCo_5F_EventScript_WorkerF::
 	msgbox SilphCo_5F_Text_WorkerF, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_5F_Text_WorkerF:
+	.string "¿Soy yo o este tipo no está\n"
+	.string "diciendo nada en realidad?$"
+.else
 SilphCo_5F_Text_WorkerF:
 	.string "Is it just me or is this guy\n"
 	.string "not actually saying anything?$"
+.endif
 
 SilphCo_5F_EventScript_Scientist2::
 	msgbox SilphCo_5F_Text_Scientist2, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_5F_Text_Scientist2:
+	.string "¡E-es un visionario!\n"
+	.string "¡Tengo que tomar apuntes!$"
+.else
 SilphCo_5F_Text_Scientist2:
 	.string "He-he's a visionary!\n"
 	.string "I've got to take notes!$"
+.endif

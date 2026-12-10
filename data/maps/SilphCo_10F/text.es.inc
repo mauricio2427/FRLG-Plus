@@ -23,10 +23,9 @@ SilphCo_10F_Text_WaaaImScared::
     .string "¡Buaaaa!\n"
     .string "¡Tengo miedo!$"
 
-@ TODO: sin traducir
 SilphCo_10F_Text_KeepMeCryingASecret::
-    .string "I know you saw me crying before…\n"
-    .string "Please, don't tell anyone!$"
+    .string "Sé que antes me viste llorar…\n"
+    .string "¡Por favor, no se lo digas a nadie!$"
 
 SilphCo_10F_Text_FloorSign::
     .string "OFICINA CENTRAL DE SILPH S.A.\n"

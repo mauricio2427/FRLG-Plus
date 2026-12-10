@@ -116,7 +116,15 @@ EventScript_SafariZone_ExtensionSign::
 	msgbox Text_SafariZone_ExtensionSign, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+Text_SafariZone_ExtensionSign::
+	.string "¡Por fin terminó la ampliación\n"
+	.string "de la ZONA SAFARI!\p"
+	.string "¡La nueva ZONA 4 está justo\n"
+	.string "enfrente!$"
+.else
 Text_SafariZone_ExtensionSign::
 	.string "The SAFARI ZONE's expansion project\n"
 	.string "is finally complete!\p"
 	.string "The new AREA 4 is straight ahead!$"
+.endif

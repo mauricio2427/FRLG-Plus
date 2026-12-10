@@ -1,7 +1,6 @@
-@ TODO: sin traducir
 FourIsland_Text_IslandSign::
-    .string "FOUR ISLAND\n"
-    .string "The Cold, Blue, Floe Island$"
+    .string "ISLA QUARTA\n"
+    .string "La isla fría, azul y rara.$"
 
 FourIsland_Text_LoreleiHasReturned::
     .string "LORELEI volvió.\p"

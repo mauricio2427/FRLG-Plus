@@ -217,9 +217,20 @@ FarawayIsland_Interior_EventScript_HideMewWhenGrassCut::
 	releaseall
 	end
 
+.ifdef SPANISH
+FarawayIsland_Interior_Text_TheFeelingOfBeingWatchedFaded:
+	.string "La sensación de ser observado\n"
+	.string "desapareció…$"
+.else
 FarawayIsland_Interior_Text_TheFeelingOfBeingWatchedFaded:
 	.string "The feeling of being watched faded…$"
+.endif
 
+.ifdef SPANISH
+FarawayIsland_Interior_Text_Mew:
+	.string "Miuu…$"
+.else
 FarawayIsland_Interior_Text_Mew:
 	.string "Myuu…$"
+.endif
 	

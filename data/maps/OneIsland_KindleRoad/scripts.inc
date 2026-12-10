@@ -37,5 +37,11 @@ OneIsland_KindleRoad_EventScript_GlassWorkshopSign::
 	msgbox OneIsland_KindleRoad_Text_GlassWorkshopSign, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+OneIsland_KindleRoad_Text_GlassWorkshopSign:
+	.string "TALLER DE CRISTAL\n"
+	.string "“Cristal hecho con ceniza volcánica”$"
+.else
 OneIsland_KindleRoad_Text_GlassWorkshopSign:
 	.string "GLASS WORKSHOP\n“Making Glass Items from Fallen Ash”$"
+.endif

@@ -44,14 +44,14 @@ CeruleanCity_Text_ExplainFameCheckerSmellYa::
     .string "yo voy a mi ritmo.\p"
     .string "Si tienes tele, ahí te ves.$"
 
-@ TODO: sin traducir
 CeruleanCity_Text_GruntIntro::
-    .string "Hey! Stay out!\n"
-    .string "It's not your yard!\p"
-    .string "…Huh?\n"
-    .string "Me?\p"
-    .string "I'm an innocent bystander!\n"
-    .string "Don't you believe me?{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}$"
+    .string "¡Oye! ¡Fuera de aquí!\n"
+    .string "¡Esto no te pertenece!\p"
+    .string "¿Quién?\n"
+    .string "¿Yo?\p"
+    .string "¡Soy un ciudadano común\n"
+    .string "y corriente!\l"
+    .string "¿No me crees?{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}$"
 
 CeruleanCity_Text_GruntDefeat::
     .string "SOLDADO: ¡Alto! ¡Me rindo!\n"

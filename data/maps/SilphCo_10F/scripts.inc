@@ -37,16 +37,41 @@ SilphCo_10F_EventScript_WorkerBro::
 	msgbox SilphCo_10F_Text_WorkerBro, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_10F_Text_WorkerBro:
+	.string "¡Soy uno de los cuatro HERMANOS\n"
+	.string "SILPH!\p"
+	.string "¡Soy el conserje!\n"
+	.string "¡Mantengo todo este lugar reluciente!$"
+.else
 SilphCo_10F_Text_WorkerBro:
 	.string "I am one of the four SILPH\n"
     .string "BROTHERS!\p"
 	.string "I'm a janitor!\n"
 	.string "I keep this whole place sparkling!$"
+.endif
 
 SilphCo_10F_EventScript_WorkerM::
 	msgbox SilphCo_10F_Text_WorkerM, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_10F_Text_WorkerM:
+	.string "¡Ah!\n"
+	.string "¡Me asustaste!\p"
+	.string "…\n"
+	.string "¿Que qué hago?\l"
+	.string "…Vale, me pillaste.\p"
+	.string "Nunca quise ser oficinista,\n"
+	.string "¡quería ser artista!\p"
+	.string "Estoy cambiando algunos cuadros\n"
+	.string "de aquí por algunos míos para\l"
+	.string "ver si a la gente le gustan.\p"
+	.string "Tranquilo, estoy guardando los\n"
+	.string "cuadros viejos en el almacén.\p"
+	.string "Nunca me llevaría a casa unas\n"
+	.string "obras tan poco originales.$"
+.else
 SilphCo_10F_Text_WorkerM:
 	.string "Ahh!\n"
 	.string "You startled me!\p"
@@ -62,6 +87,7 @@ SilphCo_10F_Text_WorkerM:
 	.string "paintings in storage.\p"
 	.string "I'd never take such derivative\n"
 	.string "work home for myself.$"
+.endif
 
 SilphCo_10F_EventScript_Painting::
 	goto_if_unset FLAG_HIDE_SAFFRON_CIVILIANS, SilphCo_10F_EventScript_NewPainting
@@ -72,6 +98,12 @@ SilphCo_10F_EventScript_NewPainting::
 	msgbox SilphCo_10F_Text_NewPainting, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+SilphCo_10F_Text_NewPainting:
+	.string "Es un cuadro precioso de un paisaje\n"
+	.string "frondoso y verde al atardecer.$"
+.else
 SilphCo_10F_Text_NewPainting:
 	.string "It's a gorgeous painting of a lush,\n"
 	.string "verdant landscape at sunset.$"
+.endif

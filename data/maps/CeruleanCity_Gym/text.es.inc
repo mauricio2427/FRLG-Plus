@@ -1,12 +1,12 @@
-@ TODO: sin traducir
 CeruleanCity_Gym_Text_MistyIntro::
-    .string "Hi, you're a new face!\p"
-    .string "Only those TRAINERS who have a\n"
-    .string "policy about POKéMON can turn pro.\p"
-    .string "What is your approach when you\n"
-    .string "catch and train POKéMON?\p"
-    .string "My policy is an all-out offensive\n"
-    .string "with WATER-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "¡Hola! ¡Tú no eres de por aquí!\p"
+    .string "¡Los ENTRENADORES profesionales\n"
+    .string "deben tener una estrategia para\l"
+    .string "sus POKéMON!\p"
+    .string "¿Qué táctica sigues tú para\n"
+    .string "atrapar y entrenar POKéMON?\p"
+    .string "¡Mi táctica es la ofensiva total\n"
+    .string "con los POKéMON de tipo AGUA!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
 CeruleanCity_Gym_Text_ExplainTM03::
     .string "¡La MT03 enseña PULSO DE AGUA!\p"

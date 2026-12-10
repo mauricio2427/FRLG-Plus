@@ -18,24 +18,20 @@ Text_DoubleEdgeTaught::
     .string "POKéMON!\p"
     .string "¡Vamos, acaba con todos!$"
 
-@ TODO: sin traducir
 Text_DoubleEdgeReteach::
-    .string "Back again?\p"
-    .string "I'll teach you the DOUBLE-EDGE\n"
-    .string "technique again, but it'll cost\l"
-    .string "you ¥5000.$"
+    .string "¿Otra vez por aquí?\p"
+    .string "Te enseñaré la técnica DOBLE FILO\n"
+    .string "de nuevo, pero te costará ¥5000.$"
 
-@ TODO: sin traducir
 Text_DoubleEdgeReteach2::
-    .string "Would you like me to teach that\n"
-    .string "technique?$"
+    .string "¿Quieres que te enseñe\n"
+    .string "esa técnica?$"
 
-@ TODO: sin traducir
 Text_DoubleEdgeNotEnoughMoney::
-    .string "Hey! You don't have enough money\n"
-    .string "to pay for this!\p"
-    .string "If you want to learn DOUBLE-EDGE\n"
-    .string "again, come back with ¥5000!$"
+    .string "¡Oye! ¡No tienes suficiente dinero\n"
+    .string "para pagar esto!\p"
+    .string "Si quieres aprender DOBLE FILO\n"
+    .string "otra vez, ¡vuelve con ¥5000!$"
 
 VictoryRoad_3F_Text_GeorgeIntro::
     .string "¡Los rumores hablan de un\n"

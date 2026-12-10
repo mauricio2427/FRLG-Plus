@@ -57,35 +57,66 @@ SilphCo_4F_EventScript_BaldingMan::
 	msgbox SilphCo_4F_Text_BaldingMan, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_4F_Text_BaldingMan:
+	.string "Mi compañera de oficina trae la\n"
+	.string "comida que peor huele del mundo.\p"
+	.string "Ojalá se fuera a almorzar\n"
+	.string "a otro sitio.$"
+.else
 SilphCo_4F_Text_BaldingMan:
 	.string "My office mate brings the most\n"
 	.string "disgusting-smelling food.\p"
 	.string "I wish she would take her lunch\n"
 	.string "break somewhere else.$"
+.endif
 
 SilphCo_4F_EventScript_WorkerF::
 	msgbox SilphCo_4F_Text_WorkerF, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_4F_Text_WorkerF:
+	.string "Entre tú y yo, intento impresionar\n"
+	.string "a mi compañero de oficina.\p"
+	.string "¡Le toca un ascenso, y quiero ser\n"
+	.string "la primera en quien piense\l"
+	.string "para ascender!$"
+.else
 SilphCo_4F_Text_WorkerF:
 	.string "Between you and me, I'm trying\n"
 	.string "to impress my office mate.\p"
 	.string "He's due for a promotion, and I\n"
 	.string "want to be the first one he thinks\l"
 	.string "to promote!$"
+.endif
 
 SilphCo_4F_EventScript_WorkerM2::
 	msgbox SilphCo_4F_Text_WorkerM2, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_4F_Text_WorkerM2:
+	.string "Estoy en mi descanso, chico.\n"
+	.string "Ahora no puedo darte un recorrido.$"
+.else
 SilphCo_4F_Text_WorkerM2:
 	.string "I'm on my break, kid.\n"
 	.string "I can't give you a tour now.$"
+.endif
 
 SilphCo_4F_EventScript_Scientist::
 	msgbox SilphCo_4F_Text_Scientist, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_4F_Text_Scientist:
+	.string "¿Qué? ¿Por qué me miras así?\p"
+	.string "¿Que aquí había un CIENTÍFICO del\n"
+	.string "EQUIPO ROCKET durante la toma?\p"
+	.string "Bueno, está claro que no soy él.\n"
+	.string "Seguro que somos muy distintos.$"
+.else
 SilphCo_4F_Text_Scientist:
 	.string "What? Why are you looking at\n"
 	.string "me like that?\p"
@@ -93,6 +124,7 @@ SilphCo_4F_Text_Scientist:
 	.string "in here during the takeover?\p"
 	.string "Well, I'm obviously not him.\n"
 	.string "We must look completely different.$"
+.endif
 
 SilphCo_4F_EventScript_Painting::
 	goto_if_unset FLAG_HIDE_SAFFRON_CIVILIANS, SilphCo_4F_EventScript_NewPainting
@@ -103,6 +135,12 @@ SilphCo_4F_EventScript_NewPainting::
 	msgbox SilphCo_4F_Text_NewPainting, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+SilphCo_4F_Text_NewPainting:
+	.string "Es un cuadro precioso de un POKéMON\n"
+	.string "nadando en un paraíso submarino.$"
+.else
 SilphCo_4F_Text_NewPainting:
 	.string "It's a gorgeous painting of a POKéMON\n"
 	.string "swimming in an underwater paradise.$"
+.endif

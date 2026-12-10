@@ -1407,198 +1407,495 @@ TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords::
 	releaseall
 	end
 
+.ifdef SPANISH
+CableClub_Text_WelcomeWhichCableClubService::
+	.string "Este es el CLUB del CABLE\n"
+	.string "POKéMON.\p"
+	.string "¿Qué podemos hacer por ti?$"
+.else
 CableClub_Text_WelcomeWhichCableClubService::
 	.string "Welcome to the POKéMON CABLE\n"
 	.string "CLUB.\p"
 	.string "Which of our services do you wish\n"
 	.string "to use?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_WhichService::
+	.string "¿Qué servicio quieres usar?$"
+.else
 CableClub_Text_WhichService::
 	.string "Which of our services do you wish\n"
 	.string "to use?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_TradeMonsUsingLinkCable::
+	.string "Intercambiar PKMN con otro jugador\n"
+	.string "usando el cable Game Link de GBA.$"
+.else
 CableClub_Text_TradeMonsUsingLinkCable::
 	.string "Trade POKéMON with another player\n"
 	.string "using a GBA Game Link cable.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_BattleUsingLinkCable::
+	.string "Usando el cable Game Link de GBA,\n"
+	.string "podrás luchar contra alguien.$"
+.else
 CableClub_Text_BattleUsingLinkCable::
 	.string "You may battle another TRAINER\n"
 	.string "using a GBA Game Link cable.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NeedTwoMonsForDoubleBattle::
+	.string "Para un COMBATE DOBLE, necesitas\n"
+	.string "tener al menos dos POKéMON.$"
+.else
 CableClub_Text_NeedTwoMonsForDoubleBattle::
 	.string "For a DOUBLE BATTLE, you must\n"
 	.string "have at least two POKéMON.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NeedTwoMonsToTrade::
+	.string "Para intercambiar POKéMON,\n"
+	.string "necesitas tener al menos dos.$"
+.else
 CableClub_Text_NeedTwoMonsToTrade::
 	.string "For trading, you must have at\n"
 	.string "least two POKéMON with you.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_CantTradeEnigmaBerry::
+	.string "Los POKéMON que tengan BAYAS\n"
+	.string "{STR_VAR_1} no se pueden intercambiar.$"
+.else
 CableClub_Text_CantTradeEnigmaBerry::
 	.string "A POKéMON holding the {STR_VAR_1}\n"
 	.string "BERRY can't be traded.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PleaseWaitBCancel::
+	.string "Espera unos instantes.\n"
+	.string "Oprime el Botón B para cancelar.$"
+.else
 CableClub_Text_PleaseWaitBCancel::
 	.string "Please wait.\n"
 	.string "… … B Button: Cancel$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_WhenAllPlayersReadyAConfirmBCancel::
+	.string "Cuando todos estén listos...\n"
+	.string "Botón A: confirmar\l"
+	.string "Botón B: cancelar$"
+.else
 CableClub_Text_WhenAllPlayersReadyAConfirmBCancel::
 	.string "When all players are ready…\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_StartLinkWithXPlayersAConfirmBCancel::
+	.string "Comenzar la conexión con los\n"
+	.string "siguientes jugadores: {STR_VAR_1}...\l"
+	.string "Botón A: confirmar\l"
+	.string "Botón B: cancelar$"
+.else
 CableClub_Text_StartLinkWithXPlayersAConfirmBCancel::
 	.string "Start link with {STR_VAR_1} players.\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_AwaitingLinkupBCancel::
+	.string "Esperando conexión...\n"
+	.string "Botón B: cancelar$"
+.else
 CableClub_Text_AwaitingLinkupBCancel::
 	.string "Awaiting linkup…\n"
 	.string "… … B Button: Cancel$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PleaseEnter::
+	.string "Adelante.$"
+.else
 CableClub_Text_PleaseEnter::
 	.string "Please enter.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_DirectYouToYourRoom::
+	.string "Te voy a llevar a tu sala.$"
+.else
 CableClub_Text_DirectYouToYourRoom::
 	.string "I'll direct you to your room now.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_SomeoneIsNotReadyToLink::
+	.string "Uno de los jugadores no está listo\n"
+	.string "para realizar la conexión.\p"
+	.string "Vuelve cuando todos estén listos.$"
+.else
 CableClub_Text_SomeoneIsNotReadyToLink::
 	.string "Someone is not ready to link.\p"
 	.string "Please come back after everyone\n"
 	.string "has made preparations.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_LinkErrorPleaseReset::
+	.string "Error de conexión... Comprueba el\n"
+	.string "cable Game Link, apaga la consola\l"
+	.string "(OFF) y vuelve a encenderla (ON).$"
+.else
 CableClub_Text_LinkErrorPleaseReset::
 	.string "Sorry, we have a link error…\n"
 	.string "Please reset and try again.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PlayersMadeDifferentSelections::
+	.string "Los demás jugadores parecen haber\n"
+	.string "seleccionado opciones diferentes.$"
+.else
 CableClub_Text_PlayersMadeDifferentSelections::
 	.string "The link partners appear to have\n"
 	.string "made different selections.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PleaseVisitAgain::
+	.string "Vuelve cuando quieras.$"
+.else
 CableClub_Text_PleaseVisitAgain::
 	.string "Please do visit again.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_IncorrectNumberOfParticipants::
+	.string "El número de jugadores no es\n"
+	.string "correcto.$"
+.else
 CableClub_Text_IncorrectNumberOfParticipants::
 	.string "The number of participants is\n"
 	.string "incorrect.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_CantSingleBattleWithXPlayers::
+	.string "No se puede jugar al modo de\n"
+	.string "combate INDIVIDUAL con {STR_VAR_1}\l"
+	.string "jugadores.$"
+.else
 CableClub_Text_CantSingleBattleWithXPlayers::
 	.string "The SINGLE BATTLE Mode can't be\n"
 	.string "played by {STR_VAR_1} players.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_CantDoubleBattleWithXPlayers::
+	.string "No se puede jugar al modo de\n"
+	.string "combate DOBLE con {STR_VAR_1} jugadores.$"
+.else
 CableClub_Text_CantDoubleBattleWithXPlayers::
 	.string "The DOUBLE BATTLE Mode can't be\n"
 	.string "played by {STR_VAR_1} players.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NeedFourPlayers::
+	.string "Se necesitan cuatro jugadores para\n"
+	.string "jugar a este modo de combate.$"
+.else
 CableClub_Text_NeedFourPlayers::
 	.string "There must be four players to play\n"
 	.string "this Battle Mode.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PleaseConfirmNumberAndRestart::
+	.string "Confirma el número de jugadores\n"
+	.string "y vuelve a empezar.$"
+.else
 CableClub_Text_PleaseConfirmNumberAndRestart::
 	.string "Please confirm the number of\n"
 	.string "players and start again.$"
+.endif
 
+.ifdef SPANISH
+Text_TerminateLinkIfYouLeaveRoom::
+	.string "Si sales de la sala, se pondrá fin\n"
+	.string "a la conexión. ¿Estás de acuerdo?$"
+.else
 Text_TerminateLinkIfYouLeaveRoom::
 	.string "The link will be terminated if you\n"
 	.string "leave the room. Is that okay?$"
+.endif
 
+.ifdef SPANISH
+Text_TerminateLinkConfirmation::
+	.string "Finalizando conexión... \n"
+	.string "Te acompañamos fuera de la sala.\l"
+	.string "Espera un momento.$"
+.else
 Text_TerminateLinkConfirmation::
 	.string "Terminating link…\n"
 	.string "You will be escorted out of\l"
 	.string "the room. Please wait.$"
+.endif
 
+.ifdef SPANISH
+Text_TrainerTooBusyToNotice::
+	.string "Este ENTRENADOR no te hace\n"
+	.string "ni caso...$"
+.else
 Text_TrainerTooBusyToNotice::
 	.string "This TRAINER is too busy to\n"
 	.string "notice…$"
+.endif
 
+.ifdef SPANISH
+Text_LookedAtPlayersTrainerCard::
+	.string "¡Bingo! ¡Puedes mirar la FICHA\n"
+	.string "de ENTRENADOR de {STR_VAR_1}!$"
+.else
 Text_LookedAtPlayersTrainerCard::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
 	.string "TRAINER CARD!$"
+.endif
 
+.ifdef SPANISH
+Text_LookedAtPlayersTrainerCardColored::
+	.string "¡Bingo! ¡Puedes mirar la FICHA\n"
+	.string "de ENTRENADOR de {STR_VAR_1}!\p"
+	.string "¡Es de color {STR_VAR_2}!$"
+.else
 Text_LookedAtPlayersTrainerCardColored::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
 	.string "TRAINER CARD!\p"
 	.string "It's a {STR_VAR_2} card!$"
+.endif
 
+.ifdef SPANISH
+Text_TakeSeatStartBattle::
+	.string "Puedes comenzar el combate.$"
+.else
 Text_TakeSeatStartBattle::
 	.string "Please take your seat and start\n"
 	.string "your battle.$"
+.endif
 
+.ifdef SPANISH
+Text_TakeSeatStartTrade::
+	.string "Puedes comenzar el intercambio.$"
+.else
 Text_TakeSeatStartTrade::
 	.string "Please take your seat and start\n"
 	.string "your trade.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_TrainerCardDataOverwritten::
+	.string "Se van a sobrescribir los datos\n"
+	.string "de la FICHA de ENTRENADOR.$"
+.else
 CableClub_Text_TrainerCardDataOverwritten::
 	.string "The TRAINER CARD data will\n"
 	.string "be overwritten.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_HopeToSeeYouAgain::
+	.string "¡Vuelve cuando quieras!$"
+.else
 CableClub_Text_HopeToSeeYouAgain::
 	.string "I hope to see you again!$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NotSetUpForFarAwayRegion::
+	.string "Lo siento mucho.\p"
+	.string "Aún no podemos realizar\n"
+	.string "intercambios con ENTRENADORES\l"
+	.string "de otra región...$"
+.else
 CableClub_Text_NotSetUpForFarAwayRegion::
 	.string "I'm awfully sorry.\p"
 	.string "We're not set up to conduct trades\n"
 	.string "with TRAINERS far away in another\l"
 	.string "region yet…$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_OtherTrainerNotReady::
+	.string "El otro ENTRENADOR no está listo.$"
+.else
 CableClub_Text_OtherTrainerNotReady::
 	.string "The other TRAINER is not ready.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_YouHaveAMonThatCantBeTaken::
+	.string "Tienes al menos un POKéMON\n"
+	.string "que no se puede enviar.$"
+.else
 CableClub_Text_YouHaveAMonThatCantBeTaken::
 	.string "You have at least one POKéMON\n"
 	.string "that can't be taken.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_AdapterNotConnected::
+	.string "El Conector inalámbrico de GBA\n"
+	.string "no está bien conectado.$"
+.else
 CableClub_Text_AdapterNotConnected::
 	.string "The Wireless Adapter is not\n"
 	.string "connected properly.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ParticipantsStepUpToCounter::
+	.string "Los principiantes deben pasar\n"
+	.string "por el mostrador de recepción.$"
+.else
 CableClub_Text_ParticipantsStepUpToCounter::
 	.string "Participants are asked to step up\n"
 	.string "to the reception counter.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_YouMayTradeHere::
+	.string "Aquí puedes intercambiar POKéMON\n"
+	.string "con un amigo.$"
+.else
 CableClub_Text_YouMayTradeHere::
 	.string "You may trade your POKéMON here\n"
 	.string "with another TRAINER.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_YouMayBattleHere::
+	.string "Aquí puedes luchar contra tus\n"
+	.string "amigos.$"
+.else
 CableClub_Text_YouMayBattleHere::
 	.string "You may battle with your friends\n"
 	.string "here.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_CanMakeBerryPowder::
+	.string "Para hacer POLVO de BAYA, hacen\n"
+	.string "falta de dos a cinco ENTRENADORES.$"
+.else
 CableClub_Text_CanMakeBerryPowder::
 	.string "Two to five TRAINERS can make\n"
 	.string "BERRY POWDER together.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_CancelSelectedItem::
+	.string "Cancelar la selección.$"
+.else
 CableClub_Text_CancelSelectedItem::
 	.string "Cancels the selected MENU item.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NeedBerryForBerryCrush::
+	.string "Para usar el MACHACABAYAS,\n"
+	.string "necesitas al menos una BAYA.$"
+.else
 CableClub_Text_NeedBerryForBerryCrush::
 	.string "To use the BERRY CRUSH service,\n"
 	.string "you must have at least one BERRY.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NeedTwoMonsForUnionRoom::
+	.string "Para entrar en la SALA UNIÓN,\n"
+	.string "debes tener al menos dos POKéMON.$"
+.else
 CableClub_Text_NeedTwoMonsForUnionRoom::
 	.string "To enter the UNION ROOM, you must\n"
 	.string "have at least two POKéMON.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_NoEnigmaBerryInUnionRoom::
+	.string "Los POKéMON que tienen BAYAS\n"
+	.string "{STR_VAR_1} no pueden entrar en la\l"
+	.string "SALA UNIÓN.$"
+.else
 CableClub_Text_NoEnigmaBerryInUnionRoom::
 	.string "No POKéMON holding the {STR_VAR_1}\n"
 	.string "BERRY may enter the UNION ROOM.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_UnionRoomAdapterNotConnected::
+	.string "Esta es la SALA UNIÓN del CLUB\n"
+	.string "INALÁMBRICO POKéMON.\p"
+	.string "Vaya, tu Conector inalámbrico\n"
+	.string "de GBA no está bien conectado...\p"
+	.string "Vuelve más tarde.$"
+.else
 CableClub_Text_UnionRoomAdapterNotConnected::
 	.string "This is the POKéMON WIRELESS CLUB\n"
 	.string "UNION ROOM.\p"
 	.string "Unfortunately, your Wireless\n"
 	.string "Adapter is not connected properly.\p"
 	.string "Please do come again.$"
+.endif
 
+.ifdef SPANISH
+Text_PlayerIsPlayingRightNowGoForIt::
+	.string "¡Parece que {STR_VAR_1} está jugando\n"
+	.string "ahora mismo! ¡Conéctate!$"
+.else
 Text_PlayerIsPlayingRightNowGoForIt::
 	.string "It appears as if {STR_VAR_1} is playing\n"
 	.string "right now.\l"
 	.string "Go for it!$"
+.endif
 
+.ifdef SPANISH
+Text_DescribeWhichGame::
+	.string "Si quieres te explico las reglas.\p"
+	.string "¿De qué juego te hablo?$"
+.else
 Text_DescribeWhichGame::
 	.string "I can explain game rules to you,\n"
 	.string "if you'd like.\p"
 	.string "Which game should I describe?$"
+.endif
 
+.ifdef SPANISH
+Text_PokemonJumpInfo::
+	.string "“SALTO POKéMON”\p"
+	.string "Consigue que a tus POKéMON no les\n"
+	.string "atrape la LIANA usando el Botón A.\p"
+	.string "Sólo pueden participar los POKéMON\n"
+	.string "que midan unos 70 cm o menos.\p"
+	.string "Los POKéMON que naden despacio,\n"
+	.string "caven o vuelen no serán muy\l"
+	.string "buenos saltando.\p"
+	.string "Por ello, estos POKéMON no deben\n"
+	.string "participar.\p"
+	.string "Si todos saltan a la vez,\n"
+	.string "pueden ocurrir cosas estupendas.$"
+.else
 Text_PokemonJumpInfo::
 	.string "“POKéMON JUMP”\p"
 	.string "Make your POKéMON skip the\n"
@@ -1611,7 +1908,20 @@ Text_PokemonJumpInfo::
 	.string "participate.\p"
 	.string "Good things happen if everyone\n"
 	.string "jumps in time.$"
+.endif
 
+.ifdef SPANISH
+Text_DodrioBerryPickingInfo::
+	.string "“DODRIO VA POR BAYAS”\p"
+	.string "Dile a DODRIO que encuentre las\n"
+	.string "BAYAS que pueda con los tres picos\l"
+	.string "que tiene.\p"
+	.string "Oprime derecha, izquierda o arriba\n"
+	.string "en el {PLUS} Panel de Control para\l"
+	.string "que se mueva.\p"
+	.string "Para poder jugar a este juego,\n"
+	.string "hay que tener un DODRIO.$"
+.else
 Text_DodrioBerryPickingInfo::
 	.string "“DODRIO BERRY-PICKING”\p"
 	.string "Command DODRIO's three heads to\n"
@@ -1620,43 +1930,106 @@ Text_DodrioBerryPickingInfo::
 	.string "{PLUS} Control Pad to move the heads.\p"
 	.string "To play this game, you must have\n"
 	.string "a DODRIO.$"
+.endif
 
+.ifdef SPANISH
+Text_TalkToManToPlay::
+	.string "Si quieres jugar a un juego,\n"
+	.string "díselo a mi compañero.$"
+.else
 Text_TalkToManToPlay::
 	.string "If you want to play a game,\n"
 	.string "please tell the man beside me.$"
+.endif
 
+.ifdef SPANISH
+Text_WelcomeCanYouWait::
+	.string "¡Hola! ¡Gracias al sistema de\n"
+	.string "comunicación inalámbrica,\l"
+	.string "podrás jugar a juegos!\p"
+	.string "¿Puedes esperar un segundo?$"
+.else
 Text_WelcomeCanYouWait::
 	.string "Hi, welcome!\n"
 	.string "You can play games over the\l"
 	.string "Wireless Communication System.\p"
 	.string "Can you wait just a little bit?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ComeAgain::
+	.string "¡Bueno, hasta la próxima!$"
+.else
 CableClub_Text_ComeAgain::
 	.string "All right, come again!$"
+.endif
 
+.ifdef SPANISH
+Text_AdapterNotConnectedMinigame::
+	.string "El Conector inalámbrico de GBA\n"
+	.string "no está conectado.\p"
+	.string "¡Vuelve cuando lo tengas!$"
+.else
 Text_AdapterNotConnectedMinigame::
 	.string "The Wireless Adapter isn't\n"
 	.string "connected.\p"
 	.string "Come back when it's hooked up!$"
+.endif
 
+.ifdef SPANISH
+Text_PlayWhichGame::
+	.string "¿A qué juego quieres jugar?$"
+.else
 Text_PlayWhichGame::
 	.string "All right, which game did you want\n"
 	.string "to play?$"
+.endif
 
+.ifdef SPANISH
+Text_EnterWhichPokemon::
+	.string "¿Con qué POKéMON quieres\n"
+	.string "participar?$"
+.else
 Text_EnterWhichPokemon::
 	.string "Which POKéMON would you like to\n"
 	.string "enter?$"
+.endif
 
+.ifdef SPANISH
+Text_AllGoodToGo::
+	.string "¡Muy bien! ¡Pues adelante!\n"
+	.string "¡Ve con todo!$"
+.else
 Text_AllGoodToGo::
 	.string "Okay, you're all good to go.\n"
 	.string "Don't let the others beat you!$"
+.endif
 
+.ifdef SPANISH
+EventScript_ExplainPokemonJumpRequirements::
+	.string "Creo que no tienes POKéMON\n"
+	.string "aptos para participar...\p"
+	.string "¿Quieres que te diga cuáles son\n"
+	.string "los que pueden participar?$"
+.else
 EventScript_ExplainPokemonJumpRequirements::
 	.string "It doesn't look like you have any\n"
 	.string "POKéMON that you can enter…\p"
 	.string "Would you like me to explain what\n"
 	.string "kinds of POKéMON can enter?$"
+.endif
 
+.ifdef SPANISH
+Text_ShortJumpingPokemonAllowed::
+	.string "En “SALTO POKéMON” pueden\n"
+	.string "participar los POKéMON que midan\l"
+	.string "unos 70 cm o menos.\p"
+	.string "Tampoco pueden participar los\n"
+	.string "POKéMON que no pueden saltar.\p"
+	.string "Es decir, los POKéMON que sólo\n"
+	.string "nadan, cavan o vuelan.\p"
+	.string "Bueno, pues ya lo sabes.$"
+.else
 Text_ShortJumpingPokemonAllowed::
 	.string "“POKéMON JUMP” is open to POKéMON\n"
 	.string "around 28 inches or less.\p"
@@ -1665,13 +2038,31 @@ Text_ShortJumpingPokemonAllowed::
 	.string "You know, like POKéMON that only\n"
 	.string "swim, burrow, or fly.\p"
 	.string "That's all you need to know.$"
+.endif
 
+.ifdef SPANISH
+Text_OnlyDodrioAllowed::
+	.string "“DODRIO VA POR BAYAS”...\n"
+	.string "Yo creo que el nombre lo explica\l"
+	.string "todo, ¿no?\p"
+	.string "Para jugar a este juego debes\n"
+	.string "tener al menos un DODRIO.$"
+.else
 Text_OnlyDodrioAllowed::
 	.string "“DODRIO BERRY-PICKING”…\n"
 	.string "Well, the name says it all.\p"
 	.string "You have to have a DODRIO to play\n"
 	.string "this game.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_WelcomeWhichDirectCornerRoom::
+	.string "Esta es la ZONA DIRECTA del CLUB\n"
+	.string "INALÁMBRICO POKéMON.\p"
+	.string "Aquí puedes comunicarte\n"
+	.string "directamente con tus amigos.\p"
+	.string "¿En qué sala quieres entrar?$"
+.else
 CableClub_Text_WelcomeWhichDirectCornerRoom::
 	.string "Welcome to the POKéMON WIRELESS\n"
 	.string "CLUB DIRECT CORNER.\p"
@@ -1679,18 +2070,53 @@ CableClub_Text_WelcomeWhichDirectCornerRoom::
 	.string "your friends here.\p"
 	.string "Which room would you like to\n"
 	.string "enter?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_TradePokemon::
+	.string "¿Quieres cambiar POKéMON?$"
+.else
 CableClub_Text_TradePokemon::
 	.string "Would you like to trade POKéMON?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_PlayWhichBattleMode::
+	.string "¿Qué modo de combate quieres?$"
+.else
 CableClub_Text_PlayWhichBattleMode::
 	.string "Which Battle Mode would you like\n"
 	.string "to play?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_UseBerryCrush::
+	.string "¿Quieres usar el MACHACABAYAS?$"
+.else
 CableClub_Text_UseBerryCrush::
 	.string "Would you like to use the\n"
 	.string "BERRY CRUSH System?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ExplainBattleModes::
+	.string "Hay tres modos de combate.\p"
+	.string "El COMBATE INDIVIDUAL es para dos\n"
+	.string "ENTRENADORES con uno o más\l"
+	.string "POKéMON cada uno.\p"
+	.string "Cada ENTRENADOR puede usar un\n"
+	.string "POKéMON cada vez.\p"
+	.string "El COMBATE DOBLE es para dos\n"
+	.string "ENTRENADORES con dos o más\l"
+	.string "POKéMON cada uno.\p"
+	.string "Cada ENTRENADOR usará dos\n"
+	.string "POKéMON cada vez.\p"
+	.string "El COMBATE MULTIJUGADOR es para\n"
+	.string "cuatro ENTRENADORES con uno o más\l"
+	.string "POKéMON cada uno.\p"
+	.string "Cada ENTRENADOR puede usar un\n"
+	.string "POKéMON cada vez.$"
+.else
 CableClub_Text_ExplainBattleModes::
 	.string "There are three Battle Modes.\p"
 	.string "SINGLE BATTLE is for two TRAINERS\n"
@@ -1705,25 +2131,58 @@ CableClub_Text_ExplainBattleModes::
 	.string "with one or more POKéMON each.\p"
 	.string "Each TRAINER can have one POKéMON\n"
 	.string "in battle at a time.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ChooseGroupLeaderOfTwo::
+	.string "Un jugador debe ser LÍDER.\p"
+	.string "Y el otro, “UNIRSE\n"
+	.string "al GRUPO”.$"
+.else
 CableClub_Text_ChooseGroupLeaderOfTwo::
 	.string "Please decide which of you two\n"
 	.string "will become the LEADER.\p"
 	.string "The other player must then choose\n"
 	.string "“JOIN GROUP.”$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ChooseGroupLeaderOfFour::
+	.string "Un jugador debe ser LÍDER\n"
+	.string "del GRUPO.\p"
+	.string "Y los otros, “UNIRSE\n"
+	.string "al GRUPO”.$"
+.else
 CableClub_Text_ChooseGroupLeaderOfFour::
 	.string "Please decide which of you four\n"
 	.string "will become the GROUP LEADER.\p"
 	.string "The other players must then choose\n"
 	.string "“JOIN GROUP.”$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ChooseGroupLeader::
+	.string "Un jugador debe ser LÍDER\n"
+	.string "del GRUPO.\p"
+	.string "Y los otros, “UNIRSE\n"
+	.string "al GRUPO”.$"
+.else
 CableClub_Text_ChooseGroupLeader::
 	.string "Please decide which of you will\n"
 	.string "become the GROUP LEADER.\p"
 	.string "The other players must then choose\n"
 	.string "“JOIN GROUP.”$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_WelcomeUnionRoomEnter::
+	.string "Esta es la SALA UNIÓN del CLUB\n"
+	.string "INALÁMBRICO POKéMON.\p"
+	.string "Aquí puedes comunicarte\n"
+	.string "directamente con ENTRENADORES\l"
+	.string "a los que puede que no conozcas.\p"
+	.string "¿Quieres entrar en la SALA?$"
+.else
 CableClub_Text_WelcomeUnionRoomEnter::
 	.string "Welcome to the POKéMON WIRELESS\n"
 	.string "CLUB UNION ROOM.\p"
@@ -1731,7 +2190,25 @@ CableClub_Text_WelcomeUnionRoomEnter::
 	.string "other TRAINERS here, some of\l"
 	.string "whom you may not even know.\p"
 	.string "Would you like to enter the ROOM?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_UnionRoomInfo::
+	.string "Los ENTRENADORES de la SALA UNIÓN\n"
+	.string "serán los jugadores que tengas\l"
+	.string "cerca y hayan entrado en la SALA.\p"
+	.string "¡Aquí se pueden hacer muchas\n"
+	.string "cosas, empezando por saludarse\l"
+	.string "y celebrar el encuentro!\p"
+	.string "Puedes registrar dos POKéMON\n"
+	.string "de nivel no superior a 30 para\l"
+	.string "entablar combates de 1 contra 1.\p"
+	.string "También puedes participar en chats;\n"
+	.string "pueden ser de 2 a 5 jugadores.\p"
+	.string "Y, por supuesto, puedes registrar\n"
+	.string "POKéMON para realizar intercambios.\p"
+	.string "¿Quieres entrar en la SALA?$"
+.else
 CableClub_Text_UnionRoomInfo::
 	.string "The TRAINERS in the UNION ROOM\n"
 	.string "will be those players around you\l"
@@ -1745,11 +2222,30 @@ CableClub_Text_UnionRoomInfo::
 	.string "Or, you may register a POKéMON for\n"
 	.string "trade.\p"
 	.string "Would you like to enter the ROOM?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_EnjoyUnionRoom::
+	.string "Espero que disfrutes en la SALA\n"
+	.string "UNIÓN.$"
+.else
 CableClub_Text_EnjoyUnionRoom::
 	.string "I hope you enjoy your time in\n"
 	.string "the UNION ROOM.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_FirstTimeRightThisWay::
+	.string "¡Hola!\n"
+	.string "Me llamo TEALA.\p"
+	.string "Es la primera vez que vienes, ¿no?\p"
+	.string "Te voy a explicar cómo funciona\n"
+	.string "el sistema de comunicación\l"
+	.string "inalámbrica.\p"
+	.string "Primero, te enseñaré esta planta\n"
+	.string "de nuestro CENTRO POKéMON.\p"
+	.string "Por aquí, por favor.$"
+.else
 CableClub_Text_FirstTimeRightThisWay::
 	.string "Hello!\n"
 	.string "My name is TEALA.\p"
@@ -1760,7 +2256,35 @@ CableClub_Text_FirstTimeRightThisWay::
 	.string "First, I need to show you this\n"
 	.string "floor of our POKéMON CENTER.\p"
 	.string "Right this way, please.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ExplainWirelessClubFirstTime::
+	.string "En el primer piso de los CENTROS\n"
+	.string "POKéMON hay dos salas.\p"
+	.string "Primero te hablaré de la sala de\n"
+	.string "la izquierda: la SALA UNIÓN.\p"
+	.string "En ella puedes conectarte con los\n"
+	.string "ENTRENADORES que también\p"
+	.string "hayan entrado en la SALA UNIÓN\n"
+	.string "y estén cerca de ti.\p"
+	.string "Con ellos, podrás chatear, luchar\n"
+	.string "y realizar intercambios.\p"
+	.string "Ahora, la sala de la derecha:\n"
+	.string "la ZONA DIRECTA.\p"
+	.string "En ella puedes realizar\n"
+	.string "intercambios o enfrentarte a tus\l"
+	.string "amigos en combates POKéMON.\p"
+	.string "Si el Conector inalámbrico de GBA\n"
+	.string "no estuviera conectado, puedes\p"
+	.string "conectarte a tus amigos con un\n"
+	.string "cable Game Link de Game Boy\l"
+	.string "Advance.\p"
+	.string "Para ello hay que ir a la ZONA\n"
+	.string "DIRECTA.\p"
+	.string "Espero que disfrutes del sistema\n"
+	.string "de comunicación inalámbrica.$"
+.else
 CableClub_Text_ExplainWirelessClubFirstTime::
 	.string "On the top floor, there are two\n"
 	.string "rooms.\p"
@@ -1782,14 +2306,56 @@ CableClub_Text_ExplainWirelessClubFirstTime::
 	.string "to the DIRECT CORNER.\p"
 	.string "I hope you enjoy the Wireless \n"
 	.string "Communication System.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_AskAboutLinking::
+	.string "¡Hola, {PLAYER}!\p"
+	.string "Soy yo, TEALA, la recepcionista\n"
+	.string "del 1.{SUPER_ER} Piso del CENTRO POKéMON.\p"
+	.string "¿Necesitas información sobre\n"
+	.string "cómo realizar la conexión?$"
+.else
 CableClub_Text_AskAboutLinking::
 	.string "Hello, {PLAYER}!\p"
 	.string "It's me, TEALA, the POKéMON\n"
 	.string "CENTER 2F attendant.\p"
 	.string "Is there something you needed to\n"
 	.string "ask me about linking?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ExplainWirelessClub::
+	.string "Te voy a explicar cómo funciona\n"
+	.string "el CLUB INALÁMBRICO POKéMON.\p"
+	.string "Este es el piso de arriba y tiene\n"
+	.string "dos salas.\p"
+	.string "Primero te hablaré de la sala de\n"
+	.string "la izquierda: la SALA UNIÓN.\p"
+	.string "En ella puedes conectarte con los\n"
+	.string "ENTRENADORES que también\p"
+	.string "hayan entrado en la SALA UNIÓN\n"
+	.string "y estén cerca de ti.\p"
+	.string "Con ellos, podrás chatear, luchar\n"
+	.string "y realizar intercambios.\p"
+	.string "Ahora, la sala de la derecha:\n"
+	.string "la ZONA DIRECTA.\p"
+	.string "En ella puedes realizar\n"
+	.string "intercambios o enfrentarte a tus\l"
+	.string "amigos en combates POKéMON.\p"
+	.string "Si no encontraras a tus amigos\n"
+	.string "en la SALA UNIÓN ni en la ZONA\l"
+	.string "DIRECTA, acerquen las consolas.\p"
+	.string "Si el Conector inalámbrico de GBA\n"
+	.string "no estuviera conectado, puedes\p"
+	.string "conectarte a tus amigos con un\n"
+	.string "cable Game Link de Game Boy\l"
+	.string "Advance.\p"
+	.string "Para ello hay que ir a la ZONA\n"
+	.string "DIRECTA.\p"
+	.string "Espero que disfrutes del sistema\n"
+	.string "de comunicación inalámbrica.$"
+.else
 CableClub_Text_ExplainWirelessClub::
 	.string "Let me explain how the POKéMON\n"
 	.string "WIRELESS CLUB works.\p"
@@ -1818,26 +2384,61 @@ CableClub_Text_ExplainWirelessClub::
 	.string "to the DIRECT CORNER.\p"
 	.string "I hope you enjoy the Wireless \n"
 	.string "Communication System.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_HopeYouEnjoyWirelessSystem::
+	.string "Espero que disfrutes del sistema\n"
+	.string "de comunicación inalámbrica.$"
+.else
 CableClub_Text_HopeYouEnjoyWirelessSystem::
 	.string "I hope you enjoy the Wireless\n"
 	.string "Communication System.$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_TurnOffGBS::
+	.string "Para conectarte con otros\n"
+	.string "ENTRENADORES, hay que apagar\l"
+	.string "los SONIDOS GB.\p"
+	.string "Se volverán a encender cuando\n"
+	.string "vuelvas. ¿Te parece bien?$"
+.else
 CableClub_Text_TurnOffGBS::
 	.string "To link with other TRAINERS, the\n"
 	.string "GB SOUNDS must be turned off.\p"
 	.string "They'll be turned back on when\n"
 	.string "you return. Is that okay?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_ChangeOutfit::
+	.string "Para conectarte con otros\n"
+	.string "ENTRENADORES, debes llevar\l"
+	.string "tu ropa de siempre.\p"
+	.string "Recuperarás tu ropa cuando\n"
+	.string "vuelvas. ¿Te parece bien?$"
+.else
 CableClub_Text_ChangeOutfit::
 	.string "To link with other TRAINERS, you\n"
 	.string "must wear your usual outfit.\p"
 	.string "You'll get your outfit back when\n"
 	.string "you return. Is that okay?$"
+.endif
 
+.ifdef SPANISH
+CableClub_Text_TurnOffGBSAndChangeOutfit::
+	.string "Para conectarte con otros\n"
+	.string "ENTRENADORES, hay que apagar\l"
+	.string "los SONIDOS GB y debes llevar\l"
+	.string "tu ropa de siempre.\p"
+	.string "Recuperarás ambos cuando\n"
+	.string "vuelvas. ¿Te parece bien?$"
+.else
 CableClub_Text_TurnOffGBSAndChangeOutfit::
 	.string "To link with other TRAINERS, the\n"
 	.string "GB SOUNDS must be turned off, and\l"
 	.string "you must wear your usual outfit.\p"
 	.string "You'll get them back when you\n"
 	.string "return. Is that okay?$"
+.endif

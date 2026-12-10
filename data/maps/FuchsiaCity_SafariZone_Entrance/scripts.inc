@@ -119,12 +119,21 @@ FuchsiaCity_SafariZone_Entrance_EventScript_TellExpansion2::
 	setflag FLAG_TOLD_SAFARI_EXPANSION
 	return
 
+.ifdef SPANISH
+FuchsiaCity_SafariZone_Entrance_Text_TellExpansion::
+	.string "¡Tengo noticias emocionantes!\n"
+	.string "¡Terminamos la ampliación!\p"
+	.string "¡Busca las nuevas ZONAS 4 y 5 para\n"
+	.string "encontrar POKéMON exóticos traídos\l"
+	.string "de tierras lejanas!$"
+.else
 FuchsiaCity_SafariZone_Entrance_Text_TellExpansion::
 	.string "I have exciting news!\n"
 	.string "We've finished an expansion project!\p"
 	.string "Find the new AREA 4 and 5 to\n"
 	.string "encounter exotic POKéMON imported\l"
 	.string "from far away lands!$"
+.endif
 
 FuchsiaCity_SafariZone_Entrance_EventScript_TryEnterSafariZone::
 	call FuchsiaCity_SafariZone_Entrance_EventScript_CheckSpaceForMons
@@ -223,11 +232,21 @@ FuchsiaCity_SafariZone_Entrance_EventScript_InfoAttendantBufferSix::
 	bufferstring 0, FuchsiaCity_SafariZone_Entrance_Text_InfoAttendantSix
 	return
 
+.ifdef SPANISH
+FuchsiaCity_SafariZone_Entrance_Text_InfoAttendantFour::
+	.string "cuatro$"
+.else
 FuchsiaCity_SafariZone_Entrance_Text_InfoAttendantFour::
 	.string "four$"
+.endif
 
+.ifdef SPANISH
+FuchsiaCity_SafariZone_Entrance_Text_InfoAttendantSix::
+	.string "seis$"
+.else
 FuchsiaCity_SafariZone_Entrance_Text_InfoAttendantSix::
 	.string "six$"
+.endif
 
 FuchsiaCity_SafariZone_Entrance_EventScript_ExplainSafariZone::
 	msgbox FuchsiaCity_SafariZone_Entrance_Text_ExplainSafariZone

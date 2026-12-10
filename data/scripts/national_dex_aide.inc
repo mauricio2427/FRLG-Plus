@@ -123,17 +123,57 @@ NationalDexAideEvent_Movement_BackStep:
 	unlock_facing_direction
 	step_end
 
+.ifdef SPANISH
+NationalDexAideEvent_Text_0:
+	.string "¡{PLAYER}! ¡Hola!\n"
+	.string "¡Te estaba buscando!\p"
+	.string "¿Te acuerdas de mí?\n"
+	.string "Soy uno de los AYUDANTES del\l"
+	.string "PROF. OAK.\p"
+	.string "El PROF. OAK mejoró la POKéDEX\n"
+	.string "otra vez y debo actualizar\l"
+	.string "la tuya.\p"
+	.string "¿Me dejas ver tu POKéDEX?$"
+.else
 NationalDexAideEvent_Text_0:
 	.string "{PLAYER}! Hi!\nI've been looking for you!\pRemember me?\nI'm one of PROF. OAK'S AIDES.\pPROF. OAK has improved the\nPOKéDEX again and I'm supposed\lto upgrade yours.\pCan I see your POKéDEX?$"
+.endif
 
+.ifdef SPANISH
+NationalDexAideEvent_Text_1:
+	.string "El AYUDANTE tomó tu POKéDEX.$"
+.else
 NationalDexAideEvent_Text_1:
 	.string "The AIDE took your POKéDEX\nunit.$"
+.endif
 
+.ifdef SPANISH
+NationalDexAideEvent_Text_2:
+	.string "… … …  … … …\p"
+	.string "… … …  … … …$"
+.else
 NationalDexAideEvent_Text_2:
 	.string "… … …  … … …\p… … …  … … …$"
+.endif
 
+.ifdef SPANISH
+NationalDexAideEvent_Text_3:
+	.string "…¡Y listo!\p"
+	.string "Ahora podrá guardar datos de\n"
+	.string "muchos más POKéMON.\p"
+	.string "¡Aquí tienes!$"
+.else
 NationalDexAideEvent_Text_3:
 	.string "…And that's done!\pNow this unit can record data on\na lot more POKéMON.\pHere you go!$"
+.endif
 
+.ifdef SPANISH
+NationalDexAideEvent_Text_4:
+	.string "¡Sigue atrapando POKéMON para\n"
+	.string "llenar tu POKéDEX mejorada!\p"
+	.string "Debería volver al LABORATORIO.\n"
+	.string "¡Nos vemos, {PLAYER}!$"
+.else
 NationalDexAideEvent_Text_4:
 	.string "Keep catching POKéMON to fill up\nyour improved POKéDEX!\pI better get back to the LAB.\nSee you, {PLAYER}!$"
+.endif

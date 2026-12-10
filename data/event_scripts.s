@@ -1973,8 +1973,13 @@ gStdScriptsEnd::
 	.include "data/text/pc.inc"
 	.endif
 
+.ifdef SPANISH
+Text_PleaseComeAgain::
+	.string "¡Vuelve cuando quieras!$"
+.else
 Text_PleaseComeAgain::
 	.string "Please come again!$"
+.endif
 
 	.ifdef SPANISH
 	.include "data/text/obtain_item.es.inc"
@@ -1982,36 +1987,86 @@ Text_PleaseComeAgain::
 	.include "data/text/obtain_item.inc"
 	.endif
 
+.ifdef SPANISH
+Text_WantWhichFloor::
+	.string "¿A qué piso quieres ir?$"
+.else
 Text_WantWhichFloor::
 	.string "Which floor do you want?$"
+.endif
 
+.ifdef SPANISH
+Text_BagItemCanBeRegistered::
+	.string "Puedes asignar cualquier objeto de\n"
+	.string "la MOCHILA al Botón SELECT.$"
+.else
 Text_BagItemCanBeRegistered::
 	.string "An item in the BAG can be\n"
 	.string "registered to SELECT for easy use.$"
+.endif
 
+.ifdef SPANISH
+Text_PlayerBootedUpPC::
+	.string "{PLAYER} encendió la PC.$"
+.else
 Text_PlayerBootedUpPC::
 	.string "{PLAYER} booted up the PC.$"
+.endif
 
+.ifdef SPANISH
+gText_PkmnFainted3::
+	.string "{STR_VAR_1} se debilitó…\p"
+	.string "$"
+.else
 gText_PkmnFainted3::
 	.string "{STR_VAR_1} fainted…\p"
 	.string "$"
+.endif
 
+.ifdef SPANISH
+Text_WelcomeWantToHealPkmn::
+	.string "¡Este es el CENTRO POKéMON!\p"
+	.string "Nosotros curamos a los POKéMON\n"
+	.string "debilitados.\p"
+	.string "¿Quieres que nos ocupemos de los\n"
+	.string "POKéMON de tu equipo?$"
+.else
 Text_WelcomeWantToHealPkmn::
 	.string "Welcome to our POKéMON CENTER!\p"
 	.string "Would you like me to heal your\n"
 	.string "POKéMON back to perfect health?$"
+.endif
 
+.ifdef SPANISH
+Text_TakeYourPkmnForFewSeconds::
+	.string "Muy bien. Ten un poco de\n"
+	.string "paciencia. Será solo un momento.$"
+.else
 Text_TakeYourPkmnForFewSeconds::
 	.string "Okay, I'll take your POKéMON for a\n"
 	.string "few seconds.$"
+.endif
 
+.ifdef SPANISH
+Text_WeHopeToSeeYouAgain::
+	.string "¡Vuelve cuando quieras!$"
+.else
 Text_WeHopeToSeeYouAgain::
 	.string "We hope to see you again!$"
+.endif
 
+.ifdef SPANISH
+Text_RestoredPkmnToFullHealth::
+	.string "Gracias por esperar.\p"
+	.string "Misión cumplida. Somos especialistas\n"
+	.string "en devolver la forma a los\l"
+	.string "POKéMON.$"
+.else
 Text_RestoredPkmnToFullHealth::
 	.string "Thank you for waiting.\n"
 	.string "We've restored your POKéMON to\l"
 	.string "full health.$"
+.endif
 
 	.ifdef SPANISH
 	.include "data/text/surf.es.inc"
@@ -2019,22 +2074,47 @@ Text_RestoredPkmnToFullHealth::
 	.include "data/text/surf.inc"
 	.endif
 
+.ifdef SPANISH
+Text_WirelessClubUndergoingAdjustments::
+	.string "Lo siento, pero el CLUB\n"
+	.string "INALÁMBRICO POKéMON no está\l"
+	.string "disponible todavía.$"
+.else
 Text_WirelessClubUndergoingAdjustments::
 	.string "I'm terribly sorry.\n"
 	.string "The POKéMON WIRELESS CLUB is\l"
 	.string "undergoing adjustments now.$"
+.endif
 
+.ifdef SPANISH
+Text_AppearsToBeUndergoingAdjustments::
+	.string "Aún están haciéndole\n"
+	.string "los últimos retoques...$"
+.else
 Text_AppearsToBeUndergoingAdjustments::
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
+.endif
 
+.ifdef SPANISH
+Text_HandedOverItem::
+	.string "{PLAYER} entregó\n"
+	.string "{STR_VAR_1}.$"
+.else
 Text_HandedOverItem::
 	.string "{PLAYER} handed over the\n"
 	.string "{STR_VAR_1}.$"
+.endif
 
+.ifdef SPANISH
+Text_GiveNicknameToThisMon::
+	.string "¿Quieres darle un apodo a tu\n"
+	.string "{STR_VAR_1}?$"
+.else
 Text_GiveNicknameToThisMon::
 	.string "Do you want to give a nickname to\n"
 	.string "this {STR_VAR_1}?$"
+.endif
 
 	.ifdef SPANISH
 	.include "data/text/itemfinder.es.inc"
@@ -2057,32 +2137,73 @@ Text_GiveNicknameToThisMon::
 	.include "data/text/ingame_trade.inc"
 	.endif
 
+.ifdef SPANISH
+Text_CardKeyOpenedDoor::
+	.string "¡Bingo! ¡La LLAVE MAGNÉTICA\n"
+	.string "abrió la puerta!$"
+.else
 Text_CardKeyOpenedDoor::
 	.string "Bingo!\n"
 	.string "The CARD KEY opened the door!$"
+.endif
 
+.ifdef SPANISH
+Text_ItNeedsCardKey::
+	.string "¡Caray!\n"
+	.string "¡Necesito una LLAVE MAGNÉTICA!$"
+.else
 Text_ItNeedsCardKey::
 	.string "No!\n"
 	.string "It needs a CARD KEY!$"
+.endif
 
+.ifdef SPANISH
+Text_AccessedProfOaksPC::
+	.string "Accedes a la PC del PROF. OAK.\p"
+	.string "Accedes al Sistema de Evaluación\n"
+	.string "del POKéDEX.$"
+.else
 Text_AccessedProfOaksPC::
 	.string "Accessed PROF. OAK's PC…\p"
 	.string "Accessed the POKéDEX Rating\n"
 	.string "System…$"
+.endif
 
+.ifdef SPANISH
+Text_HavePokedexRated::
+	.string "¿Quieres evaluar tu POKéDEX?$"
+.else
 Text_HavePokedexRated::
 	.string "Would you like to have your\n"
 	.string "POKéDEX rated?$"
+.endif
 
+.ifdef SPANISH
+Text_ClosedLinkToProfOaksPC::
+	.string "Cerrado el enlace a la PC del PROF.\n"
+	.string "OAK.$"
+.else
 Text_ClosedLinkToProfOaksPC::
 	.string "Closed link to PROF. OAK's PC.$"
+.endif
 
+.ifdef SPANISH
+Text_VoiceRangOutDontRunAway::
+	.string "Una voz gritó:\n"
+	.string "“¡No huyas!”$"
+.else
 Text_VoiceRangOutDontRunAway::
 	.string "Someone's voice rang out,\n"
 	.string "“Don't run away!”$"
+.endif
 
+.ifdef SPANISH
+Text_TheDoorIsOpen::
+	.string "La puerta está abierta...$"
+.else
 Text_TheDoorIsOpen::
 	.string "The door is open…$"
+.endif
 
 	.ifdef SPANISH
 	.include "data/text/pc_transfer.es.inc"
@@ -2100,12 +2221,24 @@ Text_TheDoorIsOpen::
 	.include "data/text/poke_mart.inc"
 	.endif
 
+.ifdef SPANISH
+Text_MonFlewAway::
+	.string "¡El {STR_VAR_1} se marchó!$"
+.else
 Text_MonFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
+.endif
 
+.ifdef SPANISH
+Text_FoundTMHMContainsMove::
+	.string "¡{PLAYER} encontró\n"
+	.string "una {STR_VAR_2},\l"
+	.string "contiene {STR_VAR_1}!{PAUSE 0x40}$"
+.else
 Text_FoundTMHMContainsMove::
 	.string "{PLAYER} found a {STR_VAR_2}!\n"
 	.string "It contains {STR_VAR_1}.$"
+.endif
 
 	.ifdef SPANISH
 	.include "data/text/seagallop.es.inc"
@@ -2114,12 +2247,23 @@ Text_FoundTMHMContainsMove::
 	.endif
 
 @ Call for legendary bird trio
+.ifdef SPANISH
+Text_Gyaoo::
+	.string "¡Artic!$"
+.else
 Text_Gyaoo::
 	.string "Gyaoo!$"
+.endif
 
+.ifdef SPANISH
+Text_MoveCanOnlyBeLearnedOnce::
+	.string "Este movimiento solo se puede\n"
+	.string "aprender gratis una vez. ¿Vale?$"
+.else
 Text_MoveCanOnlyBeLearnedOnce::
 	.string "This move can only be learned\n"
 	.string "once for free. Is that okay?$"
+.endif
 
 EventScript_ResetAllMapFlags::
 	setflag FLAG_HIDE_OAK_IN_HIS_LAB

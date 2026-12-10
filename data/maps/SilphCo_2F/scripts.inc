@@ -39,24 +39,48 @@ SilphCo_2F_EventScript_Scientist::
 	msgbox SilphCo_2F_Text_Scientist, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_2F_Text_Scientist:
+	.string "Ahora que ya no trabajamos en la\n"
+	.string "MASTERBOLA, estamos cambiando\l"
+	.string "a otros proyectos.$"
+.else
 SilphCo_2F_Text_Scientist:
 	.string "Now that we're not working on the\n"
 	.string "MASTER BALL anymore, we're pivoting\l"
 	.string "to other projects.$"
+.endif
 
 SilphCo_2F_EventScript_WorkerF1::
 	msgbox SilphCo_2F_Text_WorkerF1, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_2F_Text_WorkerF1:
+	.string "¡Quizá nuestro próximo producto\n"
+	.string "sea un sistema de seguridad para\l"
+	.string "que no entre gente como el\l"
+	.string "EQUIPO ROCKET!$"
+.else
 SilphCo_2F_Text_WorkerF1:
 	.string "Maybe our next product can be a\n"
 	.string "security system to keep people\l"
 	.string "like TEAM ROCKET out!$"
+.endif
 
 SilphCo_2F_EventScript_WorkerF2::
 	msgbox SilphCo_2F_Text_WorkerF2, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_2F_Text_WorkerF2:
+	.string "¡Programar es muy duro!\p"
+	.string "¿Te imaginas lo difícil que sería\n"
+	.string "programar un PORYGON?\p"
+	.string "¿Crear un POKéMON a partir\n"
+	.string "de código?\l"
+	.string "¡Es increíble!$"
+.else
 SilphCo_2F_Text_WorkerF2:
 	.string "Programming is hard work!\p"
 	.string "Can you imagine how difficult\n"
@@ -64,16 +88,25 @@ SilphCo_2F_Text_WorkerF2:
 	.string "To create a POKéMON out of\n"
 	.string "code like that…\l"
 	.string "It's unbelievable!$"
+.endif
 
 SilphCo_2F_EventScript_Woman::
 	msgbox SilphCo_2F_Text_Woman, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_2F_Text_Woman:
+	.string "Nos pasamos el día entrando y\n"
+	.string "saliendo de reuniones.\p"
+	.string "Ojalá me dejaran trabajar\n"
+	.string "en paz…$"
+.else
 SilphCo_2F_Text_Woman:
 	.string "We're constantly in and out of\n"
 	.string "meetings all day long.\p"
 	.string "I wish they would just let me\n"
 	.string "work in peace…$"
+.endif
 
 SilphCo_2F_EventScript_WorkerM::
 	textcolor 3
@@ -81,6 +114,12 @@ SilphCo_2F_EventScript_WorkerM::
 	release
 	end
 
+.ifdef SPANISH
+SilphCo_2F_Text_WorkerM:
+	.string "…\p"
+	.string "¡Se durmió en pleno trabajo!$"
+.else
 SilphCo_2F_Text_WorkerM:
 	.string "…\p"
 	.string "He's asleep on the job!$"
+.endif

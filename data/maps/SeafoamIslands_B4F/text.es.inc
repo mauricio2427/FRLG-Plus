@@ -18,26 +18,23 @@ Text_RockSlideWhichMon::
 Text_RockSlideTaught::
     .string "Yo no lo usaría en un túnel...$"
 
-@ TODO: sin traducir
 Text_RockSlideReteach::
-    .string "You really aren't afraid of rockslides\n"
-    .string "if you're here spelunking again.\p"
-    .string "I can teach you ROCK SLIDE\n"
-    .string "once more if you can pay ¥5000.$"
+    .string "No te dan miedo los derrumbes\n"
+    .string "si volviste a explorar cuevas.\p"
+    .string "Puedo enseñarte AVALANCHA\n"
+    .string "una vez más si pagas ¥5000.$"
 
-@ TODO: sin traducir
 Text_RockSlideReteach2::
-    .string "Would you like me to teach\n"
-    .string "ROCK SLIDE?$"
+    .string "¿Quieres que te enseñe\n"
+    .string "AVALANCHA?$"
 
-@ TODO: sin traducir
 Text_RockSlideNotEnoughMoney::
-    .string "Supplies for exploring caves\n"
-    .string "don't come cheap.\p"
-    .string "If I don't charge for my services,\n"
-    .string "I can't afford to keep exploring!\p"
-    .string "If you want to learn ROCK SLIDE,\n"
-    .string "come back with ¥5000.$"
+    .string "El equipo para explorar cuevas\n"
+    .string "no es barato.\p"
+    .string "Si no cobro por mis servicios,\n"
+    .string "¡no puedo seguir explorando!\p"
+    .string "Si quieres aprender AVALANCHA,\n"
+    .string "vuelve con ¥5000.$"
 
 SeafoamIslands_B4F_Text_BouldersMightChangeWaterFlow::
     .string "¡Las ROCAS pueden cambiar\n"

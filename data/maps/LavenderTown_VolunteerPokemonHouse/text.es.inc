@@ -66,56 +66,49 @@ LavenderTown_VolunteerPokemonHouse_Text_PokemonMagazinesLineShelf::
     .string "¡Cuadernos de los POKéMON!\p"
     .string "¡Dibujos de los POKéMON!$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_FindFarawayIsland::
-    .string "MR. FUJI: Have you found the\n"
-    .string "island on my OLD SEA MAP?$"
+    .string "SR. FUJI: ¿Encontraste la isla de\n"
+    .string "mi MAPA VIEJO?$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_FoundMew::
-    .string "MR. FUJI: {PLAYER}!\p"
-    .string "Did my OLD SEA MAP help you?\n"
-    .string "Did you find that POKéMON?$"
+    .string "SR. FUJI: ¡{PLAYER}!\p"
+    .string "¿Te sirvió mi MAPA VIEJO?\n"
+    .string "¿Encontraste a ese POKéMON?$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_DefeatedMew::
-    .string "Ah, so the poor thing fled\n"
-    .string "the moment it saw you.\p"
-    .string "Perhaps some wrongs can never\n"
-    .string "be righted…\p"
-    .string "I must thank you for your kind\n"
-    .string "concern anyway, {PLAYER}.\p"
-    .string "Maybe that POKéMON will return\n"
-    .string "someday…$"
+    .string "Ah, así que la pobre criatura huyó\n"
+    .string "en cuanto te vio.\p"
+    .string "Quizá algunos errores nunca\n"
+    .string "puedan corregirse…\p"
+    .string "De todos modos, gracias por\n"
+    .string "preocuparte, {PLAYER}.\p"
+    .string "Quizá ese POKéMON vuelva\n"
+    .string "algún día…$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_CaughtMew::
-    .string "You were able to befriend it?\n"
-    .string "Even after all it's been through?\p"
-    .string "Thank you, {PLAYER}!\p"
-    .string "You have eased my mind and\n"
-    .string "calmed that POKéMON's spirit.\p"
-    .string "I'm sure the both of you will\n"
-    .string "become even closer with time.$"
+    .string "¿Pudiste hacerte su amigo?\n"
+    .string "¿Aun después de todo lo que vivió?\p"
+    .string "¡Gracias, {PLAYER}!\p"
+    .string "Me has tranquilizado y has calmado\n"
+    .string "el espíritu de ese POKéMON.\p"
+    .string "Seguro que con el tiempo los dos\n"
+    .string "se volverán aún más cercanos.$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_AnsweredNo::
-    .string "The OLD SEA MAP can show you\n"
-    .string "how to get to the island.\p"
-    .string "A sailor should be able to\n"
-    .string "read it and take you there.\p"
-    .string "You know someone with a boat,\n"
-    .string "Don't you, {PLAYER}?$"
+    .string "El MAPA VIEJO te muestra cómo\n"
+    .string "llegar a la isla.\p"
+    .string "Un marinero debería poder leerlo\n"
+    .string "y llevarte hasta allí.\p"
+    .string "Conoces a alguien con un barco,\n"
+    .string "¿verdad, {PLAYER}?$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_NotEncounteredMew::
-    .string "Ah, so you haven't found the\n"
-    .string "POKéMON there yet.\p"
-    .string "If I remember correctly, it\n"
-    .string "enjoys playing in the long grass.$"
+    .string "Ah, así que aún no encontraste\n"
+    .string "al POKéMON.\p"
+    .string "Si mal no recuerdo, le gusta\n"
+    .string "jugar en la hierba alta.$"
 
-@ TODO: sin traducir
 LavenderTown_VolunteerPokemonHouse_Text_HowAreYouAndMew::
-    .string "MR. FUJI: {PLAYER}! Welcome!\n"
-    .string "How are you and MEW doing?$"
+    .string "SR. FUJI: ¡{PLAYER}! ¡Bienvenido!\n"
+    .string "¿Qué tal están MEW y tú?$"
 

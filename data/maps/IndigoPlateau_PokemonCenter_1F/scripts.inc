@@ -81,8 +81,13 @@ IndigoPlateau_PokemonCenter_1F_EventScript_Abra::
 	release
 	end
 
+.ifdef SPANISH
 IndigoPlateau_PokemonCenter_1F_Text_Abra::
 	.string "ABRA: Aabra…$"
+.else
+IndigoPlateau_PokemonCenter_1F_Text_Abra::
+	.string "ABRA: Aabra…$"
+.endif
 
 
 IndigoPlateau_PokemonCenter_1F_EventScript_TeleportGuy::
@@ -103,6 +108,15 @@ IndigoPlateau_PokemonCenter_1F_EventScript_TeleportGuyDeclined::
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyDeclined, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyAsks::
+	.string "¡Ah! ¿Vas a desafiar al ALTO MANDO?\p"
+	.string "¿Seguro que estás listo?\n"
+	.string "Si necesitas entrenar más,\l"
+	.string "mi ABRA puede ayudarte.\p"
+	.string "Puede TELETRANSPORTARTE a casa.\n"
+	.string "¿Quieres volver a casa ahora?$"
+.else
 IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyAsks::
 	.string "Ah! You're challenging the\n"
 	.string "ELITE FOUR?\p"
@@ -111,11 +125,24 @@ IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyAsks::
 	.string "my ABRA can help you.\p"
 	.string "It can TELEPORT you home.\n"
 	.string "Would you like to go home now?$"
+.endif
 
+.ifdef SPANISH
+IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyYes::
+	.string "Muy bien, muy bien.\n"
+	.string "Imagina tu casa en tu mente…$"
+.else
 IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyYes::
 	.string "Okay, okay.\n"
 	.string "Picture your house in your mind…$"
+.endif
 
+.ifdef SPANISH
+IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyDeclined::
+	.string "Muy bien, muy bien.\n"
+	.string "¡Te deseo mucha suerte!$"
+.else
 IndigoPlateau_PokemonCenter_1F_Text_TeleportGuyDeclined::
 	.string "Okay, okay.\n"
 	.string "The best of luck to you!$"
+.endif

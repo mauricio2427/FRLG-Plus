@@ -156,12 +156,21 @@ SilphCo_11F_EventScript_WorkerM::
 	msgbox SilphCo_11F_Text_WorkerM, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_11F_Text_WorkerM:
+	.string "¡Perdona!\p"
+	.string "¿Tienes cita para ver\n"
+	.string "al PRESIDENTE?\p"
+	.string "¡Ah, {PLAYER}!\n"
+	.string "Perdona, adelante.$"
+.else
 SilphCo_11F_Text_WorkerM:
 	.string "Excuse me!\p"
 	.string "Do you have an appointment to see\n"
 	.string "the PRESIDENT?\p"
 	.string "Oh, {PLAYER}!\n"
 	.string "Sorry, go on ahead.$"
+.endif
 
 SilphCo_11F_EventScript_DevonSpy::
 	call_if_unset FLAG_MET_DEVON_SPY, SilphCo_11F_EventScript_DevonSpyFirstTime
@@ -225,11 +234,28 @@ SilphCo_11F_EventScript_DevonSpyFirstTimeNo::
 	goto_if_eq SilphCo_11F_EventScript_DevonSpyFirstTimeNo
 	goto SilphCo_11F_EventScript_DevonSpyFirstTimeYes
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpy:
+	.string "¿POKé… LÁGRIMA?\n"
+	.string "¿Para que los ENTRENADORES hagan\l"
+	.string "muñecos en cualquier sitio?\l"
+	.string "Eso no puede estar bien…$"
+.else
 SilphCo_11F_Text_DevonSpy:
 	.string "POKé… TEAR?\n"
 	.string "Lets TRAINERS make dolls anywhere?\l"
 	.string "That can't be right…$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpyYoureBack:
+	.string "¡Ay!\p"
+	.string "¡S-solo estoy comprobando lo\n"
+	.string "resistentes que son las paredes!\p"
+	.string "Ah, eres tú otra vez, chico.\p"
+	.string "Tengo las POKé BALLS importadas\n"
+	.string "si tienes el dinero.$"
+.else
 SilphCo_11F_Text_DevonSpyYoureBack:
 	.string "Gah!\p"
 	.string "I-I'm just checking how sturdy\n"
@@ -237,13 +263,43 @@ SilphCo_11F_Text_DevonSpyYoureBack:
 	.string "Oh, it's you again, kid.\p"
 	.string "I've got the imported POKé BALLS\n"
 	.string "if you've got the cash.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpyFirstTime:
+	.string "Conseguir la investigación de la\n"
+	.string "MASTERBOLA fue un gran golpe…\p"
+	.string "¡Llevarme la información del\n"
+	.string "próximo gran proyecto me hará rico!$"
+.else
 SilphCo_11F_Text_DevonSpyFirstTime:
 	.string "Getting the MASTER BALL research\n"
 	.string "and development was a huge score…\p"
 	.string "Bringing back the next big project's\n"
 	.string "intel will be a massive payday!$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_Explain:
+	.string "¡Ay!\p"
+	.string "¿De dónde saliste?\p"
+	.string "¡Espera! ¡No es lo que piensas!\n"
+	.string "¡No soy del EQUIPO ROCKET!\p"
+	.string "Trabajo para SILPH, pero también\n"
+	.string "para otra empresa que está\l"
+	.string "muy lejos de aquí.\p"
+	.string "Me pagan por pasarles información\n"
+	.string "sobre los productos de SILPH.\p"
+	.string "Mira, chico, aquí tengo un buen\n"
+	.string "negocio, y estoy dispuesto a\l"
+	.string "pagar por tu silencio.\p"
+	.string "Bueno, más bien a venderte a precio\n"
+	.string "de costo por tu silencio, je, je.\p"
+	.string "Tengo POKé BALLS especiales que\n"
+	.string "importé de mi empresa extranjera.\p"
+	.string "Te las venderé baratas si olvidas\n"
+	.string "que me viste.$"
+.else
 SilphCo_11F_Text_Explain:
 	.string "Gah!\p"
 	.string "Where did you come from?\p"
@@ -263,17 +319,38 @@ SilphCo_11F_Text_Explain:
 	.string "imported from my company abroad.\p"
 	.string "I'll sell them to you for cheap\n"
 	.string "if you forget you ever saw me.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpyComeOn:
+	.string "Vamos, chico.\n"
+	.string "Ayúdame a ayudarte a ayudarme.$"
+.else
 SilphCo_11F_Text_DevonSpyComeOn:
 	.string "Oh come on, kid.\n"
 	.string "Help me help you help me.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpyAccepted:
+	.string "¡Excelente!\n"
+	.string "Te van a encantar estas POKé BALLS.\p"
+	.string "Estas son todas.\n"
+	.string "¿Cuáles te interesan?$"
+.else
 SilphCo_11F_Text_DevonSpyAccepted:
 	.string "Excellent!\n"
 	.string "You'll love these POKé BALLS, kid.\p"
 	.string "This is all of them,\n"
 	.string "which ones are you interested in?$"
+.endif
 
+.ifdef SPANISH
+SilphCo_11F_Text_DevonSpyComeBackLater:
+	.string "Te las venderé cuando quieras,\n"
+	.string "mientras prometas no decir nada.$"
+.else
 SilphCo_11F_Text_DevonSpyComeBackLater:
 	.string "I'll sell these to you anytime as\n"
 	.string "long as you promise to keep quiet.$"
+.endif

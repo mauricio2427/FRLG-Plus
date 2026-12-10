@@ -40,15 +40,13 @@ PalletTown_Text_OakLetMeSeePokedex::
     .string "¿Me dejas que le eche un vistazo?\p"
     .string "A ver...$"
 
-@ TODO: sin traducir
 PalletTown_Text_CaughtXPuttingInHonestEffort::
-    .string "You've caught {STR_VAR_2}…\p"
-    .string "Hm, it looks as if you're putting\n"
-    .string "in an honest effort.\p"
-    .string "There's something I wanted to ask\n"
-    .string "of you, {PLAYER}.\p"
-    .string "Come.\n"
-    .string "Follow me.$"
+    .string "Llevas {STR_VAR_2}…\p"
+    .string "Mmm, parece que te estás\n"
+    .string "esforzando de verdad.\p"
+    .string "Quiero preguntarte algo, {PLAYER}.\p"
+    .string "Ven.\n"
+    .string "Sígueme.$"
 
 PalletTown_Text_CaughtXImpressiveFollowMe::
     .string "Llevas... ¿¡{STR_VAR_2}!?\n"

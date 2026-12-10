@@ -160,11 +160,32 @@ FourIsland_EventScript_StarterEggDaycareMan_5:
 	release
 	end
 
+.ifdef SPANISH
+FourIsland_EventScript_StarterEggDaycareMan_Text_0:
+	.string "¡Ah, hola!\n"
+	.string "Soy el ENCARGADO de la GUARDERÍA.\p"
+	.string "Ayudo a cuidar a los valiosos\n"
+	.string "POKéMON de los ENTRENADORES.\p"
+	.string "¡Estábamos criando al POKéMON de un\n"
+	.string "ENTRENADOR y encontramos un HUEVO!\p"
+	.string "Él no lo quiso, pero tú pareces\n"
+	.string "un buen ENTRENADOR.\p"
+	.string "¿Te gustaría cuidar de este\n"
+	.string "HUEVO en su lugar?$"
+.else
 FourIsland_EventScript_StarterEggDaycareMan_Text_0:
 	.string "Ah, hello!\nI'm the DAY-CARE MAN.\pI help take care of the precious\nPOKéMON of TRAINERS.\pWe were raising a TRAINER's POKéMON\nand were surprised to find an EGG!\pHe didn't want it, but you look\nlike a TRAINER.\pWould you like to take care\nof this EGG instead?$"
+.endif
 
+.ifdef SPANISH
+FourIsland_EventScript_StarterEggDaycareMan_Text_1:
+	.string "Supongo que me quedaré con este\n"
+	.string "HUEVO hasta que llegue un\l"
+	.string "ENTRENADOR que lo quiera.$"
+.else
 FourIsland_EventScript_StarterEggDaycareMan_Text_1:
 	.string "I guess I'll keep this EGG until a\nTRAINER comes along who wants it.$"
+.endif
 
 FourIsland_EventScript_RepositionDaycareMan::
 	goto_if_unset FLAG_GOT_RIVAL_STARTER_EGG, FourIsland_EventScript_RepositionDaycareMan_2

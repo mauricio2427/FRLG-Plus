@@ -54,16 +54,29 @@ SafariZone_North_EventScript_Worker1::
 	turnobject 5, DIR_NORTH
 	end
 
+.ifdef SPANISH
+SafariZone_North_Text_Worker1::
+	.string "¿Disfrutas del SAFARI?\p"
+	.string "Estamos trabajando, así que sigue\n"
+	.string "con tu excursión y déjanos en paz.$"
+.else
 SafariZone_North_Text_Worker1::
 	.string "Are you enjoying the SAFARI GAME?\p"
 	.string "We're working, so please go on with\n"
 	.string "your excursion and leave us be.$"
+.endif
 
 SafariZone_North_EventScript_Worker2::
 	msgbox SafariZone_North_Text_Worker2, MSGBOX_DEFAULT
 	release
 	end
 
+.ifdef SPANISH
+SafariZone_North_Text_Worker2::
+	.string "…Si talamos por aquí…\n"
+	.string "…Mmm…$"
+.else
 SafariZone_North_Text_Worker2::
 	.string "…If we cut through here…\n"
 	.string "…Hmm…$"
+.endif

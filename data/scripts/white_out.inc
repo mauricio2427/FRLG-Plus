@@ -31,6 +31,18 @@ EventScript_NoPMCHaveMons_Nurse::
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_SwappedForYou_NuzlockeOnly::
+	.string "Cambié un POKéMON de tu CAJA por\n"
+	.string "un POKéMON de tu equipo.\p"
+	.string "Ven a vernos cuando la energía\n"
+	.string "de tus POKéMON, los PS, esté baja,\l"
+	.string "antes de que se debiliten.\p"
+	.string "Cuando vayas a hacer un largo\n"
+	.string "viaje, conviene que compres\l"
+	.string "POCIONES en la TIENDA POKéMON.\p"
+	.string "¡Demuestra lo que vales!$"
+.else
 Text_SwappedForYou_NuzlockeOnly::
 	.string "I've swapped a POKéMON from your\n"
 	.string "BOX with a POKéMON in your party.\p"
@@ -40,7 +52,17 @@ Text_SwappedForYou_NuzlockeOnly::
 	.string "field, you should buy some POTIONS\l"
 	.string "at the POKéMON MART.\p"
 	.string "We hope you excel!$"
+.endif
 
+.ifdef SPANISH
+Text_SwappedForYou_NoPMCOnly::
+	.string "Cambié un POKéMON de tu CAJA por\n"
+	.string "un POKéMON de tu equipo.\p"
+	.string "Cuando vayas a hacer un largo\n"
+	.string "viaje, conviene que compres\l"
+	.string "POCIONES en la TIENDA POKéMON.\p"
+	.string "¡Demuestra lo que vales!$"
+.else
 Text_SwappedForYou_NoPMCOnly::
 	.string "I've swapped a POKéMON from your\n"
 	.string "BOX with a POKéMON in your party.\p"
@@ -48,6 +70,7 @@ Text_SwappedForYou_NoPMCOnly::
 	.string "field, you should buy some POTIONS\l"
 	.string "at the POKéMON MART.\p"
 	.string "We hope you excel!$"
+.endif
 
 EventScript_AfterWhiteOutHealMsgPreBrock::
 	textcolor 1
@@ -147,20 +170,49 @@ EventScript_NuzlockeGameOver_Loop_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+EventScript_NuzlockeGameOver_Text_0:
+	.string "¿Quieres volver a la última\n"
+	.string "partida guardada?$"
+.else
 EventScript_NuzlockeGameOver_Text_0:
 	.string "Would you like to reset to the\nlast save point?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NuzlockeGameOver_Text_1:
+	.string "¿Seguro?\p"
+	.string "Perderás todo lo que hayas avanzado\n"
+	.string "desde la última vez que guardaste.$"
+.else
 EventScript_NuzlockeGameOver_Text_1:
 	.string "Are you sure?\pYou will lose all progress since\nyou last saved.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NuzlockeGameOver_Text_2:
+	.string "El juego se reiniciará ahora.$"
+.else
 EventScript_NuzlockeGameOver_Text_2:
 	.string "The game will now reset.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NuzlockeGameOver_Text_3:
+	.string "¿Quieres desactivar el MODO NUZLOCKE\n"
+	.string "y curar a tu equipo?$"
+.else
 EventScript_NuzlockeGameOver_Text_3:
 	.string "Would you like to turn off\nNUZLOCKE MODE and heal your party?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NuzlockeGameOver_Text_4:
+	.string "Se desactivó el MODO NUZLOCKE.$"
+.else
 EventScript_NuzlockeGameOver_Text_4:
 	.string "NUZLOCKE MODE has been turned off.$"
+.endif
 
 EventScript_NuzlockeGameOver_Mom::
 	lockall
@@ -236,12 +288,21 @@ EventScript_NuzlockeGameOver_Loop_Mom_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+Text_NuzlockeGameOver::
+	.string "No te quedan POKéMON que puedan\n"
+	.string "luchar en tu PC POKéMON.\p"
+	.string "Puedes volver a la última partida\n"
+	.string "guardada o desactivar el MODO\l"
+	.string "NUZLOCKE y curar a tu equipo.$"
+.else
 Text_NuzlockeGameOver::
 	.string "You have no more POKéMON that can\n"
 	.string "battle in your POKéMON PC.\p"
 	.string "You can either reset to the last\n"
 	.string "time you saved, or turn off\l"
 	.string "NUZLOCKE MODE and heal your party.$"
+.endif
 
 EventScript_NuzlockeHaveMons_Mom::
 	lockall
@@ -263,6 +324,28 @@ EventScript_NoPMCHaveMons_Mom::
 	releaseall
 	end
 
+.ifdef SPANISH
+Text_SwappedForYou_NuzlockeOnly_Mom::
+	.string "MAMÁ: ¡{PLAYER}!\n"
+	.string "Bienvenido a casa.\p"
+	.string "Parece que viviste toda\n"
+	.string "una experiencia.\p"
+	.string "Cambié un POKéMON de tu CAJA por\n"
+	.string "un POKéMON de tu equipo.\p"
+	.string "Me dijo el PROF. OAK que la\n"
+	.string "energía de los POKéMON se mide\l"
+	.string "por PS.\p"
+	.string "Si tus POKéMON pierden los PS,\n"
+	.string "puedes recuperarlos en cualquier\l"
+	.string "CENTRO POKéMON antes de que\l"
+	.string "se debiliten.\p"
+	.string "Para viajes largos, los ENTRENADORES\n"
+	.string "listos compran POCIONES en la\l"
+	.string "TIENDA POKéMON.\p"
+	.string "¡Haz que me sienta orgullosa,\n"
+	.string "cariño!\p"
+	.string "¡Cuídate mucho!$"
+.else
 Text_SwappedForYou_NuzlockeOnly_Mom::
 	.string "MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
@@ -281,7 +364,27 @@ Text_SwappedForYou_NuzlockeOnly_Mom::
 	.string "POTIONS at the POKéMON MART.\p"
 	.string "Make me proud, honey!\p"
 	.string "Take care!$"
+.endif
 
+.ifdef SPANISH
+Text_SwappedForYou_NoPMCOnly_Mom::
+	.string "MAMÁ: ¡{PLAYER}!\n"
+	.string "Bienvenido a casa.\p"
+	.string "Parece que viviste toda\n"
+	.string "una experiencia.\p"
+	.string "Cambié un POKéMON de tu CAJA por\n"
+	.string "un POKéMON de tu equipo.\p"
+	.string "Me dijo el PROF. OAK que la\n"
+	.string "energía de los POKéMON se mide\l"
+	.string "por PS.\p"
+	.string "Para viajes largos, los ENTRENADORES\n"
+	.string "listos compran POCIONES en la\l"
+	.string "TIENDA POKéMON para recuperar\l"
+	.string "los PS de sus POKéMON.\p"
+	.string "¡Haz que me sienta orgullosa,\n"
+	.string "cariño!\p"
+	.string "¡Cuídate mucho!$"
+.else
 Text_SwappedForYou_NoPMCOnly_Mom::
 	.string "MOM: {PLAYER}!\n"
 	.string "Welcome home.\p"
@@ -298,6 +401,7 @@ Text_SwappedForYou_NoPMCOnly_Mom::
 	.string "restore their POKéMON's HP.\p"
 	.string "Make me proud, honey!\p"
 	.string "Take care!$"
+.endif
 
 EventScript_FieldPoison::
 	lockall
@@ -409,23 +513,64 @@ EventScript_BothGameOver_Loop_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_0:
+	.string "No te quedan POKéMON que puedan\n"
+	.string "luchar en tu PC POKéMON.\p"
+	.string "Puedes volver a la última partida\n"
+	.string "guardada o desactivar el MODO\l"
+	.string "NUZLOCKE y SIN CURAS GRATIS\l"
+	.string "y curar a tu equipo.$"
+.else
 EventScript_BothGameOver_Text_0:
 	.string "You have no more POKéMON that can\nbattle in your POKéMON PC.\pYou can either reset to the last\ntime you saved, or turn off\lNUZLOCKE MODE and NO FREE HEALS\land heal your party.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_1:
+	.string "¿Quieres volver a la última\n"
+	.string "partida guardada?$"
+.else
 EventScript_BothGameOver_Text_1:
 	.string "Would you like to reset to the\nlast save point?$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_2:
+	.string "¿Seguro?\p"
+	.string "Perderás todo lo que hayas avanzado\n"
+	.string "desde la última vez que guardaste.$"
+.else
 EventScript_BothGameOver_Text_2:
 	.string "Are you sure?\pYou will lose all progress since\nyou last saved.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_3:
+	.string "El juego se reiniciará ahora.$"
+.else
 EventScript_BothGameOver_Text_3:
 	.string "The game will now reset.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_4:
+	.string "¿Quieres desactivar el MODO NUZLOCKE\n"
+	.string "y SIN CURAS GRATIS y curar a tu\l"
+	.string "equipo?$"
+.else
 EventScript_BothGameOver_Text_4:
 	.string "Would you like to turn off NUZLOCKE\nMODE and NO FREE HEALS and heal\lyour party?$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Text_5:
+	.string "Se desactivaron el MODO NUZLOCKE\n"
+	.string "y SIN CURAS GRATIS.$"
+.else
 EventScript_BothGameOver_Text_5:
 	.string "NUZLOCKE MODE and NO FREE HEALS\nhave been turned off.$"
+.endif
 
 EventScript_BothGameOver_Mom::
 	lockall
@@ -503,23 +648,64 @@ EventScript_BothGameOver_Loop_Mom_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_0:
+	.string "No te quedan POKéMON que puedan\n"
+	.string "luchar en tu PC POKéMON.\p"
+	.string "Puedes volver a la última partida\n"
+	.string "guardada o desactivar el MODO\l"
+	.string "NUZLOCKE y SIN CURAS GRATIS\l"
+	.string "y curar a tu equipo.$"
+.else
 EventScript_BothGameOver_Mom_Text_0:
 	.string "You have no more POKéMON that can\nbattle in your POKéMON PC.\pYou can either reset to the last\ntime you saved, or turn off\lNUZLOCKE MODE and NO FREE HEALS\land heal your party.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_1:
+	.string "¿Quieres volver a la última\n"
+	.string "partida guardada?$"
+.else
 EventScript_BothGameOver_Mom_Text_1:
 	.string "Would you like to reset to the\nlast save point?$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_2:
+	.string "¿Seguro?\p"
+	.string "Perderás todo lo que hayas avanzado\n"
+	.string "desde la última vez que guardaste.$"
+.else
 EventScript_BothGameOver_Mom_Text_2:
 	.string "Are you sure?\pYou will lose all progress since\nyou last saved.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_3:
+	.string "El juego se reiniciará ahora.$"
+.else
 EventScript_BothGameOver_Mom_Text_3:
 	.string "The game will now reset.$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_4:
+	.string "¿Quieres desactivar el MODO NUZLOCKE\n"
+	.string "y SIN CURAS GRATIS y curar a tu\l"
+	.string "equipo?$"
+.else
 EventScript_BothGameOver_Mom_Text_4:
 	.string "Would you like to turn off NUZLOCKE\nMODE and NO FREE HEALS and heal\lyour party?$"
+.endif
 
+.ifdef SPANISH
+EventScript_BothGameOver_Mom_Text_5:
+	.string "Se desactivaron el MODO NUZLOCKE\n"
+	.string "y SIN CURAS GRATIS.$"
+.else
 EventScript_BothGameOver_Mom_Text_5:
 	.string "NUZLOCKE MODE and NO FREE HEALS\nhave been turned off.$"
+.endif
 
 EventScript_NoPMCGameOver_Mom::
 	lockall
@@ -595,23 +781,61 @@ EventScript_NoPMCGameOver_Loop_Mom_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_0:
+	.string "No te quedan POKéMON que puedan\n"
+	.string "luchar en tu PC POKéMON.\p"
+	.string "Puedes volver a la última partida\n"
+	.string "guardada o desactivar SIN CURAS\l"
+	.string "GRATIS y curar a tu equipo.$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_0:
 	.string "You have no more POKéMON that can\nbattle in your POKéMON PC.\pYou can either reset to the last\ntime you saved, or turn off\lNO FREE HEALS and heal your party.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_1:
+	.string "¿Quieres volver a la última\n"
+	.string "partida guardada?$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_1:
 	.string "Would you like to reset to the\nlast save point?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_2:
+	.string "¿Seguro?\p"
+	.string "Perderás todo lo que hayas avanzado\n"
+	.string "desde la última vez que guardaste.$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_2:
 	.string "Are you sure?\pYou will lose all progress since\nyou last saved.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_3:
+	.string "El juego se reiniciará ahora.$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_3:
 	.string "The game will now reset.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_4:
+	.string "¿Quieres desactivar SIN CURAS GRATIS\n"
+	.string "y curar a tu equipo?$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_4:
 	.string "Would you like to turn off\nNO FREE HEALS and heal your party?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Mom_Text_5:
+	.string "Se desactivó SIN CURAS GRATIS.$"
+.else
 EventScript_NoPMCGameOver_Mom_Text_5:
 	.string "NO FREE HEALS has been turned off.$"
+.endif
 
 EventScript_NoPMCGameOver::
 	lockall
@@ -687,20 +911,58 @@ EventScript_NoPMCGameOver_Loop_10:
 	callnative DoSoftReset
 	return
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_0:
+	.string "No te quedan POKéMON que puedan\n"
+	.string "luchar en tu PC POKéMON.\p"
+	.string "Puedes volver a la última partida\n"
+	.string "guardada o desactivar SIN CURAS\l"
+	.string "GRATIS y curar a tu equipo.$"
+.else
 EventScript_NoPMCGameOver_Text_0:
 	.string "You have no more POKéMON that can\nbattle in your POKéMON PC.\pYou can either reset to the last\ntime you saved, or turn off\lNO FREE HEALS and heal your party.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_1:
+	.string "¿Quieres volver a la última\n"
+	.string "partida guardada?$"
+.else
 EventScript_NoPMCGameOver_Text_1:
 	.string "Would you like to reset to the\nlast save point?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_2:
+	.string "¿Seguro?\p"
+	.string "Perderás todo lo que hayas avanzado\n"
+	.string "desde la última vez que guardaste.$"
+.else
 EventScript_NoPMCGameOver_Text_2:
 	.string "Are you sure?\pYou will lose all progress since\nyou last saved.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_3:
+	.string "El juego se reiniciará ahora.$"
+.else
 EventScript_NoPMCGameOver_Text_3:
 	.string "The game will now reset.$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_4:
+	.string "¿Quieres desactivar SIN CURAS GRATIS\n"
+	.string "y curar a tu equipo?$"
+.else
 EventScript_NoPMCGameOver_Text_4:
 	.string "Would you like to turn off\nNO FREE HEALS and heal your party?$"
+.endif
 
+.ifdef SPANISH
+EventScript_NoPMCGameOver_Text_5:
+	.string "Se desactivó SIN CURAS GRATIS.$"
+.else
 EventScript_NoPMCGameOver_Text_5:
 	.string "NO FREE HEALS has been turned off.$"
+.endif

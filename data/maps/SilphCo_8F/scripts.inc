@@ -48,6 +48,18 @@ SilphCo_8F_EventScript_ScientistBro::
 	msgbox SilphCo_8F_Text_ScientistBro, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_8F_Text_ScientistBro:
+	.string "¡Soy uno de los cuatro HERMANOS\n"
+	.string "SILPH!\p"
+	.string "No estoy muy seguro de qué hago\n"
+	.string "en la empresa…\p"
+	.string "Hace tiempo que nadie me trae\n"
+	.string "trabajo…\p"
+	.string "¿Se olvidaron de mí?\n"
+	.string "¿Solo vengo y no hago nada?\p"
+	.string "Al menos me siguen pagando.$"
+.else
 SilphCo_8F_Text_ScientistBro:
 	.string "I am one of the four SILPH\n"
     .string "BROTHERS!\p"
@@ -58,13 +70,22 @@ SilphCo_8F_Text_ScientistBro:
 	.string "Have they forgotten about me?\n"
 	.string "Do I just come in and do nothing?\p"
 	.string "At least I'm still getting paid.$"
+.endif
 
 SilphCo_8F_EventScript_WorkerF::
 	msgbox SilphCo_8F_Text_WorkerF, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_8F_Text_WorkerF:
+	.string "¡No puedo hablar, tengo que comer\n"
+	.string "rápido! ¡Se me acaba el almuerzo!\p"
+	.string "¡Date prisa, WIGGLYTUFF!\n"
+	.string "¡No me hagas llegar tarde otra vez!$"
+.else
 SilphCo_8F_Text_WorkerF:
 	.string "Can't talk, I've gotta eat fast!\n"
 	.string "My lunch break is almost over!\p"
 	.string "Hurry up, WIGGLYTUFF!\n"
 	.string "Don't make me late again!$"
+.endif

@@ -88,9 +88,8 @@ SilphCo_11F_Text_Grunt1PostBattle::
     .string "Ten cuidado, ¡Los POKéMON\n"
     .string "de mi JEFE son terribles!$"
 
-@ TODO: sin traducir
 SilphCo_11F_Text_MonitorHasMonsOnIt::
-    .string "The monitor has POKéMON on it!$"
+    .string "¡En el monitor aparecen POKéMON!$"
 
 SilphCo_11F_Text_FloorSign::
     .string "OFICINA CENTRAL DE SILPH S.A.\n"

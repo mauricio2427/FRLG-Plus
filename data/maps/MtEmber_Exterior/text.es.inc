@@ -20,26 +20,23 @@ Text_ExplosionTaught::
     .string "¡Lo pienso y no sé ni que me\n"
     .string "pasa!$"
 
-@ TODO: sin traducir
 Text_ExplosionReteach::
-    .string "This volcano is still active\n"
-    .string "but you came back?\p"
-    .string "So, you like the thrill of\n"
-    .string "risking a volcanic explosion too?$"
+    .string "Este volcán sigue activo,\n"
+    .string "¿y aun así volviste?\p"
+    .string "¿A ti también te gusta la emoción\n"
+    .string "de arriesgarte a una erupción?$"
 
-@ TODO: sin traducir
 Text_ExplosionReteach2::
-    .string "If you want more thrills, I can\n"
-    .string "teach you EXPLOSION for ¥5000.$"
+    .string "Si quieres más emoción, puedo\n"
+    .string "enseñarte EXPLOSIÓN por ¥5000.$"
 
-@ TODO: sin traducir
 Text_ExplosionNotEnoughMoney::
-    .string "You don't have enough money!\p"
-    .string "You know, if this mountain explodes\n"
-    .string "with us on it, we wouldn't need\l"
-    .string "money anymore…\p"
-    .string "Until that happens, I won't teach\n"
-    .string "you EXPLOSION without ¥5000!$"
+    .string "¡No tienes suficiente dinero!\p"
+    .string "Si esta montaña explota con\n"
+    .string "nosotros encima, ya no\l"
+    .string "necesitaríamos dinero…\p"
+    .string "¡Hasta que eso pase, no te enseñaré\n"
+    .string "EXPLOSIÓN sin ¥5000!$"
 
 MtEmber_Exterior_Text_WellTryDiggingHere::
     .string "Aquí, aquí.\n"

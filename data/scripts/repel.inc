@@ -24,13 +24,30 @@ EventScript_UsedRepel:
 	release
 	end
 
+.ifdef SPANISH
+Text_RepelWoreOff::
+	.string "El efecto del REPELENTE terminó…$"
+.else
 Text_RepelWoreOff::
 	.string "REPEL's effect wore off…$"
+.endif
 
+.ifdef SPANISH
+Text_UseAnother::
+	.string "¡El efecto del REPELENTE terminó!\n"
+	.string "¿Quieres usar otro?$"
+.else
 Text_UseAnother::
 	.string "REPEL's effect wore off!\n"
 	.string "Use another?$"
+.endif
 
+.ifdef SPANISH
+Text_UsedNewRepel::
+	.string "{PLAYER} usó\n"
+	.string "{STR_VAR_1}.$"
+.else
 Text_UsedNewRepel::
 	.string "{PLAYER} used the\n"
 	.string "{STR_VAR_1}.$"
+.endif

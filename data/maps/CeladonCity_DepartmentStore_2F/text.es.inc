@@ -1,8 +1,7 @@
-@ TODO: sin traducir
 CeladonCity_DepartmentStore_2F_Text_SuperRepelMorePowerfulRepel::
-    .string "SUPER REPEL keeps weak POKéMON at\n"
-    .string "bay…\p"
-    .string "Hmm, it's a more powerful REPEL.$"
+    .string "El SUPERREPEL. mantiene alejados\n"
+    .string "a los POKéMON débiles…\p"
+    .string "Mmm, es un REPELENTE más potente.$"
 
 CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings::
     .string "Para viajes largos deberías\n"

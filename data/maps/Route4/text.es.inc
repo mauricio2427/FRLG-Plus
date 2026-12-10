@@ -47,23 +47,20 @@ Text_MegaPunchTaught::
     .string "compa le den ganas de luchar:\l"
     .string "es un fanático de las patadas!$"
 
-@ TODO: sin traducir
 Text_MegaPunchReteach::
-    .string "A punch so powerful, you can't\n"
-    .string "help but want to learn it again!\p"
-    .string "I can teach you the power-packed\n"
-    .string "MEGA PUNCH again for ¥5000!$"
+    .string "¡Un puñetazo tan potente que\n"
+    .string "querrás aprenderlo otra vez!\p"
+    .string "¡Puedo enseñarte el poderoso\n"
+    .string "MEGAPUÑO de nuevo por ¥5000!$"
 
-@ TODO: sin traducir
 Text_MegaPunchReteach2::
-    .string "Do you want me to teach MEGA PUNCH\n"
-    .string "to your POKéMON?$"
+    .string "¿Quieres que le enseñe MEGAPUÑO\n"
+    .string "a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_MegaPunchNotEnoughMoney::
-    .string "Money is packed with power too,\n"
-    .string "and without ¥5000, I can't teach\l"
-    .string "MEGA PUNCH to your POKéMON!$"
+    .string "El dinero también es poderoso,\n"
+    .string "¡y sin ¥5000 no puedo enseñarle\l"
+    .string "MEGAPUÑO a tu POKéMON!$"
 
 Text_MegaKickTeach::
     .string "¡Una buena patada con rabia\n"
@@ -91,23 +88,20 @@ Text_MegaKickTaught::
     .string "compa le den ganas de luchar:\l"
     .string "es un fanático de los puñetazos!$"
 
-@ TODO: sin traducir
 Text_MegaKickReteach::
-    .string "A kick so powerful, you can't\n"
-    .string "help but want to learn it again!\p"
-    .string "I can teach you the power-packed\n"
-    .string "MEGA KICK again for ¥5000!$"
+    .string "¡Una patada tan potente que\n"
+    .string "querrás aprenderla otra vez!\p"
+    .string "¡Puedo enseñarte la poderosa\n"
+    .string "MEGAPATADA de nuevo por ¥5000!$"
 
-@ TODO: sin traducir
 Text_MegaKickReteach2::
-    .string "Do you want me to teach MEGA KICK\n"
-    .string "to your POKéMON?$"
+    .string "¿Quieres que le enseñe MEGAPATADA\n"
+    .string "a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_MegaKickNotEnoughMoney::
-    .string "Money is packed with power too,\n"
-    .string "and without ¥5000, I can't teach\l"
-    .string "MEGA KICK to your POKéMON!$"
+    .string "El dinero también es poderoso,\n"
+    .string "¡y sin ¥5000 no puedo enseñarle\l"
+    .string "MEGAPATADA a tu POKéMON!$"
 
 Route4_Text_PeopleLikeAndRespectBrock::
     .string "¡Vaya, la MEDALLA ROCA!\n"

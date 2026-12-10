@@ -19,23 +19,20 @@ Text_MetronomeTaught::
     .string "¡Lleva al POKéMON a usar ataques\n"
     .string "que no conoce!$"
 
-@ TODO: sin traducir
 Text_MetronomeReteach::
-    .string "Tch-tch-tch!\n"
-    .string "The METRONOME ticks eternally!\p"
-    .string "I'll teach you METRONOME again\n"
-    .string "in exchange for ¥5000.$"
+    .string "¡Tic-tac-tic!\n"
+    .string "¡El METRÓNOMO suena eternamente!\p"
+    .string "Te enseñaré METRÓNOMO de nuevo\n"
+    .string "a cambio de ¥5000.$"
 
-@ TODO: sin traducir
 Text_MetronomeReteach2::
-    .string "Tch-tch-tch!\n"
-    .string "Let me teach METRONOME?$"
+    .string "¡Tic-tac-tic!\n"
+    .string "¿Te enseño METRÓNOMO?$"
 
-@ TODO: sin traducir
 Text_MetronomeNotEnoughMoney::
-    .string "Tch-tch-tch!\p"
-    .string "Time is money, and you don't\n"
-    .string "have enough!$"
+    .string "¡Tic-tac-tic!\p"
+    .string "El tiempo es oro, ¡y tú no tienes\n"
+    .string "suficiente dinero!$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe::
     .string "¡Hola!\p"
@@ -65,10 +62,9 @@ CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain::
     .string "¡Mi máquina recuperadora\n"
     .string "hará que este POKéMON reviva!$"
 
-@ TODO: Resolve text dump error below?
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor::
     .string "¡Date prisa y dame eso!\p"
-    .string "{FONT 0x02}¡{PLAYER} le dio {STR_VAR_2}\n"
+    .string "{FONT_NORMAL}¡{PLAYER} le dio {STR_VAR_2}\n"
     .string "al extraño científico!$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk::

@@ -10,10 +10,10 @@ Route1_Text_ComeSeeUsIfYouNeedPokeBalls::
     .string "¡También tenemos POKéBOLAS\n"
     .string "para capturar los POKéMON!$"
 
-@ TODO: sin traducir
 Route1_Text_PutPotionAway::
-    .string "{PLAYER} put the POTION away in\n"
-    .string "the BAG's MEDICINE POCKET.$"
+    .string "{PLAYER} puso la POCIÓN\n"
+    .string "en el BOLSILLO de MEDICINAS\l"
+    .string "de la MOCHILA.$"
 
 Route1_Text_CanJumpFromLedges::
     .string "¿Ves esos bordes del camino?\p"

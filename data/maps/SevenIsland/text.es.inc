@@ -14,27 +14,25 @@ Text_SwordsDanceWhichMon::
     .string "¿A qué POKéMON quieres que\n"
     .string "se lo enseñe?$"
 
-@ TODO: sin traducir
 Text_SwordsDanceReteach::
-    .string "I'm still trying to get stronger\n"
-    .string "and stronger…\p"
-    .string "I've heard that vitamins strengthen\n"
-    .string "POKéMON, but they're so expensive!\p"
-    .string "So, I started charging ¥5000 to\n"
-    .string "teach other POKéMON SWORDS DANCE.$"
+    .string "Sigo intentando hacerme cada vez\n"
+    .string "más fuerte…\p"
+    .string "Dicen que las vitaminas fortalecen\n"
+    .string "a los POKéMON, ¡pero son carísimas!\p"
+    .string "Así que ahora cobro ¥5000 por\n"
+    .string "enseñarles DANZAESPADAS\l"
+    .string "a otros POKéMON.$"
 
-@ TODO: sin traducir
 Text_SwordsDanceReteach2::
-    .string "Would you like me to teach your\n"
-    .string "POKéMON the move SWORDS DANCE?$"
+    .string "¿Quieres que le enseñe\n"
+    .string "DANZAESPADAS a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_SwordsDanceNotEnoughMoney::
-    .string "You don't have ¥5000?\p"
-    .string "I'm sorry, but I need the money\n"
-    .string "to make my POKéMON strong.\p"
-    .string "I'll teach SWORDS DANCE to you\n"
-    .string "when you come back with enough.$"
+    .string "¿No tienes ¥5000?\p"
+    .string "Lo siento, pero necesito el dinero\n"
+    .string "para fortalecer a mis POKéMON.\p"
+    .string "Te enseñaré DANZAESPADAS cuando\n"
+    .string "vuelvas con lo suficiente.$"
 
 Text_SwordsDanceTaught::
     .string "Lo suyo sería que cada vez nos\n"
@@ -58,53 +56,45 @@ SevenIsland_Text_IslandVirtuallyUntouched::
     .string "Por ello, es peligroso y difícil\n"
     .string "hacer escalada por aquí.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_FadedWriting::
-    .string "The writing is too faded to read…$"
+    .string "El texto está tan borroso que\n"
+    .string "no se puede leer…$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseWithNoVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "…The sign-in sheet is empty.$"
+    .string "CASA BATALLA\n"
+    .string "…La hoja de registro está vacía.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseOneVisitor::
-    .string "BATTLE HOUSE\n"
-    .string "There is one person signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay una persona registrada:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseTwoVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are two people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay dos personas registradas:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseThreeVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are three people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay tres personas registradas:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseFourVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are four people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay cuatro personas registradas:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseFiveVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are five people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay cinco personas registradas:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseSixVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are six people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay seis personas registradas:\p"
     .string "{STR_VAR_1}.$"
 
-@ TODO: sin traducir
 SevenIsland_Text_BattleHouseSevenVisitors::
-    .string "BATTLE HOUSE\n"
-    .string "There are seven people signed in:\p"
+    .string "CASA BATALLA\n"
+    .string "Hay siete personas registradas:\p"
     .string "{STR_VAR_1}.$"

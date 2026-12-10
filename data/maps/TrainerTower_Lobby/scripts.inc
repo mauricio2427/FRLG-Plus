@@ -156,9 +156,15 @@ TrainerTower_Lobby_EventScript_CantEnterInNuzlockeMode:
 	normalmsg
 	goto TrainerTower_Lobby_EventScript_DeclineChallenge
 
+.ifdef SPANISH
+TrainerTower_Lobby_Text_CantEnterInNuzlockeMode:
+	.string "No se puede entrar en la TORRE\n"
+	.string "DESAFÍO en el MODO NUZLOCKE.$"
+.else
 TrainerTower_Lobby_Text_CantEnterInNuzlockeMode:
 	.string "The TRAINER TOWER cannot be\n"
 	.string "entered in NUZLOCKE MODE.$"
+.endif
 
 TrainerTower_Lobby_EventScript_CantEnterInBothModes:
 	signmsg
@@ -168,10 +174,17 @@ TrainerTower_Lobby_EventScript_CantEnterInBothModes:
 	normalmsg
 	goto TrainerTower_Lobby_EventScript_DeclineChallenge
 
+.ifdef SPANISH
+TrainerTower_Lobby_Text_CantEnterInBothModes:
+	.string "No se puede entrar en la TORRE\n"
+	.string "DESAFÍO en los modos NUZLOCKE\l"
+	.string "o SIN CURAS GRATIS.$"
+.else
 TrainerTower_Lobby_Text_CantEnterInBothModes:
 	.string "The TRAINER TOWER cannot be\n"
 	.string "entered in the NUZLOCKE or\l"
 	.string "NO FREE HEALS MODES.$"
+.endif
 
 TrainerTower_Lobby_EventScript_CantEnterInNoFreeHealsMode:
 	signmsg
@@ -181,9 +194,16 @@ TrainerTower_Lobby_EventScript_CantEnterInNoFreeHealsMode:
 	normalmsg
 	goto TrainerTower_Lobby_EventScript_DeclineChallenge
 
+.ifdef SPANISH
+TrainerTower_Lobby_Text_CantEnterInNoFreeHealsMode:
+	.string "No se puede entrar en la TORRE\n"
+	.string "DESAFÍO en el modo SIN CURAS\l"
+	.string "GRATIS.$"
+.else
 TrainerTower_Lobby_Text_CantEnterInNoFreeHealsMode:
 	.string "The TRAINER TOWER cannot be\n"
 	.string "entered in NO FREE HEALS MODE.$"
+.endif
 
 TrainerTower_Lobby_EventScript_EntryTrigger::
 	lockall

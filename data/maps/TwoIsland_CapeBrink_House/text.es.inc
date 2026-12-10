@@ -45,28 +45,27 @@ Text_PassedOnEverythingIKnow::
     .string "Qué satisfacción cumplir con el\n"
     .string "deber...$"
 
-@ TODO: sin traducir
 Text_FeelRejuvenated::
-    .string "After I passed on my knowledge to\n"
-    .string "you, I felt so much relief.\p"
-    .string "In fact, I feel rejuvenated,\n"
-    .string "as if I were younger again!\p"
-    .string "I feel young enough to keep\n"
-    .string "teaching my ultimate moves.$"
+    .string "Ahora que sabes lo que yo, siento\n"
+    .string "una tranquilidad enorme.\p"
+    .string "¡Me siento hasta más joven!\n"
+    .string "¡Es como si me hubiera quitado\l"
+    .string "años de encima!\p"
+    .string "Me siento con fuerzas para seguir\n"
+    .string "enseñando mis movimientos\l"
+    .string "definitivos.$"
 
-@ TODO: sin traducir
 Text_NotTheRightPokemon::
-    .string "But, that {STR_VAR_1}…\p"
-    .string "No, it cannot learn one\n"
-    .string "of my moves.$"
+    .string "Pero ese {STR_VAR_1}…\p"
+    .string "No, no puede aprender ninguno\n"
+    .string "de mis movimientos.$"
 
-@ TODO: sin traducir
 Text_RightPokemon::
-    .string "But, that {STR_VAR_1}…\n"
-    .string "Oh! Yes! This is the one!\p"
-    .string "This {STR_VAR_1} is worthy of\n"
-    .string "learning an ultimate move!\p"
-    .string "Will you allow it?\p"
-    .string "Will you allow your {STR_VAR_1} to\n"
-    .string "learn my {STR_VAR_2}?$"
+    .string "Pero ese {STR_VAR_1}…\n"
+    .string "¡Vaya! ¡Sí! ¡Este es!\p"
+    .string "¡Este {STR_VAR_1} se merece aprender\n"
+    .string "un movimiento definitivo!\p"
+    .string "¿Te parece bien?\p"
+    .string "¿Quieres que le enseñe\n"
+    .string "mi {STR_VAR_2} a tu {STR_VAR_1}?$"
 

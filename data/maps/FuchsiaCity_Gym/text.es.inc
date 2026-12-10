@@ -1,16 +1,15 @@
-@ TODO: sin traducir
 FuchsiaCity_Gym_Text_KogaIntro::
-    .string "KOGA: Fwahahaha!\p"
-    .string "A mere child like you dares to\n"
-    .string "challenge me?\p"
-    .string "The very idea makes me shiver\n"
-    .string "with mirth!\p"
-    .string "Very well, I shall show you true\n"
-    .string "terror as a ninja master.\p"
-    .string "Poison brings steady doom.\n"
-    .string "Sleep renders foes helpless.\p"
-    .string "Despair to the creeping horror of\n"
-    .string "POISON-type POKéMON!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "KOGA: ¡Uajajaja!\p"
+    .string "¿Alguien tan débil como tú\n"
+    .string "se atreve a desafiarme?\p"
+    .string "¡Me muero de la risa!\p"
+    .string "¡Como maestro ninja, te enseñaré\n"
+    .string "qué es el miedo!\p"
+    .string "¡Sentirás la desesperación de las\n"
+    .string "técnicas del envenenamiento y del\l"
+    .string "sueño!\p"
+    .string "¡Adoro a mis temidos POKéMON\n"
+    .string "de tipo VENENO!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
 FuchsiaCity_Gym_Text_KogaDefeat::
     .string "¡Ejem!\n"

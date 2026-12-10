@@ -151,28 +151,65 @@ TwoIsland_House_EventScript_MonHasEffortRibbon::
 	release
 	end
 
+.ifdef SPANISH
+TwoIsland_House_Text_OhYourPokemon:
+	.string "¿Oh?\n"
+	.string "Tu {STR_VAR_1}…$"
+.else
 TwoIsland_House_Text_OhYourPokemon:
 	.string "Oh?\n"
 	.string "Your {STR_VAR_1}…$"
+.endif
 
+.ifdef SPANISH
+TwoIsland_House_Text_PleaseGiveItThisEffortRibbon:
+	.string "¡Se esforzó de maravilla!\p"
+	.string "Como recompensa, dale esta\n"
+	.string "CINTA ESFUERZO.$"
+.else
 TwoIsland_House_Text_PleaseGiveItThisEffortRibbon:
 	.string "Went for it stupendously!\p"
 	.string "As its reward, please give it this\n"
 	.string "EFFORT RIBBON.$"
+.endif
 
+.ifdef SPANISH
+TwoIsland_House_Text_ReceivedEffortRibbon:
+	.string "{COLOR DARK_GRAY}¡{PLAYER} recibió la CINTA ESFUERZO!$"
+.else
 TwoIsland_House_Text_ReceivedEffortRibbon:
 	.string "{COLOR DARK_GRAY}{PLAYER} received the EFFORT RIBBON.$"
+.endif
 
+.ifdef SPANISH
+TwoIsland_House_Text_PutEffortRibbonOnMon:
+	.string "{COLOR DARK_GRAY}{PLAYER} le puso la CINTA\n"
+	.string "ESFUERZO a {STR_VAR_1}.$"
+.else
 TwoIsland_House_Text_PutEffortRibbonOnMon:
 	.string "{COLOR DARK_GRAY}{PLAYER} put the EFFORT RIBBON\n"
 	.string "on {STR_VAR_1}.$"
+.endif
 
+.ifdef SPANISH
+TwoIsland_House_Text_GoForItLittleHarder:
+	.string "Tiene que esforzarse un poco más.\p"
+	.string "Si lo hace, le daré algo bonito\n"
+	.string "a tu POKéMON.$"
+.else
 TwoIsland_House_Text_GoForItLittleHarder:
 	.string "You have to go for it a\n"
 	.string "little harder.\p"
 	.string "If you do, I'll give your POKéMON\n"
 	.string "something nice.$"
+.endif
 
+.ifdef SPANISH
+TwoIsland_House_Text_EffortRibbonLooksGoodOnIt:
+	.string "¡Oh! ¡A tu {STR_VAR_1} le queda muy\n"
+	.string "bien esa CINTA ESFUERZO!$"
+.else
 TwoIsland_House_Text_EffortRibbonLooksGoodOnIt:
 	.string "Oh! Your {STR_VAR_1}, that EFFORT\n"
 	.string "RIBBON looks good on it!$"
+.endif

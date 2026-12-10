@@ -1,13 +1,11 @@
-@ TODO: sin traducir
 CinnabarIsland_Gym_Text_BlaineIntro::
-    .string "Hah!\p"
-    .string "I am BLAINE, the red-hot LEADER\n"
-    .string "of CINNABAR GYM!\p"
-    .string "My fiery POKéMON are all rough\n"
-    .string "and ready with intense heat!\p"
-    .string "They incinerate all challengers!\p"
-    .string "Hah!\n"
-    .string "You better have BURN HEAL!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "¡Ja!\p"
+    .string "¡Soy BLAINE! ¡LÍDER del GIMNASIO\n"
+    .string "de CANELA!\p"
+    .string "¡Mis feroces POKéMON de FUEGO\n"
+    .string "quemarán a quien me desafíe!\p"
+    .string "¡Ja! ¡Más vale que tengas\n"
+    .string "ANTIQUEMADURAS!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
 CinnabarIsland_Gym_Text_BlaineDefeat::
     .string "¡Me destruiste!\n"

@@ -19,25 +19,20 @@ CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle::
 CeruleanCity_BikeShop_Text_ThankYouComeAgain::
     .string "¡Vuelve cuando quieras!$"
 
-@ TODO: sin traducir
 CeruleanCity_BikeShop_Text_ExplainBicycleGears::
-    .string "This BICYCLE has two gears.\n"
-    .string "Press the B Button to switch them\l"
-    .string "for more control of your speed!$"
+    .string "Esta BICICLETA tiene dos marchas.\n"
+    .string "¡Oprime el Botón B para cambiarlas\l"
+    .string "y controlar mejor tu velocidad!$"
 
-@ TODO: sin traducir
 CeruleanCity_BikeShop_Text_HowDoYouLikeNewBicycle::
-    .string "How do you like your new BICYCLE?\n"
-    .string "Do you like how it rides?\p"
-    .string "You can take it out on CYCLING\n"
-    .string "ROAD and even into caves!\p"
-    .string "You can switch gears for more\n"
-    .string "speed too with the B Button!$"
+    .string "¿Te gusta tu nueva BICICLETA?\p"
+    .string "¡Puedes usarla por el CAMINO\n"
+    .string "de BICIS y por las cuevas!\p"
+    .string "¡Y con el Botón B puedes cambiar\n"
+    .string "de marcha para ir más rápido!$"
 
-@ TODO: sin traducir
 CeruleanCity_BikeShop_Text_MakeRoomForBicycle::
-    .string "You better make room for your\n"
-    .string "BICYCLE!$"
+    .string "¡Haz espacio para tu BICICLETA!$"
 
 CeruleanCity_BikeShop_Text_CityBikeGoodEnoughForMe::
     .string "¡Solo necesito una BICICLETA\n"

@@ -33,10 +33,8 @@ Route5_PokemonDayCare_Text_ThankYouHeresMon::
 	.string "¡Gracias!\n"
 	.string "¡Aquí está tu POKéMON!$"
 
-@ TODO: sin traducir
 Route5_PokemonDayCare_Text_PlayerGotMonBack::
-	.string "{PLAYER} got {STR_VAR_2} back\n"
-	.string "from the DAY-CARE MAN.$"
+	.string "¡{PLAYER} recuperó a {STR_VAR_2}!$"
 
 Route5_PokemonDayCare_Text_OnlyHaveOneMonWithYou::
 	.string "Solo tienes un POKéMON contigo.$"
@@ -45,13 +43,11 @@ Route5_PokemonDayCare_Text_WhatWillYouBattleWith::
 	.string "Si me dejas ese POKéMON, no\n"
 	.string "podrás entablar combates.$"
 
-@ TODO: sin traducir
 Route5_PokemonDayCare_Text_MonHasGrownByXLevels::
-	.string "Your {STR_VAR_1} has grown a lot.\n"
-	.string "Yes, quite a lot, I'd say.\p"
-	.string "Let me see… It started at {STR_VAR_3},\n"
-	.string "so by level it's grown by {STR_VAR_2}.\p"
-	.string "Aren't I great?$"
+	.string "¡Tu {STR_VAR_1} ha crecido mucho!\p"
+	.string "A ver… Empezó en el nivel\n"
+	.string "{STR_VAR_3}, ¡así que subió {STR_VAR_2} niveles!\p"
+	.string "¿No soy genial?$"
 
 Route5_PokemonDayCare_Text_YouveGotNoRoomForIt::
 	.string "¡No tienes lugar para este POKéMON!$"

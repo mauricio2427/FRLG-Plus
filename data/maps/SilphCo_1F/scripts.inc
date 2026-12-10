@@ -32,49 +32,87 @@ SilphCo_1F_EventScript_CouchWoman::
 	msgbox SilphCo_1F_Text_CouchWoman, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_CouchWoman:
+	.string "El EQUIPO ROCKET me capturó.\p"
+	.string "¿Cubrirá eso nuestro seguro…?$"
+.else
 SilphCo_1F_Text_CouchWoman:
 	.string "I was captured by TEAM ROCKET.\p"
 	.string "I wonder if our insurance plan\n"
 	.string "covers that kind of thing…?$"
+.endif
 
 SilphCo_1F_EventScript_CouchMan::
 	msgbox SilphCo_1F_Text_CouchMan, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_CouchMan:
+	.string "¡Dicen que quien se enfrentó al\n"
+	.string "EQUIPO ROCKET fue un niño!\p"
+	.string "Espera, ¿serías tú…?\n"
+	.string "No, no, no puede ser…$"
+.else
 SilphCo_1F_Text_CouchMan:
 	.string "I heard that the one who took on\n"
 	.string "TEAM ROCKET was actually some kid!\p"
 	.string "Wait, could it be you…?\n"
 	.string "No, no, couldn't be…$"
+.endif
 
 SilphCo_1F_EventScript_FountainMan::
 	msgbox SilphCo_1F_Text_FountainMan, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_FountainMan:
+	.string "Cualquier herramienta puede usarse\n"
+	.string "para el bien o el mal.\p"
+	.string "Me estremece pensar qué habría\n"
+	.string "pasado si el EQUIPO ROCKET se\l"
+	.string "hubiera hecho con la tecnología\l"
+	.string "de SILPH…$"
+.else
 SilphCo_1F_Text_FountainMan:
 	.string "Any tool can be used for good\n"
 	.string "or evil, depending on the user.\p"
 	.string "I shudder to think what would've\n"
 	.string "happened if TEAM ROCKET had gotten\l"
 	.string "their hands on SILPH technology…$"
+.endif
 
 SilphCo_1F_EventScript_CushionMan::
 	msgbox SilphCo_1F_Text_CushionMan, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_CushionMan:
+	.string "¡Volví de hacer novillos y me\n"
+	.string "encontré con que se habían\l"
+	.string "adueñado de la empresa!\l"
+	.string "Desde luego fue una sorpresa.$"
+.else
 SilphCo_1F_Text_CushionMan:
 	.string "I came back from playing hooky only\n"
 	.string "to find out the company had been\l"
 	.string "taken over!\l"
 	.string "That was quite a surprise, for sure.$"
+.endif
 
 SilphCo_1F_EventScript_WalkingWoman::
 	msgbox SilphCo_1F_Text_WalkingWoman, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_WalkingWoman:
+	.string "Se acumuló mucho trabajo, ¡así que\n"
+	.string "hay que ponerse manos a la obra!$"
+.else
 SilphCo_1F_Text_WalkingWoman:
 	.string "A lot of work's piled up, so we\n"
 	.string "need to get cracking!$"
+.endif
 
 SilphCo_1F_EventScript_Painting::
 	goto_if_unset FLAG_HIDE_SAFFRON_CIVILIANS, SilphCo_1F_EventScript_NewPainting
@@ -85,6 +123,12 @@ SilphCo_1F_EventScript_NewPainting::
 	msgbox SilphCo_1F_Text_NewPainting, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+SilphCo_1F_Text_NewPainting:
+	.string "Es un cuadro precioso de una cabaña\n"
+	.string "rodeada de un campo de flores.$"
+.else
 SilphCo_1F_Text_NewPainting:
 	.string "It's a gorgeous painting of a cabin\n"
 	.string "surrounded by a field of flowers.$"
+.endif

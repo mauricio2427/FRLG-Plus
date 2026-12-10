@@ -110,10 +110,9 @@ OneIsland_PokemonCenter_1F_Text_SorryForBeingPoorHost::
     .string "Y siento también haber sido tan\n"
     .string "mal anfitrión.$"
 
-@ TODO: sin traducir
 OneIsland_PokemonCenter_1F_Text_UsualPCServicesUnavailable::
-    .string "The usual PC services aren't\n"
-    .string "available…$"
+    .string "Los servicios habituales de la PC\n"
+    .string "no están disponibles...$"
 
 OneIsland_PokemonCenter_1F_Text_BillOhHeyPlayer::
     .string "BILL: ¡Hola, {PLAYER}!\n"
@@ -246,17 +245,16 @@ OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslands::
     .string "{PLAYER}, tienes que ayudarme,\n"
     .string "por favor.$"
 
-@ TODO: sin traducir
 OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslandsScott::
-    .string "This is my own ferry PASS.\p"
-    .string "It will let you get to all the\n"
-    .string "SEVII ISLANDS.\p"
-    .string "{PLAYER}, please, I can't do\n"
-    .string "it without your help.\p"
-    .string "As the CHAMPION, your POKéMON\n"
-    .string "are amazingly strong.\p"
-    .string "You should be safe exploring\n"
-    .string "the rest of the islands.$"
+    .string "Este es mi BOLETO para el ferry.\p"
+    .string "Con él, podrás viajar entre las\n"
+    .string "islas de ARCHI7.\p"
+    .string "{PLAYER}, tienes que ayudarme,\n"
+    .string "por favor.\p"
+    .string "Como CAMPEÓN, tus POKéMON son\n"
+    .string "increíblemente fuertes.\p"
+    .string "No deberías correr peligro\n"
+    .string "explorando el resto de las islas.$"
 
 OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio::
     .string "{PLAYER} le entregó el ZAFIRO\n"
@@ -281,29 +279,29 @@ OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette::
     .string "¡Conseguí establecer conexión\l"
     .string "con AREDIA!$"
 
-@ TODO: sin traducir
 OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou::
-    .string "{PLAYER}…\n"
-    .string "{PLAYER}, I did it!\p"
-    .string "I've managed to link up with\n"
-    .string "TRAINERS in the HOENN region!\p"
-    .string "Finally, the Network Machine is\n"
-    .string "fully operational!\p"
-    .string "{PLAYER}, I owe it all to you!\p"
-    .string "Thanks to you, my dream came\n"
-    .string "true…\p"
-    .string "I want to give you something\n"
-    .string "to thank you for all your help.$"
+    .string "¡{PLAYER}!\n"
+    .string "¡{PLAYER}, lo conseguí!\p"
+    .string "¡Conseguí establecer conexión\n"
+    .string "con ENTRENADORES de la región\l"
+    .string "de HOENN!\p"
+    .string "¡Por fin funciona completamente\n"
+    .string "la MÁQUINA de REDES!\p"
+    .string "{PLAYER}, te lo debo todo a ti.\p"
+    .string "Gracias a ti, mi sueño se hizo\n"
+    .string "realidad...\p"
+    .string "Quiero darte algo para\n"
+    .string "agradecerte toda tu ayuda.$"
 
-@ TODO: sin traducir
 OneIsland_PokemonCenter_1F_Text_ExplainDive::
-    .string "Sometimes while SURFING, you'll\n"
-    .string "notice dark patches of water.\p"
-    .string "The water there's deep, so you can\n"
-    .string "use DIVE to drop to the seafloor.\p"
-    .string "When you want to surface, you can\n"
-    .string "use DIVE again as long there's\l"
-    .string "nothing blocking you.$"
+    .string "A veces, al hacer SURF, verás\n"
+    .string "manchas oscuras en el agua.\p"
+    .string "Ahí el agua es profunda, así que\n"
+    .string "puedes usar BUCEO para bajar\l"
+    .string "hasta el fondo del mar.\p"
+    .string "Para salir a la superficie, usa\n"
+    .string "BUCEO otra vez, siempre que\l"
+    .string "nada te lo impida.$"
 
 OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck::
     .string "No...\n"

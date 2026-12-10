@@ -38,22 +38,39 @@ SilphCo_3F_EventScript_WorkerMWalking::
 	msgbox SilphCo_3F_Text_WorkerMWalking, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_3F_Text_WorkerMWalking:
+	.string "A veces, cuando me atasco con un\n"
+	.string "problema, paseo por la oficina.\p"
+	.string "¡Si pones cara seria y caminas\n"
+	.string "rápido, la gente cree que haces\l"
+	.string "algo importante!$"
+.else
 SilphCo_3F_Text_WorkerMWalking:
 	.string "Sometimes, when I get stuck on\n"
 	.string "a problem, I stroll the office.\p"
 	.string "If you put on a serious face and\n"
 	.string "walk fast, people think you're\l"
 	.string "doing something important!$"
+.endif
 
 SilphCo_3F_EventScript_WorkerF::
 	msgbox SilphCo_3F_Text_WorkerF, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_3F_Text_WorkerF:
+	.string "La verdad, extraño un poco\n"
+	.string "al EQUIPO ROCKET.\p"
+	.string "Daba miedo, pero al menos tenía\n"
+	.string "una excusa para no trabajar.$"
+.else
 SilphCo_3F_Text_WorkerF:
 	.string "To be honest, I kind of miss\n"
 	.string "TEAM ROCKET.\p"
 	.string "It was scary, but at least I\n"
 	.string "had an excuse to not work.$"
+.endif
 
 SilphCo_3F_EventScript_Scientist::
 	lock
@@ -63,6 +80,15 @@ SilphCo_3F_EventScript_Scientist::
 	turnobject 7, DIR_NORTH
 	end
 
+.ifdef SPANISH
+SilphCo_3F_Text_Scientist:
+	.string "Ajá…\n"
+	.string "¡No, claro que no!\l"
+	.string "¡Eso jamás funcionaría…!\p"
+	.string "…A menos que…\p"
+	.string "Tengo que consultarlo con el equipo.\n"
+	.string "Te vuelvo a llamar.$"
+.else
 SilphCo_3F_Text_Scientist:
 	.string "Uh huh…\n"
 	.string "No, of course not!\l"
@@ -70,7 +96,14 @@ SilphCo_3F_Text_Scientist:
 	.string "…Unless…\p"
 	.string "I have to run this by the team.\n"
 	.string "I'll call you back.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_3F_Text_Scientist2::
+	.string "Perdona, tengo que hacer\n"
+	.string "otra llamada.$"
+.else
 SilphCo_3F_Text_Scientist2::
 	.string "Excuse me, I have to make\n"
 	.string "another phone call.$"
+.endif

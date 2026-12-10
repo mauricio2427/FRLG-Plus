@@ -66,17 +66,42 @@ CeladonCity_Condominiums_3F_EventScript_CantGiveMysticTicket::
 	release
 	end
 
+.ifdef SPANISH
+CeladonCity_Condominiums_3F_Text_CantGiveMysticTicket:
+	.string "Tengo un regalo por llenar tu\n"
+	.string "POKéDEX, pero mejor espera a que\l"
+	.string "la hayan mejorado.\p"
+	.string "Ven a verme cuando tu POKéDEX\n"
+	.string "pueda registrar más POKéMON.$"
+.else
 CeladonCity_Condominiums_3F_Text_CantGiveMysticTicket:
 	.string "I have a gift for filling up your\n"
 	.string "POKéDEX, but it's probably best to\l"
 	.string "wait until it's been upgraded first.\p"
 	.string "Come see me when your POKéDEX\n"
 	.string "can handle registering more POKéMON.$"
+.endif
 
+.ifdef SPANISH
+CeladonCity_Condominiums_3F_Text_GiveMysticTicket:
+	.string "Aquí tienes un regalito por llenar\n"
+	.string "tu POKéDEX.$"
+.else
 CeladonCity_Condominiums_3F_Text_GiveMysticTicket:
 	.string "Here's a little gift for filling up\n"
 	.string "your POKéDEX.$"
+.endif
 
+.ifdef SPANISH
+CeladonCity_Condominiums_3F_Text_ExplainMysticTicket:
+	.string "Lleva ese boleto al muelle de\n"
+	.string "CIUDAD CARMÍN.\p"
+	.string "Con él podrás ir a ROCA OMBLIGO,\n"
+	.string "entre ISLA QUARTA e ISLA QUINTA.\p"
+	.string "Ya que te gusta atrapar POKéMON,\n"
+	.string "querrás ver lo que hay allí.\p"
+	.string "¡Buena suerte!$"
+.else
 CeladonCity_Condominiums_3F_Text_ExplainMysticTicket:
 	.string "Bring that ticket to the docks in\n"
 	.string "VERMILION CITY.\p"
@@ -85,6 +110,7 @@ CeladonCity_Condominiums_3F_Text_ExplainMysticTicket:
 	.string "Since you like catching POKéMON,\n"
 	.string "you'll want to see what's there.\p"
 	.string "Good luck!$"
+.endif
 
 CeladonCity_Condominiums_3F_EventScript_DevelopmentRoomSign::
 	msgbox CeladonCity_Condominiums_3F_Text_GameFreakDevelopmentRoom, MSGBOX_SIGN

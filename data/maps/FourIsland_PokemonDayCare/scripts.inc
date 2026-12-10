@@ -179,8 +179,15 @@ FourIsland_PokemonDayCare_EventScript_StarterEggDaycareWoman::
 	release
 	end
 
+.ifdef SPANISH
+FourIsland_PokemonDayCare_Text_StarterEggDaycareWoman::
+	.string "Mi marido está afuera buscando\n"
+	.string "a un ENTRENADOR.\p"
+	.string "Ve a verlo, por favor.$"
+.else
 FourIsland_PokemonDayCare_Text_StarterEggDaycareWoman::
 	.string "My husband outside is looking for\na TRAINER.\pPlease go see him.$"
+.endif
 
 @ Unused. Possibly a commented script, or a typo end added to the above Movement script
 FourIsland_PokemonDayCare_EventScript_UnusedEnd::

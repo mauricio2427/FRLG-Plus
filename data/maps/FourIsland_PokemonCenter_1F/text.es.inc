@@ -20,30 +20,27 @@ Text_BodySlamWhichMon::
 Text_BodySlamTaught::
     .string "¡Guauuu!$"
 
-@ TODO: sin traducir
 Text_BodySlamReteach::
-    .string "Ready for more?\n"
-    .string "Boing!\p"
-    .string "We're still seeing whose BODY SLAM\n"
-    .string "is stronger.\p"
-    .string "Hmm… And we'd still squash you\n"
-    .string "if you tried to join in.\p"
-    .string "How about I teach POKéMON\n"
-    .string "BODY SLAM instead for ¥5000?$"
+    .string "¿Quieres más?\n"
+    .string "¡Boing!\p"
+    .string "Seguimos viendo quién tiene el\n"
+    .string "GOLPE CUERPO más fuerte.\p"
+    .string "Mmm… Y si te unieras,\n"
+    .string "te seguiríamos aplastando.\p"
+    .string "¿Y si mejor le enseño GOLPE CUERPO\n"
+    .string "a tu POKéMON por ¥5000?$"
 
-@ TODO: sin traducir
 Text_BodySlamReteach2::
-    .string "Do you want me to teach your\n"
-    .string "POKéMON BODY SLAM?$"
+    .string "¿Quieres que le enseñe\n"
+    .string "GOLPE CUERPO a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_BodySlamNotEnoughMoney::
-    .string "Boing? What's this?\n"
-    .string "You don't have ¥5000?\p"
-    .string "Well, you definitely can't join\n"
-    .string "our match, it's unsafe!\p"
-    .string "Come back later with the money,\n"
-    .string "and I'll teach your POKéMON instead.$"
+    .string "¿Boing? ¿Qué es esto?\n"
+    .string "¿No tienes ¥5000?\p"
+    .string "¡Desde luego no puedes unirte a\n"
+    .string "nuestro combate, es peligroso!\p"
+    .string "Vuelve luego con el dinero y le\n"
+    .string "enseñaré a tu POKéMON.$"
 
 FourIsland_PokemonCenter_1F_Text_RareIceMonsInCave::
     .string "En la CUEVA GLACIADA hay un\n"

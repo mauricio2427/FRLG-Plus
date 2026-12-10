@@ -106,24 +106,20 @@ Text_SoftboiledWhichMon::
 Text_SoftboiledTaught::
     .string "¡Que te vaya muy bien!$"
 
-@ TODO: sin traducir
 Text_SoftboiledReteach::
-    .string "Hello again!\p"
-    .string "Did you stop by to chat, or would\n"
-    .string "you like me to teach SOFTBOILED\l"
-    .string "to your POKéMON?\p"
-    .string "I can teach it again for\n"
-    .string "only ¥5000!$"
+    .string "¡Hola otra vez!\p"
+    .string "¿Viniste a charlar, o quieres que le\n"
+    .string "enseñe OVOCURACIÓN a tu POKéMON?\p"
+    .string "Puedo enseñártelo de nuevo\n"
+    .string "por solo ¥5000.$"
 
-@ TODO: sin traducir
 Text_SoftboiledReteach2::
-    .string "Would you like me to teach\n"
-    .string "your POKéMON SOFTBOILED?$"
+    .string "¿Quieres que le enseñe\n"
+    .string "OVOCURACIÓN a tu POKéMON?$"
 
-@ TODO: sin traducir
 Text_SoftboiledNotEnoughMoney::
-    .string "You don't have ¥5000!\n"
-    .string "Come back again when you do.$"
+    .string "¡No tienes ¥5000!\n"
+    .string "Vuelve cuando los tengas.$"
 
 CeladonCity_Text_SomeoneStoleSilphScope::
     .string "¿Qué voy a hacer ahora?...\p"

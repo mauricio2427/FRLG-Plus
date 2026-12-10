@@ -109,6 +109,20 @@ EventScript_PkmnCenterNurse_ReturnPkmnTrainerCard::
 	msgbox Text_WeHopeToSeeYouAgain
 	return
 
+.ifdef SPANISH
+Text_WelcomeTrainerCardFirst::
+	.string "¡Bienvenido al CENTRO POKéMON!\p"
+	.string "¿Quieres que…?\n"
+	.string "¡E-esa FICHA de ENTRENADOR!\p"
+	.string "¡Qué color tan maravilloso!\n"
+	.string "¡Y todas esas estrellas!\p"
+	.string "He visto a varios ENTRENADORES\n"
+	.string "con FICHAS de BRONCE…\p"
+	.string "Pero eres el primero que los supera\n"
+	.string "con esa FICHA de ENTRENADOR.\p"
+	.string "{PLAYER}, ¿me concedes el honor\n"
+	.string "de curar a tus POKéMON?$"
+.else
 Text_WelcomeTrainerCardFirst::
 	.string "Welcome to our POKéMON CENTER!\p"
 	.string "Would you like me to…\n"
@@ -121,14 +135,27 @@ Text_WelcomeTrainerCardFirst::
 	.string "with that TRAINER CARD.\p"
 	.string "Please, {PLAYER}, may I have the\n"
 	.string "honor of healing your POKéMON?$"
+.endif
 
+.ifdef SPANISH
+Text_TakeYourPkmnForFewSecondsTrainerCard::
+	.string "Con mucho gusto cuidaré de tus\n"
+	.string "POKéMON unos segundos.$"
+.else
 Text_TakeYourPkmnForFewSecondsTrainerCard::
 	.string "I will be pleased to take your\n"
 	.string "POKéMON for a few seconds.$"
+.endif
 
+.ifdef SPANISH
+Text_WelcomeTrainerCard::
+	.string "¡Me alegra verte, {PLAYER}!\n"
+	.string "Lo de siempre, ¿verdad?$"
+.else
 Text_WelcomeTrainerCard::
 	.string "Great to see you, {PLAYER}!\n"
 	.string "You want the usual, right?$"
+.endif
 
 EventScript_SoftlockClerk::
 	goto_if_set FLAG_TEMP_7, EventScript_SoftlockClerk_GaveAlready
@@ -150,13 +177,28 @@ EventScript_SoftlockClerk_NoRoom::
 	msgbox CeladonCity_Restaurant_Text_MakeRoomForThis, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+Text_SoftlockClerk_Initial::
+	.string "¡Hola, ENTRENADOR!\p"
+	.string "¡Junto con el CENTRO POKéMON,\n"
+	.string "hacemos un sorteo especial!\p"
+	.string "¡Felicidades, eres el afortunado\n"
+	.string "ganador! ¡Disfruta tu premio!$"
+.else
 Text_SoftlockClerk_Initial::
 	.string "Hello, TRAINER!\p"
 	.string "We've partnered with the POKéMON\n"
 	.string "CENTER to do a special giveaway!\p"
 	.string "Congratulations, you're the lucky\n"
 	.string "winner! Enjoy your prize!$"
+.endif
 
+.ifdef SPANISH
+Text_SoftlockClerk_GaveAlready::
+	.string "¡Hola, ENTRENADOR!\n"
+	.string "¡Dales buen uso a esas POKé BALLS!$"
+.else
 Text_SoftlockClerk_GaveAlready::
 	.string "Hello, TRAINER!\n"
 	.string "Put those POKé BALLS to good use!$"
+.endif

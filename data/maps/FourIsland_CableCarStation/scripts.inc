@@ -92,14 +92,30 @@ FourIsland_CableCarStation_Movement_ExitCableCar:
 	delay_16
 	step_end
 
+.ifdef SPANISH
+FourIsland_CableCarStation_Text_CableCarReadyGetOn:
+	.string "El TELEFÉRICO está listo para bajar.\n"
+	.string "¿Quieres montarte?$"
+.else
 FourIsland_CableCarStation_Text_CableCarReadyGetOn:
 	.string "The CABLE CAR is ready to go down.\n"
 	.string "Would you like to be on it?$"
+.endif
 
+.ifdef SPANISH
+FourIsland_CableCarStation_Text_StepThisWay:
+	.string "Pasa por aquí, por favor.$"
+.else
 FourIsland_CableCarStation_Text_StepThisWay:
 	.string "Please step this way.$"
+.endif
 
+.ifdef SPANISH
+FourIsland_CableCarStation_Text_RideAnotherTime:
+	.string "Esperamos verte en otra ocasión.$"
+.else
 FourIsland_CableCarStation_Text_RideAnotherTime:
 	.string "Please ride with us another time.$"
+.endif
 
 

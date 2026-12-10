@@ -5,10 +5,9 @@ Route11_Text_HugoDefeat::
     .string "¡Bien!\n"
     .string "¡Tú ganas!$"
 
-@ TODO: sin traducir
 Route11_Text_HugoPostBattle::
-    .string "POKéMON is life!\n"
-    .string "And to live is to gamble!$"
+    .string "¡Los POKéMON son vida!\n"
+    .string "¡Y vivir es apostar!$"
 
 Route11_Text_JasperIntro::
     .string "¡Competición!\n"
@@ -61,10 +60,9 @@ Route11_Text_DirkIntro::
 Route11_Text_DirkDefeat::
     .string "¡Es la primera vez que pierdo!$"
 
-@ TODO: sin traducir
 Route11_Text_DirkPostBattle::
-    .string "Luck of the draw!\n"
-	.string "Just luck!$"
+    .string "¡Es cuestión de suerte!\n"
+    .string "¡Pura suerte!$"
 
 Route11_Text_DarianIntro::
     .string "Yo nunca gano...$"
@@ -72,10 +70,9 @@ Route11_Text_DarianIntro::
 Route11_Text_DarianDefeat::
     .string "Lo veía venir...$"
 
-@ TODO: sin traducir
 Route11_Text_DarianPostBattle::
-    .string "It's just luck.\n"
-	.string "Luck of the draw.$"
+    .string "Es pura suerte.\n"
+    .string "Cuestión de azar.$"
 
 Route11_Text_YasuIntro::
     .string "¡Soy el mejor de mi clase!$"

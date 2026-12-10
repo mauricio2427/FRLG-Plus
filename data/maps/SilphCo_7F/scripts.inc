@@ -286,24 +286,57 @@ Movement_RivalToWarpTileBottom:
 	delay_16
 	step_end
 
+.ifdef SPANISH
+SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_0:
+	.string "Ah, sí, es verdad.\p"
+	.string "Vas tan por detrás de mí que esto\n"
+	.string "seguramente no importe, pero…\p"
+	.string "Encontré un par de pulseras que\n"
+	.string "hacen evolucionar a ciertos\l"
+	.string "POKéMON, pero apenas funcionan\l"
+	.string "si no le das una a otra persona.\p"
+	.string "Toma, {PLAYER}. Me das pena,\n"
+	.string "así que quédate con esta.$"
+.else
 SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_0:
 	.string "Oh, yeah, right.\pYou're so far behind me now that\nthis probably won't matter but…\pI found a pair of bracelets that\ncan evolve certain POKéMON, but\lthey barely work unless you give\lone to someone else.\pHere, {PLAYER}. I feel sorry for\nyou, so you can have this.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_1:
+	.string "¡{PLAYER} recibió una PULSERA LAZO\n"
+	.string "de manos de {RIVAL}!$"
+.else
 SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_1:
 	.string "{PLAYER} received a LINK BRACELET\nfrom {RIVAL}!$"
+.endif
 
+.ifdef SPANISH
+SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_2:
+	.string "Bueno, esta vez sí que me voy.\n"
+	.string "¡Hasta luego, perdedor!$"
+.else
 SilphCo_7F_EventScript_RivalGivesLinkBracelet_Text_2:
 	.string "All right, I'm really going this\ntime. Smell ya!$"
+.endif
 
 SilphCo_7F_EventScript_WorkerBro::
 	msgbox SilphCo_7F_Text_WorkerBro, MSGBOX_NPC
 	end
 
+.ifdef SPANISH
+SilphCo_7F_Text_WorkerBro:
+	.string "¡Soy uno de los cuatro HERMANOS\n"
+	.string "SILPH!\p"
+	.string "¡Me aseguro de que los servidores\n"
+	.string "de la empresa funcionen bien!$"
+.else
 SilphCo_7F_Text_WorkerBro:
 	.string "I am one of the four SILPH\n"
     .string "BROTHERS!\p"
 	.string "I make sure the company servers\n"
 	.string "are working properly!$"
+.endif
 
 SilphCo_7F_EventScript_WorkerFPhone::
 	lock
@@ -313,12 +346,29 @@ SilphCo_7F_EventScript_WorkerFPhone::
 	turnobject 13, DIR_NORTH
 	end
 
+.ifdef SPANISH
+SilphCo_7F_Text_WorkerFPhone:
+	.string "¿Probaste lo que te sugerí antes?\p"
+	.string "Te digo que funcionaría.\n"
+	.string "Vale, llámame luego.$"
+.else
 SilphCo_7F_Text_WorkerFPhone:
 	.string "Have you tried doing what I\n"
     .string "suggested earlier?\p"
 	.string "I'm telling you it'd work.\n"
 	.string "Okay, call me back.$"
+.endif
 
+.ifdef SPANISH
+SilphCo_7F_Text_WorkerFPhone2:
+	.string "Mi compañero de abajo me pide\n"
+	.string "ayuda todo el tiempo.\p"
+	.string "Normalmente encuentro la solución\n"
+	.string "bastante rápido…\p"
+	.string "¿Pero me hace caso a la primera?\p"
+	.string "¡No!\n"
+	.string "¡Claro que no!$"
+.else
 SilphCo_7F_Text_WorkerFPhone2:
 	.string "My coworker downstairs asks\n"
 	.string "me for help all the time.\p"
@@ -328,6 +378,7 @@ SilphCo_7F_Text_WorkerFPhone2:
 	.string "me the first time?\p"
 	.string "No!\n"
 	.string "Of course not!$"
+.endif
 
 SilphCo_7F_EventScript_Painting::
 	goto_if_unset FLAG_HIDE_SAFFRON_CIVILIANS, SilphCo_7F_EventScript_NewPainting
@@ -338,6 +389,12 @@ SilphCo_7F_EventScript_NewPainting::
 	msgbox SilphCo_7F_Text_NewPainting, MSGBOX_SIGN
 	end
 
+.ifdef SPANISH
+SilphCo_7F_Text_NewPainting:
+	.string "Es un cuadro precioso de un POKéMON\n"
+	.string "pájaro volando entre los árboles.$"
+.else
 SilphCo_7F_Text_NewPainting:
 	.string "It's a gorgeous painting of a bird\n"
 	.string "POKéMON darting between the trees.$"
+.endif

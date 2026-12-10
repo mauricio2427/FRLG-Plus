@@ -1,22 +1,21 @@
-@ TODO: sin traducir
 ViridianCity_Gym_Text_GiovanniIntro::
-    .string "Fwahahaha!\n"
-    .string "Welcome to my hideout!\p"
-    .string "It shall be so until I can restore\n"
-    .string "TEAM ROCKET to its former glory.\p"
-    .string "But, you have found me again.\n"
-    .string "So be it.\l"
-    .string "This time, I'm not holding back!\p"
-    .string "Once more, you shall face\n"
-    .string "GIOVANNI, the greatest TRAINER!{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}$"
+    .string "¡Je, je, je!\n"
+    .string "¡Esta es mi guarida!\p"
+    .string "¡Quería volver a formar al EQUIPO\n"
+    .string "ROCKET desde aquí!\p"
+    .string "¡Pero volviste a encontrarme!\n"
+    .string "¡Ya es suficiente!\l"
+    .string "¡Ahora te las verás conmigo!\p"
+    .string "¡Volverás a enfrentarte al gran\n"
+    .string "GIOVANNI, al mejor de los\l"
+    .string "ENTRENADORES!{PLAY_BGM}{MUS_ENCOUNTER_ROCKET}$"
 
-@ TODO: sin traducir
 ViridianCity_Gym_Text_GiovanniDefeat::
-    .string "Ha!\n"
-    .string "That was a truly intense fight.\l"
-    .string "You have won!\p"
-    .string "As proof, here is the EARTHBADGE!\n"
-    .string "{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}$"
+    .string "¡Ja!\n"
+    .string "¡Ese fue un duro combate!\l"
+    .string "¡Tú ganas!\p"
+    .string "¡Como premio, toma esta MEDALLA\n"
+    .string "TIERRA!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}$"
 
 ViridianCity_Gym_Text_GiovanniPostBattle::
     .string "¡He perdido, ya no soy digno\n"

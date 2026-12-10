@@ -10,18 +10,16 @@ Route8_Text_AidanDefeat::
 Route8_Text_AidanPostBattle::
     .string "¡Soy mejor en el colegio!$"
 
-@ TODO: sin traducir
 Route8_Text_StanIntro::
-    .string "All right!\n"
-    .string "Let's roll the dice!$"
+    .string "¡Muy bien!\n"
+    .string "¡Que rueden los dados!$"
 
 Route8_Text_StanDefeat::
     .string "¡Vaya!\n"
     .string "¡Me quedé corto!$"
 
-@ TODO: sin traducir
 Route8_Text_StanPostBattle::
-    .string "Lady luck's not with me today.$"
+    .string "La suerte no está conmigo hoy.$"
 
 Route8_Text_GlennIntro::
     .string "¡Necesitas una buena estrategia!$"
@@ -81,18 +79,15 @@ Route8_Text_MeganPostBattle::
     .string "¡Sé que hace su trabajo,\n"
     .string "pero es muy malo!$"
 
-@ TODO: sin traducir
 Route8_Text_RichIntro::
-    .string "I'm a rambling, gambling dude!$"
+    .string "¡Soy un apostador errante!$"
 
-@ TODO: sin traducir
 Route8_Text_RichDefeat::
-    .string "Missed the big score!$"
+    .string "¡Perdí el gran premio!$"
 
-@ TODO: sin traducir
 Route8_Text_RichPostBattle::
-    .string "Gambling and POKéMON are like\n"
-    .string "eating peanuts! I just can't stop!$"
+    .string "¡Cuando apuesto y entreno POKéMON\n"
+    .string "no puedo parar!$"
 
 Route8_Text_JuliaIntro::
     .string "¿Qué POKéMON es lindo, redondo\n"

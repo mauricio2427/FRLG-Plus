@@ -38,10 +38,9 @@ SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
     .string "¡Adiós, hasta que volvamos\n"
     .string "a CIUDAD CARMÍN!$"
 
-@ TODO: sin traducir
 SSAnne_CaptainsOffice_Text_YouHaveNoRoomForThis::
-    .string "Oh, no!\n"
-    .string "You have no room for this!$"
+    .string "¡Oh, no!\n"
+    .string "¡No tienes lugar para esto!$"
 
 SSAnne_CaptainsOffice_Text_YuckShouldntHaveLooked::
     .string "¡Puaj!\n"

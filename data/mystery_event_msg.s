@@ -31,11 +31,19 @@ MysteryEventScript_StampCard::
 	release
 	end
 
+.ifdef SPANISH
+sText_MysteryGiftStampCard:
+	.string "Gracias por usar el sistema de\n"
+	.string "TARJETA SELLOS.\p"
+	.string "Te faltan {STR_VAR_1} para completar\n"
+	.string "tu TARJETA SELLOS.$"
+.else
 sText_MysteryGiftStampCard:
 	.string "Thank you for using the STAMP CARD\n"
 	.string "System.\p"
 	.string "You have {STR_VAR_1} more to collect to\n"
 	.string "fill your STAMP CARD.$"
+.endif
 
 MysteryEventScript_SurfPichu::
 	setvaddress MysteryEventScript_SurfPichu
@@ -97,6 +105,14 @@ SurfPichu_Slot5:
 	setmonmove 5, 2, MOVE_SURF
 	return
 
+.ifdef SPANISH
+sText_MysteryGiftEgg:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "¡El CENTRO POKéMON te hace\n"
+	.string "un regalo: un HUEVO POKéMON!\p"
+	.string "Cuídalo con amor y cariño.$"
+.else
 sText_MysteryGiftEgg:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -104,11 +120,20 @@ sText_MysteryGiftEgg:
 	.string "have a gift - a POKéMON EGG!\p"
 	.string "Please raise it with love and\n"
 	.string "kindness.$"
+.endif
 
+.ifdef SPANISH
+sText_FullParty:
+	.string "Vaya, parece que tu equipo\n"
+	.string "está lleno.\p"
+	.string "Ven a verme cuando hayas dejado\n"
+	.string "un POKéMON en el PC.$"
+.else
 sText_FullParty:
 	.string "Oh, your party appears to be full.\p"
 	.string "Please come see me after storing\n"
 	.string "a POKéMON on a PC.$"
+.endif
 
 MysteryEventScript_VisitingTrainer::
 	setvaddress MysteryEventScript_VisitingTrainer
@@ -131,6 +156,23 @@ MysteryEventScript_VisitingTrainerArrived:
 	release
 	end
 
+.ifdef SPANISH
+sText_MysteryGiftVisitingTrainer:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Con esta TARJETA MISTERIOSA podrás\n"
+	.string "participar en una encuesta en una\l"
+	.string "TIENDA POKéMON.\p"
+	.string "Usa las encuestas para invitar\n"
+	.string "a ENTRENADORES a ARCHI7.\p"
+	.string "…Te daré una contraseña secreta\n"
+	.string "para una encuesta:\p"
+	.string "“DOY NINGUNA\n"
+	.string "FORMIDABLE ENTRENADOR”\p"
+	.string "Escríbela en una encuesta y envíala\n"
+	.string "al SISTEMA DE COMUNICACIÓN\l"
+	.string "INALÁMBRICA.$"
+.else
 sText_MysteryGiftVisitingTrainer:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -146,7 +188,21 @@ sText_MysteryGiftVisitingTrainer:
 	.string "Write that in on a survey and send\n"
 	.string "it to the WIRELESS\l"
 	.string "COMMUNICATION SYSTEM.$"
+.endif
 
+.ifdef SPANISH
+sText_MysteryGiftVisitingTrainer_2:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Un ENTRENADOR llegó a ARCHI7\n"
+	.string "buscándote.\p"
+	.string "Esperamos que disfrutes luchando\n"
+	.string "contra el ENTRENADOR visitante.\p"
+	.string "Puedes invitar a otros ENTRENADORES\n"
+	.string "escribiendo otras contraseñas.\p"
+	.string "Intenta buscar otras contraseñas\n"
+	.string "que funcionen.$"
+.else
 sText_MysteryGiftVisitingTrainer_2:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -158,6 +214,7 @@ sText_MysteryGiftVisitingTrainer_2:
 	.string "entering other passwords.\p"
 	.string "Try looking for other passwords\n"
 	.string "that may work.$"
+.endif
 
 MysteryEventScript_BattleCard::
 	setvaddress MysteryEventScript_BattleCard
@@ -184,6 +241,19 @@ MysteryEventScript_BattleCardInfo:
 	release
 	end
 
+.ifdef SPANISH
+sText_MysteryGiftBattleCountCard:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Tu TARJETA COMBATES registra\n"
+	.string "tus combates contra ENTRENADORES\l"
+	.string "con la misma TARJETA.\p"
+	.string "Busca y lucha contra ENTRENADORES\n"
+	.string "que tengan la misma TARJETA que tú.\p"
+	.string "Puedes ver la clasificación general\n"
+	.string "leyendo las NOTICIAS.\p"
+	.string "¡Anímate a probarlo!$"
+.else
 sText_MysteryGiftBattleCountCard:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -195,7 +265,18 @@ sText_MysteryGiftBattleCountCard:
 	.string "You may check the overall rankings\n"
 	.string "by reading the NEWS.\p"
 	.string "Please do give it a try!$"
+.endif
 
+.ifdef SPANISH
+sText_MysteryGiftBattleCountCard_2:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "¡Felicidades!\p"
+	.string "¡Ganaste un premio por vencer\n"
+	.string "en tres combates!\p"
+	.string "Esperamos que te animes a\n"
+	.string "luchar un poco más.$"
+.else
 sText_MysteryGiftBattleCountCard_2:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -204,6 +285,7 @@ sText_MysteryGiftBattleCountCard_2:
 	.string "three battles!\p"
 	.string "We hope you will be inspired to\n"
 	.string "battle some more.$"
+.endif
 
 MysteryEventScript_AuroraTicket::
 	setvaddress MysteryEventScript_AuroraTicket
@@ -241,27 +323,57 @@ AuroraTicket_Obtained:
 	release
 	end
 
+.ifdef SPANISH
+sText_AuroraTicket1:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Tú debes de ser {PLAYER}.\n"
+	.string "Aquí hay un boleto para ti.$"
+.else
 sText_AuroraTicket1:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "You must be {PLAYER}.\n"
 	.string "There is a ticket here for you.$"
+.endif
 
+.ifdef SPANISH
+sText_AuroraTicket2:
+	.string "Parece que sirve para el puerto\n"
+	.string "de CIUDAD CARMÍN.\p"
+	.string "¿Por qué no lo pruebas y ves\n"
+	.string "de qué se trata?$"
+.else
 sText_AuroraTicket2:
 	.string "It appears to be for use at the\n"
 	.string "VERMILION CITY port.\p"
 	.string "Why not give it a try and see what\n"
 	.string "it is about?$"
+.endif
 
+.ifdef SPANISH
+sText_AuroraTicketGot:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.$"
+.else
 sText_AuroraTicketGot:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.$"
+.endif
 
+.ifdef SPANISH
+sText_AuroraTicketNoPlace:
+	.string "Lo siento, {PLAYER}. El BOLSILLO de\n"
+	.string "OBJ. CLAVE de tu MOCHILA está lleno.\p"
+	.string "Guarda algo en tu PC y vuelve\n"
+	.string "a por esto.$"
+.else
 sText_AuroraTicketNoPlace:
 	.string "Oh, I'm sorry, {PLAYER}. Your BAG's\n"
 	.string "KEY ITEMS POCKET is full.\p"
 	.string "Please store something on your PC,\n"
 	.string "then come back for this.$"
+.endif
 
 MysteryEventScript_MysticTicket::
 	setvaddress MysteryEventScript_MysticTicket
@@ -300,27 +412,57 @@ MysticTicket_Obtained:
 	release
 	end
 
+.ifdef SPANISH
+sText_MysticTicket2:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Tú debes de ser {PLAYER}.\n"
+	.string "Aquí hay un boleto para ti.$"
+.else
 sText_MysticTicket2:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
 	.string "You must be {PLAYER}.\n"
 	.string "There is a ticket here for you.$"
+.endif
 
+.ifdef SPANISH
+sText_MysticTicket1:
+	.string "Parece que sirve para el puerto\n"
+	.string "de CIUDAD CARMÍN.\p"
+	.string "¿Por qué no lo pruebas y ves\n"
+	.string "de qué se trata?$"
+.else
 sText_MysticTicket1:
 	.string "It appears to be for use at the\n"
 	.string "VERMILION CITY port.\p"
 	.string "Why not give it a try and see what\n"
 	.string "it is about?$"
+.endif
 
+.ifdef SPANISH
+sText_MysticTicketGot:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.$"
+.else
 sText_MysticTicketGot:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.$"
+.endif
 
+.ifdef SPANISH
+sText_MysticTicketNoPlace:
+	.string "Lo siento, {PLAYER}. El BOLSILLO de\n"
+	.string "OBJ. CLAVE de tu MOCHILA está lleno.\p"
+	.string "Guarda algo en tu PC y vuelve\n"
+	.string "a por esto.$"
+.else
 sText_MysticTicketNoPlace:
 	.string "Oh, I'm sorry, {PLAYER}. Your BAG's\n"
 	.string "KEY ITEMS POCKET is full.\p"
 	.string "Please store something on your PC,\n"
 	.string "then come back for this.$"
+.endif
 
 MysteryEventScript_AlteringCave::
 	setvaddress MysteryEventScript_AlteringCave
@@ -336,6 +478,17 @@ MysteryEventScript_AlteringCave_:
 	release
 	end
 
+.ifdef SPANISH
+sText_MysteryGiftAlteringCave:
+	.string "Gracias por acceder al sistema\n"
+	.string "del REGALO MISTERIOSO.\p"
+	.string "Últimamente hay rumores de que\n"
+	.string "aparecen POKéMON raros.\p"
+	.string "Los rumores hablan de la CUEVA\n"
+	.string "CAMBIANTE de ISLA AISLADA.\p"
+	.string "¿Por qué no vas y compruebas\n"
+	.string "si son ciertos?$"
+.else
 sText_MysteryGiftAlteringCave:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
@@ -345,3 +498,4 @@ sText_MysteryGiftAlteringCave:
 	.string "CAVE on OUTCAST ISLAND.\p"
 	.string "Why not visit there and check if\n"
 	.string "the rumors are indeed true?$"
+.endif

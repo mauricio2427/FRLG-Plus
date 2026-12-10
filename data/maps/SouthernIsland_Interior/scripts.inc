@@ -197,6 +197,12 @@ SouthernIsland_Interior_Movement_LatiApproach:
 	walk_down
 	step_end
 
+.ifdef SPANISH
+SouthernIsland_Interior_Text_Sign:
+	.string "“Todos los sueños son otra realidad.\n"
+	.string "No lo olvides nunca…”$"
+.else
 SouthernIsland_Interior_Text_Sign:
 	.string "“All dreams are but another reality.\n"
 	.string "Never forget…”$"
+.endif

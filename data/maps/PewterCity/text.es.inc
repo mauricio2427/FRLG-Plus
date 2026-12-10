@@ -19,26 +19,23 @@ Text_DreamEaterTaught::
     .string "Yo... Ya no puedo comer más...\n"
     .string "Zz... Zzzzz...$"
 
-@ TODO: sin traducir
 Text_DreamEaterReteach::
-    .string "Even after teaching you DREAM\n"
-    .string "EATER, I still can't forget how to\l"
-    .string "eat dreams!\p"
-    .string "I'll keep teaching your POKéMON\n"
-    .string "DREAM EATER for ¥5000.$"
+    .string "Aunque te enseñé COMESUEÑOS,\n"
+    .string "¡todavía no olvido cómo\l"
+    .string "comer sueños!\p"
+    .string "Seguiré enseñando COMESUEÑOS\n"
+    .string "a tus POKéMON por ¥5000.$"
 
-@ TODO: sin traducir
 Text_DreamEaterReteach2::
-    .string "Do you want me to teach\n"
-    .string "a POKéMON DREAM EATER?$"
+    .string "¿Quieres que le enseñe\n"
+    .string "COMESUEÑOS a un POKéMON?$"
 
-@ TODO: sin traducir
 Text_DreamEaterNotEnoughMoney::
-    .string "The only thing spookier than\n"
-    .string "DREAM EATER is not having the\l"
-    .string "¥5000 to learn it!\p"
-    .string "I'll be happy to teach it to a\n"
-    .string "POKéMON when you have enough money.$"
+    .string "¡Lo único más aterrador que\n"
+    .string "COMESUEÑOS es no tener los\l"
+    .string "¥5000 para aprenderlo!\p"
+    .string "Se lo enseñaré con gusto a un\n"
+    .string "POKéMON cuando tengas el dinero.$"
 
 PewterCity_Text_ClefairyCameFromMoon::
     .string "¡Dicen que los CLEFAIRY vinieron\n"
@@ -124,10 +121,9 @@ PewterCity_Text_AskedToDeliverThis::
     .string "Me pidieron que te diera una\n"
     .string "cosa, aquí tienes.$"
 
-@ TODO: sin traducir
 PewterCity_Text_ReceivedRunningShoesFromAide::
-    .string "{PLAYER} received the\n"
-    .string "letter from the AIDE.$"
+    .string "¡{PLAYER} recibió la carta\n"
+    .string "de manos del AYUDANTE!$"
 
 PewterCity_Text_SwitchedShoesWithRunningShoes::
     .string "{PLAYER} se puso las ZAPATILLAS.$"
@@ -141,28 +137,26 @@ PewterCity_Text_MustBeGoingBackToLab::
     .string "LABORATORIO.\p"
     .string "Hasta luego.$"
 
-@ TODO: sin traducir
 PewterCity_Text_RunningShoesLetterFromMom::
-    .string "{PLAYER} opened the letter…\p"
-    .string "Dear {PLAYER},\p"
-    .string "I see my beloved challenger\n"
-    .string "left home with his RUNNING SHOES.\p"
-    .string "You can press the B Button to run,\n"
-    .string "and the R Button can make it so\l"
-    .string "you can run without holding B!\p"
-    .string "Remember, I'll always cheer for\n"
-    .string "you! Don't ever give up!\p"
-    .string "From Mom$"
+    .string "{PLAYER} abrió la carta…\p"
+    .string "Querido {PLAYER}:\p"
+    .string "Veo que mi querido aspirante se fue\n"
+    .string "de casa con sus ZAPATILLAS.\p"
+    .string "Puedes oprimir el Botón B para\n"
+    .string "correr, ¡y con el Botón R podrás\l"
+    .string "correr sin mantener oprimido B!\p"
+    .string "¡Recuerda que siempre te apoyaré!\n"
+    .string "¡Nunca te rindas!\p"
+    .string "Con cariño, mamá$"
 
-@ TODO: sin traducir
 PewterCity_Text_RunningShoesLetterFromMomFemale::
-    .string "{PLAYER} opened the letter…\p"
-    .string "Dear {PLAYER},\p"
-    .string "I see my beloved challenger\n"
-    .string "left home with her RUNNING SHOES.\p"
-    .string "You can press the B Button to run,\n"
-    .string "and the R Button can make it so\l"
-    .string "you can run without holding B!\p"
-    .string "Remember, I'll always cheer for\n"
-    .string "you! Don't ever give up!\p"
-    .string "From Mom$"
+    .string "{PLAYER} abrió la carta…\p"
+    .string "Querida {PLAYER}:\p"
+    .string "Veo que mi querida aspirante se fue\n"
+    .string "de casa con sus ZAPATILLAS.\p"
+    .string "Puedes oprimir el Botón B para\n"
+    .string "correr, ¡y con el Botón R podrás\l"
+    .string "correr sin mantener oprimido B!\p"
+    .string "¡Recuerda que siempre te apoyaré!\n"
+    .string "¡Nunca te rindas!\p"
+    .string "Con cariño, mamá$"

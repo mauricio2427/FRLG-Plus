@@ -108,6 +108,15 @@ EventScript_GiveProfile:
 	goto_if_eq VAR_RESULT, TRUE, EventScript_GaveProfile
 	end
 
+.ifdef SPANISH
+Text_IdLoveToHearYourProfile:
+	.string "Hola, me alegro de verte.\p"
+	.string "Ey, te dije hola...\n"
+	.string "Qué mala onda... ya podrías\l"
+	.string "contestar.\p"
+	.string "Vamos, cuéntame algo.\p"
+	.string "¡Dime al menos cuál es tu perfil!$"
+.else
 Text_IdLoveToHearYourProfile:
 	.string "Hi, glad to meet you!\p"
 	.string "…That's unfriendly of you.\n"
@@ -115,11 +124,30 @@ Text_IdLoveToHearYourProfile:
 	.string "So, come on, tell me about\n"
 	.string "yourself.\p"
 	.string "I'd love to hear your profile!$"
+.endif
 
+.ifdef SPANISH
+Text_TellMeWhatsYourProfile:
+	.string "Cuéntame alguna cosa sobre ti.\n"
+	.string "Dime cuál es tu perfil.$"
+.else
 Text_TellMeWhatsYourProfile:
 	.string "Tell me something good about\n"
 	.string "yourself. What's your profile?$"
+.endif
 
+.ifdef SPANISH
+Text_ExplainProfile:
+	.string "El perfil puede hacerse con\n"
+	.string "palabras o frases.\p"
+	.string "Hay muchas palabras y frases\n"
+	.string "para elegir, y están divididas\l"
+	.string "por grupos.\p"
+	.string "Selecciona primero un grupo\n"
+	.string "y después el elemento que quieras.\p"
+	.string "Es mucho más fácil de lo que\n"
+	.string "parece. Vamos, inténtalo.$"
+.else
 Text_ExplainProfile:
 	.string "A profile is written using four\n"
 	.string "words or phrases.\p"
@@ -131,47 +159,108 @@ Text_ExplainProfile:
 	.string "a word or phrase.\p"
 	.string "…It's easier than it sounds.\n"
 	.string "Why don't you try it?$"
+.endif
 
+.ifdef SPANISH
+Text_WhatsYourProfile:
+	.string "¿Cuál es tu perfil?$"
+.else
 Text_WhatsYourProfile:
 	.string "What's your profile?$"
+.endif
 
+.ifdef SPANISH
+Text_DontBeLikeThat:
+	.string "Vamos, enséñame tu perfil...$"
+.else
 Text_DontBeLikeThat:
 	.string "Aww… Don't be like that.\n"
 	.string "You can tell me your profile.$"
+.endif
 
+.ifdef SPANISH
+Text_DecidedNotTo:
+	.string "Ah, ¿y no lo cambias?\n"
+	.string "¡Qué mala onda!$"
+.else
 Text_DecidedNotTo:
 	.string "Oh, you've decided not to?\n"
 	.string "You're fickle, aren't you?$"
+.endif
 
+.ifdef SPANISH
+Text_HiWeMeetAgain:
+	.string "¡Hola otra vez!$"
+.else
 Text_HiWeMeetAgain:
 	.string "Hi!\n"
 	.string "We meet again!$"
+.endif
 
+.ifdef SPANISH
+Text_ChangeYourProfile:
+	.string "¿Quieres cambiar tu perfil?$"
+.else
 Text_ChangeYourProfile:
 	.string "Would you like to change your\n"
 	.string "profile?$"
+.endif
 
+.ifdef SPANISH
+Text_WhatAreYouLikeNow:
+	.string "Me gustaría saber cuál tienes\n"
+	.string "ahora.$"
+.else
 Text_WhatAreYouLikeNow:
 	.string "What are you like now?\n"
 	.string "I'd really like to know.$"
+.endif
 
+.ifdef SPANISH
+Text_LikeProfileWayItIs:
+	.string "Bien, pues déjalo como está.\p"
+	.string "A mí también me gusta.$"
+.else
 Text_LikeProfileWayItIs:
 	.string "Okay, you like your profile the\n"
 	.string "way it is.\p"
 	.string "I think so, too.$"
+.endif
 
+.ifdef SPANISH
+Text_ProfileSaysSomethingAboutYou:
+	.string "Mmmm...\p"
+	.string "Creo que te queda bien, da idea\n"
+	.string "de cómo eres.\p"
+	.string "¡Ahora nos conocemos mejor!\n"
+	.string "¡Vamos a llevarnos bien siempre!$"
+.else
 Text_ProfileSaysSomethingAboutYou:
 	.string "Hmhm…\p"
 	.string "Your profile really says something\n"
 	.string "about who you are.\p"
 	.string "Now that I know you better, it \n"
 	.string "makes us better friends than ever!$"
+.endif
 
+.ifdef SPANISH
+Text_HeardThatBefore:
+	.string "Eso ya lo oí antes...\p"
+	.string "Mi primo, que vive lejos de aquí,\n"
+	.string "lo decía con frecuencia, creo.$"
+.else
 Text_HeardThatBefore:
 	.string "Oh, I've heard that before…\p"
 	.string "My cousin, who lives far away,\n"
 	.string "always used to say that, I think.$"
+.endif
 
+.ifdef SPANISH
+Text_TellMoreNextTime:
+	.string "¡A ver si la próxima vez\n"
+	.string "me cuentas más sobre ti!$"
+.else
 Text_TellMoreNextTime:
 	.string "Please tell me more about\n"
 	.string "yourself next time!$"
+.endif

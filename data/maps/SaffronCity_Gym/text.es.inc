@@ -1,12 +1,11 @@
-@ TODO: sin traducir
 SaffronCity_Gym_Text_SabrinaIntro::
-    .string "I had a vision of your arrival.\p"
-    .string "I have had psychic powers since\n"
-    .string "I was a child.\p"
-    .string "It started when a spoon I\n"
-    .string "carelessly tossed, bent.\p"
-    .string "I dislike battling, but if you wish,\n"
-    .string "I will show you my powers!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "¡Ya sabía que venías aquí!\p"
+    .string "¡Tengo poderes psíquicos desde\n"
+    .string "que era niña!\p"
+    .string "Primero aprendí a doblar cucharas\n"
+    .string "con la mente.\p"
+    .string "¡Odio luchar, pero si quieres\n"
+    .string "puedo enseñarte mis poderes!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
 SaffronCity_Gym_Text_SabrinaDefeat::
     .string "¡Estoy impresionada!\n"

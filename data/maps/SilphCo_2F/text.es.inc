@@ -70,29 +70,26 @@ Text_ThunderWaveTaught::
     .string "así que no funcionará contra\l"
     .string "algunos POKéMON.$"
 
-@ TODO: sin traducir
 Text_ThunderWaveReteach::
-    .string "Eeek!\n"
-    .string "No! Stop! Help!\p"
-    .string "…Oh, it's you again.\n"
-    .string "Sorry, I'm still a little jumpy.\p"
-    .string "I can teach you the THUNDER WAVE\n"
-    .string "technique again if you'd like,\l"
-    .string "but I'd have to charge you ¥5000.$"
+    .string "¡Ay!\n"
+    .string "¡No! ¡Basta! ¡Socorro!\p"
+    .string "…Ah, eres tú otra vez.\n"
+    .string "Perdona, sigo un poco nervioso.\p"
+    .string "Puedo enseñarte ONDA TRUENO otra\n"
+    .string "vez si quieres, pero tendría\l"
+    .string "que cobrarte ¥5000.$"
 
-@ TODO: sin traducir
 Text_ThunderWaveReteach2::
-    .string "Would you like me to teach you\n"
-    .string "the THUNDER WAVE technique?$"
+    .string "¿Quieres que te enseñe\n"
+    .string "la técnica ONDA TRUENO?$"
 
-@ TODO: sin traducir
 Text_ThunderWaveNotEnoughMoney::
-    .string "I'm sorry, it's company policy\n"
-    .string "to charge to teach this move.\p"
-    .string "If I taught it to you for free\n"
-    .string "again, I could get in trouble.\p"
-    .string "Come back when you have ¥5000\n"
-    .string "and I'll teach you THUNDER WAVE.$"
+    .string "Lo siento, la política de la empresa\n"
+    .string "es cobrar por enseñar este ataque.\p"
+    .string "Si te lo enseñara gratis otra vez,\n"
+    .string "me metería en problemas.\p"
+    .string "Vuelve cuando tengas ¥5000\n"
+    .string "y te enseñaré ONDA TRUENO.$"
 
 SilphCo_2F_Text_FloorSign::
     .string "OFICINA CENTRAL DE SILPH S.A.\n"

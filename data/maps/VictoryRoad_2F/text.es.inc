@@ -53,7 +53,6 @@ VictoryRoad_2F_Text_GregoryPostBattle::
     .string "se rinden aquí!$"
 
 @ Unused, old text for Moltres
-@ TODO: sin traducir
 VictoryRoad_2F_Text_Gyaoo::
-    .string "ギヤーオ！$"
+    .string "¡Gyaaao!$"
 

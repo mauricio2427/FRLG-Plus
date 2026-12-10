@@ -28,6 +28,15 @@ FarawayIsland_Exterior_EventScript_Sign::
 	msgbox FarawayIsland_Exterior_Text_Sign, MSGBOX_SIGN
 	end
 	
+.ifdef SPANISH
+FarawayIsland_Exterior_Text_Sign:
+    .string "El texto está borroso, como si se\n"
+    .string "hubiera escrito hace mucho tiempo…\p"
+    .string "“…bre, día 6\n"
+    .string "Si algún humano…pisa este lugar…\l"
+    .string "de nuevo…ue sea una persona bond…\l"
+    .string "…on esa esperanza, me desp…”$"
+.else
 FarawayIsland_Exterior_Text_Sign:
     .string "The writing is fading as if it was\n"
     .string "written a long time ago…\p"
@@ -35,13 +44,30 @@ FarawayIsland_Exterior_Text_Sign:
     .string "If any human…sets foot here…\l"
     .string "again…et it be a kindhearted pers…\l"
     .string "…ith that hope, I depar…”$"
+.endif
 	
+.ifdef SPANISH
+EventTicket_Text_SailHome:
+	.string "¡A la orden!\n"
+	.string "¡Pongamos rumbo a casa!$"
+.else
 EventTicket_Text_SailHome:
 	.string "Aye, right, then!\n"
 	.string "Sail home we will!$"
+.endif
 
+.ifdef SPANISH
+EventTicket_Text_AsYouLike:
+	.string "A la orden, como quieras.$"
+.else
 EventTicket_Text_AsYouLike:
 	.string "Aye, right, as you like, then.$"
+.endif
 	
+.ifdef SPANISH
+FarawayIsland_Exterior_Text_SailorReturn:
+    .string "¿Quieres volver a CIUDAD CARMÍN?$"
+.else
 FarawayIsland_Exterior_Text_SailorReturn:
     .string "Do you want to return to VERMILION?$"
+.endif

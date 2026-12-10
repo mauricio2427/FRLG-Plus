@@ -1,200 +1,171 @@
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OnlyEnjoymentWatchingBattles::
-    .string "I may not look like much now,\n"
-    .string "but when I was younger…\p"
-    .string "I flew everywhere, challenging\n"
-    .string "TRAINERS wherever I found them.\p"
-    .string "Now, my only source of enjoyment\n"
-    .string "is reminiscing about the past while\l"
-    .string "watching tough TRAINERS battle.\p"
-    .string "Wait, those BADGES…\n"
-    .string "You've beaten the GYMS of KANTO?\l"
-    .string "Funny, you don't look like much.\p"
-    .string "But, then, you must know many\n"
-    .string "tough TRAINERS from your travels.\p"
-    .string "Can you stay a while and tell\n"
-    .string "a bored old woman about them?$"
+    .string "Ahora no lo aparento, pero cuando\n"
+    .string "era más joven...\p"
+    .string "Iba volando de aquí para allá,\n"
+    .string "desafiando a los ENTRENADORES\l"
+    .string "con los que me encontraba.\p"
+    .string "Ahora, me conformo recordando\n"
+    .string "viejos tiempos y viendo combates\l"
+    .string "de ENTRENADORES fuertes.\p"
+    .string "Espera, esas MEDALLAS…\n"
+    .string "¿Venciste a los GIMNASIOS de KANTO?\l"
+    .string "Qué curioso, no lo aparentas.\p"
+    .string "Entonces conocerás a muchos\n"
+    .string "ENTRENADORES fuertes de tus viajes.\p"
+    .string "¿Puedes quedarte un rato y\n"
+    .string "hablarle de ellos a esta anciana?$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_ShowFameChecker::
-    .string "Show her the FAME CHECKER?$"
+    .string "¿Le enseñas el MEMORÍN?$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_NoShowFameChecker::
-    .string "I see…\n"
-    .string "Well, go on with your travels then…$"
+    .string "Ya veo…\n"
+    .string "Bueno, sigue con tus viajes…$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_ManyTrainersWhich::
-    .string "There are many TRAINERS in here.\n"
-    .string "Who do you want to tell me about?$"
+    .string "Aquí hay muchos ENTRENADORES.\n"
+    .string "¿De quién quieres hablarme?$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_NotFullFamecheckerForPerson::
-    .string "Hmm… {STR_VAR_1}…?\p"
-    .string "There's not enough information on\n"
-    .string "{STR_VAR_1} for me to be able to\l"
-    .string "truly tell how {STR_VAR_2} battles.\p"
-    .string "Maybe once you've gathered more\n"
-    .string "knowledge, you can show me again.$"
+    .string "Mmm… ¿{STR_VAR_1}…?\p"
+    .string "No hay suficiente información sobre\n"
+    .string "{STR_VAR_1} para saber de verdad\l"
+    .string "cómo lucha.\p"
+    .string "Quizá cuando sepas más,\n"
+    .string "puedas enseñármelo de nuevo.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_FullFamecheckerForPerson::
-    .string "…!\p"
-    .string "Yes, {STR_VAR_1} seems like exactly\n"
-    .string "the type of battler I like to watch.$"
+    .string "…¡!\p"
+    .string "Sí, {STR_VAR_1} es justo el tipo de\n"
+    .string "luchador que me gusta ver.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_FirstFullFamecheckerPerson::
-    .string "Let me tell you something. There's\n"
-    .string "a hidden room in the basement.\p"
-    .string "I once trained my POKéMON there and\n"
-    .string "invited others down to battle too.\p"
-    .string "I think I'm going to reopen the\n"
-    .string "basement room and invite {STR_VAR_1}\l"
-    .string "here to train.$"
+    .string "Te contaré algo. Hay una sala\n"
+    .string "escondida en el sótano.\p"
+    .string "Ahí entrenaba a mis POKéMON e\n"
+    .string "invitaba a otros a luchar.\p"
+    .string "Creo que volveré a abrir la sala\n"
+    .string "del sótano e invitaré a {STR_VAR_1}\l"
+    .string "a entrenar aquí.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_CallSpearow::
-    .string "SPEAROW!\n"
-    .string "Come here please!$"
+    .string "¡SPEAROW!\n"
+    .string "¡Ven aquí, por favor!$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_DeliverToLeader::
-    .string "Take this invitation to {STR_VAR_1}\n"
-    .string "in the {STR_VAR_3} GYM!$"
+    .string "¡Lleva esta invitación a {STR_VAR_1}\n"
+    .string "al GIMNASIO {STR_VAR_3}!$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_FirstTakeTime::
-    .string "It'll take time for SPEAROW\n"
-    .string "to return with a reply.\p"
-    .string "You don't have to wait here\n"
-    .string "with me. Come back later.\p"
-    .string "In the mean time, I'll start\n"
-    .string "renovating the basement.$"
+    .string "SPEAROW tardará un poco\n"
+    .string "en volver con una respuesta.\p"
+    .string "No tienes que esperar aquí\n"
+    .string "conmigo. Vuelve más tarde.\p"
+    .string "Mientras tanto, empezaré a\n"
+    .string "renovar el sótano.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_TakeTime::
-    .string "It'll take time for SPEAROW\n"
-    .string "to return with a reply.\p"
-    .string "You don't have to wait here\n"
-    .string "with me. Come back later.$"
+    .string "SPEAROW tardará un poco\n"
+    .string "en volver con una respuesta.\p"
+    .string "No tienes que esperar aquí\n"
+    .string "conmigo. Vuelve más tarde.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_AlreadyShownPerson::
-    .string "{STR_VAR_1}?\p"
-    .string "We've already invited {STR_VAR_1}\n"
-    .string "to train here with us.$"
+    .string "¿{STR_VAR_1}?\p"
+    .string "Ya invitamos a {STR_VAR_1}\n"
+    .string "a entrenar aquí con nosotros.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_SpearowNotBackYet::
-    .string "SPEAROW hasn't come back yet.\n"
-    .string "We'll have to wait a little longer\l"
-    .string "for the reply to our invitation.$"
+    .string "SPEAROW aún no ha vuelto.\n"
+    .string "Tendremos que esperar un poco más\l"
+    .string "la respuesta a nuestra invitación.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_InviteBasementOpen::
-    .string "I'm going to pen an invitation to\n"
-    .string "{STR_VAR_1} and send it right now!$"
+    .string "¡Voy a escribirle una invitación a\n"
+    .string "{STR_VAR_1} y enviarla ahora mismo!$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_HeString::
-    .string "he$"
+    .string "él$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_SheString::
-    .string "she$"
+    .string "ella$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Spearow::
-    .string "SPEAROW: Tetweet!$"
+    .string "SPEAROW: ¡Spiar!$"
 
 SevenIsland_House_Room1_Text_SlightBreezeAroundBox::
     .string "Alrededor de la caja hay\n"
     .string "corriente...$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanNoVisitors::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now no one is visiting\n"
-    .string "in the basement, but if you've\l"
-    .string "learned about more tough TRAINERS,\l"
-    .string "I'd like to hear about them!$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo no hay nadie de visita\n"
+    .string "en el sótano, pero si conoces a más\l"
+    .string "ENTRENADORES fuertes,\l"
+    .string "¡me gustaría oír de ellos!$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanOneVisitor::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now {STR_VAR_1} is visiting\n"
-    .string "in the basement.\p"
-    .string "Or have you learned about\n"
-    .string "more tough TRAINERS?$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo {STR_VAR_1} está\n"
+    .string "de visita en el sótano.\p"
+    .string "¿O conoces a más\n"
+    .string "ENTRENADORES fuertes?$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanMultiVisitors::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now {STR_VAR_2} TRAINERS are\n"
-    .string "visiting in the basement.\p"
-    .string "Or have you learned about\n"
-    .string "more tough TRAINERS?$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo hay {STR_VAR_2}\n"
+    .string "ENTRENADORES de visita en el sótano.\p"
+    .string "¿O conoces a más\n"
+    .string "ENTRENADORES fuertes?$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanToldAllNoVisitors::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now no one is visiting\n"
-    .string "in the basement.\p"
-    .string "Despite that, my heart is filled\n"
-    .string "with joy at the battles I've\l"
-    .string "watched thanks to you.$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo no hay nadie de visita\n"
+    .string "en el sótano.\p"
+    .string "Aun así, mi corazón está lleno\n"
+    .string "de alegría por los combates que\l"
+    .string "vi gracias a ti.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanToldAllOneVisitor::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now {STR_VAR_1} is visiting\n"
-    .string "in the basement.\p"
-    .string "I can't thank you enough for\n"
-    .string "filling my life with the joy of\l"
-    .string "watching great battles again.$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo {STR_VAR_1} está\n"
+    .string "de visita en el sótano.\p"
+    .string "No sé cómo agradecerte que llenaras\n"
+    .string "mi vida con la alegría de ver\l"
+    .string "grandes combates otra vez.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_OldWomanToldAllMultiVisitors::
-    .string "Hello, {PLAYER}.\n"
-    .string "Have you come to train?\p"
-    .string "Right now {STR_VAR_2} TRAINERS are\n"
-    .string "visiting in the basement.\p"
-    .string "I can't thank you enough for\n"
-    .string "filling my life with the joy of\l"
-    .string "watching great battles again.$"
+    .string "Hola, {PLAYER}.\n"
+    .string "¿Viniste a entrenar?\p"
+    .string "Ahora mismo hay {STR_VAR_2}\n"
+    .string "ENTRENADORES de visita en el sótano.\p"
+    .string "No sé cómo agradecerte que llenaras\n"
+    .string "mi vida con la alegría de ver\l"
+    .string "grandes combates otra vez.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_NoShowFameChecker2::
-    .string "Okay, {PLAYER}, let me know\n"
-    .string "when you've learned more.$"
+    .string "Bueno, {PLAYER}, avísame\n"
+    .string "cuando sepas más.$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Two::
-    .string "two$"
+    .string "dos$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Three::
-    .string "three$"
+    .string "tres$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Four::
-    .string "four$"
+    .string "cuatro$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Five::
-    .string "five$"
+    .string "cinco$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Six::
-    .string "six$"
+    .string "seis$"
 
-@ TODO: sin traducir
 SevenIsland_House_Room1_Text_Seven::
-    .string "seven$"
+    .string "siete$"

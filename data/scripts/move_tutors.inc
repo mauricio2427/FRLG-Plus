@@ -1110,6 +1110,17 @@ EventScript_FuryCutterDeclined2::
 	release
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_FuryCutterTeach:
+	.string "Hay un movimiento que se hace más\n"
+	.string "fuerte si lo usas varias veces\l"
+	.string "seguidas.\p"
+	.string "Es de tipo BICHO y es\n"
+	.string "superguay.\p"
+	.string "Se llama CORTE FURIA.\n"
+	.string "¿Quieres que se lo enseñe a\l"
+	.string "un POKéMON?$"
+.else
 MoveTutor_Text_FuryCutterTeach:
 	.string "There's a move that gets stronger\n"
 	.string "when you keep using it in a row.\p"
@@ -1117,34 +1128,75 @@ MoveTutor_Text_FuryCutterTeach:
 	.string "wickedly cool.\p"
 	.string "It's called FURY CUTTER.\n"
 	.string "Want me to teach it to a POKéMON?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_FuryCutterDeclined:
+	.string "No estamos en la misma onda.$"
+.else
 MoveTutor_Text_FuryCutterDeclined:
 	.string "We're not on the same wavelength.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_FuryCutterWhichMon:
+	.string "¡Bien!\n"
+	.string "¿A qué POKéMON se lo enseño?$"
+.else
 MoveTutor_Text_FuryCutterWhichMon:
 	.string "Yay!\n"
 	.string "Show me the POKéMON I should teach.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_FuryCutterTaught:
+	.string "¡Me emociona ver si el movimiento\n"
+	.string "sigue acertando una y otra vez!$"
+.else
 MoveTutor_Text_FuryCutterTaught:
 	.string "I get a thrill watching to see if\n"
 	.string "the move keeps hitting in succession!$"
+.endif
 
+.ifdef SPANISH
+Text_FuryCutterReteach::
+	.string "¿Quieres que tus POKéMON aprendan\n"
+	.string "CORTE FURIA una y otra vez para\l"
+	.string "usarlo una y otra vez?\p"
+	.string "Puedo enseñarte CORTE FURIA\n"
+	.string "de nuevo si me das ¥5000.$"
+.else
 Text_FuryCutterReteach::
 	.string "You want your POKéMON to learn\n"
 	.string "FURY CUTTER over and over so they\l"
 	.string "can keep using it over and over?\p"
 	.string "I can teach you FURY CUTTER\n"
 	.string "again if you give me ¥5000.$"
+.endif
 
+.ifdef SPANISH
+Text_FuryCutterReteach2::
+    .string "¿Quieres que le enseñe CORTE FURIA\n"
+    .string "a un POKéMON?$"
+.else
 Text_FuryCutterReteach2::
     .string "Want me to teach FURY CUTTER\n"
     .string "to a POKéMON?$"
+.endif
 
+.ifdef SPANISH
+Text_FuryCutterNotEnoughMoney::
+	.string "¡No puedo enseñarte CORTE FURIA una\n"
+	.string "y otra vez si no puedes pagar!\p"
+	.string "Vuelve la próxima vez con ¥5000\n"
+	.string "y te lo enseñaré de nuevo.$"
+.else
 Text_FuryCutterNotEnoughMoney::
 	.string "I can't teach FURY CUTTER over\n"
 	.string "and over if you can't pay!\p"
 	.string "Come back with ¥5000 next\n"
 	.string "time and I'll teach it again.$"
+.endif
 
 Route24_EventScript_RolloutTutor::
 	lock
@@ -1205,6 +1257,18 @@ EventScript_RolloutDeclined2::
 	release
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_RolloutTeach:
+	.string "¿Sabías que desde aquí puedes ir\n"
+	.string "muy lejos en esa dirección sin\l"
+	.string "cambiar de rumbo?\p"
+	.string "Hasta podría ir rodando\n"
+	.string "en esa dirección.\p"
+	.string "¿Crees que a tus POKéMON también\n"
+	.string "les gustaría rodar?\p"
+	.string "Si quieres, puedo enseñarle\n"
+	.string "RODADA a uno de ellos.$"
+.else
 MoveTutor_Text_RolloutTeach:
 	.string "Did you know that you can go from\n"
 	.string "here a long way in that direction\l"
@@ -1215,19 +1279,47 @@ MoveTutor_Text_RolloutTeach:
 	.string "want to roll, too?\p"
 	.string "I can teach one the move ROLLOUT\n"
 	.string "if you'd like.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_RolloutDeclined:
+	.string "No te dé vergüenza.\n"
+	.string "¡A rodar!$"
+.else
 MoveTutor_Text_RolloutDeclined:
 	.string "You don't need to be shy about it.\n"
 	.string "Let's roll!$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_RolloutWhichMon:
+	.string "¡Je, je, claro que sí! Sería genial\n"
+	.string "que el POKéMON se pareciera a mí.$"
+.else
 MoveTutor_Text_RolloutWhichMon:
 	.string "Ehehe, sure thing! It'd be great if\n"
 	.string "the POKéMON looked like me.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_RolloutTaught:
+	.string "Rodar por la hierba me hace feliz.\n"
+	.string "¡Vamos, a rodar!$"
+.else
 MoveTutor_Text_RolloutTaught:
 	.string "Rolling around in the grass makes me\n"
 	.string "happy. Come on, let's roll!$"
+.endif
 
+.ifdef SPANISH
+Text_RolloutReteach::
+	.string "Me pregunto si podría bajar rodando\n"
+	.string "el PUENTE PEPITA hasta CELESTE…\p"
+	.string "¿Ah, quieres que le enseñe RODADA\n"
+	.string "a tu POKéMON otra vez?\p"
+	.string "Puedo hacerlo, ¡pero tengo que\n"
+	.string "cobrar ¥5000 por mis servicios!$"
+.else
 Text_RolloutReteach::
 	.string "I wonder if I could roll down\n"
 	.string "NUGGET BRIDGE to CERULEAN…\p"
@@ -1235,11 +1327,27 @@ Text_RolloutReteach::
 	.string "ROLLOUT to your POKéMON again?\p"
 	.string "I can do it, but I have to charge\n"
 	.string "¥5000 for my services!$"
+.endif
 
+.ifdef SPANISH
+Text_RolloutReteach2::
+    .string "¿Quieres que le enseñe RODADA\n"
+    .string "a uno de tus POKéMON?$"
+.else
 Text_RolloutReteach2::
     .string "Want me to teach ROLLOUT\n"
     .string "to one of your POKéMON?$"
+.endif
 
+.ifdef SPANISH
+Text_RolloutNotEnoughMoney::
+	.string "¡Eh!\n"
+	.string "¡Espera un momento!\p"
+	.string "¿Cómo te voy a enseñar RODADA si\n"
+	.string "no tienes dinero para pagarme?\p"
+	.string "¡Vuelve con ¥5000 y pondremos\n"
+	.string "a rodar a tu POKéMON!$"
+.else
 Text_RolloutNotEnoughMoney::
 	.string "Whoa!\n"
 	.string "Hold on a minute!\p"
@@ -1248,6 +1356,7 @@ Text_RolloutNotEnoughMoney::
 	.string "me with?\p"
 	.string "Come back to me with ¥5000 and\n"
 	.string "we'll get your POKéMON rolling!$"
+.endif
 
 SaffronCity_EventScript_DynamicPunchTutor::
 	lock
@@ -1314,6 +1423,21 @@ EventScript_DynamicPunchDeclined2::
 	turnobject 19, DIR_NORTH
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_DynamicPunchTeach:
+	.string "¡No puedo más!\p"
+	.string "¡Es completamente inútil!\p"
+	.string "Soy un ENTRENADOR de tipo LUCHA,\n"
+	.string "¡así que no puedo ganar en el\l"
+	.string "GIMNASIO de AZAFRÁN por más que\l"
+	.string "lo intente!\p"
+	.string "¡Argh! ¡Puñetazo! ¡Puñetazo!\n"
+	.string "¡Puñetazo! ¡Puñetazo!\p"
+	.string "¡Eh, no me mires así!\n"
+	.string "¡Solo estoy golpeando la pared!\p"
+	.string "¿O quieres que le enseñe\n"
+	.string "PUÑODINÁMICO a tu POKéMON?$"
+.else
 MoveTutor_Text_DynamicPunchTeach:
 	.string "I can't do this anymore!\p"
 	.string "It's utterly hopeless!\p"
@@ -1326,19 +1450,49 @@ MoveTutor_Text_DynamicPunchTeach:
 	.string "I'm only hitting the wall!\p"
 	.string "Or do you want me to teach your\n"
 	.string "POKéMON DYNAMICPUNCH?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_DynamicPunchDeclined:
+	.string "¡Rayos! ¿Tú también te burlas?\n"
+	.string "¡Puñetazo! ¡Puñetazo! ¡Puñetazo!$"
+.else
 MoveTutor_Text_DynamicPunchDeclined:
 	.string "Darn! You're even making fun of me?\n"
 	.string "Punch! Punch! Punch!$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_DynamicPunchWhichMon:
+	.string "¿Qué? ¿Sí? ¡Eres buena persona!\n"
+	.string "¿A qué POKéMON se lo enseño?$"
+.else
 MoveTutor_Text_DynamicPunchWhichMon:
 	.string "What? You do? You're a good person!\n"
 	.string "Which POKéMON should I teach?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_DynamicPunchTaught:
+	.string "¡Quiero que ganes en el GIMNASIO\n"
+	.string "de AZAFRÁN con ese PUÑODINÁMICO!$"
+.else
 MoveTutor_Text_DynamicPunchTaught:
 	.string "I want you to win at the SAFFRON\n"
 	.string "GYM using that DYNAMICPUNCH!$"
+.endif
 
+.ifdef SPANISH
+Text_DynamicPunchReteach::
+	.string "¡Argh! ¡Puñetazo! ¡Puñetazo!\n"
+	.string "¡Puñetazo! ¡Puñetazo!\p"
+	.string "¡Sigo muy frustrado por perder\n"
+	.string "en el GIMNASIO!\p"
+	.string "¿Quieres que le enseñe PUÑODINÁMICO\n"
+	.string "a tu POKéMON otra vez?\p"
+	.string "¡Lo haré por ¥5000!\n"
+	.string "¡Necesito comprar REVIVIRES!$"
+.else
 Text_DynamicPunchReteach::
 	.string "Argh! Punch! Punch! Punch!\n"
 	.string "Punch! Punch! Punch!\p"
@@ -1348,11 +1502,29 @@ Text_DynamicPunchReteach::
 	.string "POKéMON DYNAMICPUNCH again?\p"
 	.string "I'll do it for ¥5000!\n"
 	.string "I need to buy REVIVES!$"
+.endif
 
+.ifdef SPANISH
+Text_DynamicPunchReteach2::
+    .string "¿Quieres que le enseñe\n"
+    .string "PUÑODINÁMICO a tu POKéMON?$"
+.else
 Text_DynamicPunchReteach2::
     .string "Do you want me to teach your\n"
 	.string "POKéMON DYNAMICPUNCH?$"
+.endif
 
+.ifdef SPANISH
+Text_DynamicPunchNotEnoughMoney::
+	.string "¿Te burlas de mí porque necesito\n"
+	.string "dinero para medicinas POKéMON?\p"
+	.string "¡Usar objetos en combate es la\n"
+	.string "única forma de que gane aquí!\p"
+	.string "Avísame cuando tengas ¥5000.\n"
+	.string "Mientras tanto…\p"
+	.string "¡Argh! ¡Puñetazo! ¡Puñetazo!\n"
+	.string "¡Puñetazo! ¡Puñetazo!$"
+.else
 Text_DynamicPunchNotEnoughMoney::
 	.string "Are you mocking me for needing\n"
 	.string "money for POKéMON medicine?\p"
@@ -1362,6 +1534,7 @@ Text_DynamicPunchNotEnoughMoney::
 	.string "Until then…\p"
 	.string "Argh! Punch! Punch! Punch!\n"
 	.string "Punch! Punch! Punch!$"
+.endif
 
 SilphCo_9F_EventScript_SleepTalkTutor::
 	lock
@@ -1428,6 +1601,23 @@ EventScript_SleepTalkDeclined2::
 	turnobject 16, DIR_EAST
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_SleepTalkTeach:
+	.string "…ZZZ…\n"
+	.string "…Zzz…zzz…\p"
+	.string "Mmm… mmm…\n"
+	.string "usa… mmm…\p"
+	.string "¡Oh!\n"
+	.string "¿Estaba hablando dormido?\p"
+	.string "Soñaba que quería que mi POKéMON\n"
+	.string "usara un movimiento, ¡pero estaba\l"
+	.string "dormido!\p"
+	.string "Si quieres, puedo enseñarle a tu\n"
+	.string "POKéMON SONÁMBULO para que ataque\l"
+	.string "mientras duerme.\p"
+	.string "¿Te interesa enseñarle\n"
+	.string "SONÁMBULO a tu POKéMON?$"
+.else
 MoveTutor_Text_SleepTalkTeach:
 	.string "…ZZZ…\n"
 	.string "…Zzz…zzz…\p"
@@ -1443,16 +1633,39 @@ MoveTutor_Text_SleepTalkTeach:
 	.string "while sleeping if you want.\p"
 	.string "Are you interested in teaching\n"
 	.string "your POKéMON SLEEP TALK?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SleepTalkDeclined:
+	.string "Ah, bueno, bueno.\p"
+	.string "¡Entonces vuelvo a mi siesta, que\n"
+	.string "aún me queda algo de descanso!$"
+.else
 MoveTutor_Text_SleepTalkDeclined:
 	.string "Oh, fine, fine.\p"
 	.string "Then back to my nap, I still have\n"
 	.string "some time left on my break!$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SleepTalkWhichMon:
+	.string "¿A qué POKéMON quieres que\n"
+	.string "le enseñe METRÓNOMO?$"
+.else
 MoveTutor_Text_SleepTalkWhichMon:
 	.string "Okay!\n"
 	.string "Which POKéMON should I teach?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SleepTalkTaught:
+	.string "¡Ahora ese POKéMON puede atacar\n"
+	.string "mientras duerme con SONÁMBULO!\p"
+	.string "¿Podrán los humanos usar\n"
+	.string "SONÁMBULO para dormir trabajando?\p"
+	.string "Bostezo…\n"
+	.string "…Zzz…zzz…$"
+.else
 MoveTutor_Text_SleepTalkTaught:
 	.string "Now that POKéMON can attack\n"
 	.string "while sleeping with SLEEP TALK!\p"
@@ -1460,7 +1673,20 @@ MoveTutor_Text_SleepTalkTaught:
 	.string "to nap while working?\p"
 	.string "Yawn…\n"
 	.string "…Zzz…zzz…$"
+.endif
 
+.ifdef SPANISH
+Text_SleepTalkReteach::
+	.string "…ZZZ…\n"
+	.string "…¿Eh?\l"
+	.string "…Ah, volviste.\p"
+	.string "Bostezo… ¿Quieres que le enseñe\n"
+	.string "SONÁMBULO a tu POKéMON otra vez?\p"
+	.string "Perdí mi bonificación por quedarme\n"
+	.string "siempre dormido en los descansos…\p"
+	.string "Lo haré por un dinero extra.\n"
+	.string "¿Qué te parecen ¥5000?$"
+.else
 Text_SleepTalkReteach::
 	.string "…ZZZ…\n"
 	.string "…Huh?\l"
@@ -1471,17 +1697,33 @@ Text_SleepTalkReteach::
 	.string "oversleeping on my breaks…\p"
 	.string "I'll do it for some extra money.\n"
 	.string "How does ¥5000 sound?$"
+.endif
 
+.ifdef SPANISH
+Text_SleepTalkReteach2::
+    .string "¿Te interesa enseñarle\n"
+    .string "SONÁMBULO a tu POKéMON?$"
+.else
 Text_SleepTalkReteach2::
     .string "Are you interested in teaching\n"
 	.string "your POKéMON SLEEP TALK?$"
+.endif
 
+.ifdef SPANISH
+Text_SleepTalkNotEnoughMoney::
+	.string "Vaya, no tienes suficiente dinero.\n"
+	.string "¿Por qué no piensas en cómo\l"
+	.string "ganar algo y vuelves luego?\p"
+	.string "Y ahora, si me disculpas…\n"
+	.string "…Zzz…zzz…$"
+.else
 Text_SleepTalkNotEnoughMoney::
 	.string "Oh, you don't have enough money.\n"
 	.string "Why don't you think up some way\l"
 	.string "to make some and come back later?\p"
 	.string "Now, if you'll excuse me…\n"
 	.string "…Zzz…zzz…$"
+.endif
 
 SilphCo_9F_EventScript_NightmareTutor::
 	lock
@@ -1548,6 +1790,19 @@ EventScript_NightmareDeclined2::
 	turnobject 17, DIR_SOUTH
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_NightmareTeach:
+	.string "¡Aaah!\n"
+	.string "Oh, no, otra no…\p"
+	.string "Sigo teniendo pesadillas en las\n"
+	.string "que el EQUIPO ROCKET vuelve y\l"
+	.string "me encierra otra vez.\p"
+	.string "No he dormido bien desde que\n"
+	.string "se apoderaron del edificio.\p"
+	.string "Puedo enseñarle a tu POKéMON a\n"
+	.string "dar pesadillas como los ROCKET.$¿Quieres que tu POKéMON\n"
+	.string "aprenda PESADILLA?$"
+.else
 MoveTutor_Text_NightmareTeach:
 	.string "Waaah!\n"
 	.string "Oh no, not another one…\p"
@@ -1560,21 +1815,54 @@ MoveTutor_Text_NightmareTeach:
 	.string "nightmares just like TEAM ROCKET.$"
 	.string "Do you want your POKéMON\n"
 	.string "to learn NIGHTMARE?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_NightmareDeclined:
+	.string "¿No quieres arriesgarte a que\n"
+	.string "te dé pesadillas a ti también?$"
+.else
 MoveTutor_Text_NightmareDeclined:
 	.string "You don't want to risk it\n"
 	.string "giving you nightmares too?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_NightmareWhichMon:
+	.string "De acuerdo.\n"
+	.string "¿Qué POKéMON debería aprenderlo?$"
+.else
 MoveTutor_Text_NightmareWhichMon:
 	.string "Alright.\n"
 	.string "Which POKéMON should learn it?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_NightmareTaught:
+	.string "Ahora ese POKéMON puede provocar\n"
+	.string "pesadillas a los rivales dormidos.\p"
+	.string "Si tan solo encontrara la forma\n"
+	.string "de librarme de mis pesadillas…$"
+.else
 MoveTutor_Text_NightmareTaught:
 	.string "Now that POKéMON can inflict\n"
 	.string "nightmares on sleeping foes.\p"
 	.string "Now if only I could find some\n"
 	.string "way of getting rid of my nightmares…$"
+.endif
 
+.ifdef SPANISH
+Text_NightmareReteach::
+	.string "¡Ah!\n"
+	.string "Uf, ¿otra vez?\p"
+	.string "Pensé que echarme la siesta en el\n"
+	.string "trabajo, donde pasó todo, me\l"
+	.string "curaría las pesadillas, pero…\p"
+	.string "¿Vienes a enseñarle PESADILLA\n"
+	.string "a tu POKéMON otra vez?\p"
+	.string "Si tienes ¥5000, le enseñaré\n"
+	.string "a uno de ellos a usarlo.$"
+.else
 Text_NightmareReteach::
 	.string "Ahh!\n"
 	.string "Ugh, again?\p"
@@ -1585,17 +1873,33 @@ Text_NightmareReteach::
 	.string "POKéMON NIGHTMARE again?\p"
 	.string "If you have ¥5000, I'll show\n"
 	.string "one of them how to use it.$"
+.endif
 
+.ifdef SPANISH
+Text_NightmareReteach2::
+    .string "¿Quieres que tu POKéMON\n"
+    .string "aprenda PESADILLA?$"
+.else
 Text_NightmareReteach2::
     .string "Do you want your POKéMON\n"
 	.string "to learn NIGHTMARE?$"
+.endif
 
+.ifdef SPANISH
+Text_NightmareNotEnoughMoney::
+	.string "¿No tienes ¥5000?\p"
+	.string "No quiero seguir reviviendo estas\n"
+	.string "pesadillas a cambio de nada.\p"
+	.string "Vuelve cuando puedas pagarme\n"
+	.string "la cantidad completa, ¿vale?$"
+.else
 Text_NightmareNotEnoughMoney::
 	.string "You don't have ¥5000?\p"
 	.string "I don't want to keep reliving\n"
 	.string "these nightmares for nothing.\p"
 	.string "Come back when you can pay me\n"
 	.string "the full amount, okay?$"
+.endif
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_SelfdestructTutor::
 	lock
@@ -1662,6 +1966,24 @@ EventScript_SelfdestructDeclined2::
 	turnobject 17, DIR_SOUTH
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_SelfdestructTeach:
+	.string "No hay ninguna duda.\n"
+	.string "Hice las pruebas cien veces.\p"
+	.string "¡El volcán que duerme bajo\n"
+	.string "nosotros no está dormido!\p"
+	.string "¡Seguro que entrará en erupción y\n"
+	.string "destruirá el pueblo en menos de\l"
+	.string "tres años!\p"
+	.string "¡Será como si la isla entera se\n"
+	.string "autodestruyera en un infierno\l"
+	.string "de fuego!\p"
+	.string "De hecho, los POKéMON pueden usar\n"
+	.string "un movimiento parecido para\l"
+	.string "explotar y causar daño.\p"
+	.string "¿Quieres que le enseñe a tu POKéMON\n"
+	.string "a usar AUTODESTRUCCIÓN?$"
+.else
 MoveTutor_Text_SelfdestructTeach:
 	.string "There's no doubt about it.\n"
 	.string "I've run the tests a hundred times.\p"
@@ -1675,15 +1997,39 @@ MoveTutor_Text_SelfdestructTeach:
 	.string "explode and deal damage, actually.\p"
 	.string "Do you want me to teach your\n"
 	.string "POKéMON how to use SELFDESTRUCT?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SelfdestructDeclined:
+	.string "¿AUTODESTRUCCIÓN es demasiado\n"
+	.string "arriesgado para usarlo en combate?$"
+.else
 MoveTutor_Text_SelfdestructDeclined:
 	.string "Is SELFDESTRUCT too risky for\n"
 	.string "you to use in battle?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SelfdestructWhichMon:
+	.string "¿Qué POKéMON debería aprender\n"
+	.string "este movimiento tan arriesgado?$"
+.else
 MoveTutor_Text_SelfdestructWhichMon:
 	.string "So which POKéMON should learn\n"
 	.string "this high-risk move?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SelfdestructTaught:
+	.string "¡Ahora el terrible poder de\n"
+	.string "AUTODESTRUCCIÓN está a tus órdenes!\p"
+	.string "Aunque no podremos controlar\n"
+	.string "el volcán de la misma forma…\p"
+	.string "Ahora solo queda empezar a\n"
+	.string "preparar planes de evacuación.\p"
+	.string "¡Esperemos que dentro de tres años\n"
+	.string "estés en otra roca!$"
+.else
 MoveTutor_Text_SelfdestructTaught:
 	.string "Now the terrifying power of\n"
 	.string "SELFDESTRUCT is yours to command!\p"
@@ -1693,7 +2039,23 @@ MoveTutor_Text_SelfdestructTaught:
 	.string "making evacuation plans.\p"
 	.string "Let's hope you're standing on some\n"
 	.string "other rock in three years' time!$"
+.endif
 
+.ifdef SPANISH
+Text_SelfdestructReteach::
+	.string "Cuando el volcán estalle, habrá\n"
+	.string "que salvar el equipo…\l"
+	.string "¡Ah, hola otra vez!\p"
+	.string "Estoy planeando la inminente\n"
+	.string "destrucción de todo esto.\p"
+	.string "¿Quieres aprender AUTODESTRUCCIÓN\n"
+	.string "de nuevo antes de lo inevitable?\p"
+	.string "Acepto donaciones para los\n"
+	.string "planes de evacuación.\p"
+	.string "Dona ¥5000 y le enseñaré\n"
+	.string "AUTODESTRUCCIÓN a uno de\l"
+	.string "tus POKéMON.$"
+.else
 Text_SelfdestructReteach::
 	.string "When the volcano goes, we'll\n"
 	.string "have to save our equipment…\l"
@@ -1706,17 +2068,33 @@ Text_SelfdestructReteach::
 	.string "evacuation plans.\p"
 	.string "Donate ¥5000 and I'll teach one of\n"
 	.string "your POKéMON SELFDESTRUCT.$"
+.endif
 
+.ifdef SPANISH
+Text_SelfdestructReteach2::
+    .string "¿Quieres que le enseñe a tu POKéMON\n"
+    .string "a usar AUTODESTRUCCIÓN?$"
+.else
 Text_SelfdestructReteach2::
     .string "Do you want me to teach your\n"
 	.string "POKéMON how to use SELFDESTRUCT?$"
+.endif
 
+.ifdef SPANISH
+Text_SelfdestructNotEnoughMoney::
+	.string "Necesitamos todo el apoyo económico\n"
+	.string "posible para prepararnos para\l"
+	.string "la erupción.\p"
+	.string "No puedo ofrecerte mis servicios\n"
+	.string "por una donación menor de ¥5000.$"
+.else
 Text_SelfdestructNotEnoughMoney::
 	.string "We need every bit of financial\n"
 	.string "support we can get to prepare\l"
 	.string "for the eruption.\p"
 	.string "I can't offer you my services\n"
 	.string "for less than a ¥5000 donation.$"
+.endif
 
 MtEmber_Exterior_EventScript_SkyAttackTutor::
 	lock
@@ -1783,6 +2161,19 @@ EventScript_SkyAttackDeclined2::
 	turnobject 17, DIR_SOUTH
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_SkyAttackTeach:
+	.string "Estamos tan alto que casi podemos\n"
+	.string "tocar el cielo.\p"
+	.string "Los POKéMON pájaro deben sentirse\n"
+	.string "así todo el tiempo…\p"
+	.string "¿Que cómo?\n"
+	.string "¿No lo sabes?\p"
+	.string "¡Pueden aprender un movimiento que\n"
+	.string "hace caer el cielo sobre los demás!\p"
+	.string "¿Quieres que le enseñe a tu POKéMON\n"
+	.string "ATAQUE CELESTIAL?$"
+.else
 MoveTutor_Text_SkyAttackTeach:
 	.string "We're so high up, it's like we can\n"
 	.string "touch the sky.\p"
@@ -1794,20 +2185,52 @@ MoveTutor_Text_SkyAttackTeach:
 	.string "the sky crashing down on others!\p"
 	.string "Would you like me to teach your\n"
 	.string "POKéMON SKY ATTACK?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SkyAttackDeclined:
+	.string "Supongo que no todo el mundo\n"
+	.string "quiere tocar el cielo.$"
+.else
 MoveTutor_Text_SkyAttackDeclined:
 	.string "I suppose not everyone wants\n"
 	.string "to touch the sky.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SkyAttackWhichMon:
+	.string "¿Quién debería aprender\n"
+	.string "ATAQUE CELESTIAL?$"
+.else
 MoveTutor_Text_SkyAttackWhichMon:
 	.string "Who should learn SKY ATTACK?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SkyAttackTaught:
+	.string "ATAQUE CELESTIAL es el movimiento\n"
+	.string "definitivo de tipo VOLADOR.\p"
+	.string "Seguro que tu POKéMON le sacará\n"
+	.string "buen provecho a su poder.$"
+.else
 MoveTutor_Text_SkyAttackTaught:
 	.string "SKY ATTACK is the ultimate\n"
 	.string "FLYING-type move.\p"
 	.string "Your POKéMON will make good\n"
 	.string "use of its power, I'm sure.$"
+.endif
 
+.ifdef SPANISH
+Text_SkyAttackReteach::
+	.string "¿Volviste a subir hasta aquí\n"
+	.string "por la emoción?\p"
+	.string "Estar tan cerca del cielo es\n"
+	.string "increíble, ¿verdad?\p"
+	.string "Si te interesa, puedo enseñarle\n"
+	.string "ATAQUE CELESTIAL a tu POKéMON.\p"
+	.string "¡Pero esta vez necesitaré ¥5000\n"
+	.string "para hacerlo!$"
+.else
 Text_SkyAttackReteach::
 	.string "Did you climb all the way back up\n"
 	.string "here again for the thrill?\p"
@@ -1817,16 +2240,31 @@ Text_SkyAttackReteach::
 	.string "teach your POKéMON SKY ATTACK.\p"
 	.string "This time, though, I'll need ¥5000\n"
 	.string "to do it!$"
+.endif
 
+.ifdef SPANISH
+Text_SkyAttackReteach2::
+	.string "¿Quieres que le enseñe a tu POKéMON\n"
+	.string "ATAQUE CELESTIAL?$"
+.else
 Text_SkyAttackReteach2::
 	.string "Would you like me to teach your\n"
 	.string "POKéMON SKY ATTACK?$"
+.endif
 
+.ifdef SPANISH
+Text_SkyAttackNotEnoughMoney::
+	.string "No tienes suficiente dinero,\n"
+	.string "qué pena.\p"
+	.string "¡Tendrás que volver a subir hasta\n"
+	.string "aquí cuando tengas ¥5000!$"
+.else
 Text_SkyAttackNotEnoughMoney::
 	.string "You don't have enough money,\n"
 	.string "what a shame.\p"
 	.string "You'll have to climb back up here\n"
 	.string "again once you have ¥5000!$"
+.endif
 
 Route10_EventScript_SwaggerTutor::
 	lock
@@ -1893,6 +2331,19 @@ EventScript_SwaggerDeclined2::
 	turnobject 17, DIR_SOUTH
 	end
 
+.ifdef SPANISH
+MoveTutor_Text_SwaggerTeach:
+	.string "¡Je! ¡Mi POKéMON es lo máximo!\n"
+	.string "¡Es más guay que cualquier POKéMON!\p"
+	.string "Iba fanfarroneando así, muy\n"
+	.string "chulo, cuando un tal {RIVAL}\l"
+	.string "me desafió.\p"
+	.string "Nos venció sin esforzarse y se\n"
+	.string "me quitaron las ganas de presumir.\p"
+	.string "Si quieres, le enseñaré el\n"
+	.string "movimiento FANFARRONEAR a uno\l"
+	.string "de tus POKéMON.$"
+.else
 MoveTutor_Text_SwaggerTeach:
 	.string "Heh! My POKéMON totally rules!\n"
 	.string "It's cooler than any POKéMON!\p"
@@ -1903,19 +2354,49 @@ MoveTutor_Text_SwaggerTeach:
 	.string "took the swagger out of my step.\p"
 	.string "If you'd like, I'll teach the move\n"
 	.string "SWAGGER to a POKéMON of yours.$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SwaggerDeclined:
+	.string "¿Qué, no? ¿No te contagias\n"
+	.string "de mi entusiasmo?$"
+.else
 MoveTutor_Text_SwaggerDeclined:
 	.string "What, no? Can't you get into\n"
 	.string "the spirit of things?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SwaggerWhichMon:
+	.string "Muy bien, ¿qué POKéMON quiere\n"
+	.string "aprender a FANFARRONEAR?$"
+.else
 MoveTutor_Text_SwaggerWhichMon:
 	.string "All right, which POKéMON wants to\n"
 	.string "learn how to SWAGGER?$"
+.endif
 
+.ifdef SPANISH
+MoveTutor_Text_SwaggerTaught:
+	.string "A partir de ahora alabaré a mi\n"
+	.string "POKéMON sin fanfarronear.$"
+.else
 MoveTutor_Text_SwaggerTaught:
 	.string "I'll just praise my POKéMON from\n"
 	.string "now on without the swagger.$"
+.endif
 
+.ifdef SPANISH
+Text_SwaggerReteach::
+	.string "Perder tan mal contra ese tal\n"
+	.string "{RIVAL} me bajó los humos.\p"
+	.string "¡Pero todavía sé caminar\n"
+	.string "con aire fanfarrón!\p"
+	.string "Puedo enseñarle a tu POKéMON\n"
+	.string "a usar FANFARRONEAR otra vez.\p"
+	.string "Pero el precio de aprender a\n"
+	.string "fanfarronear como yo es de ¥5000.$"
+.else
 Text_SwaggerReteach::
 	.string "I've been humbled by losing\n"
 	.string "so badly to that {RIVAL} guy.\p"
@@ -1925,11 +2406,24 @@ Text_SwaggerReteach::
 	.string "to use SWAGGER again.\p"
 	.string "However, the price of learning how\n"
 	.string "to swagger like me is a cool ¥5000.$"
+.endif
 
+.ifdef SPANISH
+Text_SwaggerReteach2::
+	.string "¿Quieres que le enseñe el movimiento\n"
+	.string "FANFARRONEAR a uno de tus POKéMON?$"
+.else
 Text_SwaggerReteach2::
 	.string "Do you want me to teach the move\n"
 	.string "SWAGGER to a POKéMON of yours?$"
+.endif
 
+.ifdef SPANISH
+Text_SwaggerNotEnoughMoney::
+	.string "¡Sin dinero no hay FANFARRONEAR!\n"
+	.string "¡Vuelve la próxima vez con ¥5000!$"
+.else
 Text_SwaggerNotEnoughMoney::
 	.string "No money, no SWAGGER!\n"
 	.string "Come back with ¥5000 next time!$"
+.endif
