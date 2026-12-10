@@ -81,9 +81,8 @@ TrainerTower_Roof_Text_IdLikeToSeeBetterTime::
     .string "Espero que no me defraudes.\p"
     .string "Nos vemos.$"
 
-@ TODO: sin traducir
 TrainerTower_Text_XMinYZSec::
-    .string "{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.$"
+    .string "{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} s$"
 
 TrainerTower_Lobby_Text_NeedTwoMonsForDouble::
     .string "Esto es un combate doble.\p"
