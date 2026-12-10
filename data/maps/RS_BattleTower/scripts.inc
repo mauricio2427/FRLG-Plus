@@ -59,16 +59,30 @@ BattleFrontier_OutsideEast_EventScript_OldWomanSudowoodoGone::
 	end
 
 BattleFrontier_OutsideEast_Text_OddTreeHereSeemsToWiggle: //change text to match EM later
+.ifdef SPANISH
+	.string "Disculpa, jovencito.\n"
+	.string "¿Tienes buena vista?\p"
+	.string "Aquí hay un árbol raro, y a mis\n"
+	.string "viejos ojos les parece que se mueve.$"
+.else
 	.string "Excuse me, young one.\n"
 	.string "Have you good eyesight?\p"
 	.string "There is an odd tree here, and to\n"
 	.string "my tired eyes it seems to wiggle.$"
+.endif
 
 BattleFrontier_OutsideEast_Text_OnceAnOddTreePastHere: //change text to match EM later
+.ifdef SPANISH
+	.string "Disculpa, jovencito.\n"
+	.string "¿Tienes buena memoria?\p"
+	.string "Tengo la sensación de que aquí\n"
+	.string "había un árbol raro.$"
+.else
 	.string "Excuse me, young one.\n"
 	.string "Have you a good memory?\p"
 	.string "I have this feeling there once was\n"
 	.string "an odd tree here.$"
+.endif
 
 BattleFrontier_OutsideEast_EventScript_Sudowoodo::
 	lock
@@ -91,8 +105,13 @@ BattleFrontier_OutsideEast_EventScript_AskWaterSudowoodo::
 	end
 
 BattleFrontier_OutsideEast_Text_UseFreshWater::
+.ifdef SPANISH
+	.string "Es un árbol muy raro.\n"
+	.string "¿Quieres regarlo con AGUA FRESCA?$"
+.else
 	.string "It's a weird tree.\n"
 	.string "Water it with a FRESH WATER?$"
+.endif
 
 BattleFrontier_OutsideEast_EventScript_WaterSudowoodo::
 	lock
@@ -128,9 +147,15 @@ BattleFrontier_OutsideEast_EventScript_WaterSudowoodo::
 	end
 
 gText_Sudowoodo_Attacked::
+.ifdef SPANISH
+	.string "¡Al árbol raro no le gusta\n"
+	.string "el AGUA FRESCA!\p"
+	.string "¡El árbol raro atacó!$"
+.else
 	.string "The weird tree doesn't like the\n"
 	.string "FRESH WATER!\p"
 	.string "The weird tree attacked!$"
+.endif
 
 BattleFrontier_OutsideEast_EventScript_DefeatedSudowoodo::
 	setflag FLAG_DEFEATED_SUDOWOODO
@@ -146,7 +171,11 @@ BattleFrontier_OutsideEast_EventScript_RanFromSudowoodo::
     end
 
 Text_WeirdTreeFledSomewhere::
+.ifdef SPANISH
+	.string "El árbol raro huyó a otra parte…$"
+.else
 	.string "The weird tree fled elsewhere…$"
+.endif
 
 BattleFrontier_OutsideEast_Movement_SudowoodoShake:
 	face_right

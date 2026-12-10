@@ -4951,60 +4951,150 @@ msgstr " "
 msgid "ALVIN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ALVIN"
+msgstr "ALVIN"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "DIRK"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "DIRK"
+msgstr "DIRK"
 
 #: src/data/battle_tower/trainers.h
 msgid "CYBIL"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "CYBIL"
+msgstr "CYBIL"
+
 #: src/data/battle_tower/trainers.h
 msgid "CHEN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "CHEN"
+msgstr "CHEN"
 
 #: src/data/battle_tower/trainers.h
 msgid "YOSHI"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "YOSHI"
+msgstr "YOSHI"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "TINA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "TINA"
+msgstr "TINA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "COREY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "COREY"
+msgstr "COREY"
+
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "GORDON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GORDON"
+msgstr "GORDON"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "ANN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ANN"
+msgstr "ANN"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "JULIA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JULIA"
+msgstr "JULIA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "GREGORY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GREGORY"
+msgstr "GREGORY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "KEITH"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KEITH"
+msgstr "KEITH"
 
 #: src/data/battle_tower/trainers.h
 msgid "KENDRA"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KENDRA"
+msgstr "KENDRA"
+
 #: src/data/battle_tower/trainers.h
 msgid "DEV"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "DEV"
+msgstr "DEV"
+
 # Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h
+msgid "CASSIE"
+msgstr "CASSIE"
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
 msgid "CASSIE"
 msgstr "CASSIE"
 
@@ -5012,64 +5102,160 @@ msgstr "CASSIE"
 msgid "JULIAN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JULIAN"
+msgstr "JULIAN"
+
 #: src/data/battle_tower/trainers.h
 msgid "JOYCE"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JOYCE"
+msgstr "JOYCE"
 
 #: src/data/battle_tower/trainers.h
 msgid "LES"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "LES"
+msgstr "LES"
+
 #: src/data/battle_tower/trainers.h
 msgid "CLINTON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "CLINTON"
+msgstr "CLINTON"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "LEWIS"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "LEWIS"
+msgstr "LEWIS"
+
 #: src/data/battle_tower/trainers.h
 msgid "RACHAEL"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "RACHAEL"
+msgstr "RACHAEL"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "HAROLD"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "HAROLD"
+msgstr "HAROLD"
+
 #: src/data/battle_tower/trainers.h
 msgid "KIPP"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KIPP"
+msgstr "KIPP"
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "IRWIN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "IRWIN"
+msgstr "IRWIN"
+
 #: src/data/battle_tower/trainers.h
 msgid "EILEEN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "EILEEN"
+msgstr "EILEEN"
 
 #: src/data/battle_tower/trainers.h
 msgid "ANNE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ANNE"
+msgstr "ANNE"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "RUTH"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "RUTH"
+msgstr "RUTH"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "JEREMY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JEREMY"
+msgstr "JEREMY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "TREVOR"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "TREVOR"
+msgstr "TREVOR"
 
 #: src/data/battle_tower/trainers.h
 msgid "COLETTE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "COLETTE"
+msgstr "COLETTE"
+
 # Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h src/data/trainers.h
+msgid "PAULA"
+msgstr "PAULA"
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
 msgid "PAULA"
 msgstr "PAULA"
 
@@ -5077,120 +5263,300 @@ msgstr "PAULA"
 msgid "STANLY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "STANLY"
+msgstr "STANLY"
+
 #: src/data/battle_tower/trainers.h
 msgid "TROY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "TROY"
+msgstr "TROY"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "ED"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ED"
+msgstr "ED"
+
 #: src/data/battle_tower/trainers.h
 msgid "ELLEN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ELLEN"
+msgstr "ELLEN"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "ARNIE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ARNIE"
+msgstr "ARNIE"
+
 #: src/data/battle_tower/trainers.h
 msgid "HAL"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "HAL"
+msgstr "HAL"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "LAUREN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "LAUREN"
+msgstr "LAUREN"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "STACY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "STACY"
+msgstr "STACY"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "DARYL"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "DARYL"
+msgstr "DARYL"
+
 #: src/data/battle_tower/trainers.h
 msgid "KATHY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KATHY"
+msgstr "KATHY"
 
 #: src/data/battle_tower/trainers.h
 msgid "HARRIS"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "HARRIS"
+msgstr "HARRIS"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "GLENN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GLENN"
+msgstr "GLENN"
 
 #: src/data/battle_tower/trainers.h
 msgid "NICO"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "NICO"
+msgstr "NICO"
+
 #: src/data/battle_tower/trainers.h
 msgid "BAILEY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "BAILEY"
+msgstr "BAILEY"
 
 #: src/data/battle_tower/trainers.h
 msgid "ABBIE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ABBIE"
+msgstr "ABBIE"
+
 #: src/data/battle_tower/trainers.h
 msgid "AL"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "AL"
+msgstr "AL"
 
 #: src/data/battle_tower/trainers.h
 msgid "PEGGY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "PEGGY"
+msgstr "PEGGY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "NAOMI"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "NAOMI"
+msgstr "NAOMI"
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "KENJI"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KENJI"
+msgstr "KENJI"
+
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "ROSS"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ROSS"
+msgstr "ROSS"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "EDNA"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "EDNA"
+msgstr "EDNA"
+
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "ANTON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ANTON"
+msgstr "ANTON"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "MITCH"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MITCH"
+msgstr "MITCH"
+
 #: src/data/battle_tower/trainers.h
 msgid "ROD"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ROD"
+msgstr "ROD"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "RICH"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "RICH"
+msgstr "RICH"
+
 #: src/data/battle_tower/trainers.h
 msgid "DANIEL"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "DANIEL"
+msgstr "DANIEL"
 
 #: src/data/battle_tower/trainers.h
 msgid "GLORIA"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GLORIA"
+msgstr "GLORIA"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "NELSON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "NELSON"
+msgstr "NELSON"
 
 #: src/data/battle_tower/trainers.h
 msgid "FERRIS"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "FERRIS"
+msgstr "FERRIS"
+
 # Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h src/data/trainers.h
+msgid "AMANDA"
+msgstr "AMANDA"
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
 msgid "AMANDA"
 msgstr "AMANDA"
 
@@ -5198,157 +5564,391 @@ msgstr "AMANDA"
 msgid "MASON"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MASON"
+msgstr "MASON"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "NATE"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "NATE"
+msgstr "NATE"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "MIRIAM"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MIRIAM"
+msgstr "MIRIAM"
+
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "THEO"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "THEO"
+msgstr "THEO"
 
 #: src/data/battle_tower/trainers.h
 msgid "PAMELA"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "PAMELA"
+msgstr "PAMELA"
+
 #: src/data/battle_tower/trainers.h
 msgid "ALISSA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ALISSA"
+msgstr "ALISSA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "ARTHUR"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ARTHUR"
+msgstr "ARTHUR"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "MARCY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MARCY"
+msgstr "MARCY"
 
 #: src/data/battle_tower/trainers.h
 msgid "MILLER"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MILLER"
+msgstr "MILLER"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "OLIVER"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "OLIVER"
+msgstr "OLIVER"
 
 #: src/data/battle_tower/trainers.h
 msgid "MOLLY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MOLLY"
+msgstr "MOLLY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "JASON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JASON"
+msgstr "JASON"
 
 #: src/data/battle_tower/trainers.h
 msgid "AVA"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "AVA"
+msgstr "AVA"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "HANK"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "HANK"
+msgstr "HANK"
 
 #: src/data/battle_tower/trainers.h
 msgid "PETER"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "PETER"
+msgstr "PETER"
+
 #: src/data/battle_tower/trainers.h
 msgid "MINDY"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MINDY"
+msgstr "MINDY"
 
 #: src/data/battle_tower/trainers.h
 msgid "DWIGHT"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "DWIGHT"
+msgstr "DWIGHT"
+
 #: src/data/battle_tower/trainers.h
 msgid "REENA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "REENA"
+msgstr "REENA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "MEGAN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MEGAN"
+msgstr "MEGAN"
+
 #: src/data/battle_tower/trainers.h
 msgid "SIERRA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "SIERRA"
+msgstr "SIERRA"
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "ARNOLD"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ARNOLD"
+msgstr "ARNOLD"
+
 #: src/data/battle_tower/trainers.h
 msgid "XIN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "XIN"
+msgstr "XIN"
 
 #: src/data/battle_tower/trainers.h
 msgid "KELLY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KELLY"
+msgstr "KELLY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "VANCE"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "VANCE"
+msgstr "VANCE"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "TOBY"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "TOBY"
+msgstr "TOBY"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "NORTON"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "NORTON"
+msgstr "NORTON"
 
 #: src/data/battle_tower/trainers.h
 msgid "ZOE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "ZOE"
+msgstr "ZOE"
+
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "EMMA"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "EMMA"
+msgstr "EMMA"
 
 #: src/data/battle_tower/trainers.h
 msgid "VINCE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "VINCE"
+msgstr "VINCE"
+
 #: src/data/battle_tower/trainers.h
 msgid "MARV"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "MARV"
+msgstr "MARV"
 
 #: src/data/battle_tower/trainers.h
 msgid "TODD"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "TODD"
+msgstr "TODD"
+
 #: src/data/battle_tower/trainers.h
 msgid "GAVIN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GAVIN"
+msgstr "GAVIN"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "QUINN"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "QUINN"
+msgstr "QUINN"
+
 #: src/data/battle_tower/trainers.h
 msgid "JENN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JENN"
+msgstr "JENN"
 
 #: src/data/battle_tower/trainers.h
 msgid "JOEL"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "JOEL"
+msgstr "JOEL"
+
 #: src/data/battle_tower/trainers.h
 msgid "KYLE"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "KYLE"
+msgstr "KYLE"
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "BRET"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "BRET"
+msgstr "BRET"
+
 #: src/data/battle_tower/trainers.h
 msgid "CARRIE"
 msgstr ""
 
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "CARRIE"
+msgstr "CARRIE"
+
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "GILLIAN"
 msgstr ""
+
+# Torre Batalla
+#: src/data/battle_tower/trainers.h
+msgctxt "src/data/battle_tower/trainers.h"
+msgid "GILLIAN"
+msgstr "GILLIAN"
 
 # LATAM v4.0
 #: src/data/decoration/description.h
@@ -10566,6 +11166,12 @@ msgstr "T. BATALLA"
 msgctxt "src/data/easy_chat/easy_chat_group_events.h"
 msgid "BATTLE TOWER"
 msgstr "T. BATALLA"
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE TOWER"
+msgstr "TORRE BATALLA"
 
 # LATAM v4.0
 #: src/data/easy_chat/easy_chat_group_events.h
@@ -60109,29 +60715,71 @@ msgstr "COMBATE MÚLTIPLE"
 msgid "LV. 50"
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "LV. 50"
+msgstr "NIVEL 50"
+
 #: src/strings.c
 msgid "OPEN LEVEL"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "OPEN LEVEL"
+msgstr "NIVEL LIBRE"
 
 #: src/strings.c
 msgid "OPEN LV."
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "OPEN LV."
+msgstr "NV. LIBRE"
+
 #: src/strings.c
 msgid "{PLAYER}'s BATTLE TOWER RESULTS"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "{PLAYER}'s BATTLE TOWER RESULTS"
+msgstr "TORRE BATALLA: RESULTADOS DE {PLAYER}"
 
 #: src/strings.c
 msgid "PREV."
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "PREV."
+msgstr "ANTERIOR"
+
 #: src/strings.c
 msgid "RECORD"
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "RECORD"
+msgstr "RÉCORD"
+
 #: src/strings.c
 msgid "WIN STREAK: {STR_VAR_1}"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "WIN STREAK: {STR_VAR_1}"
+msgstr "RACHA: {STR_VAR_1}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -65132,25 +65780,61 @@ msgstr ""
 msgid "BATTLE FACTORY"
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE FACTORY"
+msgstr "FÁBRICA BATALLA"
+
 #: src/strings.c
 msgid "BATTLE ARENA"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE ARENA"
+msgstr "DOJO BATALLA"
 
 #: src/strings.c
 msgid "BATTLE DOME"
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE DOME"
+msgstr "DOMO BATALLA"
+
 #: src/strings.c
 msgid "BATTLE PIKE"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE PIKE"
+msgstr "TUBO BATALLA"
 
 #: src/strings.c
 msgid "BATTLE PALACE"
 msgstr ""
 
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE PALACE"
+msgstr "PALACIO BATALLA"
+
 #: src/strings.c
 msgid "BATTLE PYRAMID"
 msgstr ""
+
+# Torre Batalla
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "BATTLE PYRAMID"
+msgstr "PIRÁMIDE BATALLA"
 
 #: src/strings.c
 msgid "{COLOR RED}Hurry up, I'm missing the good stuff."

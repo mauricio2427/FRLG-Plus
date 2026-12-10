@@ -2508,15 +2508,27 @@ EventScript_NoMoreRoomForPokemon::
 	.include "data/maps/BattleFrontier_OutsideEast/scripts.inc"
 	.include "data/maps/BattleFrontier_OutsideEast/text.inc"
 	.include "data/maps/RS_BattleTower/scripts.inc"
+	.ifdef SPANISH
+	.include "data/maps/RS_BattleTower/text.es.inc"
+	.else
 	.include "data/maps/RS_BattleTower/text.inc"
+	.endif
 	.include "data/maps/RS_BattleTower_Lobby/scripts.inc"
+	.ifdef SPANISH
+	.include "data/maps/RS_BattleTower_Lobby/text.es.inc"
+	.else
 	.include "data/maps/RS_BattleTower_Lobby/text.inc"
+	.endif
 	.include "data/maps/RS_BattleTower_Elevator/scripts.inc"
 	.include "data/maps/RS_BattleTower_Elevator/text.inc"
 	.include "data/maps/RS_BattleTower_Corridor/scripts.inc"
 	.include "data/maps/RS_BattleTower_Corridor/text.inc"
 	.include "data/maps/RS_BattleTower_BattleRoom/scripts.inc"
+	.ifdef SPANISH
+	.include "data/maps/RS_BattleTower_BattleRoom/text.es.inc"
+	.else
 	.include "data/maps/RS_BattleTower_BattleRoom/text.inc"
+	.endif
 	.include "data/maps/SafariZone_NorthWest/scripts.inc"
 	.include "data/maps/SafariZone_NorthWest/text.inc"
 	.include "data/maps/SafariZone_NorthEast/scripts.inc"
