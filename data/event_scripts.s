@@ -2013,7 +2013,11 @@ Text_RestoredPkmnToFullHealth::
 	.string "We've restored your POKéMON to\l"
 	.string "full health.$"
 
+	.ifdef SPANISH
+	.include "data/text/surf.es.inc"
+	.else
 	.include "data/text/surf.inc"
+	.endif
 
 Text_WirelessClubUndergoingAdjustments::
 	.string "I'm terribly sorry.\n"
@@ -2032,7 +2036,11 @@ Text_GiveNicknameToThisMon::
 	.string "Do you want to give a nickname to\n"
 	.string "this {STR_VAR_1}?$"
 
+	.ifdef SPANISH
+	.include "data/text/itemfinder.es.inc"
+	.else
 	.include "data/text/itemfinder.inc"
+	.endif
 	.ifdef SPANISH
 	.include "data/text/route23.es.inc"
 	.else
@@ -2081,7 +2089,11 @@ Text_TheDoorIsOpen::
 	.else
 	.include "data/text/pc_transfer.inc"
 	.endif
+	.ifdef SPANISH
+	.include "data/text/white_out.es.inc"
+	.else
 	.include "data/text/white_out.inc"
+	.endif
 	.ifdef SPANISH
 	.include "data/text/poke_mart.es.inc"
 	.else
@@ -2429,7 +2441,11 @@ EventScript_NoMoreRoomForPokemon::
 	.include "data/text/trainer_card.inc"
 	.endif
 	.include "data/scripts/trainer_card.inc"
+	.ifdef SPANISH
+	.include "data/text/help_system.es.inc"
+	.else
 	.include "data/text/help_system.inc"
+	.endif
 	.include "data/scripts/cable_club.inc"
 	.include "data/scripts/field_moves.inc"
 	.include "data/scripts/item_ball_scripts.inc"
@@ -2448,7 +2464,11 @@ EventScript_NoMoreRoomForPokemon::
 	.else
 	.include "data/text/safari_zone.inc"
 	.endif
+	.ifdef SPANISH
+	.include "data/text/flavor_text.es.inc"
+	.else
 	.include "data/text/flavor_text.inc"
+	.endif
 	.include "data/scripts/hole.inc"
 	.ifdef SPANISH
 	.include "data/text/trainers.es.inc"
@@ -2457,9 +2477,21 @@ EventScript_NoMoreRoomForPokemon::
 	.endif
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/trainer_tower.inc"
+	.ifdef SPANISH
+	.include "data/text/save.es.inc"
+	.else
 	.include "data/text/save.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/new_game_intro.es.inc"
+	.else
 	.include "data/text/new_game_intro.inc"
+	.endif
+	.ifdef SPANISH
+	.include "data/text/pokedude.es.inc"
+	.else
 	.include "data/text/pokedude.inc"
+	.endif
 
 	.include "data/maps/FarawayIsland_Exterior/scripts.inc"
 	.include "data/maps/FarawayIsland_Exterior/text.inc"

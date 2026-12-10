@@ -1,1694 +1,1376 @@
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}OAK POKéMON RESEARCH LAB$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LABORATORIO POKéMON del PROF. OAK$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}To make a complete guide on all\n"
-	.string "the POKéMON in the world…\p"
-	.string "That was my dream!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Quería hacer una guía de todos\n"
+	.string "los POKéMON del mundo...\p"
+	.string "¡Era mi sueño!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PROF. OAK may not look like much,\n"
-	.string "but he's the authority on POKéMON.\p"
-	.string "Many POKéMON TRAINERS hold him in\n"
-	.string "high regard.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡El PROF. OAK es un experto\n"
+	.string "en POKéMON!\p"
+	.string "¡Es admirado por muchos de los\n"
+	.string "ENTRENADORES POKéMON!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PROF. OAK reportedly lives with his\n"
-	.string "grandchildren, DAISY and {RIVAL}.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según dicen, el PROF. OAK vive\n"
+	.string "con su nieta DALIA y {RIVAL}.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I hear OAK's taken a lot of\n"
-	.string "interest in you, child.\p"
-	.string "That old duff was once tough and\n"
-	.string "handsome.\p"
-	.string "But that was decades ago.\n"
-	.string "He's a shadow of his former self.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Escuché que OAK te tiene\n"
+	.string "mucha admiración, criatura.\p"
+	.string "Ese viejo era fuerte y bien parecido,\n"
+	.string "pero eso fue hace mucho.\p"
+	.string "Han pasado muchos años, sí.\n"
+	.string "Ahora es solo la sombra de lo que fue.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_ProfOak5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PROF. OAK is going to have his own\n"
-	.string "radio show soon.\p"
-	.string "The program will be called PROF.\n"
-	.string "OAK'S POKéMON SEMINAR.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}El PROF. OAK va a tener pronto\n"
+	.string "su propio programa de radio.\p"
+	.string "Será el SEMINARIO sobre POKéMON\n"
+	.string "del PROF. OAK.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}If you show DAISY your POKéMON,\n"
-	.string "she can tell how much it likes you.\p"
-	.string "Occasionally, she will even groom\n"
-	.string "a POKéMON for you.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Si le enseñas a DALIA tus POKéMON,\n"
+	.string "sabrá decirte si les gustas o no.\p"
+	.string "Y puede que les dé un lavado de\n"
+	.string "cara para que estén presentables.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}But the person who is most liked by\n"
-	.string "POKéMON is DAISY, I think.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Pero los POKéMON a quien más\n"
+	.string "quieren es a DALIA, creo.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}She was gently grooming POKéMON…\n"
-	.string "She was a little angel.\p"
-	.string "That little girl's name…\n"
-	.string "I think it was DAISY.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}La niña cuidaba con cariño a un\n"
+	.string "POKéMON. Era un angelito, la cría.\p"
+	.string "Lo que no recuerdo es el nombre...\n"
+	.string "Bueno, creo que era DALIA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PROF. OAK reportedly lives with his\n"
-	.string "grandchildren, DAISY and {RIVAL}.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según dicen, el PROF. OAK vive\n"
+	.string "con su nieta DALIA y {RIVAL}.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}A girl from PALLET TOWN, DAISY,\n"
-	.string "she enjoys TEA every day.\p"
-	.string "She visits the CELADON DEPT. STORE\n"
-	.string "to buy some TEA.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Es que allí hay una chica, DALIA,\n"
+	.string "que toma TÉ a diario.\p"
+	.string "Suele comprarlo en el CENTRO\n"
+	.string "COMERCIAL de AZULONA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Daisy5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}The Spring POKéMON CONTEST's\n"
-	.string "Grand Champion is DAISY OAK of\l"
-	.string "PALLET TOWN!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡La campeona de la edición de\n"
+	.string "primavera del CONCURSO POKéMON\l"
+	.string "es DALIA OAK, de PUEBLO PALETA!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PEWTER CITY POKéMON GYM\n"
-	.string "LEADER: BROCK\l"
-	.string "The Rock-Solid POKéMON TRAINER!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de CIUDAD PLATEADA: BROCK\l"
+	.string "¡Es fuerte como una roca!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}My rock-hard willpower is evident\n"
-	.string "in even my POKéMON.\p"
-	.string "My POKéMON are all rock hard and\n"
-	.string "have true-grit determination.\p"
-	.string "That's right - my POKéMON are all\n"
-	.string "the ROCK type!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Creo en la gran resistencia de la\n"
+	.string "roca y en la determinación!\p"
+	.string "¡Por eso todos mis POKéMON son\n"
+	.string "de tipo ROCA!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}There aren't many serious POKéMON\n"
-	.string "TRAINERS here.\p"
-	.string "They're all like BUG CATCHERS,\n"
-	.string "you know, just hobbyists.\p"
-	.string "But PEWTER GYM's BROCK isn't like\n"
-	.string "that, not one bit.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡No hay muchos ENTRENADORES\n"
+	.string "de POKéMON por aquí!\p"
+	.string "¡Todos parecen CAZAINSECTOS, salvo\n"
+	.string "BROCK, del GIMNASIO de CIUDAD PLATEADA!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BROCK is cool. He's not just tough.\n"
-	.string "People like and respect him.\p"
-	.string "I want to become a GYM LEADER\n"
-	.string "like him.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BROCK es, además de fuerte, genial.\n"
+	.string "Todos lo respetan y admiran mucho.\p"
+	.string "Yo quiero ser LÍDER de GIMNASIO\n"
+	.string "como él.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Hi, I'm excavating for fossils here\n"
-	.string "under MT. MOON.\p"
-	.string "Sometimes, BROCK of PEWTER GYM\n"
-	.string "lends me a hand.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Estoy buscando fósiles en las\n"
+	.string "entrañas del MONTE LUNA.\p"
+	.string "A veces me ayuda BROCK,\n"
+	.string "del GIMNASIO de CIUDAD PLATEADA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Brock5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BROCK rarely laughs, but is said to\n"
-	.string "be unable to stop if he starts.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, BROCK\n"
+	.string "casi nunca se ríe, ¡pero una vez\l"
+	.string "que empieza, no se detiene!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}CERULEAN CITY POKéMON GYM\n"
-	.string "LEADER: MISTY\l"
-	.string "The Tomboyish Mermaid!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de CIUDAD CELESTE: MISTY\l"
+	.string "¡La sirena temperamental!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}My policy is an all-out offensive\n"
-	.string "with WATER-type POKéMON!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Mi táctica es la ofensiva total\n"
+	.string "con los POKéMON de tipo AGUA!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}MISTY is a TRAINER who's going to\n"
-	.string "keep improving.\p"
-	.string "She won't lose to someone like you!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡MISTY es cada vez más fuerte!\p"
+	.string "¡No perderá con alguien como tú!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Strong TRAINERS and WATER POKéMON\n"
-	.string "are common sights in these parts.\p"
-	.string "They say that MISTY of the\n"
-	.string "CERULEAN GYM trains here.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Por aquí hay muchos ENTRENADORES\n"
+	.string "fuertes y POKéMON de tipo AGUA.\p"
+	.string "Dicen que MISTY, del GIMNASIO\n"
+	.string "de CELESTE, se entrena por aquí.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}This cape is a famous date spot.\p"
-	.string "MISTY, the GYM LEADER, has high\n"
-	.string "hopes about this place.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}En este cabo se reúne mucha gente.\p"
+	.string "MISTY, la LÍDER del GIMNASIO,\n"
+	.string "suele venir por aquí.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Misty5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}MISTY is said to worship LORELEI\n"
-	.string "of the ELITE FOUR.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, MISTY\n"
+	.string "adora a LORELEI, de la ÉLITE 4.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}VERMILION CITY POKéMON GYM\n"
-	.string "LEADER: LT. SURGE\l"
-	.string "The Lightning American!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de CARMÍN: TTE. SURGE\l"
+	.string "¡El Rayo americano!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I tell you, kid, electric POKéMON\n"
-	.string "saved me during the war!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Los POKéMON ELÉCTRICOS\n"
+	.string "me salvaron en combate!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}When I was in the Army, LT. SURGE\n"
-	.string "was my strict CO.\p"
-	.string "He was a hard taskmaster.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Cuando estaba en el ejército,\n"
+	.string "el TTE. SURGE era muy estricto!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LT. SURGE was always famous for\n"
-	.string "his cautious nature in the Army.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡El TTE. SURGE siempre fue muy\n"
+	.string "cuidadoso en el ejército!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LT. SURGE installed the traps in\n"
-	.string "the GYM himself.\p"
-	.string "He set up double locks everywhere.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}TTE. SURGE colocó cerraduras\n"
+	.string "dobles en el GIMNASIO.\p"
+	.string "¡Las puso por todos sitios!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_LtSurge5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LT. SURGE is rumored to have been\n"
-	.string "a pilot while home in America.\p"
-	.string "He used the electricity generated\n"
-	.string "by POKéMON to power his plane.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, TTE. SURGE\n"
+	.string "era piloto cuando vivía en Estados\l"
+	.string "Unidos.\p"
+	.string "Y se valía de la electricidad\n"
+	.string "generada por sus POKéMON\l"
+	.string "para poner en marcha su avión.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}CELADON CITY POKéMON GYM\n"
-	.string "LEADER: ERIKA\l"
-	.string "The Nature-Loving Princess!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de AZULONA: ERIKA\l"
+	.string "¡Princesa amante de la Naturaleza!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I am a student of the art of\n"
-	.string "flower arranging.\p"
-	.string "My POKéMON are solely of the\n"
-	.string "GRASS type.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Enseño el arte de las flores.\n"
+	.string "Mis POKéMON son de tipo PLANTA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Our LEADER ERIKA might be quiet,\n"
-	.string "but she's famous around here.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡ERIKA, nuestra LÍDER, puede\n"
+	.string "parecer muy tranquila, pero es muy\l"
+	.string "hábil!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}We only use GRASS-type POKéMON at\n"
-	.string "our GYM.\p"
-	.string "Why? We also use them for making\n"
-	.string "flower arrangements!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡En nuestro GIMNASIO sólo luchamos\n"
+	.string "con POKéMON del tipo PLANTA!\p"
+	.string "¡Y también los usamos para hacer\n"
+	.string "adornos florales!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I would never collect POKéMON if\n"
-	.string "they were unattractive.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}No coleccionaría POKéMON si\n"
+	.string "fueran feos.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Erika5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Rumor has it that if you peek into\n"
-	.string "CELADON GYM, you can often\l"
-	.string "see ERIKA snoozing.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, es fácil\n"
+	.string "ver a ERIKA echándose una siesta\l"
+	.string "en el GIMNASIO de AZULONA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}FUCHSIA CITY POKéMON GYM\n"
-	.string "LEADER: KOGA\l"
-	.string "The Poisonous Ninja Master$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de FUCSIA: KOGA\l"
+	.string "El venenoso maestro ninja.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Despair to the creeping horror of\n"
-	.string "POISON-type POKéMON!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Adoro a mis temidos POKéMON\n"
+	.string "del tipo VENENO!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Even though I've lost, I will keep\n"
-	.string "training according to the teachings\l"
-	.string "of KOGA, my ninja master.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Seguiré entrenándome con KOGA,\n"
+	.string "mi maestro ninja!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}My father is the GYM LEADER of\n"
-	.string "this town.\p"
-	.string "I'm training to use POISON POKéMON\n"
-	.string "as well as my father.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Mi padre es el LÍDER del GIMNASIO\n"
+	.string "de este pueblo.\p"
+	.string "Yo me estoy entrenando para usar\n"
+	.string "POKéMON de tipo VENENO igual\l"
+	.string "que hace mi padre.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}KOGA is said to have a thorough\n"
-	.string "knowledge of medicine.\p"
-	.string "He even concocts medicine to nurse\n"
-	.string "his POKéMON to health.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, KOGA\n"
+	.string "tiene grandes conocimientos\l"
+	.string "de medicina.\p"
+	.string "Incluso elabora las medicinas\n"
+	.string "que sus POKéMON necesitan.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Koga5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}The SAFARI ZONE's huge, wouldn't\n"
-	.string "you say?\p"
-	.string "FUCHSIA's GYM LEADER, KOGA, \n"
-	.string "patrols the grounds every so often.\p"
-	.string "Thanks to him, we can play here\n"
-	.string "knowing that we're safe.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}La ZONA SAFARI es gigante,\n"
+	.string "¿no te parece?\p"
+	.string "El LÍDER del GIMNASIO de FUCSIA,\n"
+	.string "KOGA, viene con mucha frecuencia\l"
+	.string "por aquí.\p"
+	.string "Gracias a él, podemos jugar aquí\n"
+	.string "sin miedo.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}SAFFRON CITY POKéMON GYM\n"
-	.string "LEADER: SABRINA\l"
-	.string "The Master of PSYCHIC POKéMON!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de AZAFRÁN: SABRINA\l"
+	.string "¡Genio de los POKéMON PSÍQUICOS!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}You know about a girl GYM LEADER\n"
-	.string "in SAFFRON CITY?\p"
-	.string "She uses PSYCHIC-type POKéMON,\n"
-	.string "right?$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¿Sabes algo de la LÍDER del\n"
+	.string "GIMNASIO de AZAFRÁN?\p"
+	.string "Usa POKéMON del tipo PSÍQUICO,\n"
+	.string "¿no?$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I have had psychic powers since\n"
-	.string "I was a child.\p"
-	.string "It started when a spoon I\n"
-	.string "carelessly tossed, bent.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Tengo poderes psíquicos desde\n"
+	.string "que era niña!\p"
+	.string "Primero aprendí a doblar cucharas\n"
+	.string "con la mente.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I dislike battling, but if you wish,\n"
-	.string "I will show you my powers!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Odio luchar, pero si quieres\n"
+	.string "puedo enseñarte mis poderes!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}People say that SABRINA can\n"
-	.string "communicate with her POKéMON\l"
-	.string "during battle without speaking.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, SABRINA\n"
+	.string "se comunica en combate con sus\l"
+	.string "POKéMON, sin necesidad de hablar.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Sabrina5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}SABRINA just wiped out the KARATE\n"
-	.string "MASTER next door.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡SABRINA ganó al MAESTRO de\n"
+	.string "KARATE de la puerta de al lado!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}CINNABAR ISLAND POKéMON GYM\n"
-	.string "LEADER: BLAINE\l"
-	.string "The Hotheaded Quiz Master!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LÍDER del GIMNASIO POKéMON\n"
+	.string "de CANELA: BLAINE\l"
+	.string "¡El maestro de los acertijos!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}My fiery POKéMON are all rough\n"
-	.string "and ready with intense heat!\p"
-	.string "They incinerate all challengers!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Mis feroces POKéMON de FUEGO\n"
+	.string "quemarán a quien me desafíe!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Our LEADER, BLAINE, became lost\n"
-	.string "in the mountains but good.\p"
-	.string "Night fell when a fiery bird\n"
-	.string "POKéMON appeared.\p"
-	.string "Its light allowed BLAINE to find\n"
-	.string "his way down safely.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BLAINE se perdió en la montaña,\n"
+	.string "y se hizo de noche...\p"
+	.string "¡Pero apareció un feroz pájaro\n"
+	.string "POKéMON...!\p"
+	.string "¡E iluminó el camino a BLAINE\n"
+	.string "para que pudiera bajar!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}CINNABAR GYM's BLAINE is quite the\n"
-	.string "odd fellow.\p"
-	.string "He's lived on the island since way\n"
-	.string "before the LAB was built.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BLAINE, del GIMNASIO CANELA,\n"
+	.string "es un hombre raro que lleva años\l"
+	.string "viviendo aquí.\p"
+	.string "Antes de que construyeran el\n"
+	.string "LABORATORIO, ya vivía aquí.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}It's a photo of BLAINE and\n"
-	.string "MR. FUJI.\p"
-	.string "They're standing shoulder to\n"
-	.string "shoulder with big grins.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Y esto?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Una foto de BLAINE\n"
+	.string "y el SR. FUJI...\p"
+	.string "Aparecen juntos con una sonrisa\n"
+	.string "de oreja a oreja.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Blaine5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BLAINE is said to remove his dark\n"
-	.string "shades only when he is thinking up\l"
-	.string "new quiz questions.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, BLAINE\n"
+	.string "sólo se quita las gafas de sol\l"
+	.string "cuando contesta a preguntas.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I am LORELEI of the ELITE FOUR.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Yo soy LORELEI, de la ÉLITE 4!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}No one can best me when it comes\n"
-	.string "to icy POKéMON.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Nadie me supera con los POKéMON\n"
+	.string "que congelan!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Where was this person born?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}We've had a great and powerful\n"
-	.string "TRAINER grow up on this island.\p"
-	.string "I bet even you'd know her.\n"
-	.string "It's LORELEI of the ELITE FOUR!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}En esta isla nació y creció una\n"
+	.string "ENTRENADORA fuerte y poderosa\l"
+	.string "como pocas.\p"
+	.string "Seguro que la conoces, se llama\n"
+	.string "LORELEI y es de la ÉLITE 4.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Known for her logical, calculated,\n"
-	.string "and cool battling style, LORELEI\l"
-	.string "has a surprising secret!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Lo que sí se conoce de ella es\n"
+	.string "su estilo de lucha elegante, único\l"
+	.string "y calculador.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Did you know that LORELEI has lots\n"
-	.string "and lots of stuffed dolls?\p"
-	.string "Every time she comes back to\n"
-	.string "FOUR ISLAND, her collection grows!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¿Sabías que LORELEI tiene un\n"
+	.string "montón de muñecos de peluche?\p"
+	.string "¡Cada vez que vuelve a ISLA\n"
+	.string "QUARTA, aumenta la colección!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lorelei5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}The LAPRAS she has, I imagine it\n"
-	.string "to be the one she met as a child.\p"
-	.string "I believe it was in ICEFALL CAVE\n"
-	.string "that she caught it.\p"
-	.string "Perhaps that POKéMON has been with\n"
-	.string "her ever since.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Creo que el LAPRAS que tiene,\n"
+	.string "es el mismo que atrapó de pequeña.\p"
+	.string "Yo creo que lo consiguió\n"
+	.string "en la CUEVA GLACIADA...\p"
+	.string "Me parece que lo tiene desde\n"
+	.string "entonces.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I am BRUNO of the ELITE FOUR!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Yo soy BRUNO, de la ÉLITE 4!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I've lived and trained with my\n"
-	.string "fighting POKéMON!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Siempre he vivido con mis POKéMON\n"
+	.string "de tipo PELEA y los he entrenado\l"
+	.string "yo mismo!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BRUNO apparently joined the ELITE\n"
-	.string "FOUR out of his burning ambition to\l"
-	.string "battle the best TRAINERS.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, BRUNO\n"
+	.string "se unió a la ÉLITE 4 para luchar\l"
+	.string "contra los mejores ENTRENADORES.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BRUNO, who's a senior ahead of me,\n"
-	.string "visits the SPA on occasion.\p"
-	.string "He comes to rehab injuries, both\n"
-	.string "his own and his POKéMON's.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BRUNO, ejemplo al que sigo, viene\n"
+	.string "al BALNEARIO cada vez que puede.\p"
+	.string "No sólo para recuperarse él,\n"
+	.string "también lo hace por sus POKéMON.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}He's one of the ELITE FOUR.\n"
-	.string "His name is BRUNO.\p"
-	.string "He went away disappointed when he\n"
-	.string "found out that they were all sold\l"
-	.string "out of Rage Candybars.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Era uno de los miembros de la ÉLITE 4.\n"
+	.string "Se llamaba BRUNO.\p"
+	.string "Pero se fue decepcionado cuando\n"
+	.string "vio que no quedaban bastones de\l"
+	.string "caramelo superfuertes.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bruno5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Even BRUNO…\n"
-	.string "He trained with a fellow by the\l"
-	.string "name of BRAWLY before.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Fíjate en BRUNO...\n"
+	.string "Él se entrenó con un tal BRAWLY.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I am AGATHA of the ELITE FOUR.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Yo soy AGATHA, de la ÉLITE 4!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}AGATHA's GHOST-type POKéMON are\n"
-	.string "horrifically terrifying in toughness.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Los POKéMON de tipo FANTASMA\n"
+	.string "de AGATHA son escalofriantemente\l"
+	.string "fuertes.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}That old lady's also got a really\n"
-	.string "short fuse, too.\p"
-	.string "It doesn't take anything to get\n"
-	.string "that scary lady hollering.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Además ¡no sabes el genio que\n"
+	.string "tiene la señora!\p"
+	.string "¡Si empieza a levantar la voz,\n"
+	.string "estarás en problemas!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}In her youth, AGATHA and PROF.\n"
-	.string "OAK were rivals who vied for\l"
-	.string "supremacy as TRAINERS.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, AGATHA\n"
+	.string "y el PROF. OAK estuvieron\p"
+	.string "enfrentados durante su formación\n"
+	.string "como ENTRENADORES.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I hear OAK's taken a lot of\n"
-	.string "interest in you, child.\p"
-	.string "That old duff was once tough and\n"
-	.string "handsome.\p"
-	.string "But that was decades ago.\n"
-	.string "He's a shadow of his former self.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Escuché que OAK te tiene\n"
+	.string "mucha admiración, criatura.\p"
+	.string "Ese viejo era fuerte y bien parecido,\n"
+	.string "pero eso fue hace mucho.\p"
+	.string "Han pasado muchos años, sí.\n"
+	.string "Ahora es solo la sombra de lo que fue.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Agatha5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Take AGATHA, for example.\p"
-	.string "She set a record for being the\n"
-	.string "oldest-ever ELITE FOUR member.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Mira a AGATHA, por ejemplo.\p"
+	.string "Es el miembro de más edad\n"
+	.string "de la ÉLITE 4.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I lead the ELITE FOUR.\p"
-	.string "You can call me LANCE the dragon\n"
-	.string "TRAINER.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Dirijo a la ÉLITE 4!\p"
+	.string "¡Puedes llamarme LANCE,\n"
+	.string "el ENTRENADOR de dragones!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}You know that dragons are\n"
-	.string "mythical POKéMON.\p"
-	.string "They're hard to catch and raise,\n"
-	.string "but their powers are superior.\p"
-	.string "They're virtually indestructible.\n"
-	.string "There's no being clever with them.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Los dragones son POKéMON míticos!\p"
+	.string "¡Son difíciles de capturar y\n"
+	.string "entrenar, pero sus poderes son\l"
+	.string "muy superiores!\p"
+	.string "¡Son casi invencibles!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}He stands for justice!\n"
-	.string "He's cool, and yet passionate!\l"
-	.string "He's the greatest, LANCE!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Es justo!\n"
+	.string "¡Es admirado!\l"
+	.string "¡Todos quieren estar a su lado!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}We have a customer, LANCE, who\n"
-	.string "occasionally comes.\p"
-	.string "He always buys capes.\p"
-	.string "I wonder… Does he have many\n"
-	.string "identical capes at home?$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Tenemos un cliente habitual, LANCE,\n"
+	.string "que suele comprar capas.\p"
+	.string "La verdad es que debe tener\n"
+	.string "un montón iguales en su casa...$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LANCE's grandfather is thought to\n"
-	.string "be the elder of a famous clan of\l"
-	.string "dragon masters.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué decía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Según fuentes cercanas, quien fundó\n"
+	.string "el clan de los maestros de tipo\l"
+	.string "DRAGÓN fue el abuelo de LANCE.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Lance5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}From what I've heard, LANCE has\n"
-	.string "a cousin who's a GYM LEADER\l"
-	.string "somewhere far away.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Por lo que sé, un primo de LANCE\n"
+	.string "es también LÍDER de un GIMNASIO\l"
+	.string "de por ahí.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}After all, BILL's world-famous as a\n"
-	.string "POKéMANIAC.\p"
-	.string "He invented the POKéMON Storage\n"
-	.string "System on PC, too.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Él fue también el que inventó el\n"
+	.string "Sistema de Almacenamiento de\l"
+	.string "POKéMON para PC!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BILL has lots of POKéMON!\n"
-	.string "He collects rare ones, too!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡BILL tiene muchísimos POKéMON!\n"
+	.string "¡Y algunos son muy raros!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}He's my grandson!\p"
-	.string "He always liked collecting things,\n"
-	.string "even as a child!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Es mi nieto!\p"
+	.string "¡Le gustaba coleccionar cosas\n"
+	.string "desde niño!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BILL is a POKéMANIAC, so he loves\n"
-	.string "every kind.\p"
-	.string "Apparently, the first one he caught\n"
-	.string "was an ABRA.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué POKéMON prefiere?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BILL es un POKéMANÍACO,\n"
+	.string "a él le gustan todos.\p"
+	.string "Creo que el primero que atrapó\n"
+	.string "fue un ABRA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BILL's hometown is GOLDENROD CITY,\n"
-	.string "where his folks still live.\p"
-	.string "I've heard that it's quite the\n"
-	.string "festive, bustling city.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BILL es de CIUDAD CAÑADORADA,\n"
+	.string "donde aún viven sus amigos.\p"
+	.string "Dicen que es una ciudad muy\n"
+	.string "alegre y animada.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Bill5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Apparently, BILL simply can't\n"
-	.string "stomach milk at all.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Creo que BILL no tolera muy bien\n"
+	.string "la leche. Le da dolor de estómago.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}He's really kind.\p"
-	.string "He looks after abandoned and\n"
-	.string "orphaned POKéMON.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Es muy amable!\p"
+	.string "¡Cuida de los POKéMON huérfanos\n"
+	.string "y abandonados!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}This old guy marched right up to\n"
-	.string "our HIDEOUT.\p"
-	.string "Then, he starts ranting about how\n"
-	.string "TEAM ROCKET's abusing POKéMON.\p"
-	.string "So, we're just talking it over as\n"
-	.string "adults.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}El tipo, que ya tiene unos años,\n"
+	.string "se nos apareció en la GUARIDA.\p"
+	.string "Y empezó a decir que le estábamos\n"
+	.string "haciendo daño a los POKéMON.\p"
+	.string "¡La cosa es para tomársela\n"
+	.string "en serio!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}POKéMON FAN MAGAZINE\n"
-	.string "Monthly Grand Prize Drawing!\p"
-	.string "The application form is…\p"
-	.string "Gone! It's been clipped out.\n"
-	.string "Someone must have applied already.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué ponía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}REVISTA POKéMON\n"
+	.string "¡Gran concurso mensual de dibujo\l"
+	.string "POKéMON!\p"
+	.string "El formulario de inscripción está\n"
+	.string "en...\p"
+	.string "¡Vaya, se lo llevaron!\n"
+	.string "¡Seguro se inscribió alguien!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a rumor…\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I hear that MR. FUJI's not from\n"
-	.string "these parts originally, either.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Escuché que el SR. FUJI tampoco\n"
+	.string "es de por aquí.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}It's a photo of BLAINE and\n"
-	.string "MR. FUJI.\p"
-	.string "They're standing shoulder to\n"
-	.string "shoulder with big grins.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Y esto?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Una foto de BLAINE\n"
+	.string "y el SR. FUJI...\p"
+	.string "Aparecen juntos con una sonrisa\n"
+	.string "de oreja a oreja.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_MrFuji5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Editor: The shy MR. FUJI turned\n"
-	.string "down our interview requests.\p"
-	.string "He is a kindly man who is adored\n"
-	.string "and respected in LAVENDER TOWN.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué ponía aquí?\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Nota del editor: el tímido\n"
+	.string "SR. FUJI no ha querido contestar\l"
+	.string "a nuestras preguntas.\p"
+	.string "Con todo, hay que decir que es una\n"
+	.string "persona muy querida en PUEBLO\l"
+	.string "LAVANDA.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni0::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}TEAM ROCKET captures POKéMON from\n"
-	.string "around the world.\p"
-	.string "They're important tools for keeping\n"
-	.string "our criminal enterprise going.\p"
-	.string "I am the leader, GIOVANNI!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡El EQUIPO ROCKET necesita los\n"
+	.string "POKéMON para financiar sus\l"
+	.string "malvados planes!\p"
+	.string "¡Yo soy GIOVANNI, su líder!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni1::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Favorite kind of POKéMON?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Those thugs that took over our\n"
-	.string "building…\p"
-	.string "Their BOSS said he was looking for\n"
-	.string "strong POKéMON.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Los tipos esos que se apoderaron\n"
+	.string "de nuestro edificio...\p"
+	.string "Su JEFE dijo que estaba buscando\n"
+	.string "POKéMON fuertes.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni2::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What is this person like?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}TEAM ROCKET's BOSS is terribly\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡El JEFE del EQUIPO ROCKET es muy\n"
 	.string "cruel!\p"
-	.string "To him, POKéMON are just tools to\n"
-	.string "be used.$"
+	.string "Sólo quiere a los POKéMON para\n"
+	.string "pelear.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni3::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Welcome to my hideout!\p"
-	.string "It shall be so until I can restore\n"
-	.string "TEAM ROCKET to its former glory.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Esta es mi guarida!\p"
+	.string "¡Quería volver a formar al EQUIPO\n"
+	.string "ROCKET desde aquí!$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni4::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}What does this person do?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Blow me away! GIOVANNI was the\n"
-	.string "GYM LEADER of VIRIDIAN?$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¿Qué dices? ¿Que GIOVANNI era\n"
+	.string "el LÍDER del GIMNASIO?$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorText_Giovanni5::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Family and friends?\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}You… You're not GIOVANNI's kid,\n"
-	.string "are you?\p"
-	.string "No, that can't be right.\n"
-	.string "GIOVANNI's kid has red hair.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Tú... tú no eres el retoño\n"
+	.string "de GIOVANNI, ¿verdad?\p"
+	.string "No, no puede ser, el retoño\n"
+	.string "de GIOVANNI es pelirrojo.$"
 
 
-@ TODO: sin traducir
 gFameCheckerPersonName_ProfOak::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}PROF. OAK$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_ProfOak::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: PROF. OAK\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Why do POKéMON compete and battle\n"
-	.string "so hard for you?\p"
-	.string "They do so because they can see\n"
-	.string "the love and trust you have\l"
-	.string "towards POKéMON.\p"
-	.string "Never forget that.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario del PROF. OAK\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¿Sabes por qué pelean y compiten\n"
+	.string "tanto por ti los POKéMON?\p"
+	.string "Porque ven el cariño que tienes\n"
+	.string "hacia los POKéMON y lo que confías\l"
+	.string "en ellos.\p"
+	.string "Tenlo siempre en cuenta.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Daisy::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DAISY$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DALIA$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Daisy::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: DAISY\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}While I was comfortably enjoying\n"
-	.string "my tea breaks, you've grown very\l"
-	.string "skilled and powerful.\p"
-	.string "I hope you'll remain a good rival\n"
-	.string "to my little brother.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de DALIA para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Mientras hacía una pausa para\n"
+	.string "tomar té, vi que te volviste\l"
+	.string "muy fuerte y hábil.\p"
+	.string "Espero que sigas siendo la persona\n"
+	.string "ideal para luchar contra mi\l"
+	.string "hermano pequeño.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Brock::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BROCK$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Brock::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: BROCK\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}In this big world of ours, there\n"
-	.string "must be many tough TRAINERS.\p"
-	.string "Let's both keep training and\n"
-	.string "making ourselves stronger!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de BROCK para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}En este mundo nuestro tan grande,\n"
+	.string "hacen falta ENTRENADORES fuertes.\p"
+	.string "¡Debemos seguir entrenándonos\n"
+	.string "para ser cada vez más fuertes!$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Misty::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MISTY$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Misty::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: MISTY\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I'm going to keep training here at\n"
-	.string "this GYM.\p"
-	.string "When I get better, I'd love to hit\n"
-	.string "the road and travel.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de MISTY para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Voy a seguir entrenándome aquí\n"
+	.string "en el GIMNASIO.\p"
+	.string "Cuando perfeccione mi técnica,\n"
+	.string "me iré a viajar por ahí.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_LtSurge::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LT. SURGE$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_LtSurge::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: LT. SURGE\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Hey, kid!\n"
-	.string "You electrified me in our battle!\p"
-	.string "I didn't know that there were\n"
-	.string "gutsy TRAINERS like you.\p"
-	.string "It made me change my mind about\n"
-	.string "you!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de TTE. SURGE\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Eh, personaje!\n"
+	.string "¡Quedé destruido tras el combate!\p"
+	.string "No pensé que hubiera ENTRENADORES\n"
+	.string "tan valientes como tú.\p"
+	.string "Conseguiste que cambiara mi opinión\n"
+	.string "sobre ti.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Erika::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}ERIKA$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Erika::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: ERIKA\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I am so glad that there are strong\n"
-	.string "TRAINERS like you.\p"
-	.string "That awareness alone inspires and\n"
-	.string "motivates me to try harder.\p"
-	.string "Please visit me again.\n"
-	.string "Zzz…$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de ERIKA\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Estoy encantada de que haya\n"
+	.string "ENTRENADORES fuertes como tú.\p"
+	.string "Me motiva y me ayuda a superarme\n"
+	.string "a mí misma.\p"
+	.string "Espero verte de nuevo.\n"
+	.string "Zzz...$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Koga::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}KOGA$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Koga::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: KOGA\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}You and I, we must both set our\n"
-	.string "sights higher and work towards\l"
-	.string "meeting our challenges.\p"
-	.string "Now, I must go train my daughter.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de KOGA\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Tú y yo deberíamos exigirnos\n"
+	.string "más y entrenarnos con empeño para\l"
+	.string "cumplir lo que nos propongamos.\p"
+	.string "Bueno, voy a entrenar a mi hija.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Sabrina::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SABRINA$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Sabrina::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: SABRINA\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}The love you have towards your\n"
-	.string "POKéMON…\p"
-	.string "It was a power that was never\n"
-	.string "bested by my psychic power.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de SABRINA\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}El cariño que les tienes a tus\n"
+	.string "POKéMON...\p"
+	.string "Tuvo más fuerza que mis poderes\n"
+	.string "psíquicos.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Blaine::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BLAINE$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Blaine::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: BLAINE\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}My fire POKéMON!\n"
-	.string "They'll become even more powerful!\p"
-	.string "And now, a quiz. How many kinds of\n"
-	.string "FIRE-type POKéMON are there?$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de BLAINE\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Mis POKéMON de fuego van\n"
+	.string "a alcanzar una fuerza increíble!\p"
+	.string "A ver, una pregunta: ¿cuántos\n"
+	.string "POKéMON de tipo FUEGO hay?$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Lorelei::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LORELEI$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Lorelei::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: LORELEI\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I needed to thank you for your\n"
-	.string "help.\p"
-	.string "But that has nothing to do with our\n"
-	.string "battles.\p"
-	.string "You'd better watch out next time!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de LORELEI\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Estoy muy agradecida por tu ayuda.\p"
+	.string "¡Pero no te confíes, en combate\n"
+	.string "no pienso pasarte ni una!$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Bruno::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BRUNO$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Bruno::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: BRUNO\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}The super power of your POKéMON\n"
-	.string "and you I've experienced myself.\p"
-	.string "Next time, maybe I should show you\n"
-	.string "how to train yourself.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de BRUNO\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}He aprendido mucho de la fuerza\n"
+	.string "que tiene tú y tus POKéMON...\p"
+	.string "¡La próxima vez seré yo quien\n"
+	.string "te enseñe a ti!$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Agatha::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}AGATHA$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Agatha::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: AGATHA\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}When you grow older, don't you\n"
-	.string "dare go soft like that coot OAK!\p"
-	.string "Be like me and keep battling on!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de AGATHA\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_FEMALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Espero que no te vuelvas como\n"
+	.string "el débil de OAK con los años.\p"
+	.string "¡Sigue mi ejemplo y no dejes\n"
+	.string "de pelear!$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Lance::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LANCE$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Lance::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: LANCE\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}I'm considering going back to my\n"
-	.string "hometown.\p"
-	.string "I want to retrain my DRAGON-type\n"
-	.string "POKéMON and strengthen them.\p"
-	.string "I'd like to invite you to my\n"
-	.string "hometown one day.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de LANCE\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Me estoy planteando\n"
+	.string "volver a mi lugar de origen.\p"
+	.string "Quiero entrenar de nuevo a mis\n"
+	.string "POKéMON y fortalecerlos un poco.\p"
+	.string "Espero verte por allí algún día\n"
+	.string "de estos.$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Bill::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BILL$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Bill::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: BILL\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Hey, there! CELIO had nothing but\n"
-	.string "praise for you.\p"
-	.string "Hearing that makes me happy.\p"
-	.string "When you catch some rare POKéMON,\n"
-	.string "come show me, okay? Promise!$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de BILL\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡Eh, oye! ¡CELIO no hace más\n"
+	.string "que hablar de ti, te pone por\l"
+	.string "las nubes!\p"
+	.string "¡Da gusto oírlo!\p"
+	.string "¡Oye, si atrapas POKéMON raros,\n"
+	.string "ven a verme! ¡Hasta luego!$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_MrFuji::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MR. FUJI$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SR. FUJI$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_MrFuji::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: MR. FUJI\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Instead of hoping for the happiness\n"
-	.string "of just your POKéMON…\p"
-	.string "…Can I get you to wish for the\n"
-	.string "happiness of all POKéMON?$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario del SR. FUJI\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}Espero que no pienses sólo\n"
+	.string "en el bienestar de tus POKéMON...\p"
+	.string "Confío en que te preocupes por\n"
+	.string "todos los POKéMON que hay...$"
 
-@ TODO: sin traducir
 gFameCheckerPersonName_Giovanni::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}GIOVANNI$"
 
-@ TODO: sin traducir
 gFameCheckerPersonQuote_Giovanni::
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}From: GIOVANNI\n"
-	.string "To: {PLAYER}\p"
-	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}There is nothing that I wish to say\n"
-	.string "to you.\p"
-	.string "I will concentrate solely on\n"
-	.string "bettering myself, and none other.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Comentario de GIOVANNI\n"
+	.string "para {PLAYER}:\p"
+	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}En realidad, no quiero decirte\n"
+	.string "nada.\p"
+	.string "Yo voy a concentrarme en mejorar\n"
+	.string "y punto.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak0::
-	.string "PALLET TOWN$"
+	.string "PUEBLO PALETA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak1::
-	.string "RESEARCH LAB$"
+	.string "LABORATORIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak2::
-	.string "RESEARCH LAB$"
+	.string "LABORATORIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak3::
-	.string "VIRIDIAN CITY$"
+	.string "CIUDAD VERDE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak4::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_ProfOak5::
-	.string "RESEARCH LAB$"
+	.string "LABORATORIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Daisy0::
-	.string "RESEARCH LAB$"
+	.string "LABORATORIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Daisy1::
-	.string "VERMILION CITY$"
+	.string "CIUDAD CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Daisy2::
-	.string "WATER LABYRINTH$"
+	.string "AQUARINTO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Daisy3::
-	.string "VIRIDIAN CITY$"
+	.string "CIUDAD VERDE$"
 
 gFameCheckerFlavorTextOriginLocation_Daisy4::
 	.string "MANSIÓN AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Daisy5::
-	.string "FOUR ISLAND$"
+	.string "ISLA QUARTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock0::
-	.string "PEWTER CITY$"
+	.string "CIUDAD PLATEADA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock1::
-	.string "PEWTER GYM$"
+	.string "GIM. PLATEADA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock2::
-	.string "PEWTER CITY$"
+	.string "CIUDAD PLATEADA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock3::
-	.string "ROUTE 4$"
+	.string "RUTA 4$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock4::
-	.string "MT. MOON$"
+	.string "MONTE LUNA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Brock5::
-	.string "PEWTER MUSEUM$"
+	.string "MUSEO PLATEADA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Misty0::
-	.string "CERULEAN CITY$"
+	.string "CIUDAD CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Misty1::
-	.string "CERULEAN GYM$"
+	.string "GIMNASIO CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Misty2::
-	.string "CERULEAN GYM$"
+	.string "GIMNASIO CELESTE$"
 
 gFameCheckerFlavorTextOriginLocation_Misty3::
 	.string "ISLAS ESPUMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Misty4::
-	.string "CERULEAN CAPE$"
+	.string "CABO CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Misty5::
-	.string "CERULEAN CITY$"
+	.string "CIUDAD CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge0::
-	.string "VERMILION CITY$"
+	.string "CIUDAD CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge1::
-	.string "VERMILION GYM$"
+	.string "GIMNASIO CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge2::
-	.string "VERMILION GYM$"
+	.string "GIMNASIO CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge3::
-	.string "VERMILION GYM$"
+	.string "GIMNASIO CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge4::
-	.string "VERMILION GYM$"
+	.string "GIMNASIO CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_LtSurge5::
-	.string "VERMILION CITY$"
+	.string "CIUDAD CARMÍN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Erika0::
-	.string "CELADON CITY$"
+	.string "CIUDAD AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Erika1::
-	.string "CELADON GYM$"
+	.string "GIMNASIO AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Erika2::
-	.string "CELADON GYM$"
+	.string "GIMNASIO AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Erika3::
-	.string "CELADON GYM$"
+	.string "GIMNASIO AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Erika4::
-	.string "CELADON GYM$"
+	.string "GIMNASIO AZULONA$"
 
 gFameCheckerFlavorTextOriginLocation_Erika5::
 	.string "MANSIÓN AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga0::
-	.string "FUCHSIA CITY$"
+	.string "CIUDAD FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga1::
-	.string "FUCHSIA GYM$"
+	.string "GIMNASIO FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga2::
-	.string "FUCHSIA GYM$"
+	.string "GIMNASIO FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga3::
-	.string "FUCHSIA CITY$"
+	.string "CIUDAD FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga4::
-	.string "FUCHSIA CITY$"
+	.string "CIUDAD FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Koga5::
-	.string "SAFARI ZONE$"
+	.string "ZONA SAFARI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina0::
-	.string "SAFFRON CITY$"
+	.string "CIUDAD AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina1::
-	.string "THREE ISLAND$"
+	.string "ISLA TERA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina2::
-	.string "SAFFRON GYM$"
+	.string "GIMNASIO AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina3::
-	.string "SAFFRON GYM$"
+	.string "GIMNASIO AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina4::
-	.string "SAFFRON CITY$"
+	.string "CIUDAD AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Sabrina5::
-	.string "SAFFRON GYM$"
+	.string "GIMNASIO AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine0::
-	.string "CINNABAR ISLAND$"
+	.string "ISLA CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine1::
-	.string "CINNABAR GYM$"
+	.string "GIMNASIO CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine2::
-	.string "CINNABAR GYM$"
+	.string "GIMNASIO CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine3::
-	.string "CINNABAR ISLAND$"
+	.string "ISLA CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine4::
-	.string "CINNABAR GYM$"
+	.string "GIMNASIO CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Blaine5::
-	.string "RESORT GORGEOUS$"
+	.string "LUGAR DE RECREO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei0::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei1::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei2::
-	.string "FOUR ISLAND$"
+	.string "ISLA QUARTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei3::
-	.string "FIVE ISLAND$"
+	.string "ISLA INTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei4::
-	.string "FOUR ISLAND$"
+	.string "ISLA QUARTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lorelei5::
-	.string "FOUR ISLAND$"
+	.string "ISLA QUARTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno0::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno1::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno2::
-	.string "SAFFRON CITY$"
+	.string "CIUDAD AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno3::
-	.string "EMBER SPA$"
+	.string "BALNEARIO MAGMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno4::
-	.string "TWO ISLAND$"
+	.string "ISLA SECUNDA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bruno5::
-	.string "SEVAULT CANYON$"
+	.string "CAÑÓN SÉTANO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha0::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha1::
-	.string "INDIGO PLATEAU$"
+	.string "MESETA AÑIL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha2::
-	.string "INDIGO PLATEAU$"
+	.string "MESETA AÑIL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha3::
-	.string "SEVEN ISLAND$"
+	.string "ISLA SÉTIMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha4::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Agatha5::
-	.string "SIX ISLAND$"
+	.string "ISLA EXTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance0::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance1::
-	.string "POKéMON LEAGUE$"
+	.string "LIGA POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance2::
-	.string "SAFFRON CITY$"
+	.string "CIUDAD AZAFRÁN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance3::
-	.string "CELADON DEPT.$"
+	.string "CC AZULONA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance4::
-	.string "INDIGO PLATEAU$"
+	.string "MESETA AÑIL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Lance5::
-	.string "INDIGO PLATEAU$"
+	.string "MESETA AÑIL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill0::
-	.string "CERULEAN CITY$"
+	.string "CIUDAD CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill1::
-	.string "CERULEAN CITY$"
+	.string "CIUDAD CELESTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill2::
-	.string "FUCHSIA CITY$"
+	.string "CIUDAD FUCSIA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill3::
-	.string "ONE ISLAND$"
+	.string "ISLA PRIMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill4::
-	.string "ONE ISLAND$"
+	.string "ISLA PRIMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Bill5::
-	.string "ONE ISLAND$"
+	.string "ISLA PRIMA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji0::
-	.string "LAVENDER TOWN$"
+	.string "PUEBLO LAVANDA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji1::
-	.string "POKéMON TOWER$"
+	.string "TORRE POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji2::
-	.string "LAVENDER TOWN$"
+	.string "PUEBLO LAVANDA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji3::
-	.string "LAVENDER TOWN$"
+	.string "PUEBLO LAVANDA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji4::
-	.string "CINNABAR GYM$"
+	.string "GIMNASIO CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_MrFuji5::
-	.string "CINNABAR ISLAND$"
+	.string "ISLA CANELA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni0::
-	.string "ROCKET HIDEOUT$"
+	.string "GUARIDA ROCKET$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni1::
-	.string "SILPH CO.$"
+	.string "SILPH S.A.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni2::
-	.string "SILPH CO.$"
+	.string "SILPH S.A.$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni3::
-	.string "VIRIDIAN GYM$"
+	.string "GIMNASIO VERDE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni4::
-	.string "VIRIDIAN GYM$"
+	.string "GIMNASIO VERDE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginLocation_Giovanni5::
-	.string "ROCKET WAREHOUSE$"
+	.string "ALMACÉN ROCKET$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak1::
 	.string "PROF. OAK$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak2::
-	.string "AIDE$"
+	.string "AYUDANTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak3::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak4::
 	.string "AGATHA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_ProfOak5::
-	.string "AIDE$"
+	.string "AYUDANTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy0::
-	.string "AIDE$"
+	.string "AYUDANTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy1::
-	.string "WOMAN$"
+	.string "MUJER$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy2::
-	.string "MAN$"
+	.string "HOMBRE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy3::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy4::
-	.string "OLD LADY$"
+	.string "SEÑORA MAYOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Daisy5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock1::
 	.string "BROCK$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock2::
-	.string "YOUNG MAN$"
+	.string "CHICO JOVEN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock3::
-	.string "BOY$"
+	.string "CHICO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock4::
-	.string "MAN$"
+	.string "HOMBRE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Brock5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty1::
 	.string "MISTY$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty2::
 	.string "LUIS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty3::
-	.string "YOUNG MAN$"
+	.string "CHICO JOVEN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty4::
-	.string "DAME$"
+	.string "SEÑORA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Misty5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge1::
 	.string "LT. SURGE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge2::
-	.string "TUCKER$"
+	.string "TITO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge3::
-	.string "TUCKER$"
+	.string "TITO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge4::
-	.string "DWAYNE$"
+	.string "DIMAS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_LtSurge5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika1::
 	.string "ERIKA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika2::
 	.string "LOLA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika3::
-	.string "TAMIA$"
+	.string "PURI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika4::
 	.string "ERIKA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Erika5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga1::
 	.string "KOGA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga2::
-	.string "KIRK$"
+	.string "ÁNGEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga3::
-	.string "JANINE$"
+	.string "SACHIKO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga4::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Koga5::
-	.string "MAN$"
+	.string "HOMBRE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina1::
-	.string "YOUNG MAN$"
+	.string "CHICO JOVEN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina2::
 	.string "SABRINA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina3::
 	.string "SABRINA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina4::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Sabrina5::
-	.string "TYRON$"
+	.string "TOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine0::
-	.string "SIGN$"
+	.string "CARTEL$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine1::
 	.string "BLAINE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine2::
-	.string "DEREK$"
+	.string "DANTE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine3::
-	.string "WOMAN$"
+	.string "MUJER$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine4::
-	.string "PHOTO$"
+	.string "FOTO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Blaine5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei0::
 	.string "LORELEI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei1::
 	.string "LORELEI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei2::
-	.string "OLD MAN$"
+	.string "SEÑOR MAYOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei3::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei4::
-	.string "LITTLE GIRL$"
+	.string "NIÑA PEQUEÑA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lorelei5::
-	.string "OLD LADY$"
+	.string "SEÑORA MAYOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno0::
 	.string "BRUNO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno1::
 	.string "BRUNO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno2::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno3::
-	.string "CRUSHER$"
+	.string "MACHACABAYAS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno4::
-	.string "WOMAN$"
+	.string "MUJER$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bruno5::
-	.string "CRUSHER$"
+	.string "MACHACABAYAS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha0::
 	.string "AGATHA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha1::
-	.string "CRUSHER$"
+	.string "MACHACABAYAS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha2::
-	.string "CRUSHER$"
+	.string "MACHACABAYAS$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha3::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha4::
 	.string "AGATHA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Agatha5::
-	.string "OLD LADY$"
+	.string "SEÑORA MAYOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance0::
 	.string "LANCE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance1::
 	.string "LANCE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance2::
-	.string "WOMAN$"
+	.string "MUJER$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance3::
-	.string "LITTLE GIRL$"
+	.string "NIÑA PEQUEÑA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance4::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Lance5::
-	.string "YOUNG MAN$"
+	.string "CHICO JOVEN$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill0::
 	.string "{RIVAL}$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill1::
-	.string "LITTLE BOY$"
+	.string "NIÑO PEQUEÑO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill2::
-	.string "OLD MAN$"
+	.string "SEÑOR MAYOR$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill3::
 	.string "CELIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill4::
 	.string "CELIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Bill5::
 	.string "CELIO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji0::
-	.string "LITTLE GIRL$"
+	.string "NIÑA PEQUEÑA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji1::
-	.string "TEAM ROCKET$"
+	.string "EQUIPO ROCKET$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji2::
-	.string "MAGAZINE$"
+	.string "REVISTA$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji3::
-	.string "MAN$"
+	.string "HOMBRE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji4::
-	.string "PHOTO$"
+	.string "FOTO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_MrFuji5::
-	.string "POKéMON JOURNAL$"
+	.string "DIARIO POKéMON$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni0::
 	.string "GIOVANNI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni1::
-	.string "SCIENTIST$"
+	.string "CIENTÍFICO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni2::
-	.string "SCIENTIST$"
+	.string "CIENTÍFICO$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni3::
 	.string "GIOVANNI$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni4::
-	.string "MAN$"
+	.string "HOMBRE$"
 
-@ TODO: sin traducir
 gFameCheckerFlavorTextOriginObjectName_Giovanni5::
-	.string "GIDEON$"
+	.string "GIL$"
 
 PokemonJournal_Text_SpecialFeatureBrock::
 	.string "DIARIO POKéMON\p"

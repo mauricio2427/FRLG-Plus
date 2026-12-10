@@ -367,6 +367,9 @@ def main():
     ap.add_argument("--names", action="store_true", help="import name tables into lang/es/strings.po")
     ap.add_argument("--code", action="store_true",
                     help="import C strings (battle messages, menus...) found through the code into lang/es/strings.po")
+    ap.add_argument("--inc", default="",
+                    help="comma-separated data/text files (help_system,fame_checker...) whose texts the "
+                         "code reaches through tables; writes their .es.inc")
     ap.add_argument("--stats", action="store_true", help="report coverage over all maps without writing")
     a = ap.parse_args()
 
@@ -378,6 +381,8 @@ def main():
         import_names(cm, en, la)
     if a.code:
         import_code_strings(cm, en, la)
+    if a.inc:
+        import_inc_files(cm, en, la, [n for n in a.inc.split(",") if n])
 
     if a.maps == "all":
         wanted = sorted(os.path.basename(os.path.dirname(p))
@@ -504,7 +509,56 @@ def import_code_strings(cm, en, la):
                 by_bytes.setdefault(cm.encode(e.msgid) + b"\xFF", e)
             except (KeyError, ValueError):
                 pass
+    found = literal_string_pairs(cm, en, la, {b: e.msgid for b, e in by_bytes.items()})
+    added = 0
+    for eb, c in found.items():
+        e = by_bytes[eb]
+        if not e.msgstr:
+            e.msgstr = use_source_names(cm, c.most_common(1)[0][0], e.msgid)
+            e.comments = [x for x in e.comments if not x.startswith("LATAM")] + ["LATAM v4.0"]
+            added += 1
+    header = []
+    with open(po_path, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#") or line.startswith("#:") or line.startswith("#,"):
+                break
+            header.append(line[1:].strip())
+    write_po(po_path, entries, header)
+    print("code strings: %d matched, %d newly translated" % (len(found), added))
 
+
+def import_inc_files(cm, en, la, names):
+    files = {}
+    wanted = {}
+    for name in names:
+        path = os.path.join(REPO, "data", "text", name + ".inc")
+        files[path] = parse_text_file(path)
+        for label, t in files[path]:
+            try:
+                b = cm.encode(t)
+            except (KeyError, ValueError):
+                continue
+            wanted.setdefault(b if b.endswith(b"\xFF") else b + b"\xFF", t)
+    found = literal_string_pairs(cm, en, la, wanted)
+    for path, items in files.items():
+        tr = {}
+        for label, t in items:
+            b = cm.encode(t)
+            b = b if b.endswith(b"\xFF") else b + b"\xFF"
+            if b in found:
+                src = t[:-1] if t.endswith("$") else t
+                tr[label] = use_source_names(cm, found[b].most_common(1)[0][0], src)
+        es_path = path[:-len(".inc")] + ".es.inc"
+        if os.path.exists(es_path):
+            tr.update(existing_translations(es_path))
+        es, done, todo = write_es_inc(path, tr)
+        print("%s: %d translated, %d TODO" % (os.path.relpath(es, REPO), done, todo))
+
+
+def literal_string_pairs(cm, en, la, wanted, every=None):
+    """Pair English strings (wanted: bytes ending in 0xFF -> source text) with
+    LATAM ones, starting from the code's literal pools and the tables they
+    point to. Returns {bytes: Counter(latam text)}."""
     def text(rom, a):
         if a is None:
             return None
@@ -521,13 +575,17 @@ def import_code_strings(cm, en, la):
 
     def pair(ea, lb):
         eb = text(en, ea)
-        if eb is None or eb not in by_bytes:
+        if eb is not None and every is not None and eb not in wanted:
+            lt = text(la, lb)
+            if lt is not None:
+                every[eb] = cm.decode(lt)
+        if eb is None or eb not in wanted:
             return False
         lt = text(la, lb)
         if lt is None:
             return False
         ls = cm.decode(lt)
-        if JAPANESE.search(ls) or JAPANESE.search(by_bytes[eb].msgid):
+        if JAPANESE.search(ls) or JAPANESE.search(wanted[eb]):
             return False
         # same placeholders ({PLAYER}, {B_ATK_NAME_WITH_PREFIX}...) in both;
         # Spanish may put them in another order ("{X}'s {Y}" -> "{Y} de {X}")
@@ -539,17 +597,25 @@ def import_code_strings(cm, en, la):
 
     anchors = {}
 
-    for o, l in code_literal_pairs(en, la).items():
-        ea, lb = ptr(en, o), ptr(la, l)
-        if pair(ea, lb):
-            continue
-        # a table (battle messages, menu items...): walk it while both agree
+    walked = set()
+
+    def walk(ea, lb, depth):
+        # a table (battle messages, menu items, help topics...): walk it
+        # while both agree; entries may point to further tables
+        if (ea, lb) in walked:
+            return
+        walked.add((ea, lb))
         for k in range(0, 4096, 4):
             pe, pl = ptr(en, ea + k), ptr(la, lb + k)
             if (pe is None) != (pl is None):
                 break
-            if pe is not None:
-                pair(pe, pl)
+            if pe is not None and not pair(pe, pl) and depth:
+                walk(pe, pl, depth - 1)
+
+    for o, l in code_literal_pairs(en, la).items():
+        ea, lb = ptr(en, o), ptr(la, l)
+        if not pair(ea, lb):
+            walk(ea, lb, 1)
 
     # Strings of one source file sit next to each other, in the same order, in
     # both ROMs: the strings between two paired ones pair up one to one.
@@ -573,23 +639,8 @@ def import_code_strings(cm, en, la):
         for x, y in zip(es, ls):
             if x not in anchors and pair(x, y):
                 gaps += 1
-    print("code strings: %d more found between paired strings" % gaps)
-
-    added = 0
-    for eb, c in found.items():
-        e = by_bytes[eb]
-        if not e.msgstr:
-            e.msgstr = use_source_names(cm, c.most_common(1)[0][0], e.msgid)
-            e.comments = [x for x in e.comments if not x.startswith("LATAM")] + ["LATAM v4.0"]
-            added += 1
-    header = []
-    with open(po_path, encoding="utf-8") as f:
-        for line in f:
-            if not line.startswith("#") or line.startswith("#:") or line.startswith("#,"):
-                break
-            header.append(line[1:].strip())
-    write_po(po_path, entries, header)
-    print("code strings: %d matched, %d newly translated" % (len(found), added))
+    print("strings: %d more found between paired strings" % gaps)
+    return found
 
 
 def import_maps(cm, en, la, wanted, stats):

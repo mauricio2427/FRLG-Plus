@@ -36,8 +36,18 @@ msgstr ""
 msgid "NORMAL"
 msgstr "NORMAL"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "NORMAL"
+msgstr "NORMAL"
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_battle.h
+msgid "FIGHT"
+msgstr "LUCHA"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "FIGHT"
 msgstr "LUCHA"
 
@@ -46,8 +56,18 @@ msgstr "LUCHA"
 msgid "FLYING"
 msgstr "VOLAD."
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "FLYING"
+msgstr "VOLAD."
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h
+msgid "POISON"
+msgstr "VENENO"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "POISON"
 msgstr "VENENO"
 
@@ -56,8 +76,18 @@ msgstr "VENENO"
 msgid "GROUND"
 msgstr "TIERRA"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "GROUND"
+msgstr "TIERRA"
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h
+msgid "ROCK"
+msgstr "ROCA"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "ROCK"
 msgstr "ROCA"
 
@@ -71,8 +101,18 @@ msgstr "ROCA"
 msgid "BUG"
 msgstr "BICHO"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "BUG"
+msgstr "BICHO"
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h src/strings.c
+msgid "GHOST"
+msgstr "FANT."
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "GHOST"
 msgstr "FANT."
 
@@ -81,18 +121,38 @@ msgstr "FANT."
 msgid "STEEL"
 msgstr "ACERO"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "STEEL"
+msgstr "ACERO"
+
 # LATAM v4.0
 #: src/battle_main.c src/outfit.c src/strings.c
+msgid "???"
+msgstr "(?)"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "???"
 msgstr "(?)"
 
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h
 msgid "FIRE"
-msgstr "GUEFO"
+msgstr "FUEGO"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "FIRE"
+msgstr "FUEGO"
 
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h
+msgid "WATER"
+msgstr "AGUA"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "WATER"
 msgstr "AGUA"
 
@@ -101,8 +161,18 @@ msgstr "AGUA"
 msgid "GRASS"
 msgstr "PLANTA"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "GRASS"
+msgstr "PLANTA"
+
 # LATAM v4.0
 #: src/battle_main.c
+msgid "ELECTR"
+msgstr "ELÉCT."
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "ELECTR"
 msgstr "ELÉCT."
 
@@ -111,13 +181,28 @@ msgstr "ELÉCT."
 msgid "PSYCHC"
 msgstr "PSÍQ."
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "PSYCHC"
+msgstr "PSÍQ."
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h
 msgid "ICE"
 msgstr "HIELO"
 
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
+msgid "ICE"
+msgstr "HIELO"
+
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h
+msgid "DRAGON"
+msgstr "DRAGÓN"
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "DRAGON"
 msgstr "DRAGÓN"
 
@@ -128,6 +213,11 @@ msgstr "DRAGÓN"
 
 # LATAM v4.0
 #: src/battle_main.c src/data/easy_chat/easy_chat_group_status.h src/data/pokemon/pokedex_entries.h
+msgid "DARK"
+msgstr "SINIE."
+
+# Nombre de tipo (gTypeNames), como en la ROM LATAM
+msgctxt "src/battle_main.c"
 msgid "DARK"
 msgstr "SINIE."
 
@@ -4809,10 +4899,10 @@ msgstr ""
 msgid "DEV"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h
 msgid "CASSIE"
-msgstr "CASILDA"
+msgstr "CASSIE"
 
 #: src/data/battle_tower/trainers.h src/data/master_trainers.h
 msgid "JULIAN"
@@ -4874,10 +4964,10 @@ msgstr ""
 msgid "COLETTE"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "PAULA"
-msgstr "BRUNA"
+msgstr "PAULA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "STANLY"
@@ -4995,10 +5085,10 @@ msgstr ""
 msgid "FERRIS"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "AMANDA"
-msgstr "MARÍA"
+msgstr "AMANDA"
 
 #: src/data/battle_tower/trainers.h src/data/trainers.h
 msgid "MASON"
@@ -10885,10 +10975,10 @@ msgstr "LLAMA"
 msgid "GOLD"
 msgstr "ORO"
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/easy_chat/easy_chat_group_trainer.h src/data/pokemon/pokedex_entries.h src/data/trainers.h
 msgid "LEAF"
-msgstr "JANO"
+msgstr "LEAF"
 
 # LATAM v4.0
 msgctxt "src/data/pokemon/pokedex_entries.h"
@@ -18580,10 +18670,10 @@ msgstr ""
 msgid "DENIS"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/master_trainers.h
 msgid "RALPH"
-msgstr "RAFA"
+msgstr "RALPH"
 
 #: src/data/master_trainers.h
 msgid "HERBERT"
@@ -42272,10 +42362,10 @@ msgstr ""
 msgid "ANDREA"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/trainers.h
 msgid "KAY"
-msgstr "VER"
+msgstr "KAY"
 
 #: src/data/trainers.h
 msgid "LISA"
@@ -42961,10 +43051,10 @@ msgstr ""
 msgid "BEAU"
 msgstr ""
 
-# LATAM v4.0
+# Se deja igual: el extractor lo emparejaba con la lista de nombres del inicio
 #: src/data/trainers.h
 msgid "TAYLOR"
-msgstr "MARINO"
+msgstr "TAYLOR"
 
 #: src/data/trainers.h
 msgid "JOSHUA"
@@ -55702,13 +55792,15 @@ msgid ""
 "The base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}"
 msgstr ""
 
+# Bolsillo de la MOCHILA (el mismo nombre que en la AYUDA)
 #: src/strings.c
 msgid "HELD ITEMS"
-msgstr ""
+msgstr "EQUIPABLES"
 
+# Bolsillo de la MOCHILA (el mismo nombre que en la AYUDA)
 #: src/strings.c
 msgid "MEDICINE"
-msgstr ""
+msgstr "MEDICINAS"
 
 #: src/strings.c
 msgid "HELD ITEMS POCKET"

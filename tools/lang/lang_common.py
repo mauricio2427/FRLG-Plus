@@ -103,6 +103,9 @@ class Charmap:
             x = b[i]
             if x in names:
                 out.append(names[x]); i += 1; continue
+            if x == 0xF9 and i + 1 < len(b):    # extra symbols ({CIRCLE_1}, {PLUS}...)
+                name = self.dec_consts.get(b[i:i + 2])
+                out.append("{%s}" % name if name else "{0xF9 0x%02X}" % b[i + 1]); i += 2; continue
             if x == 0xFD:
                 name = self.dec_consts.get(b[i:i + 2])
                 out.append("{%s}" % name if name else "{0x%02X 0x%02X}" % (x, b[i + 1])); i += 2; continue
