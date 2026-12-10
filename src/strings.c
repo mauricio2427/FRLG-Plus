@@ -273,7 +273,11 @@ const u8 gText_UseOnWhichPokemon[] = _("Use on which POKéMON?");
 const u8 gText_GiveToWhichPokemon[] = _("Give to which POKéMON?");
 const u8 gText_DoWhatWithPokemon[] = _("Do what with this {PKMN}?");
 const u8 gText_Follower[] = _("FOLLOWER");
+#ifdef SPANISH
+const u8 gText_FollowerSet[] = _("ELEGIR"); // "SET" is also the battle style option (MANTENER)
+#else
 const u8 gText_FollowerSet[] = _("SET");
+#endif
 const u8 gText_FollowerUnset[] = _("UNSET");
 const u8 gText_FollowerReturn[] = _("RETURN");
 const u8 gText_FollowerReturned[] = _("{STR_VAR_1} returned to its\nPOKé BALL.{PAUSE_UNTIL_PRESS}");

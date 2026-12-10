@@ -33863,17 +33863,45 @@ msgid ""
 "stomach."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} began poking you in the\n"
+"stomach."
+msgstr ""
+"¡{STR_VAR_1} empezó a picarte\n"
+"la panza!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is happy but shy."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is happy but shy."
+msgstr "{STR_VAR_1} está feliz, pero tímido."
 
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is coming along happily."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is coming along happily."
+msgstr "{STR_VAR_1} te sigue muy contento."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is composed."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is composed."
+msgstr "{STR_VAR_1} está muy tranquilo."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33881,17 +33909,45 @@ msgid ""
 "great about walking with you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be feeling\n"
+"great about walking with you!"
+msgstr ""
+"¡A {STR_VAR_1} le encanta\n"
+"caminar contigo!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is glowing with health."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is glowing with health."
+msgstr "{STR_VAR_1} rebosa de salud."
 
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} looks very happy."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} looks very happy."
+msgstr "{STR_VAR_1} se ve muy feliz."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} put in extra effort."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} put in extra effort."
+msgstr "{STR_VAR_1} se esforzó de más."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33899,13 +33955,35 @@ msgid ""
 "of the surrounding air."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is smelling the scents\n"
+"of the surrounding air."
+msgstr ""
+"{STR_VAR_1} está olfateando los\n"
+"aromas del aire."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is jumping for joy!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is jumping for joy!"
+msgstr "¡{STR_VAR_1} salta de alegría!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is still feeling great!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is still feeling great!"
+msgstr "¡{STR_VAR_1} sigue de maravilla!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33913,9 +33991,25 @@ msgid ""
 "smoke."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON has caught the scent of\n"
+"smoke."
+msgstr ""
+"Tu POKéMON percibió un olor\n"
+"a humo."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is poking at your belly."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is poking at your belly."
+msgstr "{STR_VAR_1} te está picando la panza."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33923,11 +34017,31 @@ msgid ""
 "and is relaxing."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON stretched out its body\n"
+"and is relaxing."
+msgstr ""
+"Tu POKéMON se estiró y está\n"
+"relajándose."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} looks like it wants to\n"
 "lead!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} looks like it wants to\n"
+"lead!"
+msgstr ""
+"¡Parece que {STR_VAR_1} quiere ir\n"
+"al frente!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33935,19 +34049,51 @@ msgid ""
 "keep up with you."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is doing its best to\n"
+"keep up with you."
+msgstr ""
+"{STR_VAR_1} se esfuerza por seguirte\n"
+"el paso."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is happily cuddling up\n"
 "to you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is happily cuddling up\n"
+"to you!"
+msgstr ""
+"¡{STR_VAR_1} se acurruca contigo\n"
+"muy feliz!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is full of life!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is full of life!"
+msgstr "¡{STR_VAR_1} está lleno de vida!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} seems to be very happy!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} seems to be very happy!"
+msgstr "¡{STR_VAR_1} parece muy feliz!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33955,13 +34101,35 @@ msgid ""
 "can't stand still!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is so happy that it\n"
+"can't stand still!"
+msgstr ""
+"¡{STR_VAR_1} está tan feliz que\n"
+"no puede quedarse quieto!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} nodded slowly."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} nodded slowly."
+msgstr "{STR_VAR_1} asintió despacio."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is very eager!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is very eager!"
+msgstr "¡{STR_VAR_1} está muy entusiasmado!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33969,9 +34137,25 @@ msgid ""
 "listening to the different sounds."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is wandering around and\n"
+"listening to the different sounds."
+msgstr ""
+"{STR_VAR_1} da vueltas escuchando\n"
+"los distintos sonidos."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} looks very interested."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} looks very interested."
+msgstr "{STR_VAR_1} se ve muy interesado."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33979,9 +34163,25 @@ msgid ""
 "itself to keep going."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is somehow forcing\n"
+"itself to keep going."
+msgstr ""
+"{STR_VAR_1} se esfuerza como puede\n"
+"para seguir adelante."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} gave you a sunny look!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} gave you a sunny look!"
+msgstr "¡{STR_VAR_1} te miró radiante!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -33989,11 +34189,31 @@ msgid ""
 "and a smile."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} gives you a happy look\n"
+"and a smile."
+msgstr ""
+"{STR_VAR_1} te mira feliz y\n"
+"te sonríe."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON is smelling the scent\n"
 "of flowers."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON is smelling the scent\n"
+"of flowers."
+msgstr ""
+"Tu POKéMON está oliendo el aroma\n"
+"de las flores."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34001,11 +34221,31 @@ msgid ""
 "you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems very happy to see\n"
+"you!"
+msgstr ""
+"¡{STR_VAR_1} parece muy feliz\n"
+"de verte!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} faced this way and\n"
 "grinned."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} faced this way and\n"
+"grinned."
+msgstr ""
+"{STR_VAR_1} volteó hacia aquí y\n"
+"sonrió."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34013,11 +34253,31 @@ msgid ""
 "you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} happily cuddled up to\n"
+"you!"
+msgstr ""
+"¡{STR_VAR_1} se acurrucó contigo\n"
+"muy feliz!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON seems happy about the\n"
 "great weather."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON seems happy about the\n"
+"great weather."
+msgstr ""
+"Tu POKéMON parece feliz por el\n"
+"buen clima."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34025,15 +34285,41 @@ msgid ""
 "sure of itself!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is very composed and\n"
+"sure of itself!"
+msgstr ""
+"¡{STR_VAR_1} está muy sereno y\n"
+"seguro de sí mismo!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is steadily poking at\n"
 "the ground."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is steadily poking at\n"
+"the ground."
+msgstr ""
+"{STR_VAR_1} está picoteando el\n"
+"suelo sin parar."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is standing guard."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is standing guard."
+msgstr "{STR_VAR_1} está montando guardia."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34041,19 +34327,51 @@ msgid ""
 "nothing at all."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring patiently at\n"
+"nothing at all."
+msgstr ""
+"{STR_VAR_1} mira con paciencia\n"
+"hacia la nada."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is wandering around."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is wandering around."
+msgstr "{STR_VAR_1} está dando vueltas."
+
 #: src/data/text/follower_messages.h
 msgid "Your POKéMON yawned loudly!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "Your POKéMON yawned loudly!"
+msgstr "¡Tu POKéMON bostezó muy fuerte!"
 
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON is looking around\n"
 "restlessly."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON is looking around\n"
+"restlessly."
+msgstr ""
+"Tu POKéMON mira a su alrededor\n"
+"inquieto."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34061,15 +34379,43 @@ msgid ""
 "smiling."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is looking this way and\n"
+"smiling."
+msgstr ""
+"{STR_VAR_1} mira hacia aquí y\n"
+"sonríe."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is gazing around\n"
 "restlessly."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is gazing around\n"
+"restlessly."
+msgstr ""
+"{STR_VAR_1} mira a su alrededor\n"
+"inquieto."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} let out a battle cry."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} let out a battle cry."
+msgstr ""
+"¡{STR_VAR_1} lanzó un grito de\n"
+"batalla!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34077,9 +34423,25 @@ msgid ""
 "dance!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} danced a wonderful\n"
+"dance!"
+msgstr ""
+"¡{STR_VAR_1} bailó un baile\n"
+"maravilloso!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is very eager."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is very eager."
+msgstr "{STR_VAR_1} está muy entusiasmado."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34087,9 +34449,25 @@ msgid ""
 "the distance."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring intently into\n"
+"the distance."
+msgstr ""
+"{STR_VAR_1} mira fijamente a lo\n"
+"lejos."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is on the lookout!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is on the lookout!"
+msgstr "¡{STR_VAR_1} está alerta!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34097,9 +34475,25 @@ msgid ""
 "distance and barked!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} looked off into the\n"
+"distance and barked!"
+msgstr ""
+"¡{STR_VAR_1} miró a lo lejos y\n"
+"ladró!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is dizzy."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is dizzy."
+msgstr "{STR_VAR_1} está mareado."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34107,17 +34501,45 @@ msgid ""
 "feet!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is stepping on your\n"
+"feet!"
+msgstr ""
+"¡{STR_VAR_1} te está pisando\n"
+"los pies!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} seems a little tired."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} seems a little tired."
+msgstr "{STR_VAR_1} parece algo cansado."
 
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is not happy."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is not happy."
+msgstr "{STR_VAR_1} no está contento."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is going to fall down!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is going to fall down!"
+msgstr "¡{STR_VAR_1} se va a caer!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34125,19 +34547,51 @@ msgid ""
 "fall over!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be about to\n"
+"fall over!"
+msgstr ""
+"¡Parece que {STR_VAR_1} está a\n"
+"punto de caerse!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is trying very hard to\n"
 "keep up with you…"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is trying very hard to\n"
+"keep up with you…"
+msgstr ""
+"{STR_VAR_1} se esfuerza mucho por\n"
+"seguirte el paso…"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is nervous."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is nervous."
+msgstr "{STR_VAR_1} está nervioso."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} seems unhappy somehow…"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} seems unhappy somehow…"
+msgstr "{STR_VAR_1} parece algo triste…"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34145,11 +34599,31 @@ msgid ""
 "face."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is making an unhappy\n"
+"face."
+msgstr ""
+"{STR_VAR_1} pone cara de\n"
+"disgusto."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "…Your POKéMON seems a little\n"
 "cold."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"…Your POKéMON seems a little\n"
+"cold."
+msgstr ""
+"…Tu POKéMON parece tener\n"
+"un poco de frío."
 
 #: src/data/text/follower_messages.h src/follower_helper.c
 msgid ""
@@ -34157,9 +34631,35 @@ msgid ""
 "grass from the rain."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is taking shelter in the\n"
+"grass from the rain."
+msgstr ""
+"{STR_VAR_1} se refugia de la lluvia\n"
+"entre la hierba."
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is taking shelter in the\n"
+"grass from the rain."
+msgstr ""
+"{STR_VAR_1} se refugia de la lluvia\n"
+"entre la hierba."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} let out a roar!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} let out a roar!"
+msgstr "¡{STR_VAR_1} soltó un rugido!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34167,11 +34667,31 @@ msgid ""
 "it's angry!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is making a face like\n"
+"it's angry!"
+msgstr ""
+"¡{STR_VAR_1} pone cara de\n"
+"enojo!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} seems to be angry for\n"
 "some reason."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be angry for\n"
+"some reason."
+msgstr ""
+"{STR_VAR_1} parece enojado por\n"
+"alguna razón."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34179,9 +34699,25 @@ msgid ""
 "other way, showing a defiant face."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON turned to face the\n"
+"other way, showing a defiant face."
+msgstr ""
+"Tu POKéMON volteó hacia otro lado\n"
+"con cara desafiante."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} cried out."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} cried out."
+msgstr "{STR_VAR_1} soltó un grito."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34189,13 +34725,35 @@ msgid ""
 "steadily."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is looking down\n"
+"steadily."
+msgstr ""
+"{STR_VAR_1} mira hacia abajo\n"
+"fijamente."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is surveying the area."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is surveying the area."
+msgstr "{STR_VAR_1} inspecciona la zona."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is peering down."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is peering down."
+msgstr "{STR_VAR_1} se asoma hacia abajo."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34203,11 +34761,31 @@ msgid ""
 "sleep…"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is somehow fighting off\n"
+"sleep…"
+msgstr ""
+"{STR_VAR_1} lucha como puede\n"
+"contra el sueño…"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} seems to be wandering\n"
 "around."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be wandering\n"
+"around."
+msgstr ""
+"Parece que {STR_VAR_1} anda\n"
+"de paseo."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34215,13 +34793,35 @@ msgid ""
 "absentmindedly."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is looking around\n"
+"absentmindedly."
+msgstr ""
+"{STR_VAR_1} mira a su alrededor\n"
+"distraído."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} yawned very loudly!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} yawned very loudly!"
+msgstr "¡{STR_VAR_1} bostezó muy fuerte!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is relaxing comfortably."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is relaxing comfortably."
+msgstr "{STR_VAR_1} se relaja a gusto."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34229,11 +34829,31 @@ msgid ""
 "at your face."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring steadfastly\n"
+"at your face."
+msgstr ""
+"{STR_VAR_1} mira tu cara sin\n"
+"parpadear."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is staring intently at\n"
 "your face."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring intently at\n"
+"your face."
+msgstr ""
+"{STR_VAR_1} mira tu cara con\n"
+"atención."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34241,11 +34861,31 @@ msgid ""
 "attention on you."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is focusing its\n"
+"attention on you."
+msgstr ""
+"{STR_VAR_1} tiene toda su\n"
+"atención puesta en ti."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is staring into the\n"
 "depths."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring into the\n"
+"depths."
+msgstr ""
+"{STR_VAR_1} mira hacia las\n"
+"profundidades."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34253,11 +34893,31 @@ msgid ""
 "ground."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is sniffing at the\n"
+"ground."
+msgstr ""
+"{STR_VAR_1} está olfateando el\n"
+"suelo."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON is staring intently at\n"
 "nothing."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON is staring intently at\n"
+"nothing."
+msgstr ""
+"Tu POKéMON mira fijamente\n"
+"hacia la nada."
 
 #: src/data/text/follower_messages.h src/follower_helper.c
 msgid ""
@@ -34265,9 +34925,35 @@ msgid ""
 "gaze!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} focused with a sharp\n"
+"gaze!"
+msgstr ""
+"¡{STR_VAR_1} se concentró con\n"
+"mirada afilada!"
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} focused with a sharp\n"
+"gaze!"
+msgstr ""
+"¡{STR_VAR_1} se concentró con\n"
+"mirada afilada!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is concentrating."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is concentrating."
+msgstr "{STR_VAR_1} está concentrado."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34275,9 +34961,27 @@ msgid ""
 "nodded."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} faced this way and\n"
+"nodded."
+msgstr ""
+"{STR_VAR_1} volteó hacia aquí y\n"
+"asintió."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} seems a bit nervous…"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} seems a bit nervous…"
+msgstr ""
+"{STR_VAR_1} parece un poco\n"
+"nervioso…"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34285,11 +34989,29 @@ msgid ""
 "footprints."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is looking at your\n"
+"footprints."
+msgstr "{STR_VAR_1} mira tus huellas."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is staring straight into\n"
 "your eyes."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is staring straight into\n"
+"your eyes."
+msgstr ""
+"{STR_VAR_1} te mira directo\n"
+"a los ojos."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34297,11 +35019,31 @@ msgid ""
 "closer!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} suddenly started walking\n"
+"closer!"
+msgstr ""
+"¡{STR_VAR_1} se acercó a ti\n"
+"de repente!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} cheeks are becoming\n"
 "rosy!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} cheeks are becoming\n"
+"rosy!"
+msgstr ""
+"¡A {STR_VAR_1} se le sonrojan\n"
+"las mejillas!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34309,11 +35051,31 @@ msgid ""
 "you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Woah! {STR_VAR_1} suddenly hugged\n"
+"you!"
+msgstr ""
+"¡Uy! ¡{STR_VAR_1} te abrazó\n"
+"de repente!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Woah! {STR_VAR_1} is suddenly\n"
 "playful!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Woah! {STR_VAR_1} is suddenly\n"
+"playful!"
+msgstr ""
+"¡Uy! ¡{STR_VAR_1} se puso\n"
+"juguetón de repente!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34321,13 +35083,37 @@ msgid ""
 "legs!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is rubbing against your\n"
+"legs!"
+msgstr ""
+"¡{STR_VAR_1} se frota contra\n"
+"tus piernas!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} blushes."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} blushes."
+msgstr "{STR_VAR_1} se sonroja."
+
 #: src/data/text/follower_messages.h
 msgid "Ah! {STR_VAR_1} cuddles you!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "Ah! {STR_VAR_1} cuddles you!"
+msgstr ""
+"¡Ah! ¡{STR_VAR_1} se acurruca\n"
+"contigo!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34335,9 +35121,25 @@ msgid ""
 "adoration!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is regarding you with\n"
+"adoration!"
+msgstr ""
+"¡{STR_VAR_1} te mira con\n"
+"adoración!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} got closer to you."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} got closer to you."
+msgstr "{STR_VAR_1} se acercó a ti."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34345,15 +35147,41 @@ msgid ""
 "feet."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is keeping close to your\n"
+"feet."
+msgstr ""
+"{STR_VAR_1} no se separa de\n"
+"tus pies."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is in danger of falling\n"
 "over!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is in danger of falling\n"
+"over!"
+msgstr ""
+"¡{STR_VAR_1} está a punto de\n"
+"caerse!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} bumped into you!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} bumped into you!"
+msgstr "¡{STR_VAR_1} chocó contigo!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34361,11 +35189,31 @@ msgid ""
 "to its own name yet."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} doesn't seem to be used\n"
+"to its own name yet."
+msgstr ""
+"Parece que {STR_VAR_1} aún no se\n"
+"acostumbra a su nombre."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON stumbled and nearly\n"
 "fell!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON stumbled and nearly\n"
+"fell!"
+msgstr ""
+"¡Tu POKéMON tropezó y casi\n"
+"se cae!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34373,9 +35221,25 @@ msgid ""
 "howling!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} feels something and is\n"
+"howling!"
+msgstr ""
+"¡{STR_VAR_1} siente algo y\n"
+"está aullando!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} seems refreshed!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} seems refreshed!"
+msgstr "¡{STR_VAR_1} se ve renovado!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34383,9 +35247,27 @@ msgid ""
 "and started barking!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} suddenly turned around\n"
+"and started barking!"
+msgstr ""
+"¡{STR_VAR_1} se dio la vuelta y\n"
+"empezó a ladrar!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} suddenly turned around!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} suddenly turned around!"
+msgstr ""
+"¡{STR_VAR_1} se dio la vuelta\n"
+"de repente!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34393,15 +35275,41 @@ msgid ""
 "suddenly spoke to it!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON was surprised that you\n"
+"suddenly spoke to it!"
+msgstr ""
+"¡A tu POKéMON le sorprendió que\n"
+"le hablaras de repente!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Sniff sniff, something smells really\n"
 "good!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Sniff sniff, something smells really\n"
+"good!"
+msgstr ""
+"Snif, snif… ¡Algo huele\n"
+"muy rico!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} feels refreshed."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} feels refreshed."
+msgstr "{STR_VAR_1} se siente renovado."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34409,11 +35317,31 @@ msgid ""
 "about to fall over."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is wobbling and seems\n"
+"about to fall over."
+msgstr ""
+"{STR_VAR_1} se tambalea y parece\n"
+"a punto de caerse."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is in danger of falling\n"
 "over."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is in danger of falling\n"
+"over."
+msgstr ""
+"{STR_VAR_1} está a punto de\n"
+"caerse."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34421,11 +35349,29 @@ msgid ""
 "cautiously."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is walking along\n"
+"cautiously."
+msgstr "{STR_VAR_1} camina con cuidado."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is getting tense with\n"
 "nervous energy."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is getting tense with\n"
+"nervous energy."
+msgstr ""
+"{STR_VAR_1} se está poniendo\n"
+"tenso por los nervios."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34433,11 +35379,31 @@ msgid ""
 "and was surprised!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} sensed something strange\n"
+"and was surprised!"
+msgstr ""
+"¡{STR_VAR_1} sintió algo extraño\n"
+"y se sobresaltó!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is scared and snuggled\n"
 "up to you!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is scared and snuggled\n"
+"up to you!"
+msgstr ""
+"¡{STR_VAR_1} tiene miedo y se\n"
+"pegó a ti!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34445,11 +35411,31 @@ msgid ""
 "presence…"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is feeling an unusual\n"
+"presence…"
+msgstr ""
+"{STR_VAR_1} percibe una presencia\n"
+"extraña…"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} seems to be very\n"
 "surprised that it is raining!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be very\n"
+"surprised that it is raining!"
+msgstr ""
+"¡{STR_VAR_1} parece muy\n"
+"sorprendido de que llueva!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34457,11 +35443,31 @@ msgid ""
 "restlessly for something."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON is looking around\n"
+"restlessly for something."
+msgstr ""
+"Tu POKéMON busca algo a su\n"
+"alrededor, inquieto."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON wasn't watching where\n"
 "it was going and ran into you!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON wasn't watching where\n"
+"it was going and ran into you!"
+msgstr ""
+"¡Tu POKéMON no veía por dónde\n"
+"iba y chocó contigo!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34469,11 +35475,31 @@ msgid ""
 "nearby?"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Sniff, sniff! Is there something\n"
+"nearby?"
+msgstr ""
+"Snif, snif… ¿Habrá algo\n"
+"por aquí?"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is rolling a pebble\n"
 "around playfully."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is rolling a pebble\n"
+"around playfully."
+msgstr ""
+"{STR_VAR_1} juega a rodar una\n"
+"piedrita."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34481,9 +35507,25 @@ msgid ""
 "searching for something."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is wandering around and\n"
+"searching for something."
+msgstr ""
+"{STR_VAR_1} da vueltas buscando\n"
+"algo."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is sniffing at you."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is sniffing at you."
+msgstr "{STR_VAR_1} te está olfateando."
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34491,11 +35533,31 @@ msgid ""
 "hesitant…"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to be a little\n"
+"hesitant…"
+msgstr ""
+"{STR_VAR_1} parece un poco\n"
+"indeciso…"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is showing off its\n"
 "agility!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is showing off its\n"
+"agility!"
+msgstr ""
+"¡{STR_VAR_1} presume su\n"
+"agilidad!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34503,11 +35565,31 @@ msgid ""
 "happily!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is moving around\n"
+"happily!"
+msgstr ""
+"¡{STR_VAR_1} se mueve muy\n"
+"contento!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Woah! {STR_VAR_1} suddenly started\n"
 "dancing in happiness!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Woah! {STR_VAR_1} suddenly started\n"
+"dancing in happiness!"
+msgstr ""
+"¡Uy! ¡{STR_VAR_1} se puso a bailar\n"
+"de alegría!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34515,23 +35597,63 @@ msgid ""
 "with you!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is steadily keeping up\n"
+"with you!"
+msgstr ""
+"¡{STR_VAR_1} te sigue el paso\n"
+"sin problemas!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} seems to want to play\n"
 "with you."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} seems to want to play\n"
+"with you."
+msgstr ""
+"Parece que {STR_VAR_1} quiere\n"
+"jugar contigo."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is happy skipping about."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is happy skipping about."
+msgstr "{STR_VAR_1} va dando saltitos feliz."
 
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is singing and humming."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is singing and humming."
+msgstr "{STR_VAR_1} canta y tararea."
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is nipping at your feet!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is nipping at your feet!"
+msgstr ""
+"¡{STR_VAR_1} te mordisquea\n"
+"los pies!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34539,11 +35661,31 @@ msgid ""
 "at you."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} turns around and looks\n"
+"at you."
+msgstr ""
+"{STR_VAR_1} se da la vuelta y\n"
+"te mira."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is working hard to show\n"
 "off its mighty power!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is working hard to show\n"
+"off its mighty power!"
+msgstr ""
+"¡{STR_VAR_1} se esfuerza por lucir\n"
+"su gran poder!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34551,9 +35693,25 @@ msgid ""
 "happiness!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Whoa! {STR_VAR_1} suddenly danced in\n"
+"happiness!"
+msgstr ""
+"¡Uy! ¡{STR_VAR_1} bailó de\n"
+"alegría de repente!"
+
 #: src/data/text/follower_messages.h
 msgid "{STR_VAR_1} is cheerful!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid "{STR_VAR_1} is cheerful!"
+msgstr "¡{STR_VAR_1} está muy alegre!"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34561,11 +35719,31 @@ msgid ""
 "carefree way!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is jumping around in a\n"
+"carefree way!"
+msgstr ""
+"¡{STR_VAR_1} salta por todas\n"
+"partes sin preocupaciones!"
+
 #: src/data/text/follower_messages.h
 msgid ""
 "Your POKéMON seems to be smelling a\n"
 "nostalgically familiar scent…"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"Your POKéMON seems to be smelling a\n"
+"nostalgically familiar scent…"
+msgstr ""
+"Tu POKéMON parece oler un aroma\n"
+"familiar que le trae recuerdos…"
 
 #: src/data/text/follower_messages.h
 msgid ""
@@ -34573,11 +35751,31 @@ msgid ""
 "rain."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is very happy about the\n"
+"rain."
+msgstr ""
+"{STR_VAR_1} está muy feliz con\n"
+"la lluvia."
+
 #: src/data/text/follower_messages.h
 msgid ""
 "{STR_VAR_1} is shivering with the\n"
 "effects of being poisoned."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/data/text/follower_messages.h
+msgctxt "src/data/text/follower_messages.h"
+msgid ""
+"{STR_VAR_1} is shivering with the\n"
+"effects of being poisoned."
+msgstr ""
+"{STR_VAR_1} tiembla por los\n"
+"efectos del veneno."
 
 #: src/data/text/move_names.h
 msgid "-$$$$$$"
@@ -36445,7 +37643,7 @@ msgstr "RETRIBUCIÓN"
 #: src/strings.c
 msgctxt "src/strings.c"
 msgid "RETURN"
-msgstr "VOLVER"
+msgstr "RETIRAR"
 
 #: src/data/text/move_names.h
 msgid "PRESENT"
@@ -45303,13 +46501,31 @@ msgstr ""
 msgid "{STR_VAR_1} danced happily."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} danced happily."
+msgstr "{STR_VAR_1} bailó muy feliz."
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} danced beautifully."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} danced beautifully."
+msgstr "{STR_VAR_1} bailó de maravilla."
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} emitted fire and shouted."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} emitted fire and shouted."
+msgstr "{STR_VAR_1} lanzó fuego y gritó."
 
 #: src/follower_helper.c
 msgid ""
@@ -45317,9 +46533,25 @@ msgid ""
 "fire!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is vigorously producing\n"
+"fire!"
+msgstr ""
+"¡{STR_VAR_1} produce fuego con\n"
+"todas sus fuerzas!"
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} spat fire!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} spat fire!"
+msgstr "¡{STR_VAR_1} escupió fuego!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45327,11 +46559,31 @@ msgid ""
 "fire!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is vigorously breathing\n"
+"fire!"
+msgstr ""
+"¡{STR_VAR_1} echa fuego con\n"
+"todas sus fuerzas!"
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is staring straight at\n"
 "the POKéMON LEAGUE."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is staring straight at\n"
+"the POKéMON LEAGUE."
+msgstr ""
+"{STR_VAR_1} mira fijamente hacia\n"
+"la LIGA POKéMON."
 
 #: src/follower_helper.c
 msgid ""
@@ -45339,9 +46591,25 @@ msgid ""
 "the mountain peak."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON is staring intently at\n"
+"the mountain peak."
+msgstr ""
+"Tu POKéMON mira fijamente la\n"
+"cima de la montaña."
+
 #: src/follower_helper.c
 msgid "Sniff sniff, something smells good!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "Sniff sniff, something smells good!"
+msgstr "Snif, snif… ¡Algo huele rico!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45349,11 +46617,31 @@ msgid ""
 "shelves restlessly."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON is surveying the\n"
+"shelves restlessly."
+msgstr ""
+"Tu POKéMON revisa los estantes,\n"
+"inquieto."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is staring intently at\n"
 "the shelves."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is staring intently at\n"
+"the shelves."
+msgstr ""
+"{STR_VAR_1} mira fijamente los\n"
+"estantes."
 
 #: src/follower_helper.c
 msgid ""
@@ -45361,11 +46649,31 @@ msgid ""
 "the bicycles."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems very interested in\n"
+"the bicycles."
+msgstr ""
+"{STR_VAR_1} parece muy interesado\n"
+"en las bicicletas."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} seems to want to touch\n"
 "the machines!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems to want to touch\n"
+"the machines!"
+msgstr ""
+"¡Parece que {STR_VAR_1} quiere\n"
+"tocar las máquinas!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45373,11 +46681,31 @@ msgid ""
 "sound of the machines."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is listening to the\n"
+"sound of the machines."
+msgstr ""
+"{STR_VAR_1} escucha el sonido de\n"
+"las máquinas."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is swaying with the\n"
 "boat!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is swaying with the\n"
+"boat!"
+msgstr ""
+"¡{STR_VAR_1} se balancea con\n"
+"el barco!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45385,11 +46713,31 @@ msgid ""
 "the rolling of the ship."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is dancing along with\n"
+"the rolling of the ship."
+msgstr ""
+"{STR_VAR_1} baila al ritmo del\n"
+"vaivén del barco."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} doesn't want to get off\n"
 "the boat yet!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} doesn't want to get off\n"
+"the boat yet!"
+msgstr ""
+"¡{STR_VAR_1} todavía no quiere\n"
+"bajarse del barco!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45397,11 +46745,31 @@ msgid ""
 "water!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Waah! Your POKéMON suddenly splashed\n"
+"water!"
+msgstr ""
+"¡Uy! ¡Tu POKéMON salpicó agua\n"
+"de repente!"
+
 #: src/follower_helper.c
 msgid ""
 "Your POKéMON is blowing sand in the\n"
 "air!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON is blowing sand in the\n"
+"air!"
+msgstr ""
+"¡Tu POKéMON está levantando\n"
+"arena!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45409,11 +46777,31 @@ msgid ""
 "your footprints!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON is happily looking at\n"
+"your footprints!"
+msgstr ""
+"¡Tu POKéMON mira tus huellas\n"
+"muy contento!"
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is playing around,\n"
 "plucking bits of grass."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is playing around,\n"
+"plucking bits of grass."
+msgstr ""
+"{STR_VAR_1} juega arrancando\n"
+"pedacitos de hierba."
 
 #: src/follower_helper.c
 msgid ""
@@ -45421,15 +46809,41 @@ msgid ""
 "touch claustrophobic."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is feeling nervous and a\n"
+"touch claustrophobic."
+msgstr ""
+"{STR_VAR_1} está nervioso y\n"
+"un poco claustrofóbico."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is cautious about the\n"
 "confined area!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is cautious about the\n"
+"confined area!"
+msgstr ""
+"¡{STR_VAR_1} se siente incómodo\n"
+"en este espacio cerrado!"
+
 #: src/follower_helper.c
 msgid "A cold wind suddenly blew by!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "A cold wind suddenly blew by!"
+msgstr "¡De repente sopló un viento helado!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45437,11 +46851,31 @@ msgid ""
 "over!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON almost slipped and fell\n"
+"over!"
+msgstr ""
+"¡Tu POKéMON casi se resbala y\n"
+"se cae!"
+
 #: src/follower_helper.c
 msgid ""
 "Your POKéMON seems surprised to\n"
 "touch ice."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON seems surprised to\n"
+"touch ice."
+msgstr ""
+"Tu POKéMON se sorprendió al\n"
+"tocar el hielo."
 
 #: src/follower_helper.c
 msgid ""
@@ -45449,25 +46883,65 @@ msgid ""
 "its face!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON has a flower petal on\n"
+"its face!"
+msgstr ""
+"¡Tu POKéMON tiene un pétalo\n"
+"en la cara!"
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} is growling softly."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} is growling softly."
+msgstr "{STR_VAR_1} gruñe suavemente."
 
 #: src/follower_helper.c
 msgid "{STR_VAR_1} is trembling with fear."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} is trembling with fear."
+msgstr "{STR_VAR_1} tiembla de miedo."
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} seems somehow sad…"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} seems somehow sad…"
+msgstr "{STR_VAR_1} parece algo triste…"
 
 #: src/follower_helper.c
 msgid "{STR_VAR_1} seems very cold."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} seems very cold."
+msgstr "{STR_VAR_1} parece tener mucho frío."
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} is staring at the sea."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} is staring at the sea."
+msgstr "{STR_VAR_1} está mirando el mar."
 
 #: src/follower_helper.c
 msgid ""
@@ -45475,11 +46949,31 @@ msgid ""
 "the sea!"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"Your POKéMON is staring intently at\n"
+"the sea!"
+msgstr ""
+"¡Tu POKéMON mira fijamente\n"
+"el mar!"
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is looking at the\n"
 "surging sea."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is looking at the\n"
+"surging sea."
+msgstr ""
+"{STR_VAR_1} mira las olas\n"
+"del mar."
 
 #: src/follower_helper.c
 msgid ""
@@ -45487,11 +46981,31 @@ msgid ""
 "sound of the waterfall."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is listening to the\n"
+"sound of the waterfall."
+msgstr ""
+"{STR_VAR_1} escucha el sonido de\n"
+"la cascada."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} seems to be happy about\n"
 "the rain!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems to be happy about\n"
+"the rain!"
+msgstr ""
+"¡{STR_VAR_1} parece feliz con\n"
+"la lluvia!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45499,23 +47013,63 @@ msgid ""
 "reflection in the water."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is staring at its\n"
+"reflection in the water."
+msgstr ""
+"{STR_VAR_1} mira su reflejo en\n"
+"el agua."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} seems to relax as it\n"
 "hears the sound of rustling leaves…"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems to relax as it\n"
+"hears the sound of rustling leaves…"
+msgstr ""
+"{STR_VAR_1} se relaja al oír el\n"
+"susurro de las hojas…"
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1} is gnawing at the ice."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} is gnawing at the ice."
+msgstr "{STR_VAR_1} mordisquea el hielo."
 
 #: src/follower_helper.c
 msgid "{STR_VAR_1} is touching the ice."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1} is touching the ice."
+msgstr "{STR_VAR_1} está tocando el hielo."
+
 #: src/follower_helper.c
 msgid "{STR_VAR_1}'s burn looks painful!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid "{STR_VAR_1}'s burn looks painful!"
+msgstr ""
+"¡La quemadura de {STR_VAR_1}\n"
+"se ve dolorosa!"
 
 #: src/follower_helper.c
 msgid ""
@@ -45523,11 +47077,31 @@ msgid ""
 "eerie atmosphere."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems to be enjoying the\n"
+"eerie atmosphere."
+msgstr ""
+"{STR_VAR_1} parece disfrutar del\n"
+"ambiente tenebroso."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is sniffing the dusty\n"
 "old papers on the floor."
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is sniffing the dusty\n"
+"old papers on the floor."
+msgstr ""
+"{STR_VAR_1} olfatea los papeles\n"
+"viejos y polvorientos del suelo."
 
 #: src/follower_helper.c
 msgid ""
@@ -45535,17 +47109,47 @@ msgid ""
 "place fondly."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} seems to remember this\n"
+"place fondly."
+msgstr ""
+"{STR_VAR_1} parece recordar este\n"
+"lugar con cariño."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is listening to the\n"
 "echoes in the cave."
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is listening to the\n"
+"echoes in the cave."
+msgstr ""
+"{STR_VAR_1} escucha el eco de\n"
+"la cueva."
+
 #: src/follower_helper.c
 msgid ""
 "{STR_VAR_1} is pumped up and ready\n"
 "for a challenge!"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/follower_helper.c
+msgctxt "src/follower_helper.c"
+msgid ""
+"{STR_VAR_1} is pumped up and ready\n"
+"for a challenge!"
+msgstr ""
+"¡{STR_VAR_1} está animado y listo\n"
+"para un desafío!"
 
 #: src/hall_of_fame.c
 msgid "          "
@@ -51882,6 +53486,12 @@ msgstr "{PKMN} seleccionado."
 msgid "FOLLOWER"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "FOLLOWER"
+msgstr "ACOMPAÑAR"
+
 # LATAM v4.0
 #: src/strings.c
 msgid "SET"
@@ -51891,11 +53501,27 @@ msgstr "MANTENER"
 msgid "UNSET"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid "UNSET"
+msgstr "QUITAR"
+
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} returned to its\n"
 "POKé BALL.{PAUSE_UNTIL_PRESS}"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"{STR_VAR_1} returned to its\n"
+"POKé BALL.{PAUSE_UNTIL_PRESS}"
+msgstr ""
+"{STR_VAR_1} regresó a su\n"
+"POKé BALL.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid ""
@@ -51903,17 +53529,47 @@ msgid ""
 "from now on!{PAUSE_UNTIL_PRESS}"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"{STR_VAR_1} will follow you\n"
+"from now on!{PAUSE_UNTIL_PRESS}"
+msgstr ""
+"¡{STR_VAR_1} te acompañará\n"
+"a partir de ahora!{PAUSE_UNTIL_PRESS}"
+
 #: src/strings.c
 msgid ""
 "{STR_VAR_1} is no longer your\n"
 "preferred follower.{PAUSE_UNTIL_PRESS}"
 msgstr ""
 
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"{STR_VAR_1} is no longer your\n"
+"preferred follower.{PAUSE_UNTIL_PRESS}"
+msgstr ""
+"{STR_VAR_1} ya no es tu\n"
+"acompañante preferido.{PAUSE_UNTIL_PRESS}"
+
 #: src/strings.c
 msgid ""
 "A fainted {PKMN} can't\n"
 "follow you!{PAUSE_UNTIL_PRESS}"
 msgstr ""
+
+# Acompañantes (traducción propia)
+#: src/strings.c
+msgctxt "src/strings.c"
+msgid ""
+"A fainted {PKMN} can't\n"
+"follow you!{PAUSE_UNTIL_PRESS}"
+msgstr ""
+"¡Un {PKMN} debilitado no\n"
+"puede acompañarte!{PAUSE_UNTIL_PRESS}"
 
 # LATAM v4.0
 #: src/strings.c

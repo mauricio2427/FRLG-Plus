@@ -38,8 +38,13 @@ EventScript_FollowerGenericSkipFace::
 	return
 
 Text_FollowerLovesYou:
+.ifdef SPANISH
+	.string "¡{STR_VAR_1} te mira con\n"
+	.string "adoración!$"
+.else
 	.string "{STR_VAR_1} is regarding you with\n"
 	.string "adoration!$"
+.endif
 
 @ Reactions
 
