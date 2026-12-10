@@ -64730,8 +64730,8 @@ msgid ""
 "Waiting for the other TRAINER to\n"
 "finish reading your TRAINER CARD."
 msgstr ""
-"Waiting for the other TRAINER to\n"
-"finish reading your TRAINER CARD."
+"Esperando a que el otro ENTRENADOR\n"
+"termine de leer tu FICHA."
 
 # LATAM v4.0
 #: src/strings.c
@@ -65537,8 +65537,8 @@ msgid ""
 "is {STR_VAR_2}.\p"
 msgstr ""
 "{PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}Conseguiste {STR_VAR_1} unidades de\n"
-"suave POLVO BAYA.{RESUME_MUSIC}\p"
-"Tu total de POLVO BAYA es\n"
+"suave POLVO de BAYA.{RESUME_MUSIC}\p"
+"Tu total de POLVO de BAYA es\n"
 "de {STR_VAR_2}.\p"
 
 # LATAM v4.0
@@ -67405,8 +67405,8 @@ msgid ""
 "A variety of events will be imported\n"
 "over Wireless Communication."
 msgstr ""
-"A variety of events will be imported\n"
-"over Wireless Communication."
+"Se importarán diversos eventos por\n"
+"Comunicación Inalámbrica."
 
 # LATAM v4.0
 #: src/strings.c
@@ -67414,18 +67414,18 @@ msgid ""
 "Read the WONDER CARDS in your\n"
 "possession."
 msgstr ""
-"Read the WONDER CARDS in your\n"
-"possession."
+"Lee las TARJETAS MISTERIOSAS\n"
+"que tienes."
 
 # LATAM v4.0
 #: src/strings.c
 msgid "Read the NEWS that arrived."
-msgstr "Read the NEWS that arrived."
+msgstr "Lee las NOTICIAS que llegaron."
 
 # LATAM v4.0
 #: src/strings.c
 msgid "Return to the title screen."
-msgstr "Return to the title screen."
+msgstr "Vuelve a la pantalla de título."
 
 # LATAM v4.0
 #: src/strings.c
@@ -67469,8 +67469,8 @@ msgid ""
 "Link standby...\n"
 "... ... B Button: Cancel"
 msgstr ""
-"Link standby...\n"
-"... ... B Button: Cancel"
+"Esperando conexión...\n"
+"... ... Botón B: cancelar"
 
 # LATAM v4.0
 #: src/strings.c
@@ -68705,7 +68705,7 @@ msgstr "{ID}"
 
 #: src/union_room_message.c
 msgid "Please start over from the beginning."
-msgstr ""
+msgstr "Vuelve a empezar desde el principio."
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68736,6 +68736,8 @@ msgid ""
 "{STR_VAR_1}! Awaiting link!\n"
 "Press START when everyone's ready."
 msgstr ""
+"¡{STR_VAR_1}! ¡Esperando conexión!\n"
+"Pulsa START cuando estén todos."
 
 #: src/union_room_message.c
 msgid "シングルバトルを かいさいする"
@@ -68878,6 +68880,8 @@ msgid ""
 "{STR_VAR_2} contacted you.\n"
 "Will you share {STR_VAR_1}?"
 msgstr ""
+"{STR_VAR_2} contactó contigo.\n"
+"¿Quieres compartir {STR_VAR_1}?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68893,12 +68897,16 @@ msgid ""
 "{STR_VAR_1}!\n"
 "Are these members OK?"
 msgstr ""
+"¡{STR_VAR_1}!\n"
+"¿Te parecen bien estos miembros?"
 
 #: src/union_room_message.c
 msgid ""
 "Cancel {STR_VAR_1} MODE\n"
 "with these members?"
 msgstr ""
+"¿Cancelar el MODO {STR_VAR_1}\n"
+"con estos miembros?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68923,6 +68931,8 @@ msgid ""
 "You can't transmit with a TRAINER\n"
 "who is too far away.\p"
 msgstr ""
+"No puedes conectarte con un\n"
+"ENTRENADOR que está muy lejos.\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68938,6 +68948,8 @@ msgid ""
 "The {STR_VAR_1} MODE with\n"
 "these members will be canceled.{PAUSE 90}"
 msgstr ""
+"Se cancelará el MODO {STR_VAR_1}\n"
+"con estos miembros.{PAUSE 90}"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -68982,17 +68994,19 @@ msgstr ""
 
 #: src/union_room_message.c
 msgid "Quit being a member?"
-msgstr ""
+msgstr "¿Dejar de ser miembro?"
 
 #: src/union_room_message.c
 msgid "You stopped being a member.\p"
-msgstr ""
+msgstr "Dejaste de ser miembro.\p"
 
 #: src/union_room_message.c
 msgid ""
 "The WIRELESS COMMUNICATION\n"
 "SYSTEM link has been established."
 msgstr ""
+"Se estableció la conexión\n"
+"inalámbrica."
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69018,6 +69032,8 @@ msgid ""
 "Do you want the {STR_VAR_2}\n"
 "MODE?"
 msgstr ""
+"¿Quieres el MODO\n"
+"{STR_VAR_2}?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69089,17 +69105,19 @@ msgstr ""
 
 #: src/union_room_message.c
 msgid "Want to do something?"
-msgstr ""
+msgstr "¿Quieres hacer algo?"
 
 #: src/union_room_message.c
 msgid "Would you like to do something?"
-msgstr ""
+msgstr "¿Te gustaría hacer algo?"
 
 #: src/union_room_message.c
 msgid ""
 "{STR_VAR_1}: What would you like to\n"
 "do now?"
 msgstr ""
+"{STR_VAR_1}: ¿Qué te gustaría\n"
+"hacer ahora?"
 
 #: src/union_room_message.c
 msgid "{STR_VAR_1}‘また なにかする？"
@@ -69148,6 +69166,10 @@ msgid ""
 "Would you like to show your\n"
 "TRAINER CARD?"
 msgstr ""
+"El otro ENTRENADOR te mostró\n"
+"su FICHA de ENTRENADOR.\p"
+"¿Quieres mostrarle tu\n"
+"FICHA de ENTRENADOR?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69182,6 +69204,12 @@ msgid ""
 "Will you accept this trade\n"
 "offer?"
 msgstr ""
+"Te ofrecen intercambiar tu\n"
+"{DYNAMIC 1} registrado de Nv. {DYNAMIC 0}\p"
+"por un {DYNAMIC 3}\n"
+"de Nv. {DYNAMIC 2}.\p"
+"¿Aceptas esta oferta de\n"
+"intercambio?"
 
 #: src/union_room_message.c
 msgid ""
@@ -69189,6 +69217,9 @@ msgid ""
 "registered EGG.\l"
 "Will you accept this trade offer?"
 msgstr ""
+"Te ofrecen intercambiar tu\n"
+"HUEVO registrado.\l"
+"¿Aceptas la oferta?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69197,7 +69228,7 @@ msgstr "Se ha interrumpido el chat.\p"
 
 #: src/union_room_message.c
 msgid "You declined the offer.\p"
-msgstr ""
+msgstr "Rechazaste la oferta.\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69484,18 +69515,24 @@ msgid ""
 "Whoa!\n"
 "I can tell you're pretty tough!\p"
 msgstr ""
+"¡Vaya!\n"
+"¡Se nota que eres muy fuerte!\p"
 
 #: src/union_room_message.c
 msgid ""
 "You used that move?\n"
 "That's good strategy!\p"
 msgstr ""
+"¿Usaste ese movimiento?\n"
+"¡Buena estrategia!\p"
 
 #: src/union_room_message.c
 msgid ""
 "Way to go!\n"
 "That was an eye-opener!\p"
 msgstr ""
+"¡Bien hecho!\n"
+"¡Eso fue toda una revelación!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69514,12 +69551,16 @@ msgid ""
 "That's it!\n"
 "This is the right move now!\p"
 msgstr ""
+"¡Eso es!\n"
+"¡Es el movimiento correcto!\p"
 
 #: src/union_room_message.c
 msgid ""
 "That's awesome!\n"
 "You can battle that way?\p"
 msgstr ""
+"¡Increíble!\n"
+"¿Se puede luchar así?\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69532,18 +69573,24 @@ msgid ""
 "Oh, I see!\n"
 "This is educational!\p"
 msgstr ""
+"¡Ah, ya veo!\n"
+"¡Qué instructivo!\p"
 
 #: src/union_room_message.c
 msgid ""
 "Don't say anything funny anymore!\n"
 "I'm sore from laughing!\p"
 msgstr ""
+"¡No digas más cosas graciosas!\n"
+"¡Me duele de tanto reír!\p"
 
 #: src/union_room_message.c
 msgid ""
 "Oh?\n"
 "Something like that happened.\p"
 msgstr ""
+"¿Oh?\n"
+"Así que pasó algo así.\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69556,18 +69603,24 @@ msgid ""
 "Is that right?\n"
 "I didn't know that.\p"
 msgstr ""
+"¿En serio?\n"
+"No lo sabía.\p"
 
 #: src/union_room_message.c
 msgid ""
 "Ahaha!\n"
 "What is that about?\p"
 msgstr ""
+"¡Jajaja!\n"
+"¿Y eso de qué va?\p"
 
 #: src/union_room_message.c
 msgid ""
 "Yes, that's exactly it!\n"
 "That's what I meant.\p"
 msgstr ""
+"¡Sí, exactamente!\n"
+"Eso es lo que quería decir.\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69580,22 +69633,28 @@ msgid ""
 "I'm just showing my TRAINER CARD\n"
 "as my way of greeting.\p"
 msgstr ""
+"Te muestro mi FICHA de ENTRENADOR\n"
+"como saludo.\p"
 
 #: src/union_room_message.c
 msgid "I hope I get to know you better!\p"
-msgstr ""
+msgstr "¡Espero que nos conozcamos mejor!\p"
 
 #: src/union_room_message.c
 msgid ""
 "We're showing each other our\n"
 "TRAINER CARDS to get acquainted.\p"
 msgstr ""
+"Nos mostramos nuestras FICHAS\n"
+"de ENTRENADOR para conocernos.\p"
 
 #: src/union_room_message.c
 msgid ""
 "Glad to meet you.\n"
 "Please don't be a stranger!\p"
 msgstr ""
+"Encantado de conocerte.\n"
+"¡No te olvides de mí!\p"
 
 #: src/union_room_message.c
 msgid ""
@@ -69721,6 +69780,8 @@ msgid ""
 "Cancel the registration of your\n"
 "EGG?"
 msgstr ""
+"¿Cancelar el registro de\n"
+"tu HUEVO?"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69794,6 +69855,8 @@ msgstr ""
 #: src/union_room_message.c
 msgid "Your trade offer was rejected.\p"
 msgstr ""
+"Rechazaron tu oferta de\n"
+"intercambio.\p"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69802,7 +69865,7 @@ msgstr "INTERCAMBIO DE HUEVO"
 
 #: src/union_room_message.c
 msgid "{DPAD_UPDOWN}CHOOSE  {A_BUTTON}JOIN  {B_BUTTON}CANCEL"
-msgstr ""
+msgstr "{DPAD_UPDOWN}ELEGIR  {A_BUTTON}UNIRSE  {B_BUTTON}SALIR"
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69814,36 +69877,48 @@ msgid ""
 "Please choose a TRAINER for\n"
 "a SINGLE BATTLE."
 msgstr ""
+"Elige un ENTRENADOR para un\n"
+"COMBATE INDIVIDUAL."
 
 #: src/union_room_message.c
 msgid ""
 "Please choose a TRAINER for\n"
 "a DOUBLE BATTLE."
 msgstr ""
+"Elige un ENTRENADOR para un\n"
+"COMBATE DOBLE."
 
 #: src/union_room_message.c
 msgid ""
 "Please choose the LEADER\n"
 "for a MULTI BATTLE."
 msgstr ""
+"Elige al LÍDER para un\n"
+"COMBATE MÚLTIPLE."
 
 #: src/union_room_message.c
 msgid ""
 "Please choose the TRAINER to\n"
 "trade with."
 msgstr ""
+"Elige al ENTRENADOR con\n"
+"quien quieres intercambiar."
 
 #: src/union_room_message.c
 msgid ""
 "Please choose the TRAINER who is\n"
 "sharing WONDER CARDS."
 msgstr ""
+"Elige al ENTRENADOR que comparte\n"
+"TARJETAS MISTERIOSAS."
 
 #: src/union_room_message.c
 msgid ""
 "Please choose the TRAINER who is\n"
 "sharing WONDER NEWS."
 msgstr ""
+"Elige al ENTRENADOR que comparte\n"
+"NOTICIAS MISTERIOSAS."
 
 #: src/union_room_message.c
 msgid ""
@@ -69856,12 +69931,16 @@ msgid ""
 "BERRY CRUSH!\n"
 "Please choose the LEADER."
 msgstr ""
+"¡MACHACABAYAS!\n"
+"Elige al LÍDER."
 
 #: src/union_room_message.c
 msgid ""
 "DODRIO BERRY-PICKING!\n"
 "Please choose the LEADER."
 msgstr ""
+"¡DODRIO VA POR BAYAS!\n"
+"Elige al LÍDER."
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69887,12 +69966,16 @@ msgid ""
 "{STR_VAR_1} has been asked to register\n"
 "you as a member. Please wait."
 msgstr ""
+"Se pidió a {STR_VAR_1} que te registre\n"
+"como miembro. Espera, por favor."
 
 #: src/union_room_message.c
 msgid ""
 "Awaiting a response from the\n"
 "WIRELESS COMMUNICATION SYSTEM."
 msgstr ""
+"Esperando respuesta del SISTEMA\n"
+"DE COMUNICACIÓN INALÁMBRICA."
 
 #: src/union_room_message.c
 msgid ""
@@ -69905,16 +69988,20 @@ msgid ""
 "No CARDS appear to be shared \n"
 "right now."
 msgstr ""
+"Parece que ahora nadie comparte\n"
+"TARJETAS."
 
 #: src/union_room_message.c
 msgid ""
 "No NEWS appears to be shared\n"
 "right now."
 msgstr ""
+"Parece que ahora nadie comparte\n"
+"NOTICIAS."
 
 #: src/union_room_message.c
 msgid "NAME{CLEAR_TO 0x3C}WANTED{CLEAR_TO 0x6E}OFFER{CLEAR_TO 0xC6}LV."
-msgstr ""
+msgstr "NOMBRE{CLEAR_TO 0x3C}BUSCA{CLEAR_TO 0x6E}OFRECE{CLEAR_TO 0xC6}NV."
 
 # LATAM v4.0
 #: src/union_room_message.c
@@ -69973,17 +70060,19 @@ msgstr ""
 
 #: src/union_room_message.c
 msgid "{DYNAMIC 1}: Glad to have met you!{PAUSE 60}"
-msgstr ""
+msgstr "{DYNAMIC 1}: ¡Un placer!{PAUSE 60}"
 
 #: src/union_room_message.c
 msgid "{DYNAMIC 1}: Glad to meet you!{PAUSE 60}"
-msgstr ""
+msgstr "{DYNAMIC 1}: ¡Encantado!{PAUSE 60}"
 
 #: src/union_room_message.c
 msgid ""
 "Finished checking {DYNAMIC 1}'s\n"
 "TRAINER CARD.{PAUSE 60}"
 msgstr ""
+"Terminaste de ver la FICHA de\n"
+"ENTRENADOR de {DYNAMIC 1}.{PAUSE 60}"
 
 # LATAM v4.0
 #: src/union_room_message.c
