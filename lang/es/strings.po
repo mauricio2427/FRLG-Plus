@@ -40496,215 +40496,215 @@ msgstr ""
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "LITTLEROOT TOWN"
-msgstr ""
+msgstr "RAÍZ CHICA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "OLDALE TOWN"
-msgstr ""
+msgstr "PUEBLO ESCASO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "DEWFORD TOWN"
-msgstr ""
+msgstr "PUEBLO AZULIZA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "LAVARIDGE TOWN"
-msgstr ""
+msgstr "PUEBLO LAVACALDA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "FALLARBOR TOWN"
-msgstr ""
+msgstr "PUEBLO PARDAL"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "VERDANTURF TOWN"
-msgstr ""
+msgstr "PUEBLO VERDEGAL"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "PACIFIDLOG TOWN"
-msgstr ""
+msgstr "PUEBLO OROMAR"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "PETALBURG CITY"
-msgstr ""
+msgstr "PETALBURGO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SLATEPORT CITY"
-msgstr ""
+msgstr "CIUDAD PORTUAL"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MAUVILLE CITY"
-msgstr ""
+msgstr "MALVAVILLA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "RUSTBORO CITY"
-msgstr ""
+msgstr "CIUDAD FÉRRICA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "FORTREE CITY"
-msgstr ""
+msgstr "CIUDAD ARBORADA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "LILYCOVE CITY"
-msgstr ""
+msgstr "CIUDAD CALAGUA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MOSSDEEP CITY"
-msgstr ""
+msgstr "CIUDAD ALGARIA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SOOTOPOLIS CITY"
-msgstr ""
+msgstr "ARRECÍPOLIS"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "EVER GRANDE CITY"
-msgstr ""
+msgstr "SIEMPREGRANDE"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 101"
-msgstr ""
+msgstr "RUTA 101"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 102"
-msgstr ""
+msgstr "RUTA 102"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 103"
-msgstr ""
+msgstr "RUTA 103"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 104"
-msgstr ""
+msgstr "RUTA 104"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 105"
-msgstr ""
+msgstr "RUTA 105"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 106"
-msgstr ""
+msgstr "RUTA 106"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 107"
-msgstr ""
+msgstr "RUTA 107"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 108"
-msgstr ""
+msgstr "RUTA 108"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 109"
-msgstr ""
+msgstr "RUTA 109"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 110"
-msgstr ""
+msgstr "RUTA 110"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 111"
-msgstr ""
+msgstr "RUTA 111"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 112"
-msgstr ""
+msgstr "RUTA 112"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 113"
-msgstr ""
+msgstr "RUTA 113"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 114"
-msgstr ""
+msgstr "RUTA 114"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 115"
-msgstr ""
+msgstr "RUTA 115"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 116"
-msgstr ""
+msgstr "RUTA 116"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 117"
-msgstr ""
+msgstr "RUTA 117"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 118"
-msgstr ""
+msgstr "RUTA 118"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 119"
-msgstr ""
+msgstr "RUTA 119"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 120"
-msgstr ""
+msgstr "RUTA 120"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 121"
-msgstr ""
+msgstr "RUTA 121"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 122"
-msgstr ""
+msgstr "RUTA 122"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 123"
-msgstr ""
+msgstr "RUTA 123"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 124"
-msgstr ""
+msgstr "RUTA 124"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 125"
-msgstr ""
+msgstr "RUTA 125"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 126"
-msgstr ""
+msgstr "RUTA 126"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 127"
-msgstr ""
+msgstr "RUTA 127"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 128"
-msgstr ""
+msgstr "RUTA 128"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 129"
-msgstr ""
+msgstr "RUTA 129"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 130"
-msgstr ""
+msgstr "RUTA 130"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 131"
-msgstr ""
+msgstr "RUTA 131"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 132"
-msgstr ""
+msgstr "RUTA 132"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 133"
-msgstr ""
+msgstr "RUTA 133"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ROUTE 134"
-msgstr ""
+msgstr "RUTA 134"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "UNDERWATER"
-msgstr ""
+msgstr "BAJO EL AGUA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "GRANITE CAVE"
-msgstr ""
+msgstr "CUEVA GRANITO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MT. CHIMNEY"
-msgstr ""
+msgstr "MONTE CHIMENEA"
 
 # LATAM v4.0
 #: src/data/region_map/region_map_entry_strings.h src/data/text/quest_log.h
@@ -40713,43 +40713,43 @@ msgstr "ZONA SAFARI"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "BATTLE FRONTIER"
-msgstr ""
+msgstr "FRONTERA BATALLA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "PETALBURG WOODS"
-msgstr ""
+msgstr "BOSQ. PETALBURGO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "RUSTURF TUNNEL"
-msgstr ""
+msgstr "TÚNEL FERREGAL"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ABANDONED SHIP"
-msgstr ""
+msgstr "NAO ABANDONADA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "NEW MAUVILLE"
-msgstr ""
+msgstr "MALVANOVA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "METEOR FALLS"
-msgstr ""
+msgstr "CASCADA METEORO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MT. PYRE"
-msgstr ""
+msgstr "MONTE PÍRICO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "HIDEOUT"
-msgstr ""
+msgstr "GUARIDA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SHOAL CAVE"
-msgstr ""
+msgstr "CUEVA CARDUMEN"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SEAFLOOR CAVERN"
-msgstr ""
+msgstr "CAVERNA ABISAL"
 
 # LATAM v4.0
 #: src/data/region_map/region_map_entry_strings.h src/data/text/quest_log.h
@@ -40758,55 +40758,55 @@ msgstr "RUTA VICTORIA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MIRAGE ISLAND"
-msgstr ""
+msgstr "ISLA ESPEJISMO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "CAVE OF ORIGIN"
-msgstr ""
+msgstr "CUEVA ANCESTRAL"
 
 #: src/data/region_map/region_map_entry_strings.h src/strings.c
 msgid "SOUTHERN ISLAND"
-msgstr ""
+msgstr "ISLA DEL SUR"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "FIERY PATH"
-msgstr ""
+msgstr "SENDERO ÍGNEO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "JAGGED PASS"
-msgstr ""
+msgstr "PASO ESCARPADO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SEALED CHAMBER"
-msgstr ""
+msgstr "CÁMARA SELLADA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SCORCHED SLAB"
-msgstr ""
+msgstr "GRUTA SOLAR"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ISLAND CAVE"
-msgstr ""
+msgstr "CUEVA INSULAR"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "DESERT RUINS"
-msgstr ""
+msgstr "RUINAS DESIERTO"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ANCIENT TOMB"
-msgstr ""
+msgstr "TUMBA ANTIGUA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "INSIDE OF TRUCK"
-msgstr ""
+msgstr "INTERIOR CAMIÓN"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "SKY PILLAR"
-msgstr ""
+msgstr "PILAR CELESTE"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "FERRY"
-msgstr ""
+msgstr "FERRY"
 
 # LATAM v4.0
 #: src/data/region_map/region_map_entry_strings.h
@@ -41325,39 +41325,39 @@ msgstr "CC AZULONA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "AQUA HIDEOUT"
-msgstr ""
+msgstr "GUARIDA AQUA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MAGMA HIDEOUT"
-msgstr ""
+msgstr "GUARIDA MAGMA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MIRAGE TOWER"
-msgstr ""
+msgstr "TORRE ESPEJISMO"
 
 #: src/data/region_map/region_map_entry_strings.h src/strings.c
 msgid "FARAWAY ISLAND"
-msgstr ""
+msgstr "ISLA SUPREMA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "ARTISAN CAVE"
-msgstr ""
+msgstr "CUEVA TALLER"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "MARINE CAVE"
-msgstr ""
+msgstr "CUEVA MARINA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "TERRA CAVE"
-msgstr ""
+msgstr "CUEVA TERRENA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "DESERT UNDERPASS"
-msgstr ""
+msgstr "GRUTA DESÉRTICA"
 
 #: src/data/region_map/region_map_entry_strings.h
 msgid "TRAINER HILL"
-msgstr ""
+msgstr "COLINA DESAFÍO"
 
 # LATAM v4.0
 #: src/data/text/abilities.h
@@ -61176,7 +61176,7 @@ msgstr "ÍNDICE DEL POKéDEX"
 
 #: src/strings.c
 msgid "{SELECT_BUTTON}LAST VIEWED {DPAD_UPDOWN}PICK {A_BUTTON}OK"
-msgstr ""
+msgstr "{SELECT_BUTTON}ÚLTIMO VISTO {DPAD_UPDOWN}SEL. {A_BUTTON}OK"
 
 # LATAM v4.0
 #: src/strings.c
@@ -61383,7 +61383,7 @@ msgstr "{NO}"
 
 #: src/strings.c
 msgid "PAGE"
-msgstr ""
+msgstr "PÁG."
 
 #: src/strings.c
 msgid "Welcome to the HALL OF FAME!"
@@ -61408,6 +61408,8 @@ msgid ""
 "LEAGUE CHAMPION!\n"
 "CONGRATULATIONS!"
 msgstr ""
+"¡CAMPEÓN DE LA LIGA!\n"
+"¡FELICITACIONES!"
 
 # LATAM v4.0
 #: src/strings.c
@@ -61805,7 +61807,7 @@ msgstr "Las CAJAS están llenas.{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid "POWDER QUANTITY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}"
-msgstr ""
+msgstr "POLVO de BAYA: {STR_VAR_1}{PAUSE_UNTIL_PRESS}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63120,15 +63122,15 @@ msgstr "LIMONADA{CLEAR_TO 0x57}{FONT_SMALL}350¥"
 
 #: src/strings.c
 msgid "{FONT_SMALL}  50 COINS{CLEAR_TO 0x45}¥1,000"
-msgstr ""
+msgstr "{FONT_SMALL}  50 FICHAS{CLEAR_TO 0x45}1.000¥"
 
 #: src/strings.c
 msgid "{FONT_SMALL} 500 COINS{CLEAR_TO 0x40}¥10,000"
-msgstr ""
+msgstr "{FONT_SMALL} 500 FICHAS{CLEAR_TO 0x40}10.000¥"
 
 #: src/strings.c
 msgid "{FONT_SMALL}1000 COINS{CLEAR_TO 0x40}¥20,000"
-msgstr ""
+msgstr "{FONT_SMALL}1000 FICHAS{CLEAR_TO 0x40}20.000¥"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63152,23 +63154,23 @@ msgstr "Izquierda"
 
 #: src/strings.c
 msgid "TM13{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS"
-msgstr ""
+msgstr "MT13{CLEAR_TO 0x43}{FONT_SMALL}4.000 FICHAS"
 
 #: src/strings.c
 msgid "TM23{CLEAR_TO 0x48}{FONT_SMALL}3,500 COINS"
-msgstr ""
+msgstr "MT23{CLEAR_TO 0x43}{FONT_SMALL}3.500 FICHAS"
 
 #: src/strings.c
 msgid "TM24{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS"
-msgstr ""
+msgstr "MT24{CLEAR_TO 0x43}{FONT_SMALL}4.000 FICHAS"
 
 #: src/strings.c
 msgid "TM30{CLEAR_TO 0x48}{FONT_SMALL}4,500 COINS"
-msgstr ""
+msgstr "MT30{CLEAR_TO 0x43}{FONT_SMALL}4.500 FICHAS"
 
 #: src/strings.c
 msgid "TM35{CLEAR_TO 0x48}{FONT_SMALL}4,000 COINS"
-msgstr ""
+msgstr "MT35{CLEAR_TO 0x43}{FONT_SMALL}4.000 FICHAS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63282,43 +63284,43 @@ msgstr "NO, GRACIAS."
 
 #: src/strings.c
 msgid "ABRA{CLEAR_TO 0x55}{FONT_SMALL} 180 COINS"
-msgstr ""
+msgstr "ABRA{CLEAR_TO 0x50}{FONT_SMALL} 180 FICHAS"
 
 #: src/strings.c
 msgid "CLEFAIRY{CLEAR_TO 0x55}{FONT_SMALL} 500 COINS"
-msgstr ""
+msgstr "CLEFAIRY{CLEAR_TO 0x50}{FONT_SMALL} 500 FICHAS"
 
 #: src/strings.c
 msgid "DRATINI{CLEAR_TO 0x4B}{FONT_SMALL} 2,800 COINS"
-msgstr ""
+msgstr "DRATINI{CLEAR_TO 0x46}{FONT_SMALL} 2.800 FICHAS"
 
 #: src/strings.c
 msgid "SCYTHER{CLEAR_TO 0x4B}{FONT_SMALL} 5,500 COINS"
-msgstr ""
+msgstr "SCYTHER{CLEAR_TO 0x46}{FONT_SMALL} 5.500 FICHAS"
 
 #: src/strings.c
 msgid "PORYGON{CLEAR_TO 0x4B}{FONT_SMALL} 9,999 COINS"
-msgstr ""
+msgstr "PORYGON{CLEAR_TO 0x46}{FONT_SMALL} 9.999 FICHAS"
 
 #: src/strings.c
 msgid "ABRA{CLEAR_TO 0x55}{FONT_SMALL} 120 COINS"
-msgstr ""
+msgstr "ABRA{CLEAR_TO 0x50}{FONT_SMALL} 120 FICHAS"
 
 #: src/strings.c
 msgid "CLEFAIRY{CLEAR_TO 0x55}{FONT_SMALL} 750 COINS"
-msgstr ""
+msgstr "CLEFAIRY{CLEAR_TO 0x50}{FONT_SMALL} 750 FICHAS"
 
 #: src/strings.c
 msgid "PINSIR{CLEAR_TO 0x4B}{FONT_SMALL} 2,500 COINS"
-msgstr ""
+msgstr "PINSIR{CLEAR_TO 0x46}{FONT_SMALL} 2.500 FICHAS"
 
 #: src/strings.c
 msgid "DRATINI{CLEAR_TO 0x4B}{FONT_SMALL} 4,600 COINS"
-msgstr ""
+msgstr "DRATINI{CLEAR_TO 0x46}{FONT_SMALL} 4.600 FICHAS"
 
 #: src/strings.c
 msgid "PORYGON{CLEAR_TO 0x4B}{FONT_SMALL} 6,500 COINS"
-msgstr ""
+msgstr "PORYGON{CLEAR_TO 0x46}{FONT_SMALL} 6.500 FICHAS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63392,23 +63394,23 @@ msgstr "ARCHI7"
 
 #: src/strings.c
 msgid "MIRACLE SEED{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS"
-msgstr ""
+msgstr "SEM. MILAGRO{CLEAR_TO 0x4B}{FONT_SMALL}1.000 FICHAS"
 
 #: src/strings.c
 msgid "CHARCOAL{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS"
-msgstr ""
+msgstr "CARBÓN{CLEAR_TO 0x4B}{FONT_SMALL}1.000 FICHAS"
 
 #: src/strings.c
 msgid "MYSTIC WATER{CLEAR_TO 0x50}{FONT_SMALL}1,000 COINS"
-msgstr ""
+msgstr "AGUA MÍSTICA{CLEAR_TO 0x4B}{FONT_SMALL}1.000 FICHAS"
 
 #: src/strings.c
 msgid "YELLOW FLUTE{CLEAR_TO 0x50}{FONT_SMALL}1,600 COINS"
-msgstr ""
+msgstr "FL. AMARILLA{CLEAR_TO 0x4B}{FONT_SMALL}1.600 FICHAS"
 
 #: src/strings.c
 msgid "SMOKE BALL{CLEAR_TO 0x5A}{FONT_SMALL}800 COINS"
-msgstr ""
+msgstr "BOLA HUMO{CLEAR_TO 0x55}{FONT_SMALL}800 FICHAS"
 
 # LATAM v4.0
 #: src/strings.c
@@ -63842,7 +63844,7 @@ msgstr "ESTRELLAS"
 
 #: src/strings.c
 msgid "POKéCENTER"
-msgstr ""
+msgstr "CENTRO {PKMN}"
 
 # LATAM v4.0
 #: src/strings.c
@@ -65229,6 +65231,8 @@ msgid ""
 "SAVING‥\n"
 "DON'T TURN OFF THE POWER."
 msgstr ""
+"GUARDANDO‥\n"
+"NO APAGUES LA CONSOLA."
 
 #: src/strings.c
 msgid "{DYNAMIC 0x00} saved the game."
@@ -65282,7 +65286,7 @@ msgstr ""
 
 #: src/strings.c
 msgid "PLAYER: {DYNAMIC 0x00}"
-msgstr ""
+msgstr "JUGADOR: {DYNAMIC 0x00}"
 
 #: src/strings.c
 msgid ""
@@ -68124,31 +68128,31 @@ msgstr ""
 
 #: src/strings.c
 msgid "{FONT_SMALL}BLUE FLUTE{CLEAR_TO 0x40} 250"
-msgstr ""
+msgstr "{FONT_SMALL}FLAUTA AZUL{CLEAR_TO 0x40} 250"
 
 #: src/strings.c
 msgid "{FONT_SMALL}YELLOW FLUTE{CLEAR_TO 0x40} 500"
-msgstr ""
+msgstr "{FONT_SMALL}FL. AMARILLA{CLEAR_TO 0x40} 500"
 
 #: src/strings.c
 msgid "{FONT_SMALL}RED FLUTE{CLEAR_TO 0x40} 500"
-msgstr ""
+msgstr "{FONT_SMALL}FLAUTA ROJA{CLEAR_TO 0x40} 500"
 
 #: src/strings.c
 msgid "{FONT_SMALL}WHITE FLUTE{CLEAR_TO 0x40}1000"
-msgstr ""
+msgstr "{FONT_SMALL}FL. BLANCA{CLEAR_TO 0x40}1000"
 
 #: src/strings.c
 msgid "{FONT_SMALL}BLACK FLUTE{CLEAR_TO 0x40}1000"
-msgstr ""
+msgstr "{FONT_SMALL}FLAUTA NEGRA{CLEAR_TO 0x40}1000"
 
 #: src/strings.c
 msgid "ASH QUANTITY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}"
-msgstr ""
+msgstr "HOLLÍN: {STR_VAR_1}{PAUSE_UNTIL_PRESS}"
 
 #: src/strings.c
 msgid "{FONT_SMALL}EXIT"
-msgstr ""
+msgstr "{FONT_SMALL}SALIR"
 
 #: src/strings.c
 msgid "BATTLE FACTORY"
@@ -70109,6 +70113,10 @@ msgid ""
 "“{DYNAMIC 4} {DYNAMIC 5}\n"
 "{DYNAMIC 6} {DYNAMIC 7}”\p"
 msgstr ""
+"COMBATES: {DYNAMIC 0} VICT.  {DYNAMIC 2} DERR.\n"
+"INTERCAMBIOS: {DYNAMIC 3}\p"
+"“{DYNAMIC 4} {DYNAMIC 5}\n"
+"{DYNAMIC 6} {DYNAMIC 7}”\p"
 
 #: src/union_room_message.c
 msgid "{DYNAMIC 1}: Glad to have met you!{PAUSE 60}"

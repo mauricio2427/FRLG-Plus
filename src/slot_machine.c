@@ -751,7 +751,11 @@ bool8 (*const sSlotMachineSetupTasks[])(u8 *, struct SlotMachineSetupTaskData *)
 };
 
 static const u16 sBg_Pal_FR[][16]             = INCBIN_U16("graphics/slot_machine/firered/bg.gbapal");
+#ifdef SPANISH
+static const u32 sBg_Tiles_FR[]               = INCBIN_U32("graphics/slot_machine/firered/bg_es.4bpp.lz");
+#else
 static const u32 sBg_Tiles_FR[]               = INCBIN_U32("graphics/slot_machine/firered/bg.4bpp.lz");
+#endif
 static const u32 sBg_Tilemap_FR[]             = INCBIN_U32("graphics/slot_machine/firered/bg.bin.lz");
 static const u16 sBgPal_MatchLines_FR[]       = INCBIN_U16("graphics/slot_machine/firered/match_lines.gbapal");
 static const u16 sBgPal_PayoutLight_FR[][16]  = INCBIN_U16("graphics/slot_machine/firered/payout_lights.gbapal");
