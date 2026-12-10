@@ -1,20 +1,17 @@
-@ TODO: sin traducir
 VSSeeker_Text_BatteryNotChargedNeedXSteps::
-	.string "The battery isn't charged enough.\p"
-	.string "No. of steps required to fully\n"
-	.string "charge the battery: {STR_VAR_1}{PAUSE_UNTIL_PRESS}$"
+	.string "La batería no está cargada del todo.\p"
+	.string "Pasos necesarios para cargar\n"
+	.string "la batería: {STR_VAR_1}{PAUSE_UNTIL_PRESS}$"
 
-@ TODO: sin traducir
 VSSeeker_Text_NoTrainersWithinRange::
-	.string "There are no TRAINERS within range\n"
-	.string "who can battle…\p"
-	.string "The VS SEEKER was turned off.{PAUSE_UNTIL_PRESS}$"
+	.string "No hay ENTRENADORES cerca que\n"
+	.string "quieran luchar…\p"
+	.string "Se apagó el BUSCAPELEA.{PAUSE_UNTIL_PRESS}$"
 
-@ TODO: sin traducir
 VSSeeker_Text_TrainersNotReady::
-	.string "The other TRAINERS don't appear\n"
-	.string "to be ready for battle.\p"
-	.string "Let's wait till later.{PAUSE_UNTIL_PRESS}$"
+	.string "Parece que los otros ENTRENADORES\n"
+	.string "no están listos para luchar.\p"
+	.string "Esperemos un poco.{PAUSE_UNTIL_PRESS}$"
 
 Route3_Text_ColtonRematchIntro::
 	.string "¡Nos vimos en el BOSQUE VERDE!$"
@@ -107,10 +104,9 @@ Route8_Text_MeganRematchIntro::
 	.string "tonta, pero ¡lo importante es que\l"
 	.string "yo quiero luchar!$"
 
-@ TODO: sin traducir
 Route8_Text_RichRematchIntro::
-	.string "I'm a rambling, gambling dude!\n"
-	.string "I'm on a winning streak!$"
+	.string "¡Soy un jugador errante!\n"
+	.string "¡Y estoy en racha!$"
 
 Route8_Text_JuliaRematchIntro::
 	.string "¿Qué POKéMON es lindo, redondo\n"

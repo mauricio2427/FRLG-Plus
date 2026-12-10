@@ -1,21 +1,20 @@
 @ The text here is a copy/paste from Hoenn's Safari Zone, and any unused text was left untranslated
 
-@ TODO: sin traducir
 SafariZone_Text_WouldYouLikeToExit::
-	.string "Would you like to exit the SAFARI\n"
-	.string "ZONE right now?$"
+	.string "¿Quieres salir de la ZONA SAFARI\n"
+	.string "ahora mismo?$"
 
-@ TODO: sin traducir
 SafariZone_Text_TimesUp::
-	.string "PA: Ding-dong!\p"
-	.string "Time's up!\p"
-	.string "PA: Your SAFARI GAME is over!$"
+	.string "MEGAFONÍA: ¡Din, don!\p"
+	.string "¡Se acabó el tiempo!\p"
+	.string "MEGAFONÍA: ¡Terminó tu\n"
+	.string "JUEGO SAFARI!$"
 
-@ TODO: sin traducir
 SafariZone_Text_OutOfBalls::
-	.string "PA: Ding-dong!\p"
-	.string "You are out of SAFARI BALLS!\p"
-	.string "PA: Your SAFARI GAME is over!$"
+	.string "MEGAFONÍA: ¡Din, don!\p"
+	.string "¡No te quedan SAFARI BALLS!\p"
+	.string "MEGAFONÍA: ¡Terminó tu\n"
+	.string "JUEGO SAFARI!$"
 
 SafariZone_Text_ExcuseMeYourPCBoxIsFull::
 	.string "Lo siento, pero todas las CAJAS\n"

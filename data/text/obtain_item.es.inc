@@ -8,48 +8,39 @@ Text_PutItemAway::
 	.string "{PLAYER} puso {STR_VAR_2}\n"
 	.string "en el {STR_VAR_3}.$"
 
-@ TODO: sin traducir
 Text_FoundOneItem::
-	.string "{PLAYER} found one {STR_VAR_2}!$"
+	.string "¡{PLAYER} encontró {STR_VAR_2}!$"
 
 Text_TooBadBagFull::
 	.string "¡Mala suerte!\n"
 	.string "La MOCHILA está llena...$"
 
-@ TODO: sin traducir
 Text_FoundXCoins::
-	.string "{PLAYER} found\n"
+	.string "¡{PLAYER} encontró\n"
 	.string "{STR_VAR_1} {STR_VAR_2}!$"
 
-@ TODO: sin traducir
 Text_PutCoinsAwayInCoinCase::
-	.string "{PLAYER} put the COINS away in\n"
-	.string "the COIN CASE.$"
+	.string "{PLAYER} puso las FICHAS\n"
+	.string "en el MONEDERO.$"
 
-@ TODO: sin traducir
 Text_CoinCaseIsFull::
-	.string "Too bad!\n"
-	.string "The COIN CASE is full…$"
+	.string "¡Vaya!\n"
+	.string "¡Tienes el MONEDERO lleno!…$"
 
-@ TODO: sin traducir
 Text_NothingToPutThemIn::
-	.string "Too bad!\n"
-	.string "There's nothing to put them in…$"
+	.string "¡Vaya!\n"
+	.string "¡No tienes dónde guardarlas!…$"
 
-@ TODO: sin traducir
 Text_FoundXItems::
-	.string "{PLAYER} found\n"
-	.string "{STR_VAR_1} {STR_VAR_2}(s)!$"
+	.string "{PLAYER} encontró estas unidades\n"
+	.string "de {STR_VAR_2}: ¡{STR_VAR_1}!$"
 
 Text_ObtainedTheDecor::
 	.string "¡Obtuviste {STR_VAR_2}!$"
 
-@ TODO: sin traducir
 Text_NoRoomForAnotherDecor::
-	.string "Too bad! There's no room left for\n"
-	.string "another {STR_VAR_2}…$"
+	.string "¡Mala suerte! No queda espacio\n"
+	.string "para {STR_VAR_2}…$"
 
-@ TODO: sin traducir
 Text_DecorTransferredToPC::
-	.string "The {STR_VAR_2} was transferred\n"
-	.string "to the PC.$"
+	.string "Se envió {STR_VAR_2} a la PC.$"

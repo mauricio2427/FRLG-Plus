@@ -22,6 +22,7 @@
 * mudskipper13 - Outfit System: code, grid menu, Outfit Box menu graphics and item icon ([mudskipper13/pokeemerald](https://github.com/mudskipper13/pokeemerald/tree/archive/outfits-system-vanilla))
 * hyo - Classic (Gen 1 style) Red sprites
 * kwenio \& grintoul - Classic (Gen 1 style) Green sprites
+* Shinichi999 - Latin American Spanish translations of FireRed ([romhacking.net](https://www.romhacking.net/translations/6311/)) and LeafGreen, used as the source of the Spanish version's text (Pokémon Rojo Fuego / Verde Hoja LATAM)
 
 ### GB Sounds
 * Jambo51/CoolerMaster, huderlem \& Sierraffinity - GB Sounds engine (GBS), which plays Game Boy music on the GBA's GB sound channels

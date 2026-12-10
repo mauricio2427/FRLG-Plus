@@ -1,31 +1,25 @@
 Text_MayIHelpYou::
 	.string "¡Hola! ¿Puedo ayudarte en algo?$"
 
-@ TODO: sin traducir
 Text_FillOutQuestionnaire::
-	.string "There is a questionnaire.\n"
-	.string "Would you like to fill it out?$"
+	.string "Hay un cuestionario.\n"
+	.string "¿Quieres rellenarlo?$"
 
-@ TODO: sin traducir
 Text_QuestionnaireThankYou::
-	.string "Thank you for taking the time to\n"
-	.string "fill out our questionnaire.\p"
-	.string "Your feedback will be used for\n"
-	.string "future reference.$"
+	.string "Gracias por rellenar el\n"
+	.string "cuestionario. Usaremos tus\l"
+	.string "respuestas a modo de referencia.$"
 
-@ TODO: sin traducir
 Text_YouKnowThoseWords::
-	.string "Oh, hello!\n"
-	.string "You know those words?\p"
-	.string "That means you must know about\n"
-	.string "the MYSTERY GIFT.\p"
-	.string "From now on, you should be\n"
-	.string "receiving MYSTERY GIFTS!$"
+	.string "Hola, ¿conoces las palabras?\p"
+	.string "Pues entonces debes saber en\n"
+	.string "qué consiste el REGALO MISTERIOSO.\p"
+	.string "¡A partir de ahora, podrás recibir\n"
+	.string "REGALOS MISTERIOSOS!$"
 
-@ TODO: sin traducir
 Text_YouCanAccessMysteryGift::
-	.string "Once you save your game, you can\n"
-	.string "access the MYSTERY GIFT.$"
+	.string "Una vez guardes la partida, podrás\n"
+	.string "acceder al REGALO MISTERIOSO.$"
 
 Text_ThankYouForAccessingMysteryGift::
 	.string "Gracias por acceder al sistema\n"

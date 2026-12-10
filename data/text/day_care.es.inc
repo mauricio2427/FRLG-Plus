@@ -99,10 +99,9 @@ DayCare_Text_HeresYourMon::
 	.string "¡Perfecto!\n"
 	.string "Aquí tienes a tu POKéMON.$"
 
-@ TODO: sin traducir
 DayCare_Text_TookBackMon::
-	.string "{PLAYER} took back {STR_VAR_2} from\n"
-	.string "the DAY-CARE LADY.$"
+	.string "{PLAYER} recogió a {STR_VAR_2} de\n"
+	.string "la GUARDERÍA POKéMON.$"
 
 DayCare_Text_YouHaveJustOneMon::
 	.string "Vaya, pero si solo tienes un\n"
@@ -117,6 +116,5 @@ DayCare_Text_WhatWillYouBattleWith::
 	.string "podrás entablar combates.\p"
 	.string "Vuelve en otra ocasión.$"
 
-@ TODO: sin traducir
 DayCare_Text_Huh::
-	.string "Huh?$"
+	.string "¿Eh?$"

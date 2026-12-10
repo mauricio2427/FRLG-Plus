@@ -9,97 +9,79 @@ PokedexRating_Text_SeenXOwnedY::
 	.string "Tienes {STR_VAR_2} POKéMON\p"
 	.string "Evaluación del PROF. OAK:$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan10::
-	.string "You still have lots to do.\p"
-	.string "Go into every patch of grass you\n"
-	.string "see and look for POKéMON!$"
+	.string "Te queda mucho por hacer.\p"
+	.string "¡Busca a los POKéMON en las zonas\n"
+	.string "de hierba!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan20::
-	.string "It looks as if you're getting on\n"
-	.string "the right track!\p"
-	.string "I've given one of my AIDES a FLASH\n"
-	.string "HM. Make sure you go get it!$"
+	.string "¡Vas por buen camino!\p"
+	.string "¡Pídele a uno de mis AYUDANTES\n"
+	.string "la MO DESTELLO que le\l"
+	.string "di para ti!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan30::
-	.string "Your POKéDEX could use a bit more\n"
-	.string "volume still!\p"
-	.string "Try to catch other species of\n"
-	.string "POKéMON!$"
+	.string "¡Necesitas más POKéMON!\n"
+	.string "¡Intenta capturar otras especies!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan40::
-	.string "Good, it's apparent that you're\n"
-	.string "trying hard!\p"
-	.string "I've given one of my AIDES an\n"
-	.string "ITEMFINDER. Be sure to collect it!$"
+	.string "¡Muy bien!\p"
+	.string "¡Pídele a uno de mis AYUDANTES\n"
+	.string "un DETECTOR que le\l"
+	.string "di para ti!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan50::
-	.string "Your POKéDEX is coming along quite\n"
-	.string "well!\p"
-	.string "I've given one of my AIDES an\n"
-	.string "AMULET COIN. Be sure to get it!$"
+	.string "¡Tu POKéDEX va muy bien!\p"
+	.string "¡Pídele a uno de mis AYUDANTES\n"
+	.string "la MONEDA AMULETO que le\l"
+	.string "di para ti!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan60::
-	.string "Ah, you've finally topped 50\n"
-	.string "species!\p"
-	.string "I've given one of my AIDES an EXP.\n"
-	.string "SHARE. Be sure to go get it!$"
+	.string "¡Ya has conseguido 50 especies!\p"
+	.string "¡Pídele a uno de mis AYUDANTES\n"
+	.string "el REPARTIR EXP. que le di\l"
+	.string "para ti!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan70::
-	.string "Hoho! This is turning into quite the\n"
-	.string "respectable POKéDEX!$"
+	.string "¡Oh!\n"
+	.string "¡Lo estás haciendo genial!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan80::
-	.string "Very good!\p"
-	.string "I think you'll collect even more\n"
-	.string "POKéMON by going fishing!$"
+	.string "¡Excelente!\p"
+	.string "¡Ve a pescar algunos POKéMON\n"
+	.string "del mar!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan90::
-	.string "Wonderful! Let me guess… You\n"
-	.string "like to collect things, don't you?$"
+	.string "¡Magnífico!\n"
+	.string "Te encanta coleccionar cosas, ¿eh?$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan100::
-	.string "I'm impressed!\n"
-	.string "It must have been difficult to do!$"
+	.string "¡Impresionante!\n"
+	.string "¡Debe haber sido muy difícil!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan110::
-	.string "You've finally hit 100 species!\n"
-	.string "I can't believe how good you are!$"
+	.string "¡Por fin tienes 100 especies!\n"
+	.string "¡Lo haces muy bien!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan120::
-	.string "You even have the evolved forms\n"
-	.string "of POKéMON! Super!$"
+	.string "¡Y hasta conseguiste transformar\n"
+	.string "a tus POKéMON! ¡Eres genial!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan130::
-	.string "Excellent! Trade with friends to\n"
-	.string "get some more!$"
+	.string "¡Excelente! ¡Intercambia con tus\n"
+	.string "amigos y tendrás más!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan140::
-	.string "Outstanding!\n"
-	.string "You've become a real pro at this!$"
+	.string "¡Impresionante!\n"
+	.string "¡Eres muy profesional!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_LessThan150::
-	.string "I have nothing left to say!\n"
-	.string "You're the POKéMON PROFESSOR now!$"
+	.string "¡No tengo nada más que decir!\n"
+	.string "¡Ahora eres una eminencia!$"
 
-@ TODO: sin traducir
 PokedexRating_Text_Complete::
-	.string "Your POKéDEX is entirely complete!\n"
-	.string "Congratulations!!$"
+	.string "¡Tu POKéDEX está completa!\n"
+	.string "¡Felicidades!$"
 
 PokedexRating_Text_NationalDexSeenXOwnedY::
 	.string "A ver cómo llevas el POKéDEX\n"
