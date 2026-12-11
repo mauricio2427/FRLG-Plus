@@ -241,7 +241,11 @@ static const u8 sText_OutfitError_Surfing[] = _("while\nsurfing! You might get w
 static const u8 sText_OutfitError_Diving[] = _("while\ndiving!");
 static const u8 sText_OutfitError_Default[] = _("now!");
 
+#ifdef SPANISH
+static const u16 sTiles[] = INCBIN_U16("graphics/outfit_menu/main_es.4bpp");
+#else
 static const u16 sTiles[] = INCBIN_U16("graphics/outfit_menu/main.4bpp");
+#endif
 static const u16 sPalette[] = INCBIN_U16("graphics/outfit_menu/main.gbapal");
 static const u32 sTilemap[] = INCBIN_U32("graphics/outfit_menu/main.bin.lz");
 static const u16 sScrollingBG_Tiles[] = INCBIN_U16("graphics/outfit_menu/scroll.4bpp");
