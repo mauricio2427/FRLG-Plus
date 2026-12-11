@@ -764,7 +764,11 @@ static const u16 sCombosWindow_Pal_FR[]       = INCBIN_U16("graphics/slot_machin
 static const u32 sCombosWindow_Tiles_FR[]     = INCBIN_U32("graphics/slot_machine/firered/combos_window.4bpp.lz");
 static const u32 sCombosWindow_Tilemap_FR[]   = INCBIN_U32("graphics/slot_machine/firered/combos_window.bin.lz");
 static const u16 sBg_Pal_LG[][16]             = INCBIN_U16("graphics/slot_machine/leafgreen/bg.gbapal");
+#ifdef SPANISH
+static const u32 sBg_Tiles_LG[]               = INCBIN_U32("graphics/slot_machine/leafgreen/bg_es.4bpp.lz");
+#else
 static const u32 sBg_Tiles_LG[]               = INCBIN_U32("graphics/slot_machine/leafgreen/bg.4bpp.lz");
+#endif
 static const u32 sBg_Tilemap_LG[]             = INCBIN_U32("graphics/slot_machine/leafgreen/bg.bin.lz");
 static const u16 sBgPal_MatchLines_LG[]       = INCBIN_U16("graphics/slot_machine/leafgreen/match_lines.gbapal");
 static const u16 sBgPal_PayoutLight_LG[][16]  = INCBIN_U16("graphics/slot_machine/leafgreen/payout_lights.gbapal");

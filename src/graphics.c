@@ -1464,9 +1464,21 @@ const u8 gGraphics_TitleScreen_BoxArtMonMap_FR[] = INCBIN_U8("graphics/title_scr
 const u16 gGraphics_TitleScreen_BackgroundPals_FR[] = INCBIN_U16("graphics/title_screen/firered/background.gbapal");
 const u16 gTitleScreen_Slash_Pal_FR[] = INCBIN_U16("graphics/title_screen/firered/slash.gbapal");
 
+#ifdef SPANISH
+const u16 gGraphics_TitleScreen_GameTitleLogoPals_LG[] = INCBIN_U16("graphics/title_screen/leafgreen/game_title_logo_es.gbapal");
+#else
 const u16 gGraphics_TitleScreen_GameTitleLogoPals_LG[] = INCBIN_U16("graphics/title_screen/leafgreen/game_title_logo.gbapal");
+#endif
+#ifdef SPANISH
+const u8 gGraphics_TitleScreen_GameTitleLogoTiles_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/game_title_logo_es.8bpp.lz");
+#else
 const u8 gGraphics_TitleScreen_GameTitleLogoTiles_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/game_title_logo.8bpp.lz");
+#endif
+#ifdef SPANISH
+const u8 gGraphics_TitleScreen_GameTitleLogoMap_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/game_title_logo_es.bin.lz");
+#else
 const u8 gGraphics_TitleScreen_GameTitleLogoMap_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/game_title_logo.bin.lz");
+#endif
 const u16 gGraphics_TitleScreen_BoxArtMonPals_LG[] = INCBIN_U16("graphics/title_screen/leafgreen/box_art_mon.gbapal");
 const u8 gGraphics_TitleScreen_BoxArtMonTiles_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/box_art_mon.4bpp.lz");
 const u8 gGraphics_TitleScreen_BoxArtMonMap_LG[] = INCBIN_U8("graphics/title_screen/leafgreen/box_art_mon.bin.lz");

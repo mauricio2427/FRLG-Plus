@@ -468,7 +468,7 @@ $(SLOTMACHINEGFXDIR)/firered/combos_window.4bpp: %.4bpp: %.png
 $(SLOTMACHINEGFXDIR)/firered/bg.4bpp $(SLOTMACHINEGFXDIR)/firered/bg_es.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 138 -Wnum_tiles
 
-$(SLOTMACHINEGFXDIR)/leafgreen/bg.4bpp: %.4bpp: %.png
+$(SLOTMACHINEGFXDIR)/leafgreen/bg.4bpp $(SLOTMACHINEGFXDIR)/leafgreen/bg_es.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 134 -Wnum_tiles
 
 $(TEACHYTVGFXDIR)/tiles.4bpp $(TEACHYTVGFXDIR)/tiles_es.4bpp: %.4bpp: %.png
