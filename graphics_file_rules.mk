@@ -710,3 +710,10 @@ $(BATTRANSGFXDIR)/swords_justice_slash_anim_%.gbapal: $(JUSTICESLASH)
 	$(JUSTICESLASH) palette $* $@
 
 AUTO_GEN_TARGETS += $(BATTRANSGFXDIR)/swords_justice_slash_page_0.bin $(BATTRANSGFXDIR)/swords_justice_slash_page_1.bin $(BATTRANSGFXDIR)/swords_justice_slash_page_2.bin
+
+# Spanish versions with more tiles than their PNG grid suggests
+graphics/credits/the_end_es.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 48 -Wnum_tiles
+
+graphics/pokemon_jump/bonuses_es.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 256 -Wnum_tiles

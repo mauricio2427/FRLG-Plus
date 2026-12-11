@@ -211,7 +211,11 @@ static void SpriteCB_Start(struct Sprite *sprite)
 }
 
 static const u16 sSpritePal_321Start[] = INCBIN_U16("graphics/misc/minigame_countdown.gbapal");
+#ifdef SPANISH
+static const u16 sSpriteSheet_321Start[] = INCBIN_U16("graphics/misc/minigame_countdown_es.4bpp.lz");
+#else
 static const u16 sSpriteSheet_321Start[] = INCBIN_U16("graphics/misc/minigame_countdown.4bpp.lz");
+#endif
 
 static void Load321StartGfx(u16 tilesTag, u16 palTag)
 {

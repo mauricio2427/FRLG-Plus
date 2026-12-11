@@ -352,8 +352,16 @@ static const u32 sPikachu2_Tiles[] = INCBIN_U32("graphics/credits/pikachu_2.4bpp
 static const u32 sUnused = 0xF0;
 
 static const u16 sTheEnd_Pal[] = INCBIN_U16("graphics/credits/the_end.gbapal");
+#ifdef SPANISH
+static const u8 sTheEnd_Tiles[] = INCBIN_U8("graphics/credits/the_end_es.4bpp.lz");
+#else
 static const u8 sTheEnd_Tiles[] = INCBIN_U8("graphics/credits/the_end.4bpp.lz");
+#endif
+#ifdef SPANISH
+static const u8 sTheEnd_Tilemap[] = INCBIN_U8("graphics/credits/the_end_es.bin.lz");
+#else
 static const u8 sTheEnd_Tilemap[] = INCBIN_U8("graphics/credits/the_end.bin.lz");
+#endif
 
 static const struct CompressedGraphicsHeader sCopyrightOrTheEndGfxHeaders[] = {
     {
