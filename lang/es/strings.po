@@ -2005,11 +2005,14 @@ msgstr ""
 "¡{B_ATK_NAME_WITH_PREFIX} intercambió\n"
 "su habilidad especial!"
 
+# LATAM v4.0
 #: src/battle_message.c
 msgid ""
 "{B_ATK_NAME_WITH_PREFIX} sealed the\n"
 "opponent's moveシsス!"
 msgstr ""
+"¡{B_ATK_NAME_WITH_PREFIX} selló\n"
+"movimientos del oponente!"
 
 # LATAM v4.0
 #: src/battle_message.c

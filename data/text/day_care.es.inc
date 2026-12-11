@@ -10,7 +10,8 @@ DayCare_Text_ImDaycareManSpeakToMyWife::
 DayCare_Text_DoYouWantEgg::
 	.string "¡Ah, eres tú!\p"
 	.string "¡Estuvimos cuidando a tu POKéMON\n"
-	.string "y nos llevamos una gran sorpresa!¡Tu POKéMON tuvo un HUEVO!\p"
+	.string "y nos llevamos una gran sorpresa!\p"
+	.string "¡Tu POKéMON tuvo un HUEVO!\p"
 	.string "No sabemos cómo sucedió,\n"
 	.string "pero seguro es de tu POKéMON.\p"
 	.string "¿Lo quieres?$"

@@ -1763,6 +1763,8 @@ static const u8 *TryGetStatusString(u8 *src)
     return NULL;
 }
 
+#ifdef SPANISH
+// The opponent tag ("enemigo"/"salvaje") goes after the nickname
 #define HANDLE_NICKNAME_STRING_CASE(battlerId, monIndex)                \
     if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)                     \
     {                                                                   \
@@ -1770,19 +1772,9 @@ static const u8 *TryGetStatusString(u8 *src)
             toCpy = sText_FoePkmnPrefix;                                \
         else                                                            \
             toCpy = sText_WildPkmnPrefix;                               \
-        if (!OPPONENT_TAG_IS_SUFFIX)                                    \
-        {                                                               \
-            while (*toCpy != EOS)                                       \
-            {                                                           \
-                dst[dstId] = *toCpy;                                    \
-                dstId++;                                                \
-                toCpy++;                                                \
-            }                                                           \
-        }                                                               \
         GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
         StringGet_Nickname(text);                                       \
-        if (OPPONENT_TAG_IS_SUFFIX)                                     \
-            StringAppend(text, toCpy);                                  \
+        StringAppend(text, toCpy);                                      \
     }                                                                   \
     else                                                                \
     {                                                                   \
@@ -1790,6 +1782,29 @@ static const u8 *TryGetStatusString(u8 *src)
         StringGet_Nickname(text);                                       \
     }                                                                   \
     toCpy = text;
+#else
+#define HANDLE_NICKNAME_STRING_CASE(battlerId, monIndex)                \
+    if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)                     \
+    {                                                                   \
+        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
+            toCpy = sText_FoePkmnPrefix;                                \
+        else                                                            \
+            toCpy = sText_WildPkmnPrefix;                               \
+        while (*toCpy != EOS)                                           \
+        {                                                               \
+            dst[dstId] = *toCpy;                                        \
+            dstId++;                                                    \
+            toCpy++;                                                    \
+        }                                                               \
+        GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+    }                                                                   \
+    else                                                                \
+    {                                                                   \
+        GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+    }                                                                   \
+    StringGet_Nickname(text);                                           \
+    toCpy = text;
+#endif
 
 u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
 {

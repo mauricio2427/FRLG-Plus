@@ -91,7 +91,7 @@ gFameCheckerFlavorText_Brock2::
 	.string "{FONT_MALE}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}¡No hay muchos ENTRENADORES\n"
 	.string "de POKéMON por aquí!\p"
 	.string "¡Todos parecen CAZAINSECTOS, salvo\n"
-	.string "BROCK, del GIMNASIO de CIUDAD PLATEADA!$"
+	.string "BROCK, del GIMNASIO de PLATEADA!$"
 
 gFameCheckerFlavorText_Brock3::
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}¿Qué dijo esta persona?\p"
