@@ -838,9 +838,10 @@ static void BuyMenuDrawObjectEvents(void)
         if (sViewportObjectEvents[i][OBJECT_EVENT_ID] == OBJECT_EVENTS_COUNT)
             continue;
 
-        graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[sViewportObjectEvents[i][OBJECT_EVENT_ID]].graphicsId);
-        spriteId = CreateObjectGraphicsSprite(
-            gObjectEvents[sViewportObjectEvents[i][OBJECT_EVENT_ID]].graphicsId,
+        // Followers need their species' graphics and palette
+        graphicsInfo = GetObjectEventCurrentGraphicsInfo(&gObjectEvents[sViewportObjectEvents[i][OBJECT_EVENT_ID]]);
+        spriteId = CreateObjectEventCopySprite(
+            &gObjectEvents[sViewportObjectEvents[i][OBJECT_EVENT_ID]],
             SpriteCallbackDummy,
             (u16)sViewportObjectEvents[i][X_COORD] * 16 - 8,
             (u16)sViewportObjectEvents[i][Y_COORD] * 16 + 48 - graphicsInfo->height / 2,

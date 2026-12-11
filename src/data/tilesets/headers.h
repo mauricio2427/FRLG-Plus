@@ -164,6 +164,18 @@ const struct Tileset gTileset_PokemonCenter =
 	.callback = 0x0
 };
 
+// Same tiles and metatiles as the Pokemon Center, with its own palettes
+const struct Tileset gTileset_IndigoPlateauPokemonCenter =
+{
+	.isCompressed = TRUE,
+	.isSecondary = TRUE,
+	.tiles = gTilesetTiles_PokemonCenter,
+	.palettes = gTilesetPalettes_IndigoPlateauPokemonCenter,
+	.metatiles = gMetatiles_PokemonCenter,
+	.metatileAttributes = gMetatileAttributes_PokemonCenter,
+	.callback = 0x0
+};
+
 const struct Tileset gTileset_Cave = 
 {
 	.isCompressed = TRUE,

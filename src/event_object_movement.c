@@ -8467,16 +8467,16 @@ static u8 ObjectEventCheckForReflectiveSurface(struct ObjectEvent *objEvent)
     if (result != 0)                                 \
         return result;
 
+    // Only the tile being entered counts. Vanilla also checked the tile being left, so
+    // stepping away from water kept the reflection for that step (and after it), showing
+    // it over whatever was below, like the fence by the Route 25 pond.
     for (i = 0, one = 1; i < height; i++)
     {
         RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x, objEvent->currentCoords.y + one + i)
-        RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x, objEvent->previousCoords.y + one + i)
         for (j = 1; j < width; j++)
         {
             RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x + j, objEvent->currentCoords.y + one + i)
             RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x - j, objEvent->currentCoords.y + one + i)
-            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x + j, objEvent->previousCoords.y + one + i)
-            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x - j, objEvent->previousCoords.y + one + i)
         }
     }
     return 0;
@@ -9859,6 +9859,51 @@ static void FollowerSetGraphics(struct ObjectEvent *objEvent, u16 species, u8 fo
         SetFollowerSpritePalette(&gSprites[objEvent->spriteId], &palette);
     else
         SetFollowerSpritePalette(&gSprites[objEvent->spriteId], &sFollowerSubstitutePalette);
+}
+
+// Graphics info an object event is shown with; followers use their species' graphics
+const struct ObjectEventGraphicsInfo *GetObjectEventCurrentGraphicsInfo(struct ObjectEvent *objEvent)
+{
+    if (objEvent->graphicsId == OBJ_EVENT_GFX_OW_MON)
+        return SpeciesToGraphicsInfo(OBJ_EVENT_MON_SPECIES(objEvent), OBJ_EVENT_MON_FORM(objEvent));
+    return GetObjectEventGraphicsInfo(objEvent->graphicsId);
+}
+
+// Creates a standalone sprite that looks like an object event, for screens that draw
+// the map's objects themselves (like the shop). Followers get their species' graphics
+// and palette, which the generic follower graphics info doesn't have.
+u8 CreateObjectEventCopySprite(struct ObjectEvent *objEvent, SpriteCallback callback, s16 x, s16 y, u8 subpriority)
+{
+    struct SpriteTemplate spriteTemplate;
+    struct SpritePalette palette;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+    u16 species = OBJ_EVENT_MON_SPECIES(objEvent);
+    u8 form = OBJ_EVENT_MON_FORM(objEvent);
+    u8 spriteId;
+
+    if (objEvent->graphicsId != OBJ_EVENT_GFX_OW_MON)
+        return CreateObjectGraphicsSprite(objEvent->graphicsId, callback, x, y, subpriority);
+
+    graphicsInfo = SpeciesToGraphicsInfo(species, form);
+    if (graphicsInfo->paletteTag != OBJ_EVENT_PAL_TAG_FOLLOWER_DYNAMIC
+     || !GetFollowerPalette(species, form, OBJ_EVENT_MON_SHINY(objEvent), &palette))
+        palette = sFollowerSubstitutePalette;
+    LoadSpritePalette(&palette);
+
+    spriteTemplate.tileTag = TAG_NONE;
+    spriteTemplate.paletteTag = palette.tag;
+    spriteTemplate.oam = graphicsInfo->oam;
+    spriteTemplate.anims = graphicsInfo->anims;
+    spriteTemplate.images = graphicsInfo->images;
+    spriteTemplate.affineAnims = graphicsInfo->affineAnims;
+    spriteTemplate.callback = callback;
+    spriteId = CreateSprite(&spriteTemplate, x, y, subpriority);
+    if (spriteId != MAX_SPRITES && graphicsInfo->subspriteTables != NULL)
+    {
+        SetSubspriteTables(&gSprites[spriteId], graphicsInfo->subspriteTables);
+        gSprites[spriteId].subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    }
+    return spriteId;
 }
 
 static void ObjectEventSetPokeballGfx(struct ObjectEvent *objEvent)
