@@ -99,7 +99,18 @@ struct
 
 const u8 gKeypadIconTiles[] = INCBIN_U8("graphics/fonts/keypad_icons.4bpp");
 
+#ifdef SPANISH
+static const u16 sFontSmallLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_small_es.latfont");
+#else
 static const u16 sFontSmallLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_small.latfont");
+#endif
+// Width of the level glyphs 0x34 and 0x105: "Lv", or "Nv" in the Spanish fonts
+#ifdef SPANISH
+#define LV_W 11
+#else
+#define LV_W 10
+#endif
+
 static const u8 sFontSmallLatinGlyphWidths[] = 
 {
      5,  5,  5,  5,  5,  5,  5,  5,  5,  4,  5,  4,  4,  5, 
@@ -142,13 +153,17 @@ static const u8 sFontSmallLatinGlyphWidths[] =
 };
 static const u16 sFontSmallJapaneseGlyphs[] = INCBIN_U16("graphics/fonts/japanese_small.fwjpnfont");
 
+#ifdef SPANISH
+static const u16 sFontNormalCopy1LatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_normal_es.latfont");
+#else
 static const u16 sFontNormalCopy1LatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_normal.latfont");
+#endif
 static const u8 sFontNormalCopy1LatinGlyphWidths[] =
 {
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  6,  6,  6,  6,
-     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, 10,  8,  5,  6,
+     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, LV_W,  8,  5,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,
      8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  6,  6,  6,  6,
@@ -163,7 +178,7 @@ static const u8 sFontNormalCopy1LatinGlyphWidths[] =
      6,  6,  6,  6,  6,  6,  6,  6,  5,  6,  6,  4,  6,  5,
      5,  6,  5,  6,  6,  6,  5,  5,  5,  6,  6,  6,  6,  6,
      6,  8,  5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
-     6,  6,  6,  6, 12, 12, 12, 12,  8, 10, 10, 10, 10, 10,
+     6,  6,  6,  6, 12, 12, 12, 12,  8, LV_W, 10, 10, 10, 10,
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
@@ -185,13 +200,17 @@ static const u8 sFontNormalCopy1LatinGlyphWidths[] =
 };
 static const u16 sFontTallJapaneseGlyphs[] = INCBIN_U16("graphics/fonts/japanese_tall.fwjpnfont");
 
+#ifdef SPANISH
+static const u16 sFontNormalLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_normal_es.latfont");
+#else
 static const u16 sFontNormalLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_normal.latfont");
+#endif
 static const u8 sFontNormalLatinGlyphWidths[] =
 {
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  6,  6,  6,  6,
-     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, 10,  8,  5,  6,
+     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, LV_W,  8,  5,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,
      8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  6,  6,  6,  6,
@@ -206,7 +225,7 @@ static const u8 sFontNormalLatinGlyphWidths[] =
      6,  6,  6,  6,  6,  6,  6,  6,  5,  6,  6,  4,  6,  5,
      5,  6,  5,  6,  6,  6,  5,  5,  5,  6,  6,  6,  6,  6,
      6,  8,  5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
-     6,  6,  6,  6, 12, 12, 12, 12,  8, 10, 10, 10, 10, 10,
+     6,  6,  6,  6, 12, 12, 12, 12,  8, LV_W, 10, 10, 10, 10,
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
@@ -251,13 +270,17 @@ static const u8 sFontNormalJapaneseGlyphWidths[] =
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  0
 };
 
+#ifdef SPANISH
+static const u16 sFontMaleLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_male_es.latfont");
+#else
 static const u16 sFontMaleLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_male.latfont");
+#endif
 static const u8 sFontMaleLatinGlyphWidths[] =
 {
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  6,  6,  6,  6,
-     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, 10,  8,  5,  6,
+     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, LV_W,  8,  5,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,
      8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  6,  6,  6,  6,
@@ -272,7 +295,7 @@ static const u8 sFontMaleLatinGlyphWidths[] =
      6,  6,  6,  6,  6,  6,  6,  6,  5,  6,  6,  4,  6,  5,
      5,  6,  5,  6,  6,  6,  5,  5,  5,  6,  6,  6,  6,  6,
      6,  8,  5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
-     6,  6,  6,  6, 12, 12, 12, 12,  8, 10, 10, 10, 10, 10,
+     6,  6,  6,  6, 12, 12, 12, 12,  8, LV_W, 10, 10, 10, 10,
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
@@ -317,13 +340,17 @@ static const u8 sFontMaleJapaneseGlyphWidths[] =
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  0
 };
 
+#ifdef SPANISH
+static const u16 sFontFemaleLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_female_es.latfont");
+#else
 static const u16 sFontFemaleLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_female.latfont");
+#endif
 static const u8 sFontFemaleLatinGlyphWidths[] =
 {
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  6,  6,  6,  6,
-     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, 10,  8,  5,  6,
+     6,  6,  9,  8,  8,  6,  6,  6,  6,  6, LV_W,  8,  5,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,
      8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  6,  6,  6,  6,
@@ -338,7 +365,7 @@ static const u8 sFontFemaleLatinGlyphWidths[] =
      6,  6,  6,  6,  6,  6,  6,  6,  5,  6,  6,  4,  6,  5,
      5,  6,  5,  6,  6,  6,  5,  5,  5,  6,  6,  6,  6,  6,
      6,  8,  5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
-     6,  6,  6,  6, 12, 12, 12, 12,  8, 10, 10, 10, 10, 10,
+     6,  6,  6,  6, 12, 12, 12, 12,  8, LV_W, 10, 10, 10, 10,
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
      6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,

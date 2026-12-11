@@ -61,7 +61,7 @@ $(CASTFORMGFXDIR)/shiny.gbapal: $(CASTFORMGFXDIR)/normal/shiny.gbapal \
 									$(CASTFORMGFXDIR)/snowy/shiny.gbapal
 	@cat $^ >$@
 
-$(FONTGFXDIR)/latin_small.latfont: $(FONTGFXDIR)/latin_small.png
+$(FONTGFXDIR)/latin_small.latfont $(FONTGFXDIR)/latin_small_es.latfont: $(FONTGFXDIR)/%.latfont: $(FONTGFXDIR)/%.png
 	$(GFX) $< $@
 
 $(FONTGFXDIR)/japanese_small.fwjpnfont: $(FONTGFXDIR)/japanese_small.png
@@ -70,19 +70,19 @@ $(FONTGFXDIR)/japanese_small.fwjpnfont: $(FONTGFXDIR)/japanese_small.png
 $(FONTGFXDIR)/japanese_tall.fwjpnfont: $(FONTGFXDIR)/japanese_tall.png
 	$(GFX) $< $@
 
-$(FONTGFXDIR)/latin_normal.latfont: $(FONTGFXDIR)/latin_normal.png
+$(FONTGFXDIR)/latin_normal.latfont $(FONTGFXDIR)/latin_normal_es.latfont: $(FONTGFXDIR)/%.latfont: $(FONTGFXDIR)/%.png
 	$(GFX) $< $@
 
 $(FONTGFXDIR)/japanese_normal.fwjpnfont: $(FONTGFXDIR)/japanese_normal.png
 	$(GFX) $< $@
 
-$(FONTGFXDIR)/latin_male.latfont: $(FONTGFXDIR)/latin_male.png
+$(FONTGFXDIR)/latin_male.latfont $(FONTGFXDIR)/latin_male_es.latfont: $(FONTGFXDIR)/%.latfont: $(FONTGFXDIR)/%.png
 	$(GFX) $< $@
 
 $(FONTGFXDIR)/japanese_male.fwjpnfont: $(FONTGFXDIR)/japanese_male.png
 	$(GFX) $< $@
 
-$(FONTGFXDIR)/latin_female.latfont: $(FONTGFXDIR)/latin_female.png
+$(FONTGFXDIR)/latin_female.latfont $(FONTGFXDIR)/latin_female_es.latfont: $(FONTGFXDIR)/%.latfont: $(FONTGFXDIR)/%.png
 	$(GFX) $< $@
 
 $(FONTGFXDIR)/japanese_female.fwjpnfont: $(FONTGFXDIR)/japanese_female.png
