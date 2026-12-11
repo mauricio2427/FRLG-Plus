@@ -75,3 +75,5 @@ build_*.log
 # localization build logs
 build_*.log
 __pycache__/
+# Windows download metadata (shown as name:Zone.Identifier under WSL)
+*Zone.Identifier
