@@ -107,8 +107,10 @@ static const u16 sFontSmallLatinGlyphs[] = INCBIN_U16("graphics/fonts/latin_smal
 // Width of the level glyphs 0x34 and 0x105: "Lv", or "Nv" in the Spanish fonts
 #ifdef SPANISH
 #define LV_W 11
+#define PKBLOCK_END_W 4 // last glyph of the small "POKéCUBO"
 #else
 #define LV_W 10
+#define PKBLOCK_END_W 8
 #endif
 
 static const u8 sFontSmallLatinGlyphWidths[] = 
@@ -119,7 +121,7 @@ static const u8 sFontSmallLatinGlyphWidths[] =
      5,  5,  8,  7,  8,  5,  5,  5,  5,  5,  8,  8,  7,  5,
      5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,
      5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  8,
-     8,  8,  8,  8,  8,  8,  4,  7,  5,  5,  5,  5,  5,  5,
+     8,  8,  8,  8,  8,  PKBLOCK_END_W,  4,  7,  5,  5,  5,  5,  5,  5,
      5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  4,
      5,  5,  5,  5,  5,  5,  5,  5,  5,  8,  8,  8,  8,  5,
      5,  5,  5,  5,  5,  5,  5,  7,  7,  5,  5,  5,  5,  5,
