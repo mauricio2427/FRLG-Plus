@@ -2577,6 +2577,10 @@ static bool8 MapLdr_Credits(void)
     case 1:
         ScanlineEffect_Clear();
         ResetAllPicSprites();
+        // The player and follower object events are still active from before the
+        // credits but have no sprites here; clear them so the weather doesn't give
+        // them shadows, which would follow whatever sprite now uses their sprite ids
+        ClearAllObjectEvents();
         ResetCameraUpdateInfo();
         InstallCameraPanAheadCallback();
         FieldEffectActiveListClear();
