@@ -442,6 +442,26 @@ static u8 *MapNamePopupAppendFloorNum(u8 *dest, s8 floorNum)
     *dest++ = CHAR_SPACE;
     if (floorNum == FLOOR_ROOFTOP)
         return StringCopy(dest, gText_Rooftop2);
+#ifdef SPANISH
+    // LATAM floor numbering, as on the elevator: 1F = PB, 2F = P1, B1F = S1
+    if (floorNum < 0)
+    {
+        *dest++ = CHAR_S;
+        floorNum *= -1;
+    }
+    else
+    {
+        *dest++ = CHAR_P;
+        if (floorNum == 1)
+        {
+            *dest++ = CHAR_B;
+            *dest = EOS;
+            return dest;
+        }
+        floorNum--;
+    }
+    return ConvertIntToDecimalStringN(dest, floorNum, STR_CONV_MODE_LEFT_ALIGN, 2);
+#endif
     if (floorNum < 0)
     {
         *dest++ = CHAR_B;

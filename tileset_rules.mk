@@ -183,6 +183,9 @@ $(TILESETGFXDIR)/secondary/digletts_cave/tiles.4bpp: %.4bpp: %.png
 $(TILESETGFXDIR)/secondary/department_store/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 201 -Wnum_tiles
 
+$(TILESETGFXDIR)/secondary/department_store/tiles_es.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -num_tiles 202 -Wnum_tiles
+
 $(TILESETGFXDIR)/secondary/pokemon_mansion/tiles.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 350 -Wnum_tiles
 
