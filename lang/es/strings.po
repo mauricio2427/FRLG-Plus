@@ -60708,105 +60708,130 @@ msgstr ""
 msgid "…“”‘'"
 msgstr ""
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "AGATE VILLAGE$"
-msgstr ""
+msgstr "VILLA ÁGATA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "DEEP COLOSSEUM$"
-msgstr ""
+msgstr "COLISEO PROFUNDO$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "LABORATORY$"
-msgstr ""
+msgstr "LABORATORIO$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "MAYOR'S HOUSE$"
-msgstr ""
+msgstr "CASA DEL ALCALDE$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "MIROR'S HIDEOUT$"
-msgstr ""
+msgstr "GUARIDA DE MIROR$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "OUTSKIRT STAND$"
-msgstr ""
+msgstr "PUESTO SERVICIO$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "PHENAC CITY$"
-msgstr ""
+msgstr "CIUDAD OASIS$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "PYRITE BLDG$"
-msgstr ""
+msgstr "EDIF. PIRITA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "PYRITE CAVE$"
-msgstr ""
+msgstr "CUEVA DE PIRITA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "PYRITE TOWN$"
-msgstr ""
+msgstr "PUEBLO PIRITA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "REALGAM TOWER$"
-msgstr ""
+msgstr "TORRE COLOSAL$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "REALGAMTWR DOME$"
-msgstr ""
+msgstr "CÚPULA COLOSAL$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "SNAGEM HIDEOUT$"
-msgstr ""
+msgstr "GUARIDA CEPO$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "THE UNDER$"
-msgstr ""
+msgstr "BÁSIX$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "THE UNDER SUBWAY$"
-msgstr ""
+msgstr "METRO DE BÁSIX$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "TOWER COLOSSEUM$"
-msgstr ""
+msgstr "COLISEO COLOSAL$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "CAVE$"
-msgstr ""
+msgstr "CUEVA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "CIPHER KEY LAIR$"
-msgstr ""
+msgstr "FÁBRICA CÍFER$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "CIPHER LAB$"
-msgstr ""
+msgstr "LAB. CÍFER$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "CITADARK ISLE$"
-msgstr ""
+msgstr "ISLA TEMPESTA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "GATEON PORT$"
-msgstr ""
+msgstr "PUERTO ANCLA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "MT. BATTLE$"
-msgstr ""
+msgstr "MONTE BATALLA$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "OASIS$"
-msgstr ""
+msgstr "OASIS$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "POKéMON HQ LAB$"
-msgstr ""
+msgstr "LAB. POKéMON$"
 
+# Nombres oficiales de Colosseum/XD (WikiDex)
 #: src/orre_met_location_strings.c
 msgid "ROCK$"
-msgstr ""
+msgstr "ROCA$"
 
 #: src/orre_met_location_strings.c
 msgid ""
@@ -64693,9 +64718,10 @@ msgstr "¥"
 msgid ":"
 msgstr ":"
 
+# LATAM v4.0 (el nombre va al final, ver BufferNameForCardBack)
 #: src/strings.c
 msgid "'s TRAINER CARD"
-msgstr ""
+msgstr "FICHA de ENTRENADOR de {STR_VAR_1}"
 
 # LATAM v4.0
 #: src/strings.c

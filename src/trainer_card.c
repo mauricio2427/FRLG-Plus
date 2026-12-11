@@ -1278,7 +1278,18 @@ static void BufferNameForCardBack(void)
     ConvertInternationalString(sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME], sTrainerCardDataPtr->language);
     if (sTrainerCardDataPtr->cardType >= CARD_TYPE_RSE)
     {
+#ifdef SPANISH
+        // "FICHA de ENTRENADOR de {STR_VAR_1}": the name goes at the end.
+        // gStringVar1 is shared, so keep whatever the caller left in it.
+        u8 savedVar1[32];
+
+        memcpy(savedVar1, gStringVar1, sizeof(savedVar1));
+        StringCopy(gStringVar1, sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME]);
+        StringExpandPlaceholders(sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME], gText_Var1sTrainerCard);
+        memcpy(gStringVar1, savedVar1, sizeof(savedVar1));
+#else
         StringAppend(sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME], gText_Var1sTrainerCard);
+#endif
     }
 }
 
@@ -1293,7 +1304,12 @@ static void PrintNameOnCardBack(void)
     }
     else
     {    
+#ifdef SPANISH
+        // The longer Spanish title is centered in the blue header (screen x 9-230 -> window x 112)
+        x = 112 - GetStringWidth(sTrainerCardFontIds[1], sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME], GetFontAttribute(sTrainerCardFontIds[1], FONTATTR_LETTER_SPACING)) / 2;
+#else
         x = sTrainerCardBackNameXPositions[sTrainerCardDataPtr->cardType] - GetStringWidth(sTrainerCardFontIds[1], sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME], GetFontAttribute(sTrainerCardFontIds[1], FONTATTR_LETTER_SPACING));
+#endif
 
         AddTextPrinterParameterized3(1, sTrainerCardFontIds[1], x, sTrainerCardBackNameYPositions[sTrainerCardDataPtr->cardType],
             sTrainerCardTextColors, TEXT_SKIP_DRAW, sTrainerCardDataPtr->strings[TRAINER_CARD_STRING_NAME]);
