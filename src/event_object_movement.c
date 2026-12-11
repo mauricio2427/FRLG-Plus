@@ -8467,16 +8467,16 @@ static u8 ObjectEventCheckForReflectiveSurface(struct ObjectEvent *objEvent)
     if (result != 0)                                 \
         return result;
 
+    // Only the tile being entered counts. Vanilla also checked the tile being left, so
+    // stepping away from water kept the reflection for that step (and after it), showing
+    // it over whatever was below, like the fence by the Route 25 pond.
     for (i = 0, one = 1; i < height; i++)
     {
         RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x, objEvent->currentCoords.y + one + i)
-        RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x, objEvent->previousCoords.y + one + i)
         for (j = 1; j < width; j++)
         {
             RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x + j, objEvent->currentCoords.y + one + i)
             RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x - j, objEvent->currentCoords.y + one + i)
-            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x + j, objEvent->previousCoords.y + one + i)
-            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x - j, objEvent->previousCoords.y + one + i)
         }
     }
     return 0;
