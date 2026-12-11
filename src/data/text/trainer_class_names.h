@@ -84,7 +84,12 @@ const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_SCIENTIST]           = _("SCIENTIST"),
     [TRAINER_CLASS_BOSS]                = _("BOSS"),
     [TRAINER_CLASS_LEADER]              = _("LEADER"),
+#ifdef SPANISH
+    // Spanish puts the team after the role: "SOLDADO ROCKET" (the grunts are named "ROCKET")
+    [TRAINER_CLASS_TEAM_ROCKET]         = _("SOLDADO"),
+#else
     [TRAINER_CLASS_TEAM_ROCKET]         = _("TEAM ROCKET"),
+#endif
     [TRAINER_CLASS_COOLTRAINER]         = _("COOLTRAINER"),
     [TRAINER_CLASS_ELITE_FOUR]          = _("ELITE FOUR"),
     [TRAINER_CLASS_GENTLEMAN]           = _("GENTLEMAN"),
@@ -106,5 +111,9 @@ const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_RUIN_MANIAC]         = _("RUIN MANIAC"),
     [TRAINER_CLASS_LADY]                = _("LADY"),
     [TRAINER_CLASS_PAINTER]             = _("PAINTER"),
+#ifdef SPANISH
+	[TRAINER_CLASS_TEAM_ROCKET_ADMIN]   = _("ADMIN."),
+#else
 	[TRAINER_CLASS_TEAM_ROCKET_ADMIN]   = _("TEAM ROCKET"),
+#endif
 };

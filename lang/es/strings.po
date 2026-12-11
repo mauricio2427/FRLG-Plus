@@ -52177,6 +52177,10 @@ msgctxt "src/data/text/trainer_class_names.h"
 msgid "BOSS"
 msgstr "JEFE"
 
+#: src/data/text/trainer_class_names.h
+msgid "SOLDADO"
+msgstr "SOLDADO"
+
 # LATAM v4.0
 #: src/data/text/trainer_class_names.h
 msgid "TEAM ROCKET"
@@ -52241,6 +52245,10 @@ msgstr ""
 msgctxt "src/data/text/trainer_class_names.h"
 msgid "CRUSH GIRL"
 msgstr "CHICA FUERTE"
+
+#: src/data/text/trainer_class_names.h
+msgid "ADMIN."
+msgstr "ADMIN."
 
 # LATAM v4.0
 #: src/data/trainers.h src/strings.c
@@ -53252,7 +53260,7 @@ msgstr "GIOVANNI"
 
 #: src/data/trainers.h
 msgid "GRUNT"
-msgstr ""
+msgstr "ROCKET"
 
 #: src/data/trainers.h
 msgid "SAMUEL"
@@ -53578,7 +53586,7 @@ msgstr "DALIA"
 
 #: src/data/trainers.h
 msgid "GOON"
-msgstr ""
+msgstr "QUIQUE"
 
 #: src/data/trainers.h
 msgid "ANTHONY"
@@ -53602,7 +53610,7 @@ msgstr ""
 
 #: src/data/trainers.h
 msgid "ADMIN"
-msgstr ""
+msgstr "ROCKET"
 
 # LATAM v4.0
 #: src/data/trainers.h
