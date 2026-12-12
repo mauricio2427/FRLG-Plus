@@ -9021,4 +9021,16 @@ const struct WildPokemonHeader gWildMonHeaders[] =
         .fishingMonsInfo_FR = &sCeruleanCaveB1F_FireRed_FishingMonsInfo,
         .fishingMonsInfo_LG = &sCeruleanCaveB1F_LeafGreen_FishingMonsInfo,
     },
+    { // End of the table: GetCurrentMapWildMonHeaderId stops here
+        .mapGroup = MAP_GROUP(UNDEFINED),
+        .mapNum = MAP_NUM(UNDEFINED),
+        .landMonsInfo_FR = NULL,
+        .landMonsInfo_LG = NULL,
+        .waterMonsInfo_FR = NULL,
+        .waterMonsInfo_LG = NULL,
+        .rockSmashMonsInfo_FR = NULL,
+        .rockSmashMonsInfo_LG = NULL,
+        .fishingMonsInfo_FR = NULL,
+        .fishingMonsInfo_LG = NULL,
+    },
 };
