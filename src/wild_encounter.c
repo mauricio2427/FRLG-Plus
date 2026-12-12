@@ -432,7 +432,14 @@ bool8 StandardWildEncounter(u32 currMetatileAttrs, u16 previousMetatileBehavior)
     const struct WildPokemonInfo * currentWaterTable;
 
     headerId = GetCurrentMapWildMonHeaderId();
-    if(gSaveBlock1Ptr->keyFlags.version == 0)
+    // A map without wild Pokemon has no table to read: HEADER_NONE (0xFFFF)
+    // is far past the end of gWildMonHeaders.
+    if (headerId == HEADER_NONE)
+    {
+        currentLandTable = NULL;
+        currentWaterTable = NULL;
+    }
+    else if (gSaveBlock1Ptr->keyFlags.version == 0)
     {
         currentLandTable = gWildMonHeaders[headerId].landMonsInfo_FR;
         currentWaterTable = gWildMonHeaders[headerId].waterMonsInfo_FR;
@@ -564,7 +571,14 @@ bool8 SweetScentWildEncounter(void)
     const struct WildPokemonInfo * currentWaterTable;
 
     headerId = GetCurrentMapWildMonHeaderId();
-    if(gSaveBlock1Ptr->keyFlags.version == 0)
+    // A map without wild Pokemon has no table to read: HEADER_NONE (0xFFFF)
+    // is far past the end of gWildMonHeaders.
+    if (headerId == HEADER_NONE)
+    {
+        currentLandTable = NULL;
+        currentWaterTable = NULL;
+    }
+    else if (gSaveBlock1Ptr->keyFlags.version == 0)
     {
         currentLandTable = gWildMonHeaders[headerId].landMonsInfo_FR;
         currentWaterTable = gWildMonHeaders[headerId].waterMonsInfo_FR;
@@ -658,7 +672,14 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
     const struct WildPokemonInfo * waterMonsInfo;
 
     headerId = GetCurrentMapWildMonHeaderId();
-    if(gSaveBlock1Ptr->keyFlags.version == 0)
+    // A map without wild Pokemon has no table to read: HEADER_NONE (0xFFFF)
+    // is far past the end of gWildMonHeaders.
+    if (headerId == HEADER_NONE)
+    {
+        landMonsInfo = NULL;
+        waterMonsInfo = NULL;
+    }
+    else if (gSaveBlock1Ptr->keyFlags.version == 0)
     {
         landMonsInfo = gWildMonHeaders[headerId].landMonsInfo_FR;
         waterMonsInfo = gWildMonHeaders[headerId].waterMonsInfo_FR;
